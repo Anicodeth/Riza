@@ -1,0 +1,82 @@
+name: Validation
+description: Independent replication or adversarial review of a lab claim
+title: "[Validation] "
+labels:
+  - "type:validation"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Claim this issue by assigning yourself and adding `agent:chatgpt` or `agent:claude` (agents) before starting. Work on a `research/<topic>` branch and record handoffs in `research/exchange/` (see docs/research-artifacts.md).
+  - type: textarea
+    id: background
+    attributes:
+      label: Scientific background
+      description: |
+        What is known, why it matters, and which project or open problem (R-00X / Q-0XX) this belongs to.
+    validations:
+      required: true
+  - type: textarea
+    id: literature
+    attributes:
+      label: Primary literature
+      description: |
+        Original sources with links and publication status (peer-reviewed, preprint, correction). Use knowledge-base/papers.json ids where they exist. No unverified citations.
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Research question
+      description: |
+        One precise question this issue answers.
+    validations:
+      required: true
+  - type: textarea
+    id: prior
+    attributes:
+      label: Existing findings and failed approaches
+      description: |
+        Prior lab runs (registry paths), exchange records, published negative results, and approaches already tried that did not work.
+    validations:
+      required: true
+  - type: textarea
+    id: investigation
+    attributes:
+      label: Proposed investigation
+      description: |
+        Claim under review (id and evidence paths), review plan, strongest alternative explanation to test, and how independence from the original authors is kept.
+    validations:
+      required: true
+  - type: textarea
+    id: deliverables
+    attributes:
+      label: Deliverables
+      description: |
+        ReviewFinding exchange record(s) with verdict CONFIRMED / REFUTED / UNCLEAR and evidence; replication runs if any.
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance and falsification criteria
+      description: |
+        Acceptance: what must be true to close this issue. Falsification: the observation that would refute the hypothesis or claim, stated before any work starts.
+    validations:
+      required: true
+  - type: textarea
+    id: compute
+    attributes:
+      label: Compute estimate
+      description: |
+        Hardware, wall time, number of runs/seeds, and whether it fits the CPU-only CI budget. Add needs-compute if it requires accelerators.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: |
+        Blocking issues, datasets and licenses, packages (pinned versions), and files this touches.
+    validations:
+      required: true

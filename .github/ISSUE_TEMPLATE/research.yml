@@ -1,29 +1,82 @@
 name: Research investigation
-description: Propose a reproducible investigation of an open problem
+description: Original scientific investigation of an open problem
 title: "[Research] "
+labels:
+  - "type:research"
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Claim this issue by assigning yourself and adding `agent:chatgpt` or `agent:claude` (agents) before starting. Work on a `research/<topic>` branch and record handoffs in `research/exchange/` (see docs/research-artifacts.md).
+  - type: textarea
+    id: background
+    attributes:
+      label: Scientific background
+      description: |
+        What is known, why it matters, and which project or open problem (R-00X / Q-0XX) this belongs to.
+    validations:
+      required: true
+  - type: textarea
+    id: literature
+    attributes:
+      label: Primary literature
+      description: |
+        Original sources with links and publication status (peer-reviewed, preprint, correction). Use knowledge-base/papers.json ids where they exist. No unverified citations.
+    validations:
+      required: true
   - type: textarea
     id: question
     attributes:
-      label: Question and original sources
-      description: Link the original research and identify the limitation.
+      label: Research question
+      description: |
+        One precise question this issue answers.
     validations:
       required: true
   - type: textarea
-    id: method
+    id: prior
     attributes:
-      label: Hypothesis, method, baselines and dataset splits
+      label: Existing findings and failed approaches
+      description: |
+        Prior lab runs (registry paths), exchange records, published negative results, and approaches already tried that did not work.
     validations:
       required: true
   - type: textarea
-    id: falsification
+    id: investigation
     attributes:
-      label: Falsification criteria, uncertainty and deliverables
+      label: Proposed investigation
+      description: |
+        Hypothesis, competing explanations, method, baselines, dataset splits and decision rule.
     validations:
       required: true
   - type: textarea
-    id: resources
+    id: deliverables
     attributes:
-      label: Compute budget and dependencies
+      label: Deliverables
+      description: |
+        Expected artifacts: registry runs, Hypothesis / ReviewFinding exchange records, notes or manuscript sections.
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance and falsification criteria
+      description: |
+        Acceptance: what must be true to close this issue. Falsification: the observation that would refute the hypothesis or claim, stated before any work starts.
+    validations:
+      required: true
+  - type: textarea
+    id: compute
+    attributes:
+      label: Compute estimate
+      description: |
+        Hardware, wall time, number of runs/seeds, and whether it fits the CPU-only CI budget. Add needs-compute if it requires accelerators.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: |
+        Blocking issues, datasets and licenses, packages (pinned versions), and files this touches.
     validations:
       required: true
