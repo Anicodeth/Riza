@@ -96,6 +96,14 @@ class GNNTests(unittest.TestCase):
         rough = torch.from_numpy(np.where(np.arange(g.num_nodes) % 2 == 0, 1.0, -1.0)[:, None])
         self.assertGreater(dirichlet_energy(rough, adj), 1.0)
 
+    def test_glorot_per_head(self):
+        import torch
+        from experiments.gnn.models import glorot
+        t = glorot(torch.empty(8, 1000, 8))
+        bound = (6 / (1000 + 8)) ** 0.5
+        self.assertLessEqual(float(t.abs().max()), bound)
+        self.assertGreater(float(t.abs().max()), 0.9 * bound)
+
     def test_bootstrap_ci_brackets_mean(self):
         from experiments.gnn.metrics import summarize
         s = summarize([1.0, 2.0, 3.0, 4.0, 5.0])
