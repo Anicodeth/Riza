@@ -80,6 +80,7 @@ function showDetail(type,id){
  else if(type==='problem'){p=data.problems.find(x=>x.id===id);if(!p)return;content='<div class="detail-hero"><div class="eyebrow">'+esc(p.id)+' / '+esc(p.domain)+'</div><h2>'+esc(p.title)+'</h2>'+status(p.status)+'</div>'+section('Question',p.question)+section('Required method',p.method)+section('Falsification criterion',p.falsification)+section('Compute',p.estimate)+'<div class="detail-section"><h3>Prior work</h3>'+source(getPaper(p.source_id))+'</div><div class="hero-actions"><button class="btn primary" data-copy="'+esc(p.id)+'">Copy issue brief</button><span id="copy-feedback" role="status"></span></div>'}
  else if(type==='experiment'){p=getExperiment(id);if(!p)return;content='<div class="detail-hero"><div class="eyebrow">'+esc(p.id)+' / '+esc(p.domain)+'</div><h2>'+esc(p.title)+'</h2>'+status(p.status)+'</div>'+section('Methodology',p.method)+section('Falsification',p.falsification)+section('Limitations',p.limitations)+section('Seeds',p.seeds.join(', '))+'<div class="detail-section"><h3>Prior work</h3>'+source(getPaper(p.source_ids[0]))+'</div>'+section('Reproduce','python -m lab run')+section('Code SHA-256',p.provenance.experiment_code_sha256)+'<div class="hero-actions"><a class="btn primary" download href="'+esc(p.id)+'.json">Download raw artifact ↓</a></div>'}
  else return;
+ if(type!=='paper')content+='<p class="detail-section"><a href="/r/'+encodeURIComponent(p.id)+'/">Permanent, citable page for '+esc(p.id)+' ↗</a></p>';
  body.innerHTML=content;if(!dialog.open)dialog.showModal();
 }
 function globalSearch(){

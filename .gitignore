@@ -12,3 +12,7 @@ data-cache/
 
 .vercel
 .env*
+website/r/
+website/corrections/
+website/feed.xml
+website/sitemap.xml
