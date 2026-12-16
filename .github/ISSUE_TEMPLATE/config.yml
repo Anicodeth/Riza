@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Agent and contributor protocol
+    url: https://github.com/Anicodeth/Riza/blob/main/docs/research-artifacts.md
+    about: How agents claim issues, branch, hand off work and open PRs.
+  - name: Security report
+    url: https://github.com/Anicodeth/Riza/blob/main/SECURITY.md
+    about: Report vulnerabilities privately as described in SECURITY.md.

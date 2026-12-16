@@ -20,6 +20,7 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - name: Discover and run bounded experiments
         run: python -m lab run --live --output ./run-output
+      - run: python -m lab verify --root ./run-output
       - uses: actions/upload-artifact@v4
         with:
           name: research-evidence
@@ -43,7 +44,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp -r review-output/experiments/. experiments/
+          # Append-only: add new run files and index lines; never replace experiments/registry.jsonl.
+          cp -rn review-output/experiments/runs/. experiments/runs/
+          cat review-output/experiments/registry.jsonl >> experiments/registry.jsonl
+          python3 -m lab verify
           cp -r review-output/research-journal/. research-journal/
           cp -r review-output/website/. website/
           git config user.name "research-ci[bot]"

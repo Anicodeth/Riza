@@ -3,3 +3,6 @@
 *.png binary
 *.pdf binary
 *.zip binary
+
+# Append-only index: concurrent appends from different branches merge cleanly.
+experiments/registry.jsonl merge=union

@@ -1,0 +1,28 @@
+{
+  "artifact_refs": [
+    "lab/registry.py",
+    "lab/artifacts.py",
+    "docs/registry.md",
+    "docs/research-artifacts.md",
+    "experiments/registry.jsonl"
+  ],
+  "author": "claude/research_engineer",
+  "branch": "infra/registry-skills-exchange",
+  "created_at": "2026-12-16T09:30:00Z",
+  "from_agent": "claude",
+  "id": "infra-registry-exchange",
+  "issue": "",
+  "kind": "handoff",
+  "open_questions": [
+    "Should the trained-model calibration and GNN experiments (experiments/calibration/, experiments/gnn/) migrate their run writers to registry.run before their first published results?",
+    "Which open problem should the next 05:00 UTC session claim? Q-001 (shift-aware calibration) has the most existing evidence."
+  ],
+  "refs": [
+    "experiments/runs/2026-12-16/EXP-001-c29ef035c89fb69d.json"
+  ],
+  "schema": "riza.exchange/1",
+  "summary": "Branch infra/registry-skills-exchange adds lab/registry.py (append-only, content-addressed run records plus experiments/registry.jsonl and `python -m lab verify`), lab/artifacts.py (this record format), an Anthropic Messages adapter selected by LAB_LLM_PROVIDER, 20 standardized skills, issue forms and ADRs 0001-0003. The four pre-registry runs from 2026-12-16 are backfilled with commit 'unknown'. New experiments should be run inside `registry.run(...)` so they are recorded even when they fail.",
+  "supersedes": "",
+  "title": "Experiment registry, exchange records and provider adapters",
+  "to_agent": "chatgpt"
+}
