@@ -1,0 +1,90 @@
+{
+  "id": "EXP-006-Q005",
+  "title": "Does the spectral gap predict feature-variance loss? (Q-005)",
+  "status": "Preliminary",
+  "domain": "Graph learning",
+  "question": "Does the spectral gap of the GCN operator predict how fast node-feature variance is lost with depth?",
+  "headline": "Across 15 graphs in 7 families, the spectral gap alone mispredicts variance loss by 1 to 1.75 orders of magnitude already at depth 8, while the lab's exact spectral relation with its degree floor held in every graph tested.",
+  "findings": [
+    "The exact relation V_L = N_2L·n/(n−1) agreed with 2000-draw Monte Carlo in all 15 graphs (max |z| 3.82). It is an identity, so this mainly validates the code.",
+    "The gap-only rule V_L ≈ λ★^(2L) was rejected in every family by its pre-registered criterion (|log10 error| > 0.5 at some L ≥ 8).",
+    "The gap gives the asymptotic decay rate only on regular graphs past the mixing scale (slope ratio 1.01 on 10-regular, 1.15–1.28 on torus and 3-regular), and never the level.",
+    "On irregular graphs (Erdős–Rényi, Barabási–Albert) variance loss stops at the degree floor κ/n (V_64/floor = 1.0000), where the gap predicts continued decay.",
+    "Two earlier runs failed on the lab's own numerical bugs (catastrophic cancellation, a rounding floor); they are kept as superseded partial records."
+  ],
+  "limitations": "White-noise propagation only (no labels or training) at n ≈ 400; one operator (symmetric normalization with self-loops); L ≤ 64 leaves slowly mixing graphs pre-asymptotic; 3 seeds per random family; no independent review yet.",
+  "date": "2026-12-16",
+  "report": "mathematical-proofs/useful-depth/Q005_REPORT.md",
+  "problems": [
+    "Q-005"
+  ],
+  "source_ids": [
+    "oono2020",
+    "kipf2017"
+  ],
+  "table": {
+    "caption": "Spectral-gap rule (R2) error vs the exact relation (R1)",
+    "columns": [
+      "Family",
+      "λ★",
+      "R1 max |z|",
+      "R2 log10 error L=8 / L=64",
+      "V64 / degree floor"
+    ],
+    "rows": [
+      [
+        "cycle 400",
+        "0.9999",
+        "1.91",
+        "0.93 / 1.39",
+        "regular"
+      ],
+      [
+        "torus 20×20",
+        "0.9804",
+        "3.82",
+        "1.52 / 1.97",
+        "regular"
+      ],
+      [
+        "open grid 20×20",
+        "0.9948",
+        "0.86",
+        "1.51 / 2.14",
+        "692 (not converged)"
+      ],
+      [
+        "random 3-regular",
+        "0.953–0.957",
+        "≤ 2.89",
+        "1.32–1.35 / 2.25–2.37",
+        "regular"
+      ],
+      [
+        "random 10-regular",
+        "0.614–0.631",
+        "≤ 2.21",
+        "1.63–1.75 / 2.40–2.58",
+        "regular"
+      ],
+      [
+        "Erdős–Rényi d̄=6",
+        "0.775–0.807",
+        "≤ 1.87",
+        "1.54–1.68 / 7.79–10.04",
+        "1.0000"
+      ],
+      [
+        "Barabási–Albert m=3",
+        "0.752–0.767",
+        "≤ 1.82",
+        "1.29–1.39 / 11.14–12.19",
+        "1.0000"
+      ]
+    ]
+  },
+  "artifact": {
+    "path": "experiments/runs/2026-12-16/EXP-006.q005-1348f4b6dda8505a.json",
+    "sha256": "1348f4b6dda8505a4f40204ef4d21ecd3397e0493327e85c045e8932c75b3003"
+  }
+}

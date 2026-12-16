@@ -1,11 +1,12 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { join } from "node:path";
 import Link from "next/link";
 import type { Metadata } from "next";
 import "katex/dist/katex.min.css";
 import { PageIntro } from "@/components/page-intro";
 import { StatusTag } from "@/components/status-tag";
-import { renderMarkdown } from "@/lib/markdown";
+import { findings } from "@/lib/data";
 import { REPO_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -14,8 +15,20 @@ export const metadata: Metadata = {
   alternates: { canonical: "/research/useful-depth" },
 };
 
-// Read at build time from the repository, so the page cannot drift from the registered records.
-const BASE = join(process.cwd(), "..", "mathematical-proofs", "useful-depth");
+// Loop outcomes are read at build time, and every record they cite must be indexed in the registry
+// with a matching sha256, or the build fails. Q-005 comes from the validated summary bundle.
+const ROOT = join(process.cwd(), "..");
+const BASE = join(ROOT, "mathematical-proofs", "useful-depth");
+
+function verifiedRecord(rec: { path: string; sha256: string }) {
+  const index = readFileSync(join(ROOT, "experiments", "registry.jsonl"), "utf-8").split("
+").filter(Boolean)
+    .map((l) => JSON.parse(l) as { path: string; sha256: string });
+  if (!index.some((e) => e.path === rec.path && e.sha256 === rec.sha256)) throw new Error(`loop record not in registry: ${rec.path}`);
+  const actual = createHash("sha256").update(readFileSync(join(ROOT, rec.path))).digest("hex");
+  if (actual !== rec.sha256) throw new Error(`loop record hash mismatch: ${rec.path}`);
+  return rec;
+}
 
 type Outcome = {
   verdict?: string; strategy?: string; record?: { path: string; sha256: string };
@@ -29,17 +42,13 @@ function loopRows() {
   return readdirSync(dir).filter((f) => f.endsWith(".json")).sort().map((f) => {
     const o = JSON.parse(readFileSync(join(dir, f), "utf-8")) as Outcome;
     const hyp = typeof o.auto_hypothesis === "string" ? o.auto_hypothesis : o.auto_hypothesis?.statement;
-    return { iter: f.replace(/\D/g, ""), strategy: o.strategy ?? "sweep", verdict: o.verdict ?? "—", hyp, record: o.record, y: o.yield };
+    return { iter: f.replace(/\D/g, ""), strategy: o.strategy ?? "sweep", verdict: o.verdict ?? "—", hyp, record: o.record ? verifiedRecord(o.record) : undefined, y: o.yield };
   });
-}
-
-function report(name: string) {
-  const p = join(BASE, name);
-  return existsSync(p) ? renderMarkdown(readFileSync(p, "utf-8")) : "";
 }
 
 export default function UsefulDepth() {
   const rows = loopRows();
+  const q005 = findings.find((f) => f.id === "EXP-006-Q005");
   return (
     <>
       <PageIntro eyebrow="Research program · Graph learning" title="How deep can a graph network usefully go?">
@@ -95,7 +104,14 @@ export default function UsefulDepth() {
           <h2 id="q005" className="headline text-[clamp(32px,4vw,64px)]">Q-005: does the spectral gap predict collapse?</h2>
           <StatusTag status="Preliminary" className="text-mute" />
         </div>
-        <div className="manuscript mt-8" dangerouslySetInnerHTML={{ __html: report("Q005_REPORT.md") }} />
+        {q005 && (
+          <div className="mt-8 max-w-[72ch] text-[17px] leading-relaxed">
+            <p className="text-[19px]">{q005.headline}</p>
+            <ul className="mt-6 list-disc space-y-2 pl-5 text-ink-2">{q005.findings.map((f) => <li key={f}>{f}</li>)}</ul>
+            <p className="mt-6 text-[15px] text-mute"><span className="eyebrow text-signal">Limits </span>{q005.limitations}</p>
+            <Link href={`/r/${q005.id}`} className="eyebrow link-under mt-6 inline-block">Full record, results table and artifact →</Link>
+          </div>
+        )}
       </section>
 
       <section className="shell mt-16 flex flex-wrap gap-3">
