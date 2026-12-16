@@ -21,8 +21,7 @@ const ROOT = join(process.cwd(), "..");
 const BASE = join(ROOT, "mathematical-proofs", "useful-depth");
 
 function verifiedRecord(rec: { path: string; sha256: string }) {
-  const index = readFileSync(join(ROOT, "experiments", "registry.jsonl"), "utf-8").split("
-").filter(Boolean)
+  const index = readFileSync(join(ROOT, "experiments", "registry.jsonl"), "utf-8").split(/\r?\n/).filter(Boolean)
     .map((l) => JSON.parse(l) as { path: string; sha256: string });
   if (!index.some((e) => e.path === rec.path && e.sha256 === rec.sha256)) throw new Error(`loop record not in registry: ${rec.path}`);
   const actual = createHash("sha256").update(readFileSync(join(ROOT, rec.path))).digest("hex");
