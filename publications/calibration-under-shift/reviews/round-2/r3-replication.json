@@ -1,0 +1,58 @@
+{
+  "reviewer": {
+    "id": "r3-replication",
+    "expertise": "Adversarial replication and research engineering",
+    "kind": "ai-agent",
+    "model": "claude-opus-5-5"
+  },
+  "round": 2,
+  "recommendation": "minor-revision",
+  "confidence": 4,
+  "summary": "All seven of my round-1 concerns are resolved, and I verified the fixes against the artifacts rather than taking the response on trust. The per-seed table in section 4.2 matches metrics_raw_per_seed exactly, and so do the seed-sd entries of the severity-5 table. The abstract, H3 and H5 are now qualified at seed level, and the seed-level t statistics in the POST HOC record (EXP-004-9046b646...) recompute from the per-seed values. The bit-identical seed-11 reproduction is supported by two records that agree. The after-the-fact training record EXP-004-91e47ddc... carries a checkpoint sha256 equal to the registered dc9586b0..., validation and clean logit sha256s equal to the registered ones, and a per-epoch loss/accuracy history identical to the original. The POST HOC record was written by the running process at clean commit 1ca0dc8. It independently reports the checkpoint as 'checkpoint-identical', the seed-11 logits as 'identical' under verify_logits (which requires all 8 files, val, clean and the six severity-5 sets, to match their registered sha256s), and a maximum re-fitted ECE difference of 0.0. On provenance:\n- The stage log shows training began at 12:16:21, 30 s after the pre-registration commit 7d07592.\n- That commit and 976f08f are now fetchable from origin through tags.\n- The manuscript states plainly that all of this is self-asserted local metadata.\nThe reproduction instructions work: the extra index resolves torch 2.15.0+cpu, the report output defaults to <out>/report and leaves the committed results untouched, and --help is readable. The 22 tests pass. The remaining issues are minor: a rounding slip in the new seed-11 table, the same reachability gap for the revision's own commits, and two small attestation points.",
+  "strengths": [
+    "The per-seed disclosure is exact. Every cell of the section 4.2 per-seed table, the per-seed winners and the severity-5 seed sds match the registered record. The seed-level t intervals and p values (H1 [19%, 67%], H2 p = 0.006-0.015, H5 part-1 p = 0.14-0.33 except contrast and blur, H4 brightness +1.33 [1.06, 1.60]) recompute from the per-seed values.",
+    "The reproduction check is designed well. posthoc.regenerate_logits uses a checkpoint only if its sha256 equals the registered one. verify_logits then accepts a seed only if all 8 regenerated logit files hash to the registered values, and _maxdiff re-fits the calibrators and compares ECEs against the record. The registered POST HOC record shows checkpoint-identical, identical and a maximum difference of 0.0 for seed 11.",
+    "Provenance is disclosed honestly and is now checkable. The tags provenance/exp004-preregistration (7d07592) and provenance/exp004-run-record-commit (976f08f) exist on origin. The committed stage log matches the run record: seed-11 train_seconds 1408, final loss 0.5183, logits stage 1152 s against a recorded 1134 s of scoring. Section 6.1 says what the timestamps do not establish.",
+    "The reproduction ergonomics are fixed. RawDescriptionHelpFormatter is used, the install line includes the PyTorch CPU index, --report-dir defaults to <out>/report, and the --registry-root behaviour is documented. POST HOC analyses are labelled throughout and recorded as a separate registry run, and the committed results/posthoc/posthoc.json equals that run's result byte for byte (after canonical JSON)."
+  ],
+  "concerns": [
+    {
+      "severity": "minor",
+      "text": "The new seed-11 table has rounding slips. True Gaussian-noise accuracy for seed 11 is 0.3249 in the POST HOC record, so it should print as 0.32, not 0.33. The text gives ATC-NE's overestimate as '13-36 points', but the record gives 12.4 pp for blur (0.4953 - 0.3709), so the range is 12-36. Neither changes a conclusion.",
+      "location": "manuscript.md:187, :195; experiments/runs/2026-12-16/EXP-004-9046b646d1628151.json result.per_example.extra_label_free"
+    },
+    {
+      "severity": "minor",
+      "text": "The revision's own run records repeat the reachability problem that was fixed for 976f08f. EXP-004-9046b646 records git commit 1ca0dc8, and EXP-004-91e47ddc records 9143d71. Both commits exist only on origin/revise/calibration-round-1, because PR #39 was squash-merged into main as 63d29b8, and neither has a provenance tag. If that branch is deleted, the commits behind these records become unfetchable. Please tag them as was done for 7d07592 and 976f08f.",
+      "location": "experiments/registry.jsonl (last two lines); manuscript.md section 8"
+    },
+    {
+      "severity": "minor",
+      "text": "The attestation of the severity-5 logit match is only a status string. The registered POST HOC record stores 'identical' per seed but not the recomputed per-file sha256s, so a reader must trust verify_logits as it stood at commit 1ca0dc8. The record created after the fact (91e47ddc) contains hashes only for val.npy and clean.npy, because the training stage writes only those two. The claim is supported by the code path and the clean-tree commit, but storing the recomputed hashes in the record would make it self-evidencing. Separately, posthoc.py at HEAD differs from 1ca0dc8 in the hierarchical bootstrap, which now shares example draws across sampled networks. That branch was skipped in the registered run because only one seed had logits, so no reported number depends on it, but the HEAD version has never produced a registered result.",
+      "location": "experiments/calibration/posthoc.py:166-182, 291-296; experiments/runs/2026-12-16/EXP-004-9046b646d1628151.json result.rerun_logits_vs_registered"
+    },
+    {
+      "severity": "minor",
+      "text": "The committed original_stage_log.txt covers the train and logits stages only. It ends at 13:45:01, has no analyze-stage lines, and closes with a console '[exited with code 0]' line, which suggests a console transcript rather than the run.log file. Analysis finished at 13:49:12 +0300 according to the record, so the gap is consistent, but section 6.1 should say which stages the log covers and where it came from. The run.py default --registry-root is still the repository. This is documented, but an outsider following only the --help usage line will append to the lab registry, so consider making the default a scratch path, or required.",
+      "location": "research/active/calibration-shift/results/original_stage_log.txt; experiments/calibration/run.py:242"
+    }
+  ],
+  "checks_performed": [
+    "Ran `git pull --ff-only` (main at 63d29b8) and `git fetch --tags`. Tags provenance/exp004-preregistration -> 7d07592 (author and commit date 2026-12-16 12:15:51 +0300) and provenance/exp004-run-record-commit -> 976f08f both resolve locally and appear in `git ls-remote --tags origin`.",
+    "Ran `python -m lab verify`: 9 entries, 0 problems. sha256sum of EXP-004-91e47ddc...json and EXP-004-9046b646...json equal their registry lines.",
+    "Recomputed the section 4.2 per-seed table (TS minus ATC-TS at severity 5, all 18 cells, and the per-seed best non-oracle method) and every mean ± sd cell of the severity-5 ECE table from the original record's metrics_raw_per_seed and summary. All match. The claim of 60 of 434 ECE/ACE rows with the point estimate outside its own interval also matches.",
+    "Checked the seed-level statistics in EXP-004-9046b646 against values recomputed by hand: H1 diff [0.25, 1.39] and relative reduction [19%, 67%]; H2 p = 0.006-0.015; H4 brightness [1.06, 1.60]; H5 part-1 p = 0.32/0.24/0.026/<1e-4/0.14/0.33; part-2 mean of ratios 32.5%, median 17.7%, per-seed 22.3/22.8/19.1%; Kendall W without ATC-TS 0.544. All match the manuscript.",
+    "Checked the clean-data floor numbers in record.result.reliability: TS floor 0.886% (sd 0.196), uncalibrated floor 0.855%, signed gap 1.591% to 0.158%, debiased RMS 1.763% to 0 (negative squared estimate). Seed-11 debiased RMS is 1.25%/0.39%. All match the manuscript. Read reliability_analysis and confirmed that the floor ignores within-bin spread, as section 7 states.",
+    "Verified the seed-11 retraining claim without retraining. In EXP-004-91e47ddc, checkpoint_sha256['11'] equals the original record's dc9586b0..., the seed11/val.npy and seed11/clean.npy sha256s equal the original logits_sha256 entries, and all 10 epochs of train_loss and train_acc are identical to the original training history. In EXP-004-9046b646 (written by the running process, git 1ca0dc8, dirty=false), rerun_checkpoints_vs_registered['11'] = checkpoint-identical, rerun_logits_vs_registered['11'] = identical, and per_example.max_abs_diff_vs_registered_ece = 0.0.",
+    "Read posthoc.regenerate_logits, verify_logits and _maxdiff, and record_rerun.build_result. 'identical' requires that all of val, clean and the six severity-5 files exist and hash to the registered values, and regeneration uses only checkpoints whose sha256 matches. Diffed posthoc.py between 1ca0dc8 and HEAD: only the hierarchical-bootstrap draw changed, and that branch was skipped in the registered run.",
+    "Read the ATC-NE implementation in posthoc.per_example_analysis: a negative-entropy score on TS-calibrated probabilities, with the threshold fitted the same way as ATC-MC. Checked the seed-11 accuracy table against extra_label_free and found the 0.33-vs-0.3249 slip and the 12.4 pp lower bound.",
+    "Checked the committed original_stage_log.txt. Training starts at 12:16:21 (30 s after 7d07592), and the per-seed seconds, final losses and accuracies equal the original record. The logits stage took 1152 s. The log has no analyze-stage lines.",
+    "Diffed the code from 9a642bc to HEAD. run.py changes are limited to the docstring, RawDescriptionHelpFormatter and the report-dir default. calibrators.py changes are docstrings only. train/models/data/corruptions/metrics/analysis are unchanged.",
+    "Ran `python -m unittest tests.test_calibration_trained` with the venv python (OMP_NUM_THREADS=2): 22 tests OK.",
+    "Ran `python -m experiments.calibration.run --help`: readable, shows the install line with --extra-index-url and the registry note. Ran `python -m experiments.calibration.posthoc --help`: works.",
+    "Ran `pip index versions torch --index-url https://download.pytorch.org/whl/cpu`: 2.15.0+cpu is listed, so the documented install command resolves the pin.",
+    "Re-ran `--stage analyze` on my round-1 synthetic logits directory without --report-dir and with a scratch --registry-root. Outputs went to <out>/report/results, and `git status` showed research/ and experiments/ untouched.",
+    "Did not open the other reviewers' round-1 or round-2 files. responses/round-1.json was read only for the answers addressed to r3."
+  ],
+  "date": "2026-12-16"
+}

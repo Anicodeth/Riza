@@ -1,0 +1,42 @@
+{
+  "reviewer": {"id": "r1-calibration", "expertise": "Uncertainty and calibration (domain)", "kind": "ai-agent", "model": "claude-opus-5-5"},
+  "round": 2,
+  "recommendation": "accept",
+  "confidence": 4,
+  "summary": "The revision resolves all three of my round-1 major concerns. I checked each change against the code, the new registered post hoc run and the original raw metrics, not only the response text. (0) Section 4.3 now gives the finite-sample ECE floor (0.89% for TS, 0.85% uncalibrated), the signed gap (1.59% to 0.16%) and a debiased RMS calibration error, and the abstract and H1 now attribute the falsification partly to the metric floor. (1) Section 3 separates the example-level inferential unit from the seed-level unit, and every H2/H4/H5 decision is reported under both. The abstract drops 'significantly' and reports that the label-free advantage survives a seed-level Bonferroni test on one corruption only. (2) The new section 4.3 shows that ECE equals the overconfidence gap at severity 5, and H3 and H5 are reframed as near-mechanical, with ATC-TS's ECE bounded below by its estimation error. My minor points were also handled: the Ovadia magnitude comparison, the oracle described as NLL-optimal, both closure aggregations, the related work and ATC-NE. A seed-11 retraining that reproduces the registered checkpoint bit for bit is a welcome addition. Every new number I recomputed from the original record matches. The claims are now stated no more strongly than three small, nearly calibrated networks allow, and the remaining items are cosmetic.",
+  "strengths": [
+    "Post hoc analyses are clearly labelled, kept separate from the pre-registered verdicts and recorded as their own registry run (EXP-004-9046b646d1628151). The pre-registered verdicts are unchanged.",
+    "Seed-level results are reported beside the example-level ones even where they weaken the paper's own findings: H5 part 1 drops to 1 of 6 at seed level, and the H1 seed interval [19%, 67%] is stated not to exclude a true reduction above 50%.",
+    "Section 4.3 states plainly what ECE measures at severity 5 (the mean overconfidence gap) and draws the right consequences for H3 and H5.",
+    "The seed-11 retraining gives a deterministic re-creation of the checkpoint and logits, and ATC-NE and an average-confidence estimator on that network show the ATC failure is not specific to the max-confidence score.",
+    "The provenance of the pre-registration, including training starting before the experiment code was committed, is disclosed candidly in Section 6.1."
+  ],
+  "concerns": [
+    {
+      "severity": "minor",
+      "text": "The abstract's sentence 'Here ECE equals the mean overconfidence gap' sits next to the target-fitted figure but holds only for the non-oracle maps. For target-fitted TS at severity 5, ECE minus |signed gap| is 0.8-1.3 points on Gaussian noise, shot noise and pixelate (pooled reliability curves). Section 4.3 states the restriction correctly; the abstract should say 'for the in-distribution maps'.",
+      "location": "Abstract, 'Severity 5' bullet"
+    },
+    {
+      "severity": "minor",
+      "text": "posthoc._debiased identifies bin membership with `gap_cols != 0`. An example whose confidence exactly equals its correctness (conf == 1.0 and correct) would be dropped from its bin's count. The effect is negligible at these accuracies, but membership should come from the bin index, not from a nonzero gap.",
+      "location": "experiments/calibration/posthoc.py, _debiased (lines ~335-350)"
+    },
+    {
+      "severity": "minor",
+      "text": "The noise floor and the pooled debiased estimate use bin-mean confidences from the pooled 30k curves. The floor (per 10k) and the debiased RMS (pooled) are therefore on different sample sizes, and the debiased figure is an L2 rather than an L1 quantity. Section 7 acknowledges that these are approximations. One clause in the 4.3 table caption noting that the debiased column is an RMS (L2) measure and not comparable in scale to ECE would prevent misreading.",
+      "location": "Section 4.3 table"
+    }
+  ],
+  "checks_performed": [
+    "Pulled main at 63d29b8 and ran `python -m lab verify`: 9 registry entries, 0 problems, including the two new records EXP-004-9046b646d1628151 (post hoc) and EXP-004-91e47ddc02435b59 (seed-11 re-run), both status partial.",
+    "Round-1 major concern 0 (ECE floor, H1): RESOLVED. Read posthoc.reliability_analysis (perfectly calibrated Bernoulli labels drawn from the pooled histogram at n = 10k; Kumar-style per-bin variance correction). reliability_floor.csv gives ts|clean floor 0.886% (sd 0.196) and uncal 0.855% (sd 0.192), consistent with my own independent round-1 simulation (0.88%/0.85%, 4000 draws). I recomputed the pooled signed gap from the original record: uncal 1.591%, TS 0.158%, matching the manuscript's 1.59% to 0.16%. Recomputed the H1 seed-level t interval: mean of per-seed reductions 43.2%, 95% CI [19.2%, 67.1%], and difference CI [0.25, 1.39] points; both match. Verified that 60 of the 434 ECE/ACE rows in summary.csv have point estimates outside their own percentile interval, as stated. The abstract and the H1 verdict text now give both causes.",
+    "Round-1 major concern 1 (inferential unit): RESOLVED. Recomputed every seed-level test from metrics_raw_per_seed with df = 2. H2 p = 0.006-0.015 for all six corruptions. H4 brightness +1.33 [1.06, 1.60]. H5 TS minus ATC-TS gives contrast p < 1e-4; blur p = 0.026; noise, shot, brightness and pixelate p = 0.14-0.33. Clean cost +0.08 [-0.10, 0.27]. Bonferroni critical t(1 - 0.05/12, 2) = 10.89. All match Section 5. The per-seed table (TS minus ATC-TS, including -0.53 for seed 37 on Gaussian noise, and isotonic best for seed 37 on both noise corruptions) matches my round-1 per-seed computation. The abstract no longer says 'significantly'.",
+    "Round-1 major concern 2 (ECE equals the overconfidence gap at severity 5): RESOLVED. Recomputed ECE minus |signed gap| from the pooled reliability curves for every method and set. At severity 5 it is at most 0.05 points for all non-oracle methods except ATC-TS on contrast (1.42), exactly as Section 4.3 states. H3 is now described as near-mechanical, and the ATC-TS lower bound |acc_hat - acc| is stated. Recomputed Kendall's W: 0.740 with ATC-TS and 0.544 without, matching the manuscript's 0.74 and 0.54.",
+    "Round-1 minor concerns: verified that the gap-closure figures match. Per seed, the ratio of averages is 22.3/22.8/19.1% and the mean of ratios 31.9/31.0/35.4%; the overall median is 17.7%. The Ovadia Table G.1 numbers (0.288 vs 0.180) match what I read in the paper in round 1. The oracle is now described as NLL-optimal, and ATC-MC/ATC-NE are named.",
+    "Checked the seed-11 re-run record: its checkpoint sha256 dc9586b0...0ae6 equals the checkpoint registered for seed 11 in the original record.",
+    "Read posthoc.py's _debiased per-seed estimator and found the minor membership issue noted in concern 1.",
+    "Did not open any other reviewer's round-1 or round-2 review."
+  ],
+  "date": "2026-12-16"
+}
