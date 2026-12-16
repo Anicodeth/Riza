@@ -60,13 +60,14 @@ def analyse(name, seed, G, rng):
     A = lcc_adjacency(G)
     n = A.shape[0]
     Ah = ud.normalized_adjacency(A)
-    lam = np.linalg.eigvalsh(Ah.toarray())
+    lam, U = np.linalg.eigh(Ah.toarray())
     nontriv = np.sort(np.abs(lam))[::-1][1:]          # connected (LCC): exactly one lambda = 1
     lam_star = float(nontriv[0])
-    tr = ud.trace_powers(Ah, LS, mode="eig")
-    N2L = tr["tr2L_over_n"] - tr["one_term"]
+    N2L = ud.noise_moment_spectral(lam, U, LS)        # stable term-by-term sum (no cancellation)
     V_exact = N2L * n / (n - 1)
     floor, ncomp = ud.degree_floor(A)
+    if floor < 1e-12:                                  # regular graph: floor is exactly 0 up to rounding
+        floor = 0.0
     deg = np.asarray(A.sum(axis=1)).ravel() + 1
     kappa = 1 - np.mean(np.sqrt(deg)) ** 2 / np.mean(deg)
     # Monte Carlo

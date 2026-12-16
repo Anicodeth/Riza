@@ -211,6 +211,20 @@ def trace_powers(Ahat, Ls, mode: str = "auto", probes: int = 64, seed: int = 0):
     return {"tr2L_over_n": out_tr, "one_term": one_term, "mode": mode, "probes": probes if mode == "hutch" else 0}
 
 
+def noise_moment_spectral(lam, U, Ls):
+    """N_2L = (1/n) sum_k lambda_k^{2L} (1 - c_k^2) summed term by term (all terms >= 0).
+
+    Numerically stable replacement for tr(Â^{2L})/n - ||Â^L 1||^2/n^2, which cancels catastrophically
+    when N_2L is far below the lambda = 1 contribution (e.g. regular graphs at large L).
+    """
+    np = _np()
+    n = U.shape[0]
+    c2 = (U.T @ np.ones(n)) ** 2 / n
+    w = np.clip(1.0 - c2, 0.0, None)
+    w[np.isclose(lam, 1.0, atol=1e-10)] = np.clip(1.0 - c2[np.isclose(lam, 1.0, atol=1e-10)], 0.0, None)
+    return np.array([float(np.sum(np.abs(lam) ** (2 * L) * w)) / n for L in Ls])
+
+
 def label_moments(Ahat, y, Ls):
     """M_L, M_2L, G_L for a binary label y via matvecs (no eigendecomposition)."""
     np = _np()

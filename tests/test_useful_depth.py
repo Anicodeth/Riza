@@ -265,6 +265,20 @@ class NumericTests(unittest.TestCase):
         best, t, _ = ud.best_fixed_readout(m, sd, yy)
         self.assertGreater(best, 0.9)
 
+    def test_noise_moment_spectral_matches_and_avoids_cancellation(self):
+        np = self.np
+        import scipy.sparse as sp
+        lam, U = np.linalg.eigh(self.Ah.toarray())
+        tr = ud.trace_powers(self.Ah, [1, 3], mode="eig")
+        self.assertTrue(np.allclose(ud.noise_moment_spectral(lam, U, [1, 3]), tr["tr2L_over_n"] - tr["one_term"], atol=1e-12))
+        n = 12   # regular cycle: N_2L at L=60 is ~ (2/3)^120 / n >= 0, far below rounding of the old formula
+        A = sp.csr_matrix(([1.0] * (2 * n), (list(range(n)) * 2, [(i + 1) % n for i in range(n)] + [(i - 1) % n for i in range(n)])), shape=(n, n))
+        lam, U = np.linalg.eigh(ud.normalized_adjacency(A).toarray())
+        N = ud.noise_moment_spectral(lam, U, [60])[0]
+        lam_nt = np.sort(np.abs(lam))[::-1][1]
+        self.assertGreater(N, 0)
+        self.assertLess(N, 2 * lam_nt ** 120)
+
     def test_mean_field_reduces_to_S2_at_L0(self):
         mf = ud.mean_field_J(2000, 20, 0.6, 0.25, [0, 1])
         self.assertAlmostEqual(mf["J"][0], 0.25 / (1 + 1e-12), places=2)
