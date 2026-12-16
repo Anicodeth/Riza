@@ -1,0 +1,804 @@
+{
+  "config": {
+    "blas_threads": 2,
+    "code_sha256_lf": {
+      "exp006.py": "a38cf2f8f990a90d97a6b29c35db18388f462a775b5e167a7908aa28711d04f5",
+      "t3_csbm_replication.py": "1156765f4b05d3a29dc367dde4c25d98908fb1c8e18bc885d9e4298a7d4deafa",
+      "usefuldepth.py": "e6af84e1bf84b0b3ce99d5dba661e16fd4b3e68238bbf48cc65a02bc73f86dfe"
+    },
+    "fresh_cells": [
+      [
+        500,
+        6,
+        0.6,
+        1.0
+      ],
+      [
+        500,
+        20,
+        0.6,
+        1.0
+      ],
+      [
+        500,
+        20,
+        0.3,
+        1.0
+      ]
+    ],
+    "fresh_master_seeds": [
+      1,
+      2,
+      3
+    ],
+    "protocol": "EXP-006 csbm_cell, G=6 graphs x R=6 feature draws, L=0..32, train fraction 0.5",
+    "reference_record": "experiments/runs/2026-12-16/EXP-006-98fa1d125915d00a.json",
+    "reference_record_sha256": "98fa1d125915d00ac1f16081cc4a46893a1a5dcce81c076d3adb1e0268a06daa",
+    "replay_cells": [
+      [
+        500,
+        6,
+        0.3,
+        0.5
+      ],
+      [
+        500,
+        6,
+        0.3,
+        1.0
+      ],
+      [
+        500,
+        6,
+        0.3,
+        2.0
+      ],
+      [
+        500,
+        6,
+        0.6,
+        0.5
+      ]
+    ],
+    "replay_master_seed": 20261216
+  },
+  "datasets": [],
+  "environment": {
+    "implementation": "CPython",
+    "lab_version": "0.1.0",
+    "machine": "AMD64",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "system": "Windows"
+  },
+  "experiment_id": "EXP-006-replication-t3",
+  "failures": [],
+  "finished_at": "2026-12-16T13:59:43Z",
+  "git": {
+    "commit": "4129bf3b4d27197003eb634be176ec9ac68b802b",
+    "dirty": false
+  },
+  "hypothesis": "EXP-006 independent replication (review round 1, t3)",
+  "limitations": [
+    "Small slice: 4 replayed cells and 3 cells x 3 fresh master seeds; n=500 only.",
+    "Uses the repository's exp006.csbm_cell, so it replicates the computation, not an independent re-implementation of the protocol."
+  ],
+  "metrics": [
+    {
+      "cell": "n500_d6_g0.3_s0.5",
+      "name": "replay_max_abs_diff_acc_observed",
+      "seed": 20261216,
+      "value": 0.0
+    },
+    {
+      "cell": "n500_d6_g0.3_s0.5",
+      "name": "replay_Lstar_empirical",
+      "seed": 20261216,
+      "value": 2
+    },
+    {
+      "cell": "n500_d6_g0.3_s1.0",
+      "name": "replay_max_abs_diff_acc_observed",
+      "seed": 20261216,
+      "value": 0.0
+    },
+    {
+      "cell": "n500_d6_g0.3_s1.0",
+      "name": "replay_Lstar_empirical",
+      "seed": 20261216,
+      "value": 2
+    },
+    {
+      "cell": "n500_d6_g0.3_s2.0",
+      "name": "replay_max_abs_diff_acc_observed",
+      "seed": 20261216,
+      "value": 0.0
+    },
+    {
+      "cell": "n500_d6_g0.3_s2.0",
+      "name": "replay_Lstar_empirical",
+      "seed": 20261216,
+      "value": 0
+    },
+    {
+      "cell": "n500_d6_g0.6_s0.5",
+      "name": "replay_max_abs_diff_acc_observed",
+      "seed": 20261216,
+      "value": 0.0
+    },
+    {
+      "cell": "n500_d6_g0.6_s0.5",
+      "name": "replay_Lstar_empirical",
+      "seed": 20261216,
+      "value": 9
+    },
+    {
+      "cell": "n500_d6_g0.6_s1.0",
+      "name": "fresh_Lstar_empirical",
+      "seed": 1,
+      "value": 6
+    },
+    {
+      "cell": "n500_d6_g0.6_s1.0",
+      "name": "fresh_node_exact_hit",
+      "seed": 1,
+      "value": 1
+    },
+    {
+      "cell": "n500_d20_g0.6_s1.0",
+      "name": "fresh_Lstar_empirical",
+      "seed": 1,
+      "value": 4
+    },
+    {
+      "cell": "n500_d20_g0.6_s1.0",
+      "name": "fresh_node_exact_hit",
+      "seed": 1,
+      "value": 1
+    },
+    {
+      "cell": "n500_d20_g0.3_s1.0",
+      "name": "fresh_Lstar_empirical",
+      "seed": 1,
+      "value": 4
+    },
+    {
+      "cell": "n500_d20_g0.3_s1.0",
+      "name": "fresh_node_exact_hit",
+      "seed": 1,
+      "value": 1
+    },
+    {
+      "cell": "n500_d6_g0.6_s1.0",
+      "name": "fresh_Lstar_empirical",
+      "seed": 2,
+      "value": 8
+    },
+    {
+      "cell": "n500_d6_g0.6_s1.0",
+      "name": "fresh_node_exact_hit",
+      "seed": 2,
+      "value": 1
+    },
+    {
+      "cell": "n500_d20_g0.6_s1.0",
+      "name": "fresh_Lstar_empirical",
+      "seed": 2,
+      "value": 4
+    },
+    {
+      "cell": "n500_d20_g0.6_s1.0",
+      "name": "fresh_node_exact_hit",
+      "seed": 2,
+      "value": 1
+    },
+    {
+      "cell": "n500_d20_g0.3_s1.0",
+      "name": "fresh_Lstar_empirical",
+      "seed": 2,
+      "value": 4
+    },
+    {
+      "cell": "n500_d20_g0.3_s1.0",
+      "name": "fresh_node_exact_hit",
+      "seed": 2,
+      "value": 1
+    },
+    {
+      "cell": "n500_d6_g0.6_s1.0",
+      "name": "fresh_Lstar_empirical",
+      "seed": 3,
+      "value": 5
+    },
+    {
+      "cell": "n500_d6_g0.6_s1.0",
+      "name": "fresh_node_exact_hit",
+      "seed": 3,
+      "value": 1
+    },
+    {
+      "cell": "n500_d20_g0.6_s1.0",
+      "name": "fresh_Lstar_empirical",
+      "seed": 3,
+      "value": 4
+    },
+    {
+      "cell": "n500_d20_g0.6_s1.0",
+      "name": "fresh_node_exact_hit",
+      "seed": 3,
+      "value": 1
+    },
+    {
+      "cell": "n500_d20_g0.3_s1.0",
+      "name": "fresh_Lstar_empirical",
+      "seed": 3,
+      "value": 4
+    },
+    {
+      "cell": "n500_d20_g0.3_s1.0",
+      "name": "fresh_node_exact_hit",
+      "seed": 3,
+      "value": 1
+    }
+  ],
+  "open_problems": [],
+  "resources": {
+    "peak_memory_bytes": 110264320,
+    "peak_memory_source": "GetProcessMemoryInfo PeakWorkingSetSize; process lifetime peak",
+    "wall_time_s": 114.538652
+  },
+  "result": {
+    "fresh": [
+      {
+        "Lstar_empirical": 6,
+        "Lstar_predicted": {
+          "closed_form": 27,
+          "exact_J": 4,
+          "gap_only": 12,
+          "mean_field": 11,
+          "node_exact_accuracy": 7,
+          "refined_accuracy": 4
+        },
+        "components_per_graph": [
+          3,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "dbar": 6,
+        "gamma": 0.6,
+        "hit_within_one_se": {
+          "closed_form": false,
+          "exact_J": false,
+          "gap_only": false,
+          "mean_field": false,
+          "node_exact_accuracy": true,
+          "refined_accuracy": false
+        },
+        "mae_acc_node_exact": 0.006126774584888868,
+        "master_seed": 1,
+        "n": 500,
+        "node_exact_hit": true,
+        "one_se_set": [
+          6,
+          7,
+          8,
+          10
+        ],
+        "s": 1.0
+      },
+      {
+        "Lstar_empirical": 4,
+        "Lstar_predicted": {
+          "closed_form": 7,
+          "exact_J": 4,
+          "gap_only": 5,
+          "mean_field": 4,
+          "node_exact_accuracy": 4,
+          "refined_accuracy": 4
+        },
+        "components_per_graph": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dbar": 20,
+        "gamma": 0.6,
+        "hit_within_one_se": {
+          "closed_form": false,
+          "exact_J": true,
+          "gap_only": true,
+          "mean_field": true,
+          "node_exact_accuracy": true,
+          "refined_accuracy": true
+        },
+        "mae_acc_node_exact": 0.01582527528540864,
+        "master_seed": 1,
+        "n": 500,
+        "node_exact_hit": true,
+        "one_se_set": [
+          4,
+          5,
+          6
+        ],
+        "s": 1.0
+      },
+      {
+        "Lstar_empirical": 4,
+        "Lstar_predicted": {
+          "closed_form": 5,
+          "exact_J": 4,
+          "gap_only": 4,
+          "mean_field": 4,
+          "node_exact_accuracy": 4,
+          "refined_accuracy": 4
+        },
+        "components_per_graph": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dbar": 20,
+        "gamma": 0.3,
+        "hit_within_one_se": {
+          "closed_form": false,
+          "exact_J": true,
+          "gap_only": true,
+          "mean_field": true,
+          "node_exact_accuracy": true,
+          "refined_accuracy": true
+        },
+        "mae_acc_node_exact": 0.011892213168685419,
+        "master_seed": 1,
+        "n": 500,
+        "node_exact_hit": true,
+        "one_se_set": [
+          2,
+          3,
+          4
+        ],
+        "s": 1.0
+      },
+      {
+        "Lstar_empirical": 8,
+        "Lstar_predicted": {
+          "closed_form": 27,
+          "exact_J": 4,
+          "gap_only": 12,
+          "mean_field": 11,
+          "node_exact_accuracy": 7,
+          "refined_accuracy": 4
+        },
+        "components_per_graph": [
+          1,
+          2,
+          2,
+          1,
+          2,
+          3
+        ],
+        "dbar": 6,
+        "gamma": 0.6,
+        "hit_within_one_se": {
+          "closed_form": false,
+          "exact_J": false,
+          "gap_only": false,
+          "mean_field": false,
+          "node_exact_accuracy": true,
+          "refined_accuracy": false
+        },
+        "mae_acc_node_exact": 0.011570611346803351,
+        "master_seed": 2,
+        "n": 500,
+        "node_exact_hit": true,
+        "one_se_set": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "s": 1.0
+      },
+      {
+        "Lstar_empirical": 4,
+        "Lstar_predicted": {
+          "closed_form": 7,
+          "exact_J": 4,
+          "gap_only": 5,
+          "mean_field": 4,
+          "node_exact_accuracy": 4,
+          "refined_accuracy": 4
+        },
+        "components_per_graph": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dbar": 20,
+        "gamma": 0.6,
+        "hit_within_one_se": {
+          "closed_form": false,
+          "exact_J": true,
+          "gap_only": true,
+          "mean_field": true,
+          "node_exact_accuracy": true,
+          "refined_accuracy": true
+        },
+        "mae_acc_node_exact": 0.016195086863258868,
+        "master_seed": 2,
+        "n": 500,
+        "node_exact_hit": true,
+        "one_se_set": [
+          4,
+          5
+        ],
+        "s": 1.0
+      },
+      {
+        "Lstar_empirical": 4,
+        "Lstar_predicted": {
+          "closed_form": 5,
+          "exact_J": 4,
+          "gap_only": 4,
+          "mean_field": 4,
+          "node_exact_accuracy": 4,
+          "refined_accuracy": 4
+        },
+        "components_per_graph": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dbar": 20,
+        "gamma": 0.3,
+        "hit_within_one_se": {
+          "closed_form": false,
+          "exact_J": true,
+          "gap_only": true,
+          "mean_field": true,
+          "node_exact_accuracy": true,
+          "refined_accuracy": true
+        },
+        "mae_acc_node_exact": 0.016783610982366907,
+        "master_seed": 2,
+        "n": 500,
+        "node_exact_hit": true,
+        "one_se_set": [
+          4
+        ],
+        "s": 1.0
+      },
+      {
+        "Lstar_empirical": 5,
+        "Lstar_predicted": {
+          "closed_form": 27,
+          "exact_J": 4,
+          "gap_only": 13,
+          "mean_field": 11,
+          "node_exact_accuracy": 7,
+          "refined_accuracy": 4
+        },
+        "components_per_graph": [
+          4,
+          3,
+          2,
+          4,
+          1,
+          3
+        ],
+        "dbar": 6,
+        "gamma": 0.6,
+        "hit_within_one_se": {
+          "closed_form": false,
+          "exact_J": false,
+          "gap_only": false,
+          "mean_field": false,
+          "node_exact_accuracy": true,
+          "refined_accuracy": false
+        },
+        "mae_acc_node_exact": 0.009958414638663524,
+        "master_seed": 3,
+        "n": 500,
+        "node_exact_hit": true,
+        "one_se_set": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "s": 1.0
+      },
+      {
+        "Lstar_empirical": 4,
+        "Lstar_predicted": {
+          "closed_form": 7,
+          "exact_J": 4,
+          "gap_only": 5,
+          "mean_field": 4,
+          "node_exact_accuracy": 4,
+          "refined_accuracy": 4
+        },
+        "components_per_graph": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dbar": 20,
+        "gamma": 0.6,
+        "hit_within_one_se": {
+          "closed_form": false,
+          "exact_J": true,
+          "gap_only": true,
+          "mean_field": true,
+          "node_exact_accuracy": true,
+          "refined_accuracy": true
+        },
+        "mae_acc_node_exact": 0.01044962758851494,
+        "master_seed": 3,
+        "n": 500,
+        "node_exact_hit": true,
+        "one_se_set": [
+          4,
+          5
+        ],
+        "s": 1.0
+      },
+      {
+        "Lstar_empirical": 4,
+        "Lstar_predicted": {
+          "closed_form": 5,
+          "exact_J": 4,
+          "gap_only": 4,
+          "mean_field": 4,
+          "node_exact_accuracy": 4,
+          "refined_accuracy": 4
+        },
+        "components_per_graph": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dbar": 20,
+        "gamma": 0.3,
+        "hit_within_one_se": {
+          "closed_form": false,
+          "exact_J": true,
+          "gap_only": true,
+          "mean_field": true,
+          "node_exact_accuracy": true,
+          "refined_accuracy": true
+        },
+        "mae_acc_node_exact": 0.008456107525934483,
+        "master_seed": 3,
+        "n": 500,
+        "node_exact_hit": true,
+        "one_se_set": [
+          4
+        ],
+        "s": 1.0
+      }
+    ],
+    "fresh_node_exact_hits": 9,
+    "fresh_runs": 9,
+    "replay": [
+      {
+        "Lstar_empirical": 2,
+        "Lstar_predicted": {
+          "closed_form": 0,
+          "exact_J": 2,
+          "gap_only": 13,
+          "mean_field": 0,
+          "node_exact_accuracy": 2,
+          "refined_accuracy": 2
+        },
+        "components_per_graph": [
+          3,
+          2,
+          2,
+          1,
+          1,
+          3
+        ],
+        "dbar": 6,
+        "gamma": 0.3,
+        "hit_within_one_se": {
+          "closed_form": false,
+          "exact_J": true,
+          "gap_only": false,
+          "mean_field": false,
+          "node_exact_accuracy": true,
+          "refined_accuracy": true
+        },
+        "mae_acc_node_exact": 0.013368594863719151,
+        "max_abs_diff_J_theorem_mean": 3.0010716134398763e-16,
+        "max_abs_diff_acc_observed_mean": 0.0,
+        "max_abs_diff_acc_pred_node_exact": 3.3306690738754696e-16,
+        "n": 500,
+        "node_exact_hit": true,
+        "one_se_set": [
+          2,
+          5
+        ],
+        "one_se_set_identical": true,
+        "predictions_identical": true,
+        "reference_Lstar_empirical": 2,
+        "s": 0.5
+      },
+      {
+        "Lstar_empirical": 2,
+        "Lstar_predicted": {
+          "closed_form": 0,
+          "exact_J": 2,
+          "gap_only": 13,
+          "mean_field": 0,
+          "node_exact_accuracy": 2,
+          "refined_accuracy": 2
+        },
+        "components_per_graph": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          4
+        ],
+        "dbar": 6,
+        "gamma": 0.3,
+        "hit_within_one_se": {
+          "closed_form": false,
+          "exact_J": true,
+          "gap_only": false,
+          "mean_field": false,
+          "node_exact_accuracy": true,
+          "refined_accuracy": true
+        },
+        "mae_acc_node_exact": 0.013883328784425665,
+        "max_abs_diff_J_theorem_mean": 4.864164626638967e-15,
+        "max_abs_diff_acc_observed_mean": 0.0,
+        "max_abs_diff_acc_pred_node_exact": 4.773959005888173e-15,
+        "n": 500,
+        "node_exact_hit": true,
+        "one_se_set": [
+          2
+        ],
+        "one_se_set_identical": true,
+        "predictions_identical": true,
+        "reference_Lstar_empirical": 2,
+        "s": 1.0
+      },
+      {
+        "Lstar_empirical": 0,
+        "Lstar_predicted": {
+          "closed_form": 0,
+          "exact_J": 0,
+          "gap_only": 12,
+          "mean_field": 0,
+          "node_exact_accuracy": 0,
+          "refined_accuracy": 0
+        },
+        "components_per_graph": [
+          1,
+          1,
+          1,
+          2,
+          3,
+          2
+        ],
+        "dbar": 6,
+        "gamma": 0.3,
+        "hit_within_one_se": {
+          "closed_form": true,
+          "exact_J": true,
+          "gap_only": false,
+          "mean_field": true,
+          "node_exact_accuracy": true,
+          "refined_accuracy": true
+        },
+        "mae_acc_node_exact": 0.007520639371067156,
+        "max_abs_diff_J_theorem_mean": 3.101685575046531e-15,
+        "max_abs_diff_acc_observed_mean": 0.0,
+        "max_abs_diff_acc_pred_node_exact": 5.750955267558311e-14,
+        "n": 500,
+        "node_exact_hit": true,
+        "one_se_set": [
+          0
+        ],
+        "one_se_set_identical": true,
+        "predictions_identical": true,
+        "reference_Lstar_empirical": 0,
+        "s": 2.0
+      },
+      {
+        "Lstar_empirical": 9,
+        "Lstar_predicted": {
+          "closed_form": 27,
+          "exact_J": 6,
+          "gap_only": 11,
+          "mean_field": 13,
+          "node_exact_accuracy": 9,
+          "refined_accuracy": 6
+        },
+        "components_per_graph": [
+          3,
+          2,
+          1,
+          1,
+          1,
+          4
+        ],
+        "dbar": 6,
+        "gamma": 0.6,
+        "hit_within_one_se": {
+          "closed_form": false,
+          "exact_J": false,
+          "gap_only": false,
+          "mean_field": false,
+          "node_exact_accuracy": true,
+          "refined_accuracy": false
+        },
+        "mae_acc_node_exact": 0.017352329070870004,
+        "max_abs_diff_J_theorem_mean": 1.4280243654241076e-14,
+        "max_abs_diff_acc_observed_mean": 0.0,
+        "max_abs_diff_acc_pred_node_exact": 3.219646771412954e-15,
+        "n": 500,
+        "node_exact_hit": true,
+        "one_se_set": [
+          7,
+          8,
+          9,
+          10
+        ],
+        "one_se_set_identical": true,
+        "predictions_identical": true,
+        "reference_Lstar_empirical": 9,
+        "s": 0.5
+      }
+    ],
+    "replay_all_identical": true
+  },
+  "run_uuid": "f81b4507c73445c1abb88867842d0fa2",
+  "schema": "riza.run/1",
+  "seeds": [
+    20261216,
+    1,
+    2,
+    3
+  ],
+  "sources": [],
+  "started_at": "2026-12-16T13:57:48Z",
+  "status": "completed",
+  "title": "Reviewer t3: exact replay and fresh-seed replication of EXP-006 CSBM cells",
+  "uncertainty": {
+    "fresh_node_exact_hit": {
+      "hits": 9,
+      "method": "count of fresh-seed runs whose node-exact best depth lies in the cluster-by-graph one-SE set",
+      "runs": 9
+    }
+  }
+}

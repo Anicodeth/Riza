@@ -1,0 +1,198 @@
+{
+  "config": {
+    "blas_threads": 2,
+    "code_sha256_lf": {
+      "t3_theorem_check.py": "89b91851eb40668307d7036e913629f850a003278c95d0d7189d273ee0700d69",
+      "usefuldepth.py": "e6af84e1bf84b0b3ce99d5dba661e16fd4b3e68238bbf48cc65a02bc73f86dfe"
+    },
+    "theorem_A": {
+      "Ls": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "dbar": 6,
+      "gamma": 0.6,
+      "mu": 1.0,
+      "n": 400,
+      "seed": 4001,
+      "sigma2": 1.0
+    },
+    "theorem_B": {
+      "Ls": [
+        0,
+        3,
+        10,
+        25
+      ],
+      "brute_force_thresholds": 20001,
+      "dbar": 6,
+      "draws": 20000,
+      "gamma": 0.6,
+      "mc_seed": 4003,
+      "n": 300,
+      "s": 1.0,
+      "seed": 4002,
+      "sigma2": 1.0
+    }
+  },
+  "datasets": [],
+  "environment": {
+    "implementation": "CPython",
+    "lab_version": "0.1.0",
+    "machine": "AMD64",
+    "packages": {
+      "numpy": "2.4.4",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "system": "Windows"
+  },
+  "experiment_id": "EXP-006-theorem-check-t3",
+  "failures": [],
+  "finished_at": "2026-12-16T16:51:34Z",
+  "git": {
+    "commit": "0a510259d3933e0f11ca5d0f41854821c81219f3",
+    "dirty": false
+  },
+  "hypothesis": "usefuldepth.exact_J_curve and node_moments/best_fixed_readout implement Theorems A and B (review round 1, t3)",
+  "limitations": [
+    "One graph per check; Monte Carlo error at 20000 draws is about 1e-4 to 3e-4 in accuracy."
+  ],
+  "metrics": [
+    {
+      "name": "theorem_A_max_rel_diff",
+      "value": 6.865891095061461e-14
+    },
+    {
+      "name": "theorem_B_max_abs_diff_mc",
+      "value": 0.00025470405867134005
+    },
+    {
+      "name": "theorem_B_max_brute_minus_readout",
+      "value": -1.7763568394002505e-15
+    }
+  ],
+  "open_problems": [],
+  "resources": {
+    "peak_memory_bytes": 265424896,
+    "peak_memory_source": "GetProcessMemoryInfo PeakWorkingSetSize; process lifetime peak",
+    "wall_time_s": 9.131229
+  },
+  "result": {
+    "theorem_A": [
+      {
+        "J_dense": 0.2506265664160417,
+        "J_exact_J_curve": 0.2506265664160401,
+        "L": 0,
+        "rel_diff": 6.4231953089688026e-15
+      },
+      {
+        "J_dense": 0.647401995648407,
+        "J_exact_J_curve": 0.6474019956484027,
+        "L": 1,
+        "rel_diff": 6.516580921796817e-15
+      },
+      {
+        "J_dense": 1.079309908132929,
+        "J_exact_J_curve": 1.0793099081329185,
+        "L": 2,
+        "rel_diff": 9.669230637870834e-15
+      },
+      {
+        "J_dense": 1.1611136139394476,
+        "J_exact_J_curve": 1.1611136139394351,
+        "L": 4,
+        "rel_diff": 1.0709113842541007e-14
+      },
+      {
+        "J_dense": 0.38633778402976904,
+        "J_exact_J_curve": 0.38633778402976166,
+        "L": 8,
+        "rel_diff": 1.9110176169536653e-14
+      },
+      {
+        "J_dense": 0.014989139902361762,
+        "J_exact_J_curve": 0.014989139902361222,
+        "L": 16,
+        "rel_diff": 3.5992658987977085e-14
+      },
+      {
+        "J_dense": 0.0011180123999809317,
+        "J_exact_J_curve": 0.001118012399980855,
+        "L": 32,
+        "rel_diff": 6.865891095061461e-14
+      }
+    ],
+    "theorem_A_max_rel_diff": 6.865891095061461e-14,
+    "theorem_B": [
+      {
+        "L": 0,
+        "abs_diff_mc": 0.0001843102291588794,
+        "acc_monte_carlo": 0.6919408333333333,
+        "acc_theorem_B": 0.6917565231041745,
+        "brute_force_max": 0.6917565231041727,
+        "brute_minus_readout": -1.7763568394002505e-15,
+        "max_mean_err_in_sd": 0.021035501764308448,
+        "max_var_rel_err": 0.027979058969625662,
+        "orientation": 1,
+        "threshold": 0.0
+      },
+      {
+        "L": 3,
+        "abs_diff_mc": 0.00025470405867134005,
+        "acc_monte_carlo": 0.8751003333333334,
+        "acc_theorem_B": 0.874845629274662,
+        "brute_force_max": 0.8748453759964938,
+        "brute_minus_readout": -2.5327816821629767e-07,
+        "max_mean_err_in_sd": 0.01024855919122831,
+        "max_var_rel_err": 0.024218062964133556,
+        "orientation": 1,
+        "threshold": -0.011294522068263256
+      },
+      {
+        "L": 10,
+        "abs_diff_mc": 8.501276143457748e-05,
+        "acc_monte_carlo": 0.8772943333333333,
+        "acc_theorem_B": 0.8773793460947679,
+        "brute_force_max": 0.8773768938401001,
+        "brute_minus_readout": -2.4522546677729906e-06,
+        "max_mean_err_in_sd": 0.010938941324450759,
+        "max_var_rel_err": 0.02512998367894139,
+        "orientation": 1,
+        "threshold": -0.006451972196588031
+      },
+      {
+        "L": 25,
+        "abs_diff_mc": 0.00021668440980160408,
+        "acc_monte_carlo": 0.6078533333333334,
+        "acc_theorem_B": 0.608070017743135,
+        "brute_force_max": 0.6080697176206106,
+        "brute_minus_readout": -3.001225243881578e-07,
+        "max_mean_err_in_sd": 0.004223037314164477,
+        "max_var_rel_err": 0.025717140797629934,
+        "orientation": 1,
+        "threshold": -0.00046303866608600236
+      }
+    ],
+    "theorem_B_max_abs_diff_mc": 0.00025470405867134005,
+    "theorem_B_max_brute_minus_readout": -1.7763568394002505e-15
+  },
+  "run_uuid": "bd95592fce454ae5bfe339472e1af779",
+  "schema": "riza.run/1",
+  "seeds": [
+    4001,
+    4002,
+    4003
+  ],
+  "sources": [],
+  "started_at": "2026-12-16T16:51:25Z",
+  "status": "completed",
+  "title": "Reviewer t3: dense Theorem A check and Monte Carlo Theorem B check",
+  "uncertainty": {}
+}

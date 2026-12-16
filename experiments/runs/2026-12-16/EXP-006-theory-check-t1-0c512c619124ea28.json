@@ -1,0 +1,295 @@
+{
+  "config": {
+    "Jinf_depth": 4000,
+    "float_depths": [
+      0,
+      1,
+      3,
+      7
+    ],
+    "float_seed": 1,
+    "n_random_graphs": 200
+  },
+  "datasets": [],
+  "environment": {
+    "implementation": "CPython",
+    "lab_version": "0.1.0",
+    "machine": "AMD64",
+    "packages": {
+      "numpy": "2.5.5"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "system": "Windows"
+  },
+  "experiment_id": "EXP-006-theory-check-t1",
+  "failures": [],
+  "finished_at": "2026-12-16T16:54:19Z",
+  "git": {
+    "commit": "a94ce069177a87ff206403fca370828d40e4d47c",
+    "dirty": false
+  },
+  "hypothesis": "UD-H1/H2/H3 (mathematical-proofs/useful-depth/PROGRAM.md); reviewer t1 round-1 checks",
+  "limitations": [
+    "Instance checks (n <= 13, finitely many depths), not proofs."
+  ],
+  "metrics": [
+    {
+      "name": "c6_formula_holds_all_L_ge_1",
+      "value": 1.0
+    },
+    {
+      "name": "c6_formula_fails_at_L0",
+      "value": 1.0
+    },
+    {
+      "name": "c6_J0_correct",
+      "value": 1.0
+    },
+    {
+      "name": "c4_matches",
+      "value": 1.0
+    },
+    {
+      "name": "q3_odd_all_zero",
+      "value": 1.0
+    },
+    {
+      "name": "q3_even_all_2_13",
+      "value": 1.0
+    },
+    {
+      "name": "c6_block_J12",
+      "value": 0.5517763762671679
+    },
+    {
+      "name": "thmA_rel",
+      "value": 2.6591289023145115e-10
+    },
+    {
+      "name": "thmB_abs",
+      "value": 3.219646771412954e-15
+    },
+    {
+      "name": "rho1_minus_kappa_max",
+      "value": 2.2204460492503136e-16
+    },
+    {
+      "name": "c1sq_vs_1_minus_kappa",
+      "value": 1.887379141862766e-15
+    },
+    {
+      "name": "Jinf_rel",
+      "value": 2.1510571102112408e-16
+    },
+    {
+      "name": "min_eig",
+      "value": -0.4788209058018841
+    },
+    {
+      "name": "star_max_abs_dispersion",
+      "value": 1.3877787807814457e-17
+    }
+  ],
+  "open_problems": [],
+  "resources": {
+    "peak_memory_bytes": 36859904,
+    "peak_memory_source": "GetProcessMemoryInfo PeakWorkingSetSize; process lifetime peak",
+    "wall_time_s": 0.603024
+  },
+  "result": {
+    "exact": {
+      "c4_J": [
+        "1/4",
+        "1/44",
+        "1/4",
+        "1/44",
+        "1/4",
+        "1/44",
+        "1/4"
+      ],
+      "c4_matches": true,
+      "c4_pred_even": "1/4",
+      "c4_pred_odd": "1/44",
+      "c6_J0_correct": true,
+      "c6_alternating": [
+        {
+          "J": "3/10",
+          "J0_equals_6S2_over_5": true,
+          "L": 0,
+          "formula_6S2_over_2_4L_plus_1": "1/2",
+          "formula_holds": false,
+          "sigma2": "1"
+        },
+        {
+          "J": "1/6",
+          "J0_equals_6S2_over_5": null,
+          "L": 1,
+          "formula_6S2_over_2_4L_plus_1": "1/6",
+          "formula_holds": true,
+          "sigma2": "1"
+        },
+        {
+          "J": "1/22",
+          "J0_equals_6S2_over_5": null,
+          "L": 2,
+          "formula_6S2_over_2_4L_plus_1": "1/22",
+          "formula_holds": true,
+          "sigma2": "1"
+        },
+        {
+          "J": "1/86",
+          "J0_equals_6S2_over_5": null,
+          "L": 3,
+          "formula_6S2_over_2_4L_plus_1": "1/86",
+          "formula_holds": true,
+          "sigma2": "1"
+        },
+        {
+          "J": "1/342",
+          "J0_equals_6S2_over_5": null,
+          "L": 4,
+          "formula_6S2_over_2_4L_plus_1": "1/342",
+          "formula_holds": true,
+          "sigma2": "1"
+        },
+        {
+          "J": "1/1366",
+          "J0_equals_6S2_over_5": null,
+          "L": 5,
+          "formula_6S2_over_2_4L_plus_1": "1/1366",
+          "formula_holds": true,
+          "sigma2": "1"
+        },
+        {
+          "J": "1/5462",
+          "J0_equals_6S2_over_5": null,
+          "L": 6,
+          "formula_6S2_over_2_4L_plus_1": "1/5462",
+          "formula_holds": true,
+          "sigma2": "1"
+        },
+        {
+          "J": "7/10",
+          "J0_equals_6S2_over_5": true,
+          "L": 0,
+          "formula_6S2_over_2_4L_plus_1": "7/6",
+          "formula_holds": false,
+          "sigma2": "3/7"
+        },
+        {
+          "J": "7/18",
+          "J0_equals_6S2_over_5": null,
+          "L": 1,
+          "formula_6S2_over_2_4L_plus_1": "7/18",
+          "formula_holds": true,
+          "sigma2": "3/7"
+        },
+        {
+          "J": "7/66",
+          "J0_equals_6S2_over_5": null,
+          "L": 2,
+          "formula_6S2_over_2_4L_plus_1": "7/66",
+          "formula_holds": true,
+          "sigma2": "3/7"
+        },
+        {
+          "J": "7/258",
+          "J0_equals_6S2_over_5": null,
+          "L": 3,
+          "formula_6S2_over_2_4L_plus_1": "7/258",
+          "formula_holds": true,
+          "sigma2": "3/7"
+        },
+        {
+          "J": "7/1026",
+          "J0_equals_6S2_over_5": null,
+          "L": 4,
+          "formula_6S2_over_2_4L_plus_1": "7/1026",
+          "formula_holds": true,
+          "sigma2": "3/7"
+        },
+        {
+          "J": "7/4098",
+          "J0_equals_6S2_over_5": null,
+          "L": 5,
+          "formula_6S2_over_2_4L_plus_1": "7/4098",
+          "formula_holds": true,
+          "sigma2": "3/7"
+        },
+        {
+          "J": "7/16386",
+          "J0_equals_6S2_over_5": null,
+          "L": 6,
+          "formula_6S2_over_2_4L_plus_1": "7/16386",
+          "formula_holds": true,
+          "sigma2": "3/7"
+        }
+      ],
+      "c6_block_J": [
+        "3/10",
+        "25/62",
+        "121/206",
+        "49/94",
+        "1849/3278",
+        "7225/13262",
+        "3249/5854",
+        "116281/211406",
+        "466489/844238",
+        "1225/2222",
+        "7458361/13513166",
+        "29822521/54063566",
+        "13256881/24025822"
+      ],
+      "c6_block_J12_float": 0.5517763762671679,
+      "c6_block_predicted_limit": "16/29",
+      "c6_formula_fails_at_L0": true,
+      "c6_formula_holds_all_L_ge_1": true,
+      "q3_J": [
+        "3/14",
+        "0",
+        "2/13",
+        "0",
+        "2/13",
+        "0",
+        "2/13",
+        "0"
+      ],
+      "q3_even_all_2_13": true,
+      "q3_odd_all_zero": true,
+      "q3_pred_even": "2/13"
+    },
+    "float": {
+      "Jinf_rel": 2.1510571102112408e-16,
+      "c1sq_vs_1_minus_kappa": 1.887379141862766e-15,
+      "min_eig": -0.4788209058018841,
+      "rho1_minus_kappa_max": 2.2204460492503136e-16,
+      "thmA_rel": 2.6591289023145115e-10,
+      "thmB_abs": 3.219646771412954e-15
+    },
+    "star": {
+      "dispersion_L1_L2_L5": [
+        1.3877787807814457e-17,
+        0.0,
+        0.0
+      ],
+      "max_abs_dispersion": 1.3877787807814457e-17,
+      "rho_support": {
+        "-0.300000": 0.9584341735591851,
+        "1.000000": 0.04156582644081484
+      }
+    }
+  },
+  "run_uuid": "065d211ce9d24ba8b488ef361be8f9e5",
+  "schema": "riza.run/1",
+  "seeds": [
+    1
+  ],
+  "sources": [
+    "wu2023"
+  ],
+  "started_at": "2026-12-16T16:54:18Z",
+  "status": "completed",
+  "title": "Reviewer t1: exact and float checks of Theorems 1/3, Props 2/5 and counterexamples",
+  "uncertainty": {}
+}
