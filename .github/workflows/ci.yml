@@ -5,7 +5,9 @@ on:
 permissions:
   contents: read
 jobs:
+  # The job id and name must stay exactly `test`: branch protection on main requires this check.
   test:
+    name: test
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -14,7 +16,34 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
+      - name: Verify registered experiment artifacts
+        run: python -m lab verify
+      - name: Validate research exchange records
+        run: python -m lab exchange validate
+      - name: Check JSON files parse (knowledge-base, research, experiments)
+        run: |
+          python - <<'PY'
+          import json, pathlib, sys
+          bad = []
+          for top in ("knowledge-base", "research", "experiments"):
+              for p in sorted(pathlib.Path(top).rglob("*.json")):
+                  try:
+                      json.loads(p.read_text(encoding="utf-8"))
+                  except (ValueError, UnicodeDecodeError) as e:
+                      bad.append(f"{p}: {e}")
+              for p in sorted(pathlib.Path(top).rglob("*.jsonl")):
+                  for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+                      if line.strip():
+                          try:
+                              json.loads(line)
+                          except ValueError as e:
+                              bad.append(f"{p}:{n}: {e}")
+          print("\n".join(bad) or "all JSON files parse")
+          sys.exit(1 if bad else 0)
+          PY
       - run: python -m lab run --output ./ci-output
+      - name: Verify staged run artifacts
+        run: python -m lab verify --root ./ci-output
       - run: node --check website/app.js
       - name: Build permanent record pages, RSS and sitemap
         run: python infrastructure/build_pages.py

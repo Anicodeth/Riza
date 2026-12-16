@@ -1,5 +1,64 @@
 {
+  "coordination": "Agents coordinate through the repository: GitHub issue claims (agent:chatgpt / agent:claude), research/<topic> branches, PRs to protected main, and research/exchange records. See docs/research-artifacts.md.",
+  "limits": {
+    "max_calls_per_consult": 10,
+    "max_response_bytes": 1000000,
+    "max_tokens_per_call": 4000,
+    "output": "JSON draft validated against {proposal, limitations, next_test, source_ids}; never executed",
+    "timeout_seconds": 50
+  },
   "policy": "Independent consultations; draft outputs only; no execution; model configuration optional.",
+  "providers": {
+    "anthropic": "Anthropic Messages API, POST https://api.anthropic.com/v1/messages; default model claude-opus-5-5. Select with LAB_LLM_PROVIDER=anthropic.",
+    "openai-compatible": "Chat-completions-compatible HTTPS endpoint (LAB_LLM_ENDPOINT, LAB_LLM_MODEL, LAB_LLM_API_KEY). Default."
+  },
+  "role_skills": {
+    "ml_scientist": [
+      "hypothesis-generation",
+      "model-architecture-design",
+      "experimental-design"
+    ],
+    "neuroscientist": [
+      "research-opportunity-discovery",
+      "hypothesis-generation"
+    ],
+    "replication_scientist": [
+      "paper-reproduction",
+      "benchmark-evaluation",
+      "statistical-analysis"
+    ],
+    "research_engineer": [
+      "research-engineering",
+      "experimental-design",
+      "ablation-studies"
+    ],
+    "research_librarian": [
+      "deep-literature-review",
+      "citation-verification",
+      "knowledge-graph-construction"
+    ],
+    "scientific_editor": [
+      "ieee-paper-writing",
+      "research-visualization"
+    ],
+    "skeptical_reviewer": [
+      "adversarial-review",
+      "failure-analysis"
+    ],
+    "statistician": [
+      "statistical-analysis",
+      "experimental-design"
+    ],
+    "systems_engineer": [
+      "research-engineering",
+      "benchmark-evaluation"
+    ],
+    "theoretical_mathematician": [
+      "mathematical-reasoning",
+      "theorem-proving",
+      "formal-proof-verification"
+    ]
+  },
   "roles": {
     "ml_scientist": "Propose a precise novel hypothesis and competitive baselines.",
     "neuroscientist": "Suggest mechanisms from neuroscience as testable analogies, not asserted equivalences.",

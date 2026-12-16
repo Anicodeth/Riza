@@ -1,22 +1,58 @@
 """Deterministic research-cycle runner and public bundle exporter."""
 from __future__ import annotations
 import datetime as dt
-import hashlib
-import json
 import platform
 import sys
-import subprocess
 from pathlib import Path
+from typing import Callable
 from . import __version__
-from .agents import ChatEndpoint, consult
+from .agents import consult, provider_from_env
 from .experiments import calibration, graph_diffusion
 from .io import ROOT, read_json, write_json, sha256
 from .models import Paper, Claim
+from .registry import Registry, Run
 from .sources import discover
 
 def current_commit() -> str:
-    p=subprocess.run(["git","rev-parse","HEAD"],cwd=ROOT,capture_output=True,text=True)
-    return p.stdout.strip() if p.returncode==0 else "uncommitted"
+    state=Registry().git()
+    return state.commit if state.commit!="unknown" else "uncommitted"
+
+def _log_raw_metrics(run: Run, result: dict) -> None:
+    """Copy seed-level observations and their across-seed summaries into the registry record."""
+    if result["id"]=="EXP-001":
+        for row in result["runs"]:
+            for split in ("baseline","scaled","shift_baseline","shift_scaled"):
+                for name,value in row[split].items():
+                    run.log_metric(name,value,seed=row["seed"],split=split)
+            run.log_metric("temperature",row["temperature"],seed=row["seed"],split="validation")
+        for split,values in result["metrics"].items():
+            for name,s in values.items():
+                run.set_uncertainty(f"{split}.{name}",mean=s["mean"],sd=s["sd"],n=len(result["seeds"]),
+                                    method="sample sd across seeds")
+    elif result["id"]=="EXP-002":
+        for r in result["runs"]:
+            run.log_metric("variance_ratio",r["variance_ratio"],seed=r["seed"],depth=r["depth"],method=r["method"])
+        for s in result["series"]:
+            run.set_uncertainty(f"variance_ratio[{s['method']},depth={s['depth']}]",mean=s["mean"],sd=s["sd"],
+                                n=len(result["seeds"]),method="sample sd across seeds")
+
+def run_registered(registry: Registry, experiment: Callable[[], dict], *, experiment_id: str,
+                   day: str, projects: list[dict], problems: list[dict]) -> tuple[dict, Run]:
+    """Execute one experiment inside the registry; the result payload is unchanged."""
+    project=next((p for p in projects if p.get("experiment_id")==experiment_id),None)
+    with registry.run(experiment_id,day=day,hypothesis=project["id"] if project else None) as rec:
+        result=experiment()
+        result["provenance"]={"lab_version":__version__,"python":sys.version.split()[0],"platform":platform.system(),
+            "commit":current_commit(),"experiment_code_sha256":sha256(ROOT/"lab/experiments.py"),"run_day":day}
+        rec.title=result["title"]
+        rec.sources=list(result["source_ids"])
+        rec.open_problems=[q["id"] for q in problems if q["source_id"] in result["source_ids"]]
+        rec.config={**result["config"],"experiment_code_sha256":result["provenance"]["experiment_code_sha256"]}
+        rec.seeds=list(result["seeds"])
+        rec.add_limitation(result["limitations"])
+        _log_raw_metrics(rec,result)
+        rec.attach_result(result)
+    return result,rec
 
 def run(*, day: str, live: bool=False, llm: bool=False, output: Path=ROOT) -> dict:
     dt.date.fromisoformat(day)
@@ -45,21 +81,21 @@ def run(*, day: str, live: bool=False, llm: bool=False, output: Path=ROOT) -> di
             status.update(discovery="arXiv metadata acquired",source_snapshot_sha256=digest,discovered=len(fresh))
         except Exception as e:
             status.update(discovery="source unavailable; retained curated catalog",discovery_error=type(e).__name__)
-    results=[calibration(),graph_diffusion()]
+    registry=Registry(out)
+    results=[]
     artifacts=[]
-    for result in results:
-        result["provenance"]={"lab_version":__version__,"python":sys.version.split()[0],"platform":platform.system(),
-            "commit":current_commit(),"experiment_code_sha256":sha256(ROOT/"lab/experiments.py"),"run_day":day}
-        digest=hashlib.sha256(json.dumps(result,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
-        path=out/"experiments"/"runs"/day/(result["id"]+"-"+digest[:16]+".json")
-        write_json(path,result)
-        artifacts.append({"path":str(path.relative_to(out)),"sha256":sha256(path)})
+    for experiment_id,experiment in (("EXP-001",calibration),("EXP-002",graph_diffusion)):
+        result,rec=run_registered(registry,experiment,experiment_id=experiment_id,day=day,
+                                  projects=projects,problems=problems)
+        assert rec.path is not None and rec.sha256 is not None
+        results.append(result)
+        artifacts.append({"path":rec.path.relative_to(out).as_posix(),"sha256":rec.sha256})
         Claim(result["id"],result["title"],result["status"],(artifacts[-1]["path"],),result["limitations"]).validate()
     drafts=[]
     if llm:
         try:
             focus_paper=next(p for p in papers if p["id"]==focus["source_id"])
-            drafts=consult(ChatEndpoint(),focus_paper,["theoretical_mathematician","ml_scientist","statistician",
+            drafts=consult(provider_from_env(),focus_paper,["theoretical_mathematician","ml_scientist","statistician",
                 "skeptical_reviewer","replication_scientist","research_engineer"])
             status["agent_mode"]="configured; outputs restricted to private drafts"
         except Exception as e:
