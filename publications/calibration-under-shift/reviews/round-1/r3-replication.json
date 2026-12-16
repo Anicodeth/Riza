@@ -1,0 +1,74 @@
+{
+  "reviewer": {
+    "id": "r3-replication",
+    "expertise": "Adversarial replication and research engineering",
+    "kind": "ai-agent",
+    "model": "claude-opus-5-5"
+  },
+  "round": 1,
+  "recommendation": "minor-revision",
+  "confidence": 4,
+  "summary": "I tried to break the pipeline and the paper-to-artifact chain, and mostly could not. The registered artifact verifies (sha256 98ac2c40...5317, lab verify reports 0 problems). Every number I checked in the manuscript's three tables, the H1-H5 statistics, the temperatures, the oracle/ATC ranges and the wall-time breakdown can be recomputed from the run record, and the committed results/summary.csv and hypotheses.json match the record exactly. I found no leakage. The 45k/5k split is disjoint, and training uses only the 45k indices. ID calibrators see only validation labels. ATC-TS sees only unlabelled target logits. Oracle TS uses target labels, which is the stated purpose of an oracle. The six corruptions match make_cifar_c.py: I fetched the source at the cited commit, and its sha256 matches the one in corruptions.py. The severity constants are verbatim, and the per-channel contrast mean, the HSV brightness and the BOX pixelate follow the original. The ATC is ATC-MC as Garg et al. define it, with the threshold fitted on TS-calibrated source validation data. The 19 unit tests pass (Pillow bit-identity included), and a synthetic end-to-end analyze run works. The main problem is interpretive. The headline result that ATC-TS was best on all six corruptions and significantly better than TS on 6 of 6 holds for the seed mean, under CIs that hold the trained models fixed. It does not hold in every seed: in seed 37, ATC-TS is worse than TS on Gaussian noise and isotonic is the best non-oracle method on both noise corruptions. The manuscript should show per-seed results and qualify those claims. The other concerns are about provenance and reproduction ergonomics.",
+  "strengths": [
+    "No leakage. split_train_val gives disjoint 45k/5k index sets (checked: intersection 0, union 50k). Training uses only x_train[tr]. Calibrators are fitted on the 5k validation logits. ATC-TS uses only unlabelled target logits, and the label use of oracle TS is disclosed.",
+    "The corruptions are faithful to the source. All six severity tuples match make_cifar_c.py at commit ca360085 (fetched; file sha256 f865ae91... equals SOURCE_SHA256). The transforms, the clipping and the np.uint8 truncation follow the original save loop. Pixelate is bit-identical to Pillow 13.0.0. Brightness agrees with a colorsys round trip to within 1 level on every pixel of random images.",
+    "Every reported number traces to the artifact, and the analysis code that produced it is unchanged. corruptions, calibrators, metrics, data, models and train.py are byte-identical between the recorded commit 976f08f and HEAD. Only the registry plumbing in run.py and analysis.py changed.",
+    "The engineering is careful. A paired bootstrap evaluated through a weight matrix, the Guo-style (a,b] ECE binning, a log-T parametrisation and strict JSON (NaN to null) are all tested. The cached-output compatibility check fails fast without touching metadata or the registry.",
+    "The negative results are reported honestly against pre-registered rules, and the H2-H5 verdict code matches PREREGISTRATION.md, including the Bonferroni level and the mixed branch of H4."
+  ],
+  "concerns": [
+    {
+      "severity": "major",
+      "text": "The claims that ATC-TS was best on all six corruptions and significantly better than TS on 6 of 6 are not robust to training seed, and the manuscript does not say so. The bootstrap resamples test examples with the trained models held fixed, so 'significant' means conditional on these three networks. Per-seed values from metrics_raw_per_seed (ECE_TS minus ECE_ATC-TS at severity 5, in pp) for Gaussian noise are 1.63, 3.26 and -0.53. In seed 37, ATC-TS is worse than TS on Gaussian noise. In the same seed, isotonic, not ATC-TS, is the best non-oracle method on both Gaussian and shot noise, so a per-seed reading of H3 would come out 'supported' for that seed. The verdicts follow the pre-registered seed-mean rule. The abstract's sentence and the H3/H5 text read as general findings, though. Please add a per-seed table of severity-5 winners and of the TS minus ATC-TS differences, and qualify the abstract and H3/H5. The gap closure, which is 22%, 23% and 19% per seed, and the H2/H4 signs, which hold in all three seeds, are robust and can stay as stated.",
+      "location": "manuscript.md:9 (abstract), :128-135 (H3, H5); experiments/calibration/analysis.py:148-151"
+    },
+    {
+      "severity": "minor",
+      "text": "The run record pins the code only for the analysis stage. git.commit 976f08f with dirty=false is captured when the single registry run was opened after all stages had finished (started_at = finished_at = 10:49:12Z). The stage wall times sum to at least 90.9 min, so training began no later than 09:18Z (12:18 +0300). That is before the author date of the experiment-code commit f6a01c6 (12:25:29 +0300) and only about 2.5 min after the pre-registration commit 0d8a937 (12:15:51 +0300). The pre-registration-before-training claim is therefore consistent with the record only if training started within that window and the stages ran back to back, and the artifact holds no stage timestamps that could show it. train.py is unchanged since f6a01c6, so I see no evidence of a different training code path. Still, the clean-tree flag should not be read as covering training. Please say this in the deviations ('Record-keeping') and cite stage logs if they exist. In addition, 976f08f is not an ancestor of any local or origin branch. Only refs/pull/32/head (366d9cb) exists on the remote, so outsiders may be unable to fetch the recorded commit.",
+      "location": "manuscript.md:21 and section 6 Record-keeping; experiments/runs/2026-12-16/EXP-004-98ac2c40e2756f1e.json (git, started_at, finished_at)"
+    },
+    {
+      "severity": "minor",
+      "text": "The CIs for ATC-TS and oracle TS ignore estimation of the temperature. T_atc and T_oracle are fitted once on the full 10k target set and then held fixed inside every bootstrap resample. This understates uncertainty for H5 part 1 and for the oracle reference, beyond the general 'test-sample noise only' limitation. Re-estimating T inside the resample, or at least stating the omission, would fix it.",
+      "location": "experiments/calibration/analysis.py:116-117; manuscript.md:163"
+    },
+    {
+      "severity": "minor",
+      "text": "The ATC variant is not named. The code implements ATC-MC (max-softmax score) on TS-calibrated validation data, which is faithful to Garg et al. The manuscript should say 'ATC-MC'. It should also note that Garg et al. generally found ATC-NE (negative entropy) stronger, and that ATC-NE was not tried. The failure of ATC under noise and pixelation may depend on the score function.",
+      "location": "manuscript.md:60-64; experiments/calibration/calibrators.py:167-191"
+    },
+    {
+      "severity": "minor",
+      "text": "The isotonic map is described as 'piecewise-constant', but Isotonic.predict_proba uses np.interp, which is piecewise-linear between unique knots and constant beyond the ends. The NLL blow-up comes from inputs below the lowest knot, where the fitted value is exactly 0. These are clipped to 1e-12, which gives an NLL of about 27.6 per example; I reproduced exact-zero true-class probabilities on synthetic shifted logits. Please correct the wording. Separately, HistogramBinning fills empty bins with the bin centre, an undisclosed implementation choice.",
+      "location": "manuscript.md:114; experiments/calibration/calibrators.py:94-114, 137-140"
+    },
+    {
+      "severity": "minor",
+      "text": "Reproduction ergonomics: (a) requirements-research.txt pins torch==2.15.0+cpu, which plain 'pip install -r' cannot resolve from PyPI. The required '--extra-index-url https://download.pytorch.org/whl/cpu' appears only in a comment in pyproject.toml and not in the manuscript or REPORT. (b) The documented command defaults --report-dir to research/active/calibration-shift and --registry-root to the repository, so a replicator's run overwrites the committed results/*.csv and appends to the lab registry. Recommend that replicators pass scratch paths. (c) The --help text collapses the module docstring into one paragraph; RawDescriptionHelpFormatter would fix this. (d) A sentence fragment in REPORT.md line 7 ('...through the PR history. and its registry status...').",
+      "location": "manuscript.md:173; experiments/calibration/run.py:389-398; research/active/calibration-shift/REPORT.md:7"
+    },
+    {
+      "severity": "minor",
+      "text": "There are small reporting gaps against the pre-registration and the code. (a) The pre-registration requires reporting whether ATC-TS worsens clean ECE. The artifact has +0.08 pp [-0.13, 0.29], and REPORT gives it, but the manuscript's H5 section does not. (b) Some training details appear in the pre-registration and the artifact deviations but not in the manuscript setup: 1x1 projection shortcuts, and no weight decay on BN and bias. (c) test_severity_constants_match_source checks only 3 of the 6 tuples. I verified the other three manually, but the test should cover all six. (d) The manuscript says the code is on branch research/calibration-shift. It is also merged on main (#32) with identical experiment code, and the manuscript could say so.",
+      "location": "manuscript.md section 5 H5, section 3 Model and training, section 8; tests/test_calibration_trained.py:117-122"
+    }
+  ],
+  "checks_performed": [
+    "Ran `python -m lab verify`: 7 registry entries, 0 problems. sha256sum of experiments/runs/2026-12-16/EXP-004-98ac2c40e2756f1e.json = 98ac2c40e2756f1edeec32943789c0310121974d4fedd52ddd2149768c2a5317, which matches meta.json and registry.jsonl.",
+    "Recomputed all three result tables of manuscript section 4 from result.summary in the run record: the clean table (acc/NLL/ECE/ACE for 7 methods), the severity-5 ECE table (7 methods x 6 corruptions, plus accuracy) and the ECE-by-severity averages. Every cell matches after rounding. The maximum severity-5 ECE CI half-width is 0.79 pp, consistent with '±0.8 or narrower'.",
+    "Recomputed H1 (43.5%; per seed 36.6/54.2/38.7%; diff 0.82 [0.28, 1.07]), H2 deltas (1.53-2.32 pp, 6/6 significant), H3 (Kendall W 0.7397, ATC-TS winner on all 6 seed-mean), H4 (6/6) and H5 (closure 21.3%; per corruption 3.8/5.2/28.8/110/40.3/6.6%) from the artifact and by hand from the table values. All agree with the manuscript.",
+    "Checked secondary claims against target_adaptation. Oracle temperatures are 2.72-4.12 under noise/blur/contrast/pixelate. The ATC overestimate is 14.6-54.4 pp under noise/blur/pixelate, within 2.6 pp on contrast and within 1.9 pp on brightness. Isotonic severity-5 NLL is 3.32-5.42 against 2.70-2.96 for TS. ID temperatures are 1.077/1.095/1.063. The wall-time split is 68/19/4 min. All match.",
+    "Checked that the committed results/summary.csv (1085 rows) and results/hypotheses.json are identical to the run record: 0 mismatches. Seed means recomputed from metrics_raw_per_seed equal summary.seed_mean.",
+    "Computed per-seed robustness from metrics_raw_per_seed. TS beats uncal at severity 5 in every seed on every corruption. ATC-TS minus TS is negative for seed 37 on Gaussian noise (-0.53 pp). The per-seed non-oracle winner for seed 37 is isotonic on Gaussian and shot noise. Per-seed gap closure is 22.3/22.8/19.1%.",
+    "Fetched make_cifar_c.py at commit ca360085d57889288c4143fddd8a707bbcae01bd from raw.githubusercontent.com: its sha256 f865ae91... equals SOURCE_SHA256. Compared all six severity tuples, the transform bodies (per-channel contrast mean over axes (0,1), rgb2hsv V+c, BOX down/up with int(32*c), skimage gaussian with multichannel) and the np.uint8 cast in the save loop. All match the re-implementation.",
+    "Ran a synthetic brightness test on 5 random 32x32 images for all 5 severities against a colorsys round trip: max difference 1 level, 1.4-5.3% of pixels differ. Confirmed that gaussian_blur does not mix images across the batch and that the noise output does not depend on chunk size.",
+    "Ran synthetic calibrator checks. TS on overconfident logits gives T>1 and lowers ECE (0.111 to 0.009). The ATC threshold gives a fraction above t equal to validation accuracy (0.6692 = 0.6692). Confidence matching hits its target. ECE bin edges: conf=1/15 goes to bin 0, 1.0 to bin 14. A NaN logit propagates to an ECE of NaN (no silent garbage; strict JSON turns it into null). The 216 nulls in the artifact are all empty reliability bins. Isotonic can output exact-zero true-class probabilities.",
+    "Ran `python -m unittest tests.test_calibration_trained -v` with the venv python: 19 tests OK, including the Pillow bit-identity test (Pillow 13.0.0 present, not skipped). scikit-image is not installed, so the blur equivalence rests on the documented defaults.",
+    "Ran `python -m experiments.calibration.run --help`: exit 0. Ran the cached-config incompatibility check by creating an --out with train_meta.json at epochs=5 and running --stage analyze: IncompatibleOutputError raised, train_meta.json byte-unchanged, nothing written to the temporary registry root.",
+    "Ran the analyze stage end-to-end on synthetic logits (2 seeds, n=600, 31 sets, B=50) with scratch --registry-root and --report-dir. It completed, wrote all CSVs and figures, produced a registry record and emitted verdicts. A first attempt with a non-hex dataset sha was rejected by lab.registry validation, as expected.",
+    "Checked git provenance. Recorded commit 976f08f exists locally but is not an ancestor of any local or origin branch; the remote exposes refs/pull/32/head = 366d9cb. experiments/calibration numeric modules are identical between 976f08f and HEAD, and HEAD equals origin/research/calibration-shift for experiments/calibration and the tests. Author dates: prereg 0d8a937 at 12:15:51, code f6a01c6 at 12:25:29, 976f08f at 13:03:12 (+0300). The record's finished_at is 10:49:12Z with 90.9 min of measured stage time.",
+    "Verified the verdict code in analysis.py against PREREGISTRATION.md: H1 supported/mixed/falsified rule, H2 threshold n_better>=4, H3 single-winner rule, H4 >=5/<=3/mixed, H5 99.17% CIs, the averaged-gap closure >= 0.5 and the reported clean cost. All consistent.",
+    "Counted model parameters: ResNetCifar(20, width=8) has 68,786 parameters, consistent with '69k'."
+  ],
+  "date": "2026-12-16"
+}
