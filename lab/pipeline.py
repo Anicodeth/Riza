@@ -10,8 +10,12 @@ from .agents import consult, provider_from_env
 from .experiments import calibration, graph_diffusion
 from .io import ROOT, read_json, write_json, sha256
 from .models import Paper, Claim
+from .publish import load_corrections, load_findings, load_tensions
+from .review import public_publications
 from .registry import Registry, Run
 from .sources import discover
+
+PUBLIC="website/public"  # served by the Next.js site; imported at build time
 
 def current_commit() -> str:
     state=Registry().git()
@@ -63,7 +67,7 @@ def run(*, day: str, live: bool=False, llm: bool=False, output: Path=ROOT) -> di
     for p in papers: Paper(**p).validate()
     status={"mode":"live" if live else "offline","discovery":"curated sources only","agent_mode":"disabled"}
     # Retain previously reviewed public metadata, without upgrading candidate status.
-    previous=ROOT/"website/data.json"
+    previous=ROOT/PUBLIC/"data.json"
     if previous.exists():
         known={p["id"]:p for p in papers}
         for p in read_json(previous).get("papers",[]):
@@ -115,12 +119,15 @@ def run(*, day: str, live: bool=False, llm: bool=False, output: Path=ROOT) -> di
     history={p.stem:read_json(p) for p in (ROOT/"research-journal").glob("*.json")}
     history.update({p.stem:read_json(p) for p in (out/"research-journal").glob("*.json")})
     ordered_history=[history[key] for key in sorted(history,reverse=True)[:14]]
+    findings=load_findings(ROOT)
     bundle={"lab":{"name":"Riza Open Research Lab","version":__version__,"as_of":day,"description":"An open research institution for reproducible AI science."},
         "papers":papers,"projects":projects,"problems":problems,"experiments":results,
         "journal":ordered_history,"artifact_manifest":artifacts,
+        "findings":findings,"publications":public_publications(ROOT),"corrections":load_corrections(ROOT),"tensions":load_tensions(ROOT),
         "counts":{"curated_papers":sum(p["status"]=="Peer-reviewed" for p in papers),"papers":len(papers),
-                  "investigations":len(projects),"experiments":len(results),"open_problems":len(problems),"independent_replications":0}}
-    write_json(out/"website/data.json",bundle)
+                  "investigations":len(projects),"experiments":len(results)+len(findings),"open_problems":len(problems),
+                  "independent_replications":0}}
+    write_json(out/PUBLIC/"data.json",bundle)
     # Durable export for hosting or contributor handoff.
-    for r in results: write_json(out/"website"/(r["id"]+".json"),r)
+    for r in results: write_json(out/PUBLIC/(r["id"]+".json"),r)
     return bundle
