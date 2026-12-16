@@ -119,6 +119,19 @@ Linear SGC: multinomial logistic regression on Â^L X, with depths {0,…,6,8,�
 
 18. **Theorem B's readout search was incomplete (fixed after the second Codex review).** The "best fixed readout" searched only thresholds at quantiles of the node means and never considered constant classifiers. For imbalanced labels this underestimates the maximum: Codex's 10-node example returned 0.538 instead of 0.9. *Fixed:* `best_fixed_readout` now includes constant classifiers, a variance-aware threshold range [min(m−8sd), max(m+8sd)] and Brent refinement of both orientations. The 10-node case is a test (≥ 0.9). All CSBM cells are balanced. On a test graph the change moved node-exact accuracy by at most 9e-6 and left the argmax unchanged, but that is not a proof for every cell, so EXP-006 was re-run through the registry (§D).
 
+19. **The recursive loop can fool itself.**
+    * Each auto-hypothesis is chosen *after* looking at the pooled data (the diagnosis uses all prior cells), so its "support" is exploratory. The proposal is pre-registered relative to the *new* data only.
+    * Iteration 2's ρ = 1.0 rests on 4 cells, because the closed form returns ∞ at γ ≥ 0.8.
+    * The yield metric rewards finding failures, so the policy will drift toward adversarial designs. That is good for falsification and bad for estimating typical accuracy. Iteration 4's 3/6 node-exact hit rate must not be read as a typical rate.
+    * No correction is made for multiple comparisons across iterations.
+    * The first loop run crashed (a seed-type bug). It is recorded as `failed` in the registry, and its proposal is kept.
+
+20. **Q-005 had two invalid runs from my own numerical errors.** Both are kept as `partial` records and documented in `Q005_REPORT.md`:
+    * Computing N_{2L} as tr/n − ‖Â^L𝟙‖²/n² cancels catastrophically on regular graphs at large L.
+    * Computing the λ = 1 weight from eigenvectors leaves a ~1e-16 floor.
+
+    *Fixed:* `noise_moment_spectral` sums the decaying modes term by term and takes the λ = 1 part analytically from `degree_floor`. A test checks a regular cycle at L = 60. The pre-registered protocol and thresholds were not changed between runs. The same cancellation can still affect `exact_J_curve` (which uses `trace_powers`) on regular graphs at very large L, but not EXP-006's reported curves (item 17).
+
 ## C. Net assessment
 * **Theorem A and Theorem B:** correct as identities, by exact checks and by MC with enough draws. Usefulness: B is a sharp *explanatory* tool on CSBM. A's J is a lossy accuracy proxy on sparse graphs.
 * **A-priori depth prediction from (n, d̄, γ, s):** weak. Mean-field gets 15/24 (12 exact) and the closed form is badly calibrated.

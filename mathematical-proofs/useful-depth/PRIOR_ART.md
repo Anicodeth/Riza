@@ -35,6 +35,13 @@ Run on 2026-12-16 by the theory swarm (an agent session, not a human literature 
 
 Seen in search results, abstract only (not used for claims): Duranthon & Zdeborová, PRX 2025 ([arXiv:2503.01361](https://arxiv.org/abs/2503.01361)); Wang et al., "Dissecting the Diffusion Process in Linear GCNs" (NeurIPS 2021, DGC, terminal time T★); Zhang et al., NDLS ([arXiv:2110.14377](https://arxiv.org/abs/2110.14377)); "Evaluating Deep GNNs" ([arXiv:2108.00955](https://arxiv.org/abs/2108.00955), empirical: sparser graphs need deeper SGC); Epping et al., "GNNs Do Not Always Oversmooth" (NeurIPS 2024); Yadav et al., "Spectral analysis of oversmoothing…" (MethodsX 2026, collapse-depth bound with degree heterogeneity; **should be read in full** because it may overlap with our κ term); Jia & Benson (SIAM J. Math. Data Sci. 2022); [arXiv:2412.07188](https://arxiv.org/abs/2412.07188) (label energy distribution in the spectrum, benchmarking); SpecValley ([arXiv:2611.14176](https://arxiv.org/abs/2611.14176)).
 
+**Automated experimental loops (added 2026-12-16 for `loop/`).** Jeff Dean, "Announcing Discovery Loop" (company blog, 5 Aug 2026, [discoveryloop.com](https://www.discoveryloop.com/blog/announcing-discovery-loop/); read): a public-benefit company co-founded with Sanjay Ghemawat, Quoc Le and Oriol Vinyals to "automate the experimental loop" (propose, run, examine, decide what to do next), starting with ML research. Dean's Stanford HAI closing keynote, "Discovery Loop" with Fei-Fei Li ([video, 4 Nov 2026](https://www.youtube.com/watch?v=ooGKNwJWdb8); transcript excerpt read), contributes three ideas we use:
+1. a system should judge which experiment is most valuable before spending compute;
+2. fast (possibly learned) evaluators change what can be screened;
+3. *self-improvement* (improving results toward a goal) is distinct from *recursive self-improvement* (improving the system that proposes the experiments).
+
+Our `loop/` is a small, single-program instance of (1) and (2) that takes a first step toward (3). It is not a reproduction of Discovery Loop's systems, which are not public.
+
 Random-matrix ingredients of the mean-field heuristic: Baik, Ben Arous, Péché ([arXiv:math/0403022](https://arxiv.org/abs/math/0403022)); Benaych-Georges & Nadakuditi ([arXiv:0910.2120](https://arxiv.org/abs/0910.2120)); Decelle, Krzakala, Moore, Zdeborová ([arXiv:1109.3041](https://arxiv.org/abs/1109.3041)), for the detectability threshold.
 
 ## Verdict

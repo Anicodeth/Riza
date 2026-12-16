@@ -10,7 +10,7 @@ For a given graph, task and feature distribution, how many rounds of message pas
 | ID | Hypothesis | Status | Falsification criterion |
 |---|---|---|---|
 | H1 | Theorem A (master formula) is a correct identity for every finite graph and the scalar Gaussian feature model. | **Preliminary**: derived; exact-rational checks on 240 instances; Monte Carlo agreement in EXP-006. Not independently reviewed, not formally verified. | Any counterexample instance (exact arithmetic), or a Lean proof attempt that exposes a missing hypothesis. |
-| H2 | For linear SGC on CSBM graphs, the theory's best depth (node-exact, Theorem B) predicts the empirically best depth of a trained readout within the one-SE set in at least 80% of grid cells, and beats gap-only and mean-field predictors. | **Preliminary**. EXP-006 (`98fa1d12…`, cluster-by-graph SE): node-exact 24/24 within the one-SE set and 19/24 exact matches. That predictor is an oracle, so the agreement is partly guaranteed. The a-priori mean-field predictor reaches only 15/24 (12 exact) and the closed form 2/24. See `ADVERSARIAL_REVIEW.md` §B.2. | Hit rate < 80%, or no better than gap-only on a pre-registered fresh grid (new seeds, n ∈ {1k, 8k}, d̄ ∈ {4, 10, 40}). |
+| H2 | For linear SGC on CSBM graphs (see also the loop's out-of-sample tests: 14/18 on loop-generated designs, failing in the sparse, high-γ regime), the theory's best depth (node-exact, Theorem B) predicts the empirically best depth of a trained readout within the one-SE set in at least 80% of grid cells, and beats gap-only and mean-field predictors. | **Preliminary**. EXP-006 (`98fa1d12…`, cluster-by-graph SE): node-exact 24/24 within the one-SE set and 19/24 exact matches. That predictor is an oracle, so the agreement is partly guaranteed. The a-priori mean-field predictor reaches only 15/24 (12 exact) and the closed form 2/24. See `ADVERSARIAL_REVIEW.md` §B.2. | Hit rate < 80%, or no better than gap-only on a pre-registered fresh grid (new seeds, n ∈ {1k, 8k}, d̄ ∈ {4, 10, 40}). |
 | H3 | On real graphs, the label-spectral predictor ("white" or "colored") predicts the best linear SGC depth at least as well as the spectral-gap-only predictor. | **Preliminary on 3 datasets** (EXP-006). The white predictor hit 3/3 and gap-only 0/3, but there was no pre-registered primary variant and the other variants hit 2/3 and 1/3. Three datasets cannot support a general claim. | On ≥ 10 homophilous and heterophilous benchmarks (pre-registered list), the label-spectral predictor's median |ΔL★| is not smaller than gap-only's. |
 | H4 | A *deployable* version that estimates ρ and S² from training labels only (e.g. 20 per class) keeps most of the oracle predictor's accuracy. | **Hypothesis** | Median |ΔL★| of the estimated predictor exceeds the oracle's by more than 2 depth steps on the public splits. |
 | H5 | For the symmetric operator with a trained intercept, linear oversmoothing is driven by the degree floor κ/n. Degree-regularizing the operator (removing the D̃^{1/2}𝟙 direction or using D̃⁻¹Ã with intercept) turns degradation into a plateau **when the label has energy on the dominant non-constant modes** (THEORY Prop. E: the label's slowest mode decays no faster than the noise's slowest, with unequal ±Λ mass). The plateau height is then given by Prop. E(b). Without that condition, degradation persists even at κ = 0 (Counterexample E.1, the 6-cycle). | **Hypothesis**. Consistent with Wang et al. 2024 and Chen et al. 2026, which remove that direction; not tested here. | Corrected propagation still degrades at large L on CSBM in a way Theorem A (with κ=0) does not predict. |
@@ -39,6 +39,24 @@ What it does **not** do yet:
 * design experiments on real graphs;
 * change the theory when a hypothesis is falsified (a human or agent still writes the next derivation);
 * control multiple comparisons across iterations (every auto-hypothesis is exploratory by construction).
+
+### Policy layer: the proposer evaluates itself
+Following Jeff Dean's distinction (PRIOR_ART.md, "Automated experimental loops"), a loop that only improves *results* is self-improvement. A loop that improves *its own way of proposing experiments* takes a step toward recursive self-improvement. `loop/` now does a small version of the second:
+* There are two proposal strategies. **sweep** varies the factor most associated with a predictor's error. **screen** is value-of-experiment screening: it scores ~100 candidate designs with Theorem B as a fast evaluator (about 2 s per design, against about 1 min per executed cell) and runs only the designs where the strongest a-priori predictor is predicted to fail worst.
+* Each judged iteration records its **realized information yield**: new a-priori failures per cell, with failures of the main theory counted 3x.
+* The next strategy is chosen by **UCB1** over those yields, and every proposal stores the ledger.
+
+The loop's own track record therefore decides how it proposes. This is a bandit over two hand-written strategies, not open-ended self-modification.
+
+### What the loop found (iterations 1–4, all registered as `EXP-006.loop<k>`)
+| Iter | Strategy (chosen by) | Auto-hypothesis | Verdict | Yield | H2 out of sample (node-exact hit / exact) |
+|---|---|---|---|---|---|
+| 1 | sweep | (run crashed: seed-type bug; recorded as `failed`) | n/a | n/a | n/a |
+| 2 | sweep (only strategy at the time) | closed-form error rises with γ | supported (ρ = 1.0) | 1.33 | 5/6 / 4 |
+| 3 | sweep (next untested pair) | mean-field error falls with d̄ | supported (ρ = −0.70) | 0.33 | 6/6 / 1 |
+| 4 | **screen (UCB: untried)** | mean-field misses at ≥ half of the 6 worst-screened of 99 designs | supported | **2.17** | **3/6** / 1 |
+
+The screen found real failures of the main theory, not just of mean-field. On sparse, strongly homophilous designs (d̄ = 4–5, γ = 0.9) node-exact predicts best depths of 15–16 against empirical 12–13. Over the loop's new designs, H2's out-of-sample hit rate is **14/18 (78%)**, just under the 80% bar; pooled with the original grid it is 38/42. Because iteration 4's designs were chosen adversarially, this rate is not representative. It does locate the regime where Theorem B's oracle-threshold approximation breaks. **Next derivation target:** sparse, high-γ graphs (adaptive thresholds and heavy-tailed node mixtures; issue draft UD-005).
 
 The next step is to let an LLM agent propose *structural* hypotheses (new terms in Theorem A, new predictors) from the outcome files, under the same pre-registration and registry gate.
 
