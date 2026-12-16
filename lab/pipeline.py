@@ -131,3 +131,28 @@ def run(*, day: str, live: bool=False, llm: bool=False, output: Path=ROOT) -> di
     # Durable export for hosting or contributor handoff.
     for r in results: write_json(out/PUBLIC/(r["id"]+".json"),r)
     return bundle
+
+def export(*, root: Path=ROOT) -> dict:
+    """Refresh the curated parts of the public bundle without running experiments.
+
+    Papers, projects, problems, reviewed findings, publications, corrections and contradictions are
+    re-read from the repository; experiment results and the journal are kept from the last run, so a
+    content-only update never appends new run files to the registry.
+    """
+    path=root/PUBLIC/"data.json"
+    bundle=read_json(path)
+    papers=read_json(root/"knowledge-base/papers.json")
+    for p in papers: Paper(**p).validate()
+    known={p["id"]:p for p in papers}
+    for p in bundle.get("papers",[]):
+        known.setdefault(p["id"],p)  # keep previously reviewed discovery metadata
+    papers=list(known.values())
+    findings=load_findings(root)
+    bundle.update(papers=papers,projects=read_json(root/"research/active/projects.json"),
+                  problems=read_json(root/"research/open-problems/backlog.json"),findings=findings,
+                  publications=public_publications(root),corrections=load_corrections(root),tensions=load_tensions(root))
+    bundle["counts"]={**bundle.get("counts",{}),"curated_papers":sum(p["status"]=="Peer-reviewed" for p in papers),
+                      "papers":len(papers),"investigations":len(bundle["projects"]),
+                      "experiments":len(bundle.get("experiments",[]))+len(findings),"open_problems":len(bundle["problems"])}
+    write_json(path,bundle)
+    return bundle
