@@ -8,6 +8,7 @@ sha256 equals the one in the registered record, i.e. when the re-run reproduced 
 networks bit for bit.
 
     python -m experiments.calibration.posthoc --out <dir> [--logits <exp004 out dir>]
+    (WARNING: without --registry-root, the run record is appended to THIS repository's lab registry)
 """
 from __future__ import annotations
 
@@ -163,10 +164,19 @@ def atc_table(record: dict) -> dict:
 
 # --------------------------------------------------------------------------- Part B (logits)
 
-def verify_logits(logits_dir: Path, record: dict) -> dict:
-    """Per seed: 'identical' (every logit file matches the registered sha256), 'missing' or 'different'."""
+def verify_logits(logits_dir: Path, record: dict, hashes: dict | None = None) -> dict:
+    """Per seed: 'identical' (every logit file matches the registered sha256), 'missing' or 'different'.
+
+    If ``hashes`` is given, every recomputed per-file sha256 is stored in it ({"seed11/val.npy": ...}),
+    so the run record carries the evidence and not only the verdict.
+    """
     want = record["result"]["logits_sha256"]
     status: dict = {}
+    if hashes is not None:
+        for rel in want:
+            f = logits_dir / rel
+            if f.exists():
+                hashes[rel] = hashlib.sha256(f.read_bytes()).hexdigest()
     needed = {"val.npy", "clean.npy", *(f"{x}.npy" for x in SEV5)}
     for s in record["result"]["seeds"]:
         files = {rel: sha for rel, sha in want.items() if rel.startswith(f"seed{s}/") and rel.split("/", 1)[1] in needed}
@@ -239,7 +249,7 @@ def per_example_analysis(logits_dir: Path, record: dict, b_seed_level: int = 100
     analysis.py, so the per-seed point metrics must reproduce the registered ones (checked).
     """
     from .calibrators import ATCTemperature, Isotonic, TemperatureScaling, temperature_for_confidence
-    from .metrics import bootstrap_weights, metrics_from_sums, softmax, stat_matrix
+    from .metrics import bootstrap_weights, equal_width_bins, metrics_from_sums, softmax, stat_matrix
 
     seeds = seeds or [int(s) for s in record["result"]["seeds"]]
     y_val = np.load(logits_dir / "y_val.npy")
@@ -250,6 +260,7 @@ def per_example_analysis(logits_dir: Path, record: dict, b_seed_level: int = 100
     out: dict = {"extra_label_free": {}, "hierarchical": {}, "signed_gap_per_seed": {}, "reproduced_point_ece": {}}
     sums: dict = {}
     stats_keep: dict = {}
+    bins_keep: dict = {}
     for s in seeds:
         d = logits_dir / f"seed{s}"
         zv = np.load(d / "val.npy")
@@ -277,6 +288,7 @@ def per_example_analysis(logits_dir: Path, record: dict, b_seed_level: int = 100
                 S = stat_matrix(p, y, N_BINS)
                 sums[(s, m, name)] = w_ex @ S  # (B_ex, k)
                 stats_keep[(s, m, name)] = S
+                bins_keep[(s, m, name)] = equal_width_bins(p.max(1), N_BINS)
                 point = metrics_from_sums(S.sum(0), n, N_BINS)
                 out["reproduced_point_ece"][f"{s}|{m}|{name}"] = float(point["ece"])
                 conf = p.max(1)
@@ -284,7 +296,7 @@ def per_example_analysis(logits_dir: Path, record: dict, b_seed_level: int = 100
     if len(seeds) < 3:
         out["hierarchical"] = {"skipped": f"only seeds {seeds} have bit-identical logits; a seed-level bootstrap needs all 3"}
         out["example_level_H5_B10000"] = {"skipped": "needs all 3 seeds"}
-        _debiased(out, stats_keep, seeds, n)
+        _debiased(out, stats_keep, bins_keep, seeds, n)
         _maxdiff(out, record, seeds)
         return out
     # Hierarchical bootstrap: resample 3 seeds with replacement, then one example-level draw per
@@ -327,20 +339,24 @@ def per_example_analysis(logits_dir: Path, record: dict, b_seed_level: int = 100
         chunks.append(np.stack(per))
     allc = np.concatenate(chunks, axis=1)
     out["example_level_H5_B10000"] = {c: summarize(allc[i], 1 - 0.05 / 6) for i, c in enumerate(CORRUPTIONS)}
-    _debiased(out, stats_keep, seeds, n)
+    _debiased(out, stats_keep, bins_keep, seeds, n)
     _maxdiff(out, record, seeds)
     return out
 
 
-def _debiased(out: dict, stats_keep: dict, seeds: list[int], n: int) -> None:
-    """Per-seed debiased (Kumar et al. 2019 style) RMS calibration error, 15 equal-width bins."""
+def _debiased(out: dict, stats_keep: dict, bins_keep: dict, seeds: list[int], n: int) -> None:
+    """Per-seed debiased (Kumar et al. 2019 style) RMS calibration error, 15 equal-width bins.
+
+    An L2 quantity (root of a debiased mean squared bin gap), not on the ECE (L1) scale. Bin
+    membership comes from each example's equal-width bin index.
+    """
     deb = {}
     for s in seeds:
         for m in ("uncal", "ts", "atc_ts", "oracle_ts"):
             for name in ["clean", *SEV5]:
                 S = stats_keep[(s, m, name)]
                 corr, gap_cols = S[:, 0], S[:, 3:3 + N_BINS]
-                member = gap_cols != 0
+                member = bins_keep[(s, m, name)][:, None] == np.arange(N_BINS)[None, :]
                 cnt = member.sum(0).astype(float)
                 gsum = gap_cols.sum(0)
                 acc_b = np.where(cnt > 0, (member * corr[:, None]).sum(0) / np.maximum(cnt, 1), 0)
@@ -390,8 +406,10 @@ def main(argv: list[str] | None = None) -> int:
             result["rerun_checkpoints_vs_registered"] = regenerate_logits(args.checkpoints, regen / "logits", record)
             args.logits = regen
         if args.logits is not None:
-            status = verify_logits(args.logits / "logits", record)
+            recomputed: dict = {}
+            status = verify_logits(args.logits / "logits", record, recomputed)
             result["rerun_logits_vs_registered"] = status
+            result["rerun_logits_recomputed_sha256"] = recomputed
             ok = [int(s) for s, v in status.items() if v == "identical"]
             for s, v in status.items():
                 if v != "identical":

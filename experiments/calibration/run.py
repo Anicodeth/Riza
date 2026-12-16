@@ -1,7 +1,8 @@
 """EXP-004 CLI: train CIFAR-10 ResNets, score clean + corrupted test sets, fit calibrators, report.
 
     pip install -r requirements-research.txt --extra-index-url https://download.pytorch.org/whl/cpu
-    python -m experiments.calibration.run --out <dir> [--stage all|train|logits|analyze]
+    python -m experiments.calibration.run --out <dir> --registry-root <scratch dir> [--stage all|train|logits|analyze]
+    (WARNING: without --registry-root, every invocation appends a run record to THIS repository's lab registry)
 
 Outputs: checkpoints, logits and logs go to <dir>; CSV tables and figures go to <dir>/report unless
 --report-dir is given (the committed results were produced with
