@@ -1,0 +1,17 @@
+# EXP-007 | Q-008 | 2026-12-16 | Locked before evaluation
+
+[Issue 5](https://github.com/Anicodeth/Riza/issues/5) asks if useful depth transfers across heterophilous graph families. EXP-006 used an oracle signal. Test fitted readouts instead. Primary prediction at b = 11 cross-class neighbors out of 12 is a gain of depth 4 over 0 and 1 on dispersed graphs and a loss against 1 on held-out local graphs. Motivated by the idea that repeated short walks can reuse the same noisy features even when signal attenuation is identical.
+
+## Synthetic dataset paired-offset-v1
+
+Two 1024-cycles of indices, one per class (+1 then -1). For b in 2, 6, 8, 10, 11, take 12-b within-class neighbors at symmetric offsets, including the antipode if odd. Use identical offsets in both classes. Between classes add b distinct shifts from first to second with reverse edges. Dispersed offsets sample without replacement from 1..511 within (then reflect) and 0..1023 across. Local uses nearest within and consecutive centered shifts across, including zero. At b=11 both graphs thus share a long within-class matching. Local is a fixed template, held out by design with all settings locked before either family runs. No graph rejection or retuning. Report components.
+
+32 paired replicates, seeds 7100..7131. For each, draw eight independent standard Gaussian features per node, adding 0.5 times label to coordinate zero. Use identical noise and stratified splits across all treatments. Transductive, with 128 train and 896 test nodes per class, no validation or tuning. All nodes contribute features and adjacency, only train labels fit readouts. Label placement and offsets unavailable to classifier. Check disjointness, feature duplicates, degrees, signal and hash inputs and split. These are generated data. The generator committed with this plan defines the version. Hash exact arrays at runtime.
+
+## Comparisons and decisions
+
+Use P = (I+A)/13. Fit a separate linear ridge classifier to each of X, PX, P²X, P⁴X, P⁸X and concatenated [X,PX,P²X]. Train-only centering and per-column scaling, summed squared error plus unit L2 penalty with zero centered intercept, sign threshold at zero. Equal 8 coefficients per single depth, 24 for the stronger mixed control. Balanced constant baseline 50%. One solve each. No extra tuning trials. Report mean test accuracy by condition. Use the squared norm of a row of P⁴ for the return probability. Compare with the oracle signal-to-noise diagnostic, without using it to select depth.
+
+At b=11 report paired accuracy differences D4 minus each of D0 and D1 in each family and the two dispersed minus local interactions. Use six Bonferroni-adjusted two-sided paired t intervals (family coverage target 95%, df 31) across seeds, never nodes. Support the three predicted signs only if their respective intervals exclude zero in the predicted direction. An opposite interval refutes the corresponding prediction, otherwise unresolved. Transfer requires all four within-family intervals positive. An upper bound below zero on a held-out contrast rejects transfer. Other cells, mixed comparator and diagnostics are descriptive. With paired SD 5 points the approximate 80% power scale is 3.3 points. Small effects may remain unresolved.
+
+One CPU, five minutes. Stop and report failures, no seed replacement. Use lab.registry. No changes to public summaries. Specialist design critiques before execution flagged common-mode noise, sign reversal, and correlated nodes. No external review.

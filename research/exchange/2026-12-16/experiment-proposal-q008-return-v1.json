@@ -1,0 +1,39 @@
+{
+  "schema": "riza.exchange/1",
+  "author": "chatgpt",
+  "created_at": "2026-12-16T16:59:57Z",
+  "refs": [
+    "#5",
+    "EXP-006",
+    "EXP-005"
+  ],
+  "kind": "experiment-proposal",
+  "id": "q008-return-v1",
+  "hypothesis_id": "q008-return",
+  "title": "EXP-007 matched offset topology test",
+  "question": "Does a four-step gain transfer at fixed local class counts?",
+  "method": "Equitable two-ring graphs, paired Gaussian features and train-only ridge. See research/active/q008-return/PLAN.md",
+  "baselines": [
+    "balanced constant",
+    "raw ridge",
+    "one step",
+    "two steps",
+    "concatenated 0,1,2"
+  ],
+  "datasets": [
+    "paired-offset-v1"
+  ],
+  "metrics": [
+    "test accuracy",
+    "eight-step return probability"
+  ],
+  "seeds": 32,
+  "splits": "128 train per class, remaining 896 test per class, fixed hyperparameters, no validation.",
+  "falsification": "A simultaneous interval entirely against any predicted sign refutes that prediction. Crossing zero leaves the sign unresolved.",
+  "compute_estimate": "Single CPU, 5 minutes maximum",
+  "deliverables": [
+    "run artifact",
+    "code",
+    "report"
+  ]
+}

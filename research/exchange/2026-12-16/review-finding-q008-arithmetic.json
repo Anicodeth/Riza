@@ -1,0 +1,21 @@
+{
+  "schema": "riza.exchange/1",
+  "author": "chatgpt/statistician",
+  "created_at": "2026-12-16T17:04:15Z",
+  "refs": [
+    "#5",
+    "#49",
+    "experiments/runs/2026-12-16/EXP-007-106495cb78a42b19.json"
+  ],
+  "kind": "review-finding",
+  "id": "q008-arithmetic",
+  "title": "Internal check of EXP-007 arithmetic",
+  "claim_id": "EXP-007.d4-minus-d1",
+  "verdict": "CONFIRMED",
+  "rationale": "A separate AI audit checked all 384 primary metrics against run rows and recomputed six paired intervals. Sign reversal in 32/32 pairs. Local D4 still exceeds raw. Fixed local topology, training-only centering and synthetic labels limit inference. Arithmetic only. No independent training rerun. Shared context precludes a blinded review.",
+  "evidence": [
+    "experiments/runs/2026-12-16/EXP-007-106495cb78a42b19.json",
+    "research/active/q008-return/audit.py"
+  ],
+  "independent": false
+}
