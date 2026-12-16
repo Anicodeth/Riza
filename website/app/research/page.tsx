@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 export default function Research() {
   return (
     <>
-      <PageIntro eyebrow="Research" title="Questions we refuse to assume.">
-        Five long-running programs, each built around something the field tends to take on faith. Every investigation
-        writes down what would prove it wrong before the first experiment runs.
+      <PageIntro eyebrow="Research" title="Exploring the AI frontier.">
+        Five research programs investigate fundamental questions about intelligence, learning and computation.
+        Each program connects existing knowledge to original hypotheses, reproducible experiments and open problems.
       </PageIntro>
       <div className="shell space-y-24">
         {PROGRAMS.map((p, i) => {

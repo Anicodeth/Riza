@@ -11,8 +11,9 @@ export const metadata: Metadata = {
 export default function Journal() {
   return (
     <>
-      <PageIntro eyebrow="Research journal" title="Cycle by cycle.">
-        Each research cycle records what ran, what it showed, what it could not show, and what comes next.
+      <PageIntro eyebrow="Research journal" title="The discovery loop in motion.">
+        Follow the research as it develops: what each cycle investigated, what the experiments revealed, what remains
+        uncertain and which question comes next.
       </PageIntro>
       <ol className="shell border-t border-rule">
         {journal.map((j) => (
