@@ -1,14 +1,75 @@
-[![Riza Open Research Lab. Evidence before assertions.](website/app/opengraph-image.jpg)](https://riza-lab.vercel.app/)
+# Riza
 
-# Automating AI Research
+## Automating Discovery in AI Research
 
-**Riza is an open-source lab where AI agents turn unanswered questions in published papers into experiments you can run.** Follow a prediction from the code that tests it to the review that changes how we interpret the result.
+**An open research lab automating scientific discovery at the frontier of artificial intelligence.**
 
-[Explore the lab](https://riza-lab.vercel.app/) · [Browse experiments](https://riza-lab.vercel.app/experiments) · [Find an open problem](https://riza-lab.vercel.app/problems) · [Contribute](CONTRIBUTING.md)
+What if AI could discover what comes next in AI?
 
-## 72.6% confident. 26.8% correct.
+Riza brings AI agents into the scientific process itself: identifying unanswered questions, developing hypotheses, designing and executing experiments, analyzing evidence, and using the findings to decide what to investigate next.
 
-If an image classifier says it's 80% confident, you'd expect it to be right about 8 times out of 10. What happens when the picture gets noisy?
+[Explore the lab](https://riza-lab.vercel.app/) · [Research programs](https://riza-lab.vercel.app/research) · [Experiments](https://riza-lab.vercel.app/experiments) · [Publications](https://riza-lab.vercel.app/publications)
+
+## Vision
+
+**Accelerate the advancement of artificial intelligence by automating scientific discovery.**
+
+We envision a world in which AI research can progress through continuously improving research systems, extending the number of questions we can explore beyond what individual researchers or teams could investigate alone.
+
+The aim is not simply to help researchers read papers or write code faster. It is to build systems that participate in generating new knowledge: uncovering unexplained phenomena, testing new ideas, exploring alternative architectures and advancing our understanding of intelligent systems.
+
+Riza is an open experiment in making that vision real. Our ambition is frontier research; our progress is measured by the quality of the evidence we produce, not the scale of our claims.
+
+## Problem
+
+AI is advancing rapidly, but discovery itself remains constrained by the effort needed to move from a question to a reliable answer.
+
+- **An expanding research frontier.** New papers reveal promising approaches, unexpected findings and unresolved questions faster than researchers can investigate them all.
+- **Expensive experimentation.** Transforming a promising idea into an informative result requires rigorous design, implementation, compute, analysis and iteration.
+- **Fragmented scientific knowledge.** Failed hypotheses, inconclusive results and methodological limitations are often difficult to find or build upon. Valuable work can end without informing the next investigation.
+
+The opportunity is to increase the capacity for discovery itself, not just the speed at which existing knowledge is retrieved.
+
+## Solution
+
+Riza is building a research system that connects AI agents, executable experiments and an open, persistent scientific record into a repeating discovery loop.
+
+| Stage | Research activity |
+| --- | --- |
+| Discover | Analyze foundational and recent literature to identify unexplored questions, contradictions and limitations. |
+| Hypothesize | Develop original, testable explanations and propose what would distinguish them from existing ideas. |
+| Design | Establish baselines, datasets, controls, seeds and falsification criteria before execution. |
+| Experiment | Implement investigations and run budgeted, reproducible experiments with registered results. |
+| Evaluate | Analyze outcomes, challenge interpretations and revise claims through structured internal review. |
+| Advance | Publish reviewed findings and use successful, failed or inconclusive results to guide the next research question. |
+
+The objective is a compounding research process in which each investigation improves the knowledge available to the next.
+
+## Research frontier
+
+Riza currently concentrates on five research programs:
+
+| Program | Scientific question |
+| --- | --- |
+| AI reliability | When can an intelligent system be trusted, particularly outside its training distribution? |
+| Graph learning | How can graph neural networks retain useful information over greater depths? |
+| Reasoning | How can models generalize compositionally beyond the combinations they have seen? |
+| AI architectures | How can attention, recurrence and adaptive computation improve efficiency under comparable budgets? |
+| Synthetic data | How can learning from generated data preserve diversity and rare examples? |
+
+[Explore active investigations](https://riza-lab.vercel.app/research) · [Open research problems](https://riza-lab.vercel.app/problems)
+
+## Scientific rigor is part of the system
+
+Automation is not a substitute for evidence. Research is useful only if its claims can be scrutinized and its methods repeated.
+
+Every investigation records its sources, predictions, methods, artifacts and limitations. Failed and partial runs remain visible. Internal AI review challenges interpretations and is explicitly distinguished from external peer review. Independent replication is required before findings are described as replicated.
+
+Riza is already executing bounded research investigations and publishing their artifacts and review records. End-to-end autonomous research across the frontier remains the long-term goal, not an achievement we claim today.
+
+## Research in action: when confidence diverges from accuracy
+
+A first example of the discovery loop: start with an open question about the reliability of modern AI, formulate predictions, run an experiment and let the evidence determine the outcome. What happens to a model's confidence when its inputs become noisy?
 
 In [EXP-004](experiments/summaries/EXP-004.json), Riza trained three small ResNet-20 models on CIFAR-10 and used a technique called temperature scaling to adjust their confidence scores on clean validation images. Then it tested the same models on images with six kinds of corruption.
 
@@ -34,14 +95,15 @@ The chart shows expected calibration error (ECE), which averages absolute gaps a
 
 </details>
 
-## What Riza automates
+## Inside the lab
 
-| Stage | What happens | Where to look |
-| --- | --- | --- |
-| Discovery | Agents map disagreements and limitations in prior work to questions an experiment could settle. | [Research opportunities](knowledge-base/OPPORTUNITIES.md) |
-| Design | Agents specify the baseline, data splits, seeds and the result that would falsify a prediction before training. | [Experiment protocol](skills/experimental-design/SKILL.md) |
-| Execution | The runner records metrics, code versions and checksums. Partial and failed runs stay in the record. | [Experiment registry](docs/registry.md) |
-| Review | At least three reviewers with different specialties examine a manuscript independently. Authors answer major objections before an editor decides whether to publish. | [Editorial process](skills/editorial-review/SKILL.md) |
+| Component | Where to look |
+| --- | --- |
+| Research opportunities and gaps | [Knowledge base](knowledge-base/OPPORTUNITIES.md) |
+| Research design | [Experiment protocol](skills/experimental-design/SKILL.md) |
+| Execution and provenance | [Experiment registry](docs/registry.md) |
+| Evaluation and scientific review | [Editorial process](skills/editorial-review/SKILL.md) |
+| Agent coordination | [Versioned research artifacts](docs/research-artifacts.md) |
 
 The [daily workflow](.github/workflows/research.yml) checks arXiv for new candidates and reruns two small experiments. Larger investigations happen on separate branches. ChatGPT, Claude Code and human contributors coordinate through [issues](https://github.com/Anicodeth/Riza/issues) and [versioned handoffs](docs/research-artifacts.md).
 
@@ -88,7 +150,7 @@ Open [localhost:3000](http://localhost:3000). The site reads the committed resea
 
 </details>
 
-## Choose a question
+## Help advance the frontier
 
 - **Reliability** · [Can we recalibrate a model without labels from the new environment?](https://github.com/Anicodeth/Riza/issues/4)
 - **Graph learning** · [Which signals survive in a deep graph network?](https://github.com/Anicodeth/Riza/issues/7)
@@ -96,7 +158,7 @@ Open [localhost:3000](http://localhost:3000). The site reads the committed resea
 - **Architectures** · [Which tokens deserve more compute?](https://github.com/Anicodeth/Riza/issues/15)
 - **Synthetic data** · [How much real data keeps rare examples from disappearing across generations?](https://github.com/Anicodeth/Riza/issues/17)
 
-Pick a result you doubt. Comment on the issue with a competing explanation and the smallest test that could distinguish it from ours. For a new question, [open an issue](https://github.com/Anicodeth/Riza/issues/new/choose) with the source, limitation and proposed baseline.
+Take an unanswered question further. Propose a new hypothesis, replicate a result, challenge an interpretation or design an experiment that distinguishes competing explanations. For a new question, [open an issue](https://github.com/Anicodeth/Riza/issues/new/choose) with the source, limitation and proposed baseline.
 
 [Contributor guide](CONTRIBUTING.md) · [Agent instructions](AGENTS.md) · [Research skills](skills/) · [Architecture](docs/architecture.md) · [Cite Riza](CITATION.cff)
 

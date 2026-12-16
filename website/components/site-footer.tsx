@@ -10,8 +10,8 @@ export function SiteFooter() {
         <div className="md:col-span-6">
           <p className="display text-[clamp(72px,16vw,240px)]">riza<span className="text-signal">.</span></p>
           <p className="mt-6 max-w-md text-[17px] leading-snug opacity-75">
-            An open lab for AI science anyone can verify. The code, data, failed runs and reviews behind every claim are
-            public. Evidence status is never a publication claim.
+            An open research lab advancing automated discovery in AI. Explore the questions, experiments and evidence
+            that shape the next research cycle.
           </p>
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-8 md:col-span-6 md:grid-cols-3">

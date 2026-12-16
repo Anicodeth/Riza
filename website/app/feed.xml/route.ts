@@ -13,6 +13,6 @@ export function GET() {
   ].sort((a, b) => b.date.localeCompare(a.date));
   const body = items.map((i) =>
     `<item><title>${esc(i.title)}</title><link>${i.link}</link><guid isPermaLink="false">${esc(i.guid)}</guid><pubDate>${rfc822(i.date)}</pubDate><description>${esc(i.text)}</description></item>`).join("");
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${SITE_NAME}</title><link>${SITE_URL}/</link><description>Publications, experiments, findings, negative results and corrections.</description><lastBuildDate>${rfc822(lab.as_of)}</lastBuildDate>${body}</channel></rss>\n`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${SITE_NAME}</title><link>${SITE_URL}/</link><description>Follow Riza’s research cycle through publications, experiments, findings, negative results and corrections.</description><lastBuildDate>${rfc822(lab.as_of)}</lastBuildDate>${body}</channel></rss>\n`;
   return new Response(xml, { headers: { "content-type": "application/rss+xml; charset=utf-8" } });
 }
