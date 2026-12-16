@@ -12,7 +12,7 @@
   "corrections": [],
   "counts": {
     "curated_papers": 68,
-    "experiments": 3,
+    "experiments": 4,
     "independent_replications": 0,
     "investigations": 5,
     "open_problems": 20,
@@ -1020,6 +1020,79 @@
         ]
       },
       "title": "Post-hoc calibration of trained CIFAR-10 networks under corruption shift"
+    },
+    {
+      "artifact": {
+        "path": "experiments/runs/2026-12-16/EXP-006-98fa1d125915d00a.json",
+        "sha256": "98fa1d125915d00ac1f16081cc4a46893a1a5dcce81c076d3adb1e0268a06daa"
+      },
+      "date": "2026-12-16",
+      "domain": "Graph learning",
+      "findings": [
+        "CSBM: 24 cells, 6 graphs x 6 feature draws each, with one-SE sets from a cluster-by-graph SE. The node-exact predictor (Theorem B) put its best depth inside the one-SE set in 24/24 cells and matched it exactly in 19/24. It uses the true labels, so part of that agreement is built in.",
+        "The other CSBM predictors, as hits within the one-SE set with exact matches in parentheses: exact Fisher ratio J (Theorem A) 20/24 (16); mean-field using only n, mean degree, gamma and SNR 15/24 (12); spectral gap only 7/24 (3); closed form (Proposition D) 2/24 (2). The closed form systematically overestimates the best depth.",
+        "Accuracy curves on CSBM: the median mean absolute error was 0.011 for the node-exact prediction and 0.027 for the Gaussian-equivalent Phi(sqrt(J)). The Gaussian proxy breaks down on sparse, degree-heterogeneous graphs (mean degree 6).",
+        "Planetoid, linear SGC on 5 random 60/20/20 splits. Observed best depth: Cora 3, Citeseer 2, Pubmed 2. The white-noise label-spectral predictor gave 4, 2, 2, all inside the one-SE sets. The gap-only rule gave 24, 24, 64. Spearman correlation between predicted and observed curves: 0.95, 0.98 and 0.73 for the label-spectral predictor; -0.44, -0.50 and -0.99 for gap-only.",
+        "Theorem A was checked exactly with rational arithmetic on 240 random instances. Review led to three corrections. The heterophily claim was wrong: useful depth does exist at mean degree 20. The normalizations of the degree-floor and Theorem B formulas were fixed. The plateau claim was narrowed: regular graphs (no degree floor) plateau only if the label reaches the slowest-decaying non-constant modes, and a regular 6-cycle gives J_L -> 0."
+      ],
+      "headline": "Wu et al. (ICLR 2023) already answered the CSBM optimal-depth question. The new part is an exact formula for the Fisher ratio of SGC propagation on a fixed graph, written in terms of the label spectral measure and a degree-heterogeneity floor, plus a post-hoc test with oracle labels on three real graphs. On those graphs the label-spectral predictor matched the best linear SGC depth 3 times out of 3. A rule based only on the spectral gap missed all three, predicting 24 to 64 layers.",
+      "id": "EXP-006",
+      "limitations": "The theory covers linear propagation only, and its scalar oracle projection ignores the problem of estimating the readout direction from finite data. All Planetoid predictors use all labels, so they are oracle diagnostics, not deployable predictors. Only 3 real datasets were tested. Of the three label-spectral variants, only the white-noise one hit 3/3, and that choice was made post hoc, so there is a forking-paths risk. The spectral-gap-only baseline is the lab's own construction, not a published method. The CSBM grid is small (6 graphs per cell), and its counterexample cells saturate. The review was internal and done by an AI agent. There has been no independent review and no formal verification.",
+      "problems": [
+        "Q-005",
+        "Q-006"
+      ],
+      "question": "Given a graph, its labels and its feature noise, how many rounds of linear SGC propagation help before they start to hurt? Does the answer depend on where the label signal sits in the spectrum, rather than on the spectral gap alone?",
+      "report": "mathematical-proofs/useful-depth/THEORY.md",
+      "source_ids": [
+        "oono2020",
+        "kipf2017",
+        "wu2019",
+        "rusch2023"
+      ],
+      "status": "Preliminary",
+      "table": {
+        "caption": "CSBM best-depth predictors over 24 cells (one-SE sets from a cluster-by-graph SE)",
+        "columns": [
+          "Predictor",
+          "Inputs",
+          "Hit within one-SE set",
+          "Exact match"
+        ],
+        "rows": [
+          [
+            "Node-exact (Theorem B)",
+            "graph, true labels, true SNR",
+            "24/24",
+            "19/24"
+          ],
+          [
+            "Exact J (Theorem A)",
+            "graph, true labels, true SNR",
+            "20/24",
+            "16/24"
+          ],
+          [
+            "Mean-field",
+            "n, mean degree, gamma, SNR",
+            "15/24",
+            "12/24"
+          ],
+          [
+            "Spectral gap only",
+            "graph, true SNR",
+            "7/24",
+            "3/24"
+          ],
+          [
+            "Closed form (Proposition D)",
+            "n, mean degree, gamma, SNR",
+            "2/24",
+            "2/24"
+          ]
+        ]
+      },
+      "title": "Useful depth of linear SGC propagation: an exact fixed-graph spectral formula, tested on CSBM and Planetoid"
     }
   ],
   "journal": [
