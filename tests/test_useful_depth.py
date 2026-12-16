@@ -271,5 +271,68 @@ class NumericTests(unittest.TestCase):
         self.assertGreater(mf["J"][1], mf["J"][0])
 
 
+LOOP = Path(__file__).resolve().parents[1] / "mathematical-proofs" / "useful-depth" / "loop"
+
+
+@unittest.skipUnless(HAVE_NUMPY, "numpy/scipy not installed")
+class RecursiveLoopTests(unittest.TestCase):
+    """The loop's evaluation, diagnosis and design logic on synthetic cells (no experiment run)."""
+
+    def setUp(self):
+        sys.path.insert(0, str(LOOP))
+        import recursive_loop as rl
+        self.rl = rl
+
+    def cell(self, dbar, gamma, emp, preds, hits):
+        return {"n": 1000, "dbar": dbar, "gamma": gamma, "feature_snr_s": 1.0, "Lstar_empirical": emp,
+                "Lstar_predicted": preds, "Lstar_hit_within_one_se": hits,
+                "Lstar_exact_match": {k: preds[k] == emp for k in preds}}
+
+    def synthetic(self):
+        cells = []
+        for i, d in enumerate([4, 6, 8, 12, 16, 20]):
+            emp = 5
+            mf = emp + (20 - d) // 2                 # mean-field error shrinks with dbar
+            cells.append(self.cell(d, 0.5, emp, {"mean_field": mf, "closed_form": "inf", "node_exact_accuracy": emp, "gap_only": 30},
+                                   {"mean_field": mf == emp, "node_exact_accuracy": True, "gap_only": False}))
+        return cells
+
+    def test_misses_skip_infinite_predictions(self):
+        self.assertEqual(self.rl.misses(self.synthetic(), "closed_form"), [])
+
+    def test_diagnose_finds_factor_and_skips_tested_pairs(self):
+        cells = self.synthetic()
+        d = self.rl.diagnose(cells)
+        self.assertEqual((d["predictor"], d["factor"]), ("mean_field", "dbar"))
+        self.assertLess(d["assoc"]["dbar"], 0)
+        self.assertIsNone(self.rl.diagnose(cells, frozenset({("mean_field", "dbar")})))
+
+    def test_design_sweeps_unseen_values_and_bounds_size(self):
+        cells = self.synthetic()
+        grid = self.rl.design_sweep(self.rl.diagnose(cells), cells, 1)
+        self.assertLessEqual(len(grid), 6)
+        self.assertTrue(all(g["dbar"] not in {4, 6, 8, 12, 16, 20} for g in grid))
+
+    def test_evaluation_never_proposes_above_preliminary(self):
+        cells = self.synthetic()
+        recs = [({"path": "x", "sha256": "0" * 64}, {"csbm": {"cells": cells}})]
+        hyps = [{"id": "H2", "status": "Hypothesis", "check": {"kind": "csbm_hit_rate", "predictor": "node_exact_accuracy",
+                                                                "min_rate": 0.8, "beats": "gap_only"}},
+                {"id": "Hm", "status": "Preliminary", "check": {"kind": "csbm_hit_rate", "predictor": "mean_field", "min_rate": 0.8}}]
+        ev = {e["id"]: e for e in self.rl.evaluate_hypotheses(recs, hyps)}
+        self.assertEqual(ev["H2"]["verdict"], "supported")
+        self.assertEqual(ev["H2"]["proposed_status"], "Preliminary")
+        self.assertEqual(ev["Hm"]["verdict"], "falsified")
+        self.assertTrue(ev["Hm"]["proposed_status"].startswith("Hypothesis"))
+
+    def test_judge_auto(self):
+        cells = self.synthetic()
+        diag = self.rl.diagnose(cells)
+        prop = {"diagnosis": {k: v for k, v in diag.items() if k != "rows"}, "auto_hypothesis": {"id": "UD-AUTO-T"}}
+        out = self.rl.judge_auto(prop, cells)
+        self.assertEqual(out["verdict"], "supported")
+        self.assertEqual(out["H2_out_of_sample"]["node_exact_hit"], 6)
+
+
 if __name__ == "__main__":
     unittest.main()

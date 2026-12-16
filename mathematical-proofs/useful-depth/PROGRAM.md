@@ -17,6 +17,31 @@ For a given graph, task and feature distribution, how many rounds of message pas
 | H6 | The label spectral measure ρ explains part of nonlinear GCN depth behaviour. With depth L★_lin from the linear theory, nonlinear GCN optimal depth correlates with L★_lin across datasets (Spearman ≥ 0.6). | **Speculative** | Spearman < 0.3 on the EXP-005 datasets once its sweeps are available. Do not run our own nonlinear sweeps (EXP-005 owns them). |
 | H7 | Feature centering matters for symmetric propagation on degree-heterogeneous graphs: the uncentered offset injects a degree-shaped nuisance (THEORY §6.6). | **Hypothesis** (one counterexample cell in EXP-006). | On Planetoid, centering features before propagation changes the best SGC depth by ≤ 1 and accuracy by < 0.5 pp across all depths. |
 
+## Recursive research loop (`loop/`)
+The aim is automated, recursive research: each registered result should produce the next registered experiment without a human rewriting the plan, while evidence labels stay human-gated. `loop/recursive_loop.py` implements one such cycle for this program:
+
+| Step | What the code does | Output |
+|---|---|---|
+| Evaluate | Reads the newest completed `EXP-006` record plus all `EXP-006.loop<k>` records from `experiments/registry.jsonl`, and scores each machine-checkable hypothesis in `loop/hypotheses.json` (H2, H2-apriori, H3). | verdicts and *proposed* statuses |
+| Diagnose | Finds the a-priori predictor (mean-field or closed form) with the most best-depth misses. Within it, picks the design factor (n, d̄, γ, s) whose values correlate most with its error (\|Spearman\| ≥ 0.3), skipping (predictor, factor) pairs that earlier iterations already tested. | a new question |
+| Propose | Writes `loop/proposals/iter-<k>.json` **before** any data exist. It contains an auto-hypothesis ("error of P is monotone in F"), a falsification rule, a 6-cell design that sweeps F over unseen values, and stop rules. | a pre-registration whose sha256 goes into the run config |
+| Execute | Runs the design inside `lab.registry` as `EXP-006.loop<k>`, recorded even on failure, reusing `exp006.csbm_cell`. Because the graphs and design points are new, the same run is an **out-of-sample test of H2**. | a registry record |
+| Judge | Scores the auto-hypothesis and H2 on the new cells, re-evaluates all hypotheses on the pooled evidence, and writes `loop/outcomes/iter-<k>.json`. | evidence for the next step |
+
+Stop rules: wall-clock budget, no a-priori misses left, no untested factor with \|ρ\| ≥ 0.3, or the iteration cap.
+
+Guard rails (RESEARCH_CHARTER):
+* the loop never edits PROGRAM.md, summaries or publications, and never moves a status above Preliminary;
+* falsifications and promotions are written as proposals for human or independent review;
+* registry records are append-only.
+
+What it does **not** do yet:
+* design experiments on real graphs;
+* change the theory when a hypothesis is falsified (a human or agent still writes the next derivation);
+* control multiple comparisons across iterations (every auto-hypothesis is exploratory by construction).
+
+The next step is to let an LLM agent propose *structural* hypotheses (new terms in Theorem A, new predictors) from the outcome files, under the same pre-registration and registry gate.
+
 ## Milestones
 
 | Month | Milestone | Exit criterion |
