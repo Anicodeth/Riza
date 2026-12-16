@@ -1,0 +1,437 @@
+"""Append-only, content-addressed experiment registry.
+
+Every experiment run, successful or not, produces one immutable JSON record:
+
+    experiments/runs/<date>/<experiment_id>-<sha256[:16]>.json
+
+and one line in ``experiments/registry.jsonl``. The file name embeds the hash of the
+file's own bytes, records are never overwritten, and ``python -m lab verify`` re-hashes
+every listed artifact. Standard library only.
+
+Usage::
+
+    from lab import registry
+
+    with registry.run("EXP-003", hypothesis="R-001", sources=["guo2017"],
+                      config={"lr": 0.1}, seeds=[11, 23],
+                      datasets=[registry.Dataset("cifar10", "1.0", "<sha256>")],
+                      packages=["torch"]) as run:
+        run.log_metric("nll", 0.41, seed=11, split="test")
+        run.note_failure("seed 23 diverged at step 900")
+"""
+from __future__ import annotations
+
+import dataclasses
+import datetime as dt
+import hashlib
+import importlib.metadata
+import json
+import math
+import os
+import platform
+import re
+import subprocess
+import sys
+import time
+import traceback
+import tracemalloc
+from contextlib import contextmanager
+from pathlib import Path
+from typing import Any, Iterator, Literal, Mapping, Sequence
+
+from . import __version__
+from .io import ROOT
+
+SCHEMA = "riza.run/1"
+INDEX = Path("experiments") / "registry.jsonl"
+RUNS = Path("experiments") / "runs"
+Status = Literal["completed", "failed", "partial"]
+STATUSES: frozenset[str] = frozenset({"completed", "failed", "partial"})
+_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
+_HEX64 = re.compile(r"^[0-9a-f]{64}$")
+
+
+def canonical_bytes(data: Any) -> bytes:
+    """The exact serialization written to disk (and therefore hashed)."""
+    text = json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False)
+    return (text + "\n").encode("utf-8")
+
+
+def _now() -> str:
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+@dataclasses.dataclass(frozen=True)
+class Dataset:
+    """A dataset reference. ``sha256`` is the digest of the exact bytes used."""
+    name: str
+    version: str
+    sha256: str
+
+    def validate(self) -> None:
+        if not self.name or not self.version:
+            raise ValueError("dataset name and version required")
+        if not _HEX64.match(self.sha256):
+            raise ValueError(f"dataset {self.name!r}: sha256 must be 64 lowercase hex chars")
+
+    @classmethod
+    def from_file(cls, path: Path, name: str, version: str) -> "Dataset":
+        digest = hashlib.sha256()
+        with Path(path).open("rb") as f:
+            for chunk in iter(lambda: f.read(1 << 20), b""):
+                digest.update(chunk)
+        return cls(name, version, digest.hexdigest())
+
+    @classmethod
+    def coerce(cls, value: "Dataset | Mapping[str, str]") -> "Dataset":
+        d = value if isinstance(value, Dataset) else cls(**dict(value))
+        d.validate()
+        return d
+
+
+@dataclasses.dataclass(frozen=True)
+class GitState:
+    commit: str
+    dirty: bool | None
+
+
+def git_state(cwd: Path = ROOT) -> GitState:
+    """HEAD commit and whether tracked files differ from it. ``unknown`` without git."""
+    try:
+        head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=cwd, capture_output=True,
+                              text=True, timeout=10)
+        if head.returncode != 0:
+            return GitState("unknown", None)
+        status = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"],
+                                cwd=cwd, capture_output=True, text=True, timeout=10)
+        dirty = bool(status.stdout.strip()) if status.returncode == 0 else None
+        return GitState(head.stdout.strip(), dirty)
+    except (OSError, subprocess.SubprocessError):
+        return GitState("unknown", None)
+
+
+def environment(packages: Sequence[str] = ()) -> dict[str, Any]:
+    versions: dict[str, str | None] = {}
+    for name in packages:
+        try:
+            versions[name] = importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError:
+            versions[name] = None
+    return {"python": platform.python_version(), "implementation": platform.python_implementation(),
+            "platform": platform.platform(), "system": platform.system(),
+            "machine": platform.machine(), "lab_version": __version__, "packages": versions}
+
+
+def _windows_peak_working_set() -> int | None:
+    """Process peak working set via psapi (stdlib ctypes); None when unavailable."""
+    if sys.platform != "win32":
+        return None
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        class Counters(ctypes.Structure):
+            _fields_ = [("cb", wintypes.DWORD), ("PageFaultCount", wintypes.DWORD),
+                        ("PeakWorkingSetSize", ctypes.c_size_t), ("WorkingSetSize", ctypes.c_size_t),
+                        ("QuotaPeakPagedPoolUsage", ctypes.c_size_t), ("QuotaPagedPoolUsage", ctypes.c_size_t),
+                        ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
+                        ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+                        ("PagefileUsage", ctypes.c_size_t), ("PeakPagefileUsage", ctypes.c_size_t)]
+
+        counters = Counters()
+        counters.cb = ctypes.sizeof(Counters)
+        psapi = ctypes.WinDLL("psapi")
+        kernel32 = ctypes.WinDLL("kernel32")
+        kernel32.GetCurrentProcess.restype = wintypes.HANDLE
+        psapi.GetProcessMemoryInfo.argtypes = [wintypes.HANDLE, ctypes.POINTER(Counters), wintypes.DWORD]
+        if psapi.GetProcessMemoryInfo(kernel32.GetCurrentProcess(), ctypes.byref(counters), counters.cb):
+            return int(counters.PeakWorkingSetSize)
+    except (OSError, AttributeError, ValueError):
+        pass
+    return None
+
+
+MemoryMode = Literal["auto", "tracemalloc", "off"]
+
+
+class _MemoryProbe:
+    """Peak memory, cheapest reliable source first.
+
+    ``auto``: ``resource`` max RSS (POSIX) -> psapi peak working set (Windows) -> ``tracemalloc``.
+    The first two are process-lifetime peaks (an upper bound for the run) with no overhead;
+    ``tracemalloc`` is scoped to the run but counts Python heap allocations only and slows
+    allocation-heavy code several-fold, so it is used only when nothing else is available
+    or when requested explicitly with ``memory="tracemalloc"``.
+    """
+
+    def __init__(self, mode: MemoryMode) -> None:
+        if mode not in ("auto", "tracemalloc", "off"):
+            raise ValueError("memory must be 'auto', 'tracemalloc' or 'off'")
+        self.mode = mode
+        self.kind = "off"
+        self.started_tracemalloc = False
+        self.source = "disabled"
+
+    def start(self) -> None:
+        if self.mode == "off":
+            return
+        if self.mode == "auto":
+            try:
+                import resource  # noqa: F401  (POSIX only)
+                self.kind, self.source = "resource", "resource.getrusage(RUSAGE_SELF).ru_maxrss; process lifetime peak"
+                return
+            except ImportError:
+                pass
+            if _windows_peak_working_set() is not None:
+                self.kind, self.source = "psapi", "GetProcessMemoryInfo PeakWorkingSetSize; process lifetime peak"
+                return
+        if not tracemalloc.is_tracing():
+            tracemalloc.start()
+            self.started_tracemalloc = True
+        tracemalloc.reset_peak()
+        self.kind, self.source = "tracemalloc", "tracemalloc peak during run; Python heap allocations only"
+
+    def stop(self) -> int | None:
+        if self.kind == "resource":
+            import resource
+            peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+            return int(peak if sys.platform == "darwin" else peak * 1024)
+        if self.kind == "psapi":
+            return _windows_peak_working_set()
+        if self.kind == "tracemalloc":
+            peak = tracemalloc.get_traced_memory()[1]
+            if self.started_tracemalloc:
+                tracemalloc.stop()
+            return int(peak)
+        return None
+
+
+def _finite(value: Any, what: str) -> float | int:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise TypeError(f"{what} must be a real number")
+    if isinstance(value, float) and not math.isfinite(value):
+        raise ValueError(f"{what} must be finite; use note_failure for diverged runs")
+    return value
+
+
+class Run:
+    """Mutable builder for one run. Fields may be refined inside the ``with`` block."""
+
+    def __init__(self, experiment_id: str, *, hypothesis: str | None, open_problems: Sequence[str],
+                 sources: Sequence[str], config: Mapping[str, Any] | None, seeds: Sequence[int],
+                 datasets: Sequence[Dataset | Mapping[str, str]], packages: Sequence[str],
+                 title: str = "") -> None:
+        if not _ID.match(experiment_id):
+            raise ValueError("experiment id must match " + _ID.pattern)
+        self.experiment_id = experiment_id
+        self.title = title
+        self.hypothesis = hypothesis
+        self.open_problems = list(open_problems)
+        self.sources = list(sources)
+        self.config: dict[str, Any] = dict(config or {})
+        self.seeds = list(seeds)
+        self.datasets = [Dataset.coerce(d) for d in datasets]
+        self.packages = list(packages)
+        self.metrics: list[dict[str, Any]] = []
+        self.uncertainty: dict[str, Any] = {}
+        self.failures: list[dict[str, Any]] = []
+        self.limitations: list[str] = []
+        self.result: Any = None
+        self.forced_status: Status | None = None
+        self.record: dict[str, Any] | None = None
+        self.path: Path | None = None
+        self.sha256: str | None = None
+
+    def log_metric(self, name: str, value: float, *, seed: int | None = None, split: str | None = None,
+                   step: int | None = None, **labels: Any) -> None:
+        entry: dict[str, Any] = {"name": name, "value": _finite(value, f"metric {name!r}")}
+        for key, val in (("seed", seed), ("split", split), ("step", step)):
+            if val is not None:
+                entry[key] = val
+        entry.update(labels)
+        self.metrics.append(entry)
+
+    def set_uncertainty(self, name: str, **summary: Any) -> None:
+        """E.g. ``set_uncertainty("nll", mean=.., sd=.., n=5, method="sd across seeds")``."""
+        self.uncertainty[name] = summary
+
+    def note_failure(self, message: str, *, seed: int | None = None, kind: str = "note") -> None:
+        """Record a non-fatal failure; a run with failures but no exception is ``partial``."""
+        entry: dict[str, Any] = {"kind": kind, "message": str(message)}
+        if seed is not None:
+            entry["seed"] = seed
+        self.failures.append(entry)
+
+    def add_limitation(self, text: str) -> None:
+        self.limitations.append(text)
+
+    def attach_result(self, payload: Any) -> None:
+        """Attach the experiment's full structured result (stored verbatim)."""
+        self.result = payload
+
+    def mark_partial(self, reason: str) -> None:
+        self.forced_status = "partial"
+        self.note_failure(reason, kind="partial")
+
+
+class Registry:
+    """Registry rooted at ``root`` (the repository, or a staging output directory)."""
+
+    def __init__(self, root: Path = ROOT, *, code_root: Path = ROOT) -> None:
+        self.root = Path(root).resolve()
+        self.code_root = code_root
+        self._git: GitState | None = None
+
+    @property
+    def index_path(self) -> Path:
+        return self.root / INDEX
+
+    def git(self) -> GitState:
+        # Sampled once per registry so a pipeline's later runs see the same tree state.
+        if self._git is None:
+            self._git = git_state(self.code_root)
+        return self._git
+
+    @contextmanager
+    def run(self, experiment_id: str, *, hypothesis: str | None = None,
+            open_problems: Sequence[str] = (), sources: Sequence[str] = (),
+            config: Mapping[str, Any] | None = None, seeds: Sequence[int] = (),
+            datasets: Sequence[Dataset | Mapping[str, str]] = (), packages: Sequence[str] = (),
+            title: str = "", day: str | None = None, memory: MemoryMode = "auto") -> Iterator[Run]:
+        run = Run(experiment_id, hypothesis=hypothesis, open_problems=open_problems, sources=sources,
+                  config=config, seeds=seeds, datasets=datasets, packages=packages, title=title)
+        day = day or dt.date.today().isoformat()
+        dt.date.fromisoformat(day)
+        started = _now()
+        probe = _MemoryProbe(memory)
+        probe.start()
+        t0 = time.perf_counter()
+        try:
+            yield run
+        except GeneratorExit:
+            raise
+        except BaseException as exc:
+            wall = time.perf_counter() - t0
+            run.failures.append({"kind": "exception", "type": type(exc).__name__, "message": str(exc),
+                                 "traceback": traceback.format_exc(limit=20)})
+            self._commit(run, "failed", day, started, wall, probe.stop(), probe.source)
+            raise
+        wall = time.perf_counter() - t0
+        status: Status = run.forced_status or ("partial" if run.failures else "completed")
+        self._commit(run, status, day, started, wall, probe.stop(), probe.source)
+
+    def _commit(self, run: Run, status: Status, day: str, started: str, wall: float,
+                peak: int | None, peak_source: str) -> None:
+        git = self.git()
+        record = {
+            "schema": SCHEMA, "experiment_id": run.experiment_id, "title": run.title,
+            "hypothesis": run.hypothesis, "open_problems": run.open_problems, "sources": run.sources,
+            "git": {"commit": git.commit, "dirty": git.dirty},
+            "environment": environment(run.packages),
+            "datasets": [dataclasses.asdict(d) for d in run.datasets],
+            "config": run.config, "seeds": run.seeds,
+            "metrics": run.metrics, "uncertainty": run.uncertainty,
+            "resources": {"wall_time_s": round(wall, 6), "peak_memory_bytes": peak,
+                          "peak_memory_source": peak_source},
+            "status": status, "failures": run.failures, "limitations": run.limitations,
+            "started_at": started, "finished_at": _now(), "result": run.result,
+        }
+        data = canonical_bytes(record)
+        digest = hashlib.sha256(data).hexdigest()
+        rel = RUNS / day / f"{run.experiment_id}-{digest[:16]}.json"
+        path = self.root / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        # "xb" refuses to overwrite: an identical record already on disk is an error, not a no-op.
+        with path.open("xb") as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        self._append({"id": run.experiment_id, "path": rel.as_posix(), "sha256": digest,
+                      "status": status, "commit": git.commit, "created_at": record["finished_at"]})
+        run.record, run.path, run.sha256 = record, path, digest
+
+    def _append(self, entry: Mapping[str, Any]) -> None:
+        self.index_path.parent.mkdir(parents=True, exist_ok=True)
+        line = json.dumps(entry, ensure_ascii=False, sort_keys=True, allow_nan=False) + "\n"
+        with self.index_path.open("a", encoding="utf-8", newline="\n") as f:
+            f.write(line)
+            f.flush()
+            os.fsync(f.fileno())
+
+    def entries(self) -> list[dict[str, Any]]:
+        if not self.index_path.exists():
+            return []
+        out = []
+        for n, line in enumerate(self.index_path.read_text(encoding="utf-8").splitlines(), 1):
+            if line.strip():
+                try:
+                    out.append(json.loads(line))
+                except json.JSONDecodeError as e:
+                    raise ValueError(f"{INDEX}:{n}: invalid JSON ({e.msg})") from e
+        return out
+
+    def register_existing(self, path: Path, *, status: Status, commit: str, created_at: str,
+                          note: str = "backfilled") -> dict[str, Any]:
+        """Index an artifact written before the registry existed (no rewrite of its bytes)."""
+        path = Path(path).resolve()
+        rel = path.relative_to(self.root).as_posix()
+        if any(e.get("path") == rel for e in self.entries()):
+            raise FileExistsError(f"{rel} already registered")
+        if status not in STATUSES:
+            raise ValueError("invalid status")
+        data = json.loads(path.read_text(encoding="utf-8"))
+        entry = {"id": data.get("experiment_id") or data["id"], "path": rel,
+                 "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "status": status,
+                 "commit": commit, "created_at": created_at, "note": note}
+        self._append(entry)
+        return entry
+
+    def verify(self) -> list[str]:
+        """Return a list of problems; empty means every listed artifact matches its hash."""
+        problems: list[str] = []
+        try:
+            entries = self.entries()
+        except ValueError as e:
+            return [str(e)]
+        seen: set[str] = set()
+        for e in entries:
+            missing = {"id", "path", "sha256", "status", "commit", "created_at"} - set(e)
+            if missing:
+                problems.append(f"entry {e.get('path')!r}: missing fields {sorted(missing)}")
+                continue
+            rel = e["path"]
+            if rel in seen:
+                problems.append(f"{rel}: registered more than once")
+            seen.add(rel)
+            if e["status"] not in STATUSES:
+                problems.append(f"{rel}: invalid status {e['status']!r}")
+            target = (self.root / rel).resolve()
+            if self.root not in target.parents:
+                problems.append(f"{rel}: path escapes registry root")
+                continue
+            if not target.is_file():
+                problems.append(f"{rel}: missing")
+                continue
+            actual = hashlib.sha256(target.read_bytes()).hexdigest()
+            if actual != e["sha256"]:
+                problems.append(f"{rel}: sha256 mismatch (recorded {e['sha256'][:16]}, actual {actual[:16]})")
+            elif "note" not in e and not target.stem.endswith("-" + actual[:16]):
+                problems.append(f"{rel}: file name does not embed its content hash")
+        return problems
+
+    def orphans(self) -> list[str]:
+        """Run files on disk that no registry line references (reported, not fatal)."""
+        listed = {e.get("path") for e in self.entries()}
+        runs = self.root / RUNS
+        if not runs.exists():
+            return []
+        return sorted(p.relative_to(self.root).as_posix() for p in runs.rglob("*.json")
+                      if p.relative_to(self.root).as_posix() not in listed)
+
+
+_default = Registry()
+
+
+def run(experiment_id: str, **kwargs: Any):
+    """Module-level shortcut: ``with registry.run(...) as run`` on the repository registry."""
+    return _default.run(experiment_id, **kwargs)

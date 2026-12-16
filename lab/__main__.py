@@ -1,9 +1,48 @@
 import argparse
 import datetime
 import json
+import sys
 from pathlib import Path
 from .pipeline import run
 from .io import ROOT
+from . import artifacts
+from .registry import Registry
+
+def verify(root: Path) -> int:
+    reg=Registry(root)
+    problems=reg.verify()
+    if not problems:
+        for orphan in reg.orphans():
+            print("warning: unregistered run file "+orphan,file=sys.stderr)
+    for p in problems:
+        print("FAIL "+p,file=sys.stderr)
+    entries=0 if any("invalid JSON" in p for p in problems) else len(reg.entries())
+    print(json.dumps({"registry":reg.index_path.as_posix(),"entries":entries,"problems":len(problems)}))
+    return 1 if problems else 0
+
+def exchange(args: argparse.Namespace) -> int:
+    root=args.root
+    if args.action=="validate":
+        paths=[Path(p) for p in args.paths] if args.paths else None
+        problems=artifacts.validate_all(paths,root)
+        for p in problems:
+            print("FAIL "+p,file=sys.stderr)
+        count=len(paths) if paths else len(list(artifacts.iter_paths(root)))
+        print(json.dumps({"records":count,"problems":len(problems)}))
+        return 1 if problems else 0
+    rows=[]
+    for path in artifacts.iter_paths(root):
+        rel=path.relative_to(root).as_posix()
+        try:
+            r=artifacts.load(path)
+        except (ValueError,OSError,json.JSONDecodeError) as e:
+            rows.append({"path":rel,"error":str(e)})
+            continue
+        if args.kind and r.kind!=args.kind:
+            continue
+        rows.append({"path":rel,"kind":r.kind,"id":r.id,"author":r.author,"title":r.title,"created_at":r.created_at})
+    print(json.dumps(rows,indent=2,ensure_ascii=False))
+    return 0
 
 def main() -> None:
     p=argparse.ArgumentParser(description="Riza Open Research Lab")
@@ -11,11 +50,22 @@ def main() -> None:
     cycle=sub.add_parser("run",help="Execute a bounded research cycle")
     cycle.add_argument("--day",default=datetime.date.today().isoformat())
     cycle.add_argument("--live",action="store_true",help="Fetch current arXiv metadata")
-    cycle.add_argument("--llm",action="store_true",help="Use configured model endpoint for independent draft reviews")
+    cycle.add_argument("--llm",action="store_true",help="Use the configured model provider for independent draft reviews")
     cycle.add_argument("--output",type=Path,default=ROOT)
+    ver=sub.add_parser("verify",help="Re-hash every artifact listed in experiments/registry.jsonl")
+    ver.add_argument("--root",type=Path,default=ROOT,help="Registry root: the repository or a run output directory")
+    ex=sub.add_parser("exchange",help="List or validate research/exchange records")
+    ex.add_argument("action",choices=["list","validate"])
+    ex.add_argument("paths",nargs="*",help="validate only these record files (default: all)")
+    ex.add_argument("--kind",choices=sorted(artifacts.KINDS))
+    ex.add_argument("--root",type=Path,default=ROOT)
     args=p.parse_args()
     if args.command=="run":
         bundle=run(day=args.day,live=args.live,llm=args.llm,output=args.output)
         print(json.dumps({"counts":bundle["counts"],"journal":bundle["journal"][0]},indent=2))
+    elif args.command=="verify":
+        sys.exit(verify(args.root.resolve()))
+    elif args.command=="exchange":
+        sys.exit(exchange(args))
 if __name__=="__main__":
     main()
