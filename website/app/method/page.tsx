@@ -5,7 +5,7 @@ import { REPO_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Method",
-  description: "How Riza works: falsifiable investigations, content-addressed experiment artifacts, a seven-level evidence ladder, and internal multi-agent review in rounds before anything is published.",
+  description: "How Riza works: falsifiable investigations, content-addressed experiments, a seven-level evidence ladder, and review in rounds before publication.",
   alternates: { canonical: "/method" },
 };
 
