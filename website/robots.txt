@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://frontier-open-research-lab.vercel.app/sitemap.xml
