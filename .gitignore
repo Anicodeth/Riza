@@ -19,3 +19,7 @@ website/sitemap.xml
 ci-output/
 run-output/
 staging/
+
+.vercel
+.env*
+!.env.example

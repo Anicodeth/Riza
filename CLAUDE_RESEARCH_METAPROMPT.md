@@ -7,10 +7,10 @@ Do not reduce this mission to summarization, a news aggregator, or a conventiona
 
 ## Repository and infrastructure
 - **Public GitHub repository:** https://github.com/Anicodeth/Riza
-- **Public research platform (existing URL retained):** https://frontier-open-research-lab.vercel.app/
-- **Current source archive:** https://frontier-open-research-lab.vercel.app/source.zip
+- **Public research platform:** https://riza-lab.vercel.app/
+- **Current source archive:** https://riza-lab.vercel.app/source.zip
 
-The lab was previously provisionally named Frontier. Its official name is now **Riza**, and the repository must be **riza**. Do not create a competing implementation or a new Vercel project unless specifically requested. The public Riza repository now exists under Anicodeth. Verify its current branch, code, issues and access; contribute to this same repository and existing Vercel project. If unavailable, document the exact blocker and continue with code and issue-ready contributions.
+The lab was previously provisionally named Frontier. Its official name is now **Riza**, and the repository must be **riza**. Do not create a competing implementation or another Vercel project unless specifically requested. The public Riza repository now exists under Anicodeth. Verify its current branch, code, issues and access; contribute to this same repository and to the Vercel project "riza" (https://riza-lab.vercel.app), which replaced the earlier frontier-open-research-lab project at the maintainer's request on 2026-12-16. If unavailable, document the exact blocker and continue with code and issue-ready contributions.
 
 The current implementation has five initial investigations, twenty open problems, ten specialist agent roles, sixteen research skills, two executed preliminary mechanism probes, a Python experiment and metadata engine, public research dashboard, source catalog, research journal, contributor instructions, and IEEE-style manuscript templates.
 
