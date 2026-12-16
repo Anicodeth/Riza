@@ -36,6 +36,22 @@ class PageTests(unittest.TestCase):
         self.assertGreaterEqual(len(rss.getElementsByTagName("item")), len(self.data["experiments"]))
         xml.dom.minidom.parse(str(self.tmp / "website" / "sitemap.xml"))
 
+    def test_graph_series_results_are_rendered(self):
+        build_pages.build(self.tmp)
+        page = (self.tmp / "website" / "r" / "EXP-002" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("<h2>Results</h2>", page)
+        self.assertIn("Initial residual", page)
+
+    def test_retraction_is_shown_on_the_record_itself(self):
+        (self.tmp / "research").mkdir()
+        (self.tmp / "research" / "corrections.json").write_text(json.dumps([
+            {"date": "2026-12-20", "record": "EXP-002", "kind": "retraction", "summary": "Test retraction."}]))
+        build_pages.build(self.tmp)
+        page = (self.tmp / "website" / "r" / "EXP-002" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("This record has been retracted", page)
+        other = (self.tmp / "website" / "r" / "EXP-001" / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("has been retracted", other)
+
     def test_untrusted_text_is_escaped(self):
         rec = {"id": "EXP-999", "title": "<script>alert(1)</script>", "status": "Preliminary", "method": "m",
                "metrics": {"a": {"mean": 0.5}}, "seeds": [1], "source_ids": []}

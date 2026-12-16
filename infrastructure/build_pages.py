@@ -83,6 +83,32 @@ def metrics_table(metrics: dict) -> str:
     return f"<section><h2>Aggregate metrics</h2><table>{cells}</table></section>"
 
 
+def series_table(series: list) -> str:
+    """Results stored as a list of flat rows (e.g. EXP-002's per-depth, per-method aggregates)."""
+    rows = [r for r in series or [] if isinstance(r, dict)]
+    if not rows:
+        return ""
+    cols = list(dict.fromkeys(k for r in rows for k in r))
+
+    def cell(v) -> str:
+        return f"{v:.4g}" if isinstance(v, float) else str(v)
+
+    head = "".join(f"<th scope='col'>{esc(c)}</th>" for c in cols)
+    body = "".join("<tr>" + "".join(f"<td>{esc(cell(r.get(c, '')))}</td>" for c in cols) + "</tr>" for r in rows[:500])
+    return f"<section><h2>Results</h2><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></section>"
+
+
+def correction_notice(entries: list[dict]) -> str:
+    """Shown at the top of a record page so readers arriving by citation see corrections and retractions."""
+    if not entries:
+        return ""
+    retracted = any(c.get("kind") == "retraction" for c in entries)
+    items = "".join(f"<li><strong>{esc(c['date'])}</strong> ({esc(c['kind'])}): {esc(c['summary'])}</li>" for c in entries)
+    title = "This record has been retracted" if retracted else "This record has been corrected"
+    return (f'<aside class="notice{" retracted" if retracted else ""}" role="note"><strong>{title}.</strong>'
+            f'<ul>{items}</ul><a href="/corrections/">All corrections</a></aside>')
+
+
 def sources(ids, papers: dict) -> str:
     items = []
     for pid in ids or []:
@@ -111,7 +137,7 @@ def experiment_page(e: dict, papers: dict, year: str) -> str:
     prov = e.get("provenance", {})
     body = header(e, "Experiment", e.get("status", "")) + field("Method", e.get("method")) \
         + field("Falsification criterion", e.get("falsification")) + field("Limitations", e.get("limitations")) \
-        + metrics_table(e.get("metrics", {})) + field("Seeds", ", ".join(map(str, e.get("seeds", [])))) \
+        + metrics_table(e.get("metrics", {})) + series_table(e.get("series", [])) + field("Seeds", ", ".join(map(str, e.get("seeds", [])))) \
         + sources(e.get("source_ids"), papers) \
         + f"""<section><h2>Reproduce</h2><pre>git clone {REPO}.git && cd Riza
 python -m lab run --output ./repro   # writes experiments/runs/&lt;day&gt;/{esc(e['id'])}-&lt;sha&gt;.json</pre>
@@ -197,13 +223,17 @@ def build(root: Path = ROOT) -> list[str]:
     out = web / "r"
     if out.exists():
         shutil.rmtree(out)
+    by_record: dict[str, list[dict]] = {}
+    for c in corrections:
+        by_record.setdefault(c["record"], []).append(c)
     written = ["/", "/corrections/"]
     groups = [("experiments", experiment_page), ("projects", project_page), ("problems", problem_page)]
     for key, render in groups:
         for rec in data.get(key, []):
             target = out / rec["id"] / "index.html"
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(render(rec, papers, year), encoding="utf-8")
+            rendered = render(rec, papers, year).replace("<main>", "<main>" + correction_notice(by_record.get(rec["id"])), 1)
+            target.write_text(rendered, encoding="utf-8")
             written.append(f"/r/{rec['id']}/")
     (web / "corrections").mkdir(exist_ok=True)
     (web / "corrections" / "index.html").write_text(corrections_page(corrections), encoding="utf-8")
