@@ -1,0 +1,1351 @@
+{
+  "config": {
+    "depths": [
+      0,
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "experiment_code_sha256": "0e8d68256a2a5bf73f8b4ba1e589d3cbb5d1ec958213acef661f4f30efa9473a",
+    "nodes": 40,
+    "skip_values": [
+      0,
+      0.15
+    ]
+  },
+  "datasets": [],
+  "environment": {
+    "implementation": "CPython",
+    "lab_version": "0.1.0",
+    "machine": "AMD64",
+    "packages": {},
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "system": "Windows"
+  },
+  "experiment_id": "EXP-002",
+  "failures": [],
+  "finished_at": "2026-12-16T10:51:27Z",
+  "git": {
+    "commit": "2726c23b04839d81343f0719c83ce5904d588555",
+    "dirty": true
+  },
+  "hypothesis": "R-002",
+  "limitations": [
+    "Linear scalar diffusion, synthetic regular graph, no learning or attention; not a full GNN or original benchmark replication."
+  ],
+  "metrics": [
+    {
+      "depth": 0,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 11,
+      "value": 1.0
+    },
+    {
+      "depth": 1,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 11,
+      "value": 0.3269542667884261
+    },
+    {
+      "depth": 2,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 11,
+      "value": 0.19983043251095722
+    },
+    {
+      "depth": 4,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 11,
+      "value": 0.1194517542536082
+    },
+    {
+      "depth": 8,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 11,
+      "value": 0.06333663714661704
+    },
+    {
+      "depth": 16,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 11,
+      "value": 0.027338327135764753
+    },
+    {
+      "depth": 32,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 11,
+      "value": 0.01171283623319664
+    },
+    {
+      "depth": 64,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 11,
+      "value": 0.005350157373411358
+    },
+    {
+      "depth": 0,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 11,
+      "value": 1.0
+    },
+    {
+      "depth": 1,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 11,
+      "value": 0.35066694676907667
+    },
+    {
+      "depth": 2,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 11,
+      "value": 0.2602024609090805
+    },
+    {
+      "depth": 4,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 11,
+      "value": 0.19280439086112783
+    },
+    {
+      "depth": 8,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 11,
+      "value": 0.1600598145562971
+    },
+    {
+      "depth": 16,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 11,
+      "value": 0.1488713548474716
+    },
+    {
+      "depth": 32,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 11,
+      "value": 0.1473328028230941
+    },
+    {
+      "depth": 64,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 11,
+      "value": 0.1472960069446583
+    },
+    {
+      "depth": 0,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 23,
+      "value": 1.0
+    },
+    {
+      "depth": 1,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 23,
+      "value": 0.44054083273182476
+    },
+    {
+      "depth": 2,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 23,
+      "value": 0.315398169549168
+    },
+    {
+      "depth": 4,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 23,
+      "value": 0.20945468314483756
+    },
+    {
+      "depth": 8,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 23,
+      "value": 0.12817403145011239
+    },
+    {
+      "depth": 16,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 23,
+      "value": 0.07840654251087455
+    },
+    {
+      "depth": 32,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 23,
+      "value": 0.05176538150777761
+    },
+    {
+      "depth": 64,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 23,
+      "value": 0.02998821059028173
+    },
+    {
+      "depth": 0,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 23,
+      "value": 1.0
+    },
+    {
+      "depth": 1,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 23,
+      "value": 0.4522660632855538
+    },
+    {
+      "depth": 2,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 23,
+      "value": 0.37158015337318046
+    },
+    {
+      "depth": 4,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 23,
+      "value": 0.2928720786800567
+    },
+    {
+      "depth": 8,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 23,
+      "value": 0.24695664168208578
+    },
+    {
+      "depth": 16,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 23,
+      "value": 0.2310177259795532
+    },
+    {
+      "depth": 32,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 23,
+      "value": 0.22887898963396458
+    },
+    {
+      "depth": 64,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 23,
+      "value": 0.2288194738406309
+    },
+    {
+      "depth": 0,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 37,
+      "value": 1.0
+    },
+    {
+      "depth": 1,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 37,
+      "value": 0.323254780691331
+    },
+    {
+      "depth": 2,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 37,
+      "value": 0.24310794509465153
+    },
+    {
+      "depth": 4,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 37,
+      "value": 0.19451993309803345
+    },
+    {
+      "depth": 8,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 37,
+      "value": 0.1513653518455825
+    },
+    {
+      "depth": 16,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 37,
+      "value": 0.11030980890512206
+    },
+    {
+      "depth": 32,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 37,
+      "value": 0.07050642308139066
+    },
+    {
+      "depth": 64,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 37,
+      "value": 0.03672113597159708
+    },
+    {
+      "depth": 0,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 37,
+      "value": 1.0
+    },
+    {
+      "depth": 1,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 37,
+      "value": 0.33787743090942607
+    },
+    {
+      "depth": 2,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 37,
+      "value": 0.28485106117922465
+    },
+    {
+      "depth": 4,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 37,
+      "value": 0.2445318490174626
+    },
+    {
+      "depth": 8,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 37,
+      "value": 0.2224291951075239
+    },
+    {
+      "depth": 16,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 37,
+      "value": 0.21301800930829304
+    },
+    {
+      "depth": 32,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 37,
+      "value": 0.21116097253935504
+    },
+    {
+      "depth": 64,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 37,
+      "value": 0.2110756963994478
+    },
+    {
+      "depth": 0,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 53,
+      "value": 1.0
+    },
+    {
+      "depth": 1,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 53,
+      "value": 0.41959869949975465
+    },
+    {
+      "depth": 2,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 53,
+      "value": 0.26288855679352946
+    },
+    {
+      "depth": 4,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 53,
+      "value": 0.14189878502072606
+    },
+    {
+      "depth": 8,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 53,
+      "value": 0.07637074795098077
+    },
+    {
+      "depth": 16,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 53,
+      "value": 0.04434806766985113
+    },
+    {
+      "depth": 32,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 53,
+      "value": 0.026273693515205105
+    },
+    {
+      "depth": 64,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 53,
+      "value": 0.01436814801868551
+    },
+    {
+      "depth": 0,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 53,
+      "value": 1.0
+    },
+    {
+      "depth": 1,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 53,
+      "value": 0.4539772983398864
+    },
+    {
+      "depth": 2,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 53,
+      "value": 0.3354521606701116
+    },
+    {
+      "depth": 4,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 53,
+      "value": 0.24036876114619282
+    },
+    {
+      "depth": 8,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 53,
+      "value": 0.19482340959372213
+    },
+    {
+      "depth": 16,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 53,
+      "value": 0.1830068426569414
+    },
+    {
+      "depth": 32,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 53,
+      "value": 0.18162632212154317
+    },
+    {
+      "depth": 64,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 53,
+      "value": 0.18158542443456607
+    },
+    {
+      "depth": 0,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 71,
+      "value": 1.0
+    },
+    {
+      "depth": 1,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 71,
+      "value": 0.24561869653911725
+    },
+    {
+      "depth": 2,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 71,
+      "value": 0.14016820865712462
+    },
+    {
+      "depth": 4,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 71,
+      "value": 0.07708934791541582
+    },
+    {
+      "depth": 8,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 71,
+      "value": 0.042998297684273136
+    },
+    {
+      "depth": 16,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 71,
+      "value": 0.02416199841169575
+    },
+    {
+      "depth": 32,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 71,
+      "value": 0.010922236186968559
+    },
+    {
+      "depth": 64,
+      "method": "Plain diffusion",
+      "name": "variance_ratio",
+      "seed": 71,
+      "value": 0.003723142935190062
+    },
+    {
+      "depth": 0,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 71,
+      "value": 1.0
+    },
+    {
+      "depth": 1,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 71,
+      "value": 0.25432229895879244
+    },
+    {
+      "depth": 2,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 71,
+      "value": 0.19101918951258345
+    },
+    {
+      "depth": 4,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 71,
+      "value": 0.13748366805237952
+    },
+    {
+      "depth": 8,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 71,
+      "value": 0.11413577256366132
+    },
+    {
+      "depth": 16,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 71,
+      "value": 0.10781583371895964
+    },
+    {
+      "depth": 32,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 71,
+      "value": 0.10699116984654598
+    },
+    {
+      "depth": 64,
+      "method": "Initial residual",
+      "name": "variance_ratio",
+      "seed": 71,
+      "value": 0.10696180967142245
+    }
+  ],
+  "open_problems": [
+    "Q-005",
+    "Q-006",
+    "Q-007",
+    "Q-008"
+  ],
+  "resources": {
+    "peak_memory_bytes": 34828288,
+    "peak_memory_source": "GetProcessMemoryInfo PeakWorkingSetSize; process lifetime peak",
+    "wall_time_s": 0.376892
+  },
+  "result": {
+    "config": {
+      "depths": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "nodes": 40,
+      "skip_values": [
+        0,
+        0.15
+      ]
+    },
+    "domain": "Graph learning",
+    "falsification": "Feature variance does not decay with plain diffusion, or residual fails to retain more variance at depth 64.",
+    "id": "EXP-002",
+    "limitations": "Linear scalar diffusion, synthetic regular graph, no learning or attention; not a full GNN or original benchmark replication.",
+    "method": "Repeated normalized averaging on a 40-node cycle with self loops; compare plain propagation to 0.15 initial-feature residual. Five independent random initial signals.",
+    "provenance": {
+      "commit": "2726c23b04839d81343f0719c83ce5904d588555",
+      "experiment_code_sha256": "0e8d68256a2a5bf73f8b4ba1e589d3cbb5d1ec958213acef661f4f30efa9473a",
+      "lab_version": "0.1.0",
+      "platform": "Windows",
+      "python": "3.12.10",
+      "run_day": "2026-12-16"
+    },
+    "runs": [
+      {
+        "depth": 0,
+        "method": "Plain diffusion",
+        "seed": 11,
+        "variance_ratio": 1.0
+      },
+      {
+        "depth": 1,
+        "method": "Plain diffusion",
+        "seed": 11,
+        "variance_ratio": 0.3269542667884261
+      },
+      {
+        "depth": 2,
+        "method": "Plain diffusion",
+        "seed": 11,
+        "variance_ratio": 0.19983043251095722
+      },
+      {
+        "depth": 4,
+        "method": "Plain diffusion",
+        "seed": 11,
+        "variance_ratio": 0.1194517542536082
+      },
+      {
+        "depth": 8,
+        "method": "Plain diffusion",
+        "seed": 11,
+        "variance_ratio": 0.06333663714661704
+      },
+      {
+        "depth": 16,
+        "method": "Plain diffusion",
+        "seed": 11,
+        "variance_ratio": 0.027338327135764753
+      },
+      {
+        "depth": 32,
+        "method": "Plain diffusion",
+        "seed": 11,
+        "variance_ratio": 0.01171283623319664
+      },
+      {
+        "depth": 64,
+        "method": "Plain diffusion",
+        "seed": 11,
+        "variance_ratio": 0.005350157373411358
+      },
+      {
+        "depth": 0,
+        "method": "Initial residual",
+        "seed": 11,
+        "variance_ratio": 1.0
+      },
+      {
+        "depth": 1,
+        "method": "Initial residual",
+        "seed": 11,
+        "variance_ratio": 0.35066694676907667
+      },
+      {
+        "depth": 2,
+        "method": "Initial residual",
+        "seed": 11,
+        "variance_ratio": 0.2602024609090805
+      },
+      {
+        "depth": 4,
+        "method": "Initial residual",
+        "seed": 11,
+        "variance_ratio": 0.19280439086112783
+      },
+      {
+        "depth": 8,
+        "method": "Initial residual",
+        "seed": 11,
+        "variance_ratio": 0.1600598145562971
+      },
+      {
+        "depth": 16,
+        "method": "Initial residual",
+        "seed": 11,
+        "variance_ratio": 0.1488713548474716
+      },
+      {
+        "depth": 32,
+        "method": "Initial residual",
+        "seed": 11,
+        "variance_ratio": 0.1473328028230941
+      },
+      {
+        "depth": 64,
+        "method": "Initial residual",
+        "seed": 11,
+        "variance_ratio": 0.1472960069446583
+      },
+      {
+        "depth": 0,
+        "method": "Plain diffusion",
+        "seed": 23,
+        "variance_ratio": 1.0
+      },
+      {
+        "depth": 1,
+        "method": "Plain diffusion",
+        "seed": 23,
+        "variance_ratio": 0.44054083273182476
+      },
+      {
+        "depth": 2,
+        "method": "Plain diffusion",
+        "seed": 23,
+        "variance_ratio": 0.315398169549168
+      },
+      {
+        "depth": 4,
+        "method": "Plain diffusion",
+        "seed": 23,
+        "variance_ratio": 0.20945468314483756
+      },
+      {
+        "depth": 8,
+        "method": "Plain diffusion",
+        "seed": 23,
+        "variance_ratio": 0.12817403145011239
+      },
+      {
+        "depth": 16,
+        "method": "Plain diffusion",
+        "seed": 23,
+        "variance_ratio": 0.07840654251087455
+      },
+      {
+        "depth": 32,
+        "method": "Plain diffusion",
+        "seed": 23,
+        "variance_ratio": 0.05176538150777761
+      },
+      {
+        "depth": 64,
+        "method": "Plain diffusion",
+        "seed": 23,
+        "variance_ratio": 0.02998821059028173
+      },
+      {
+        "depth": 0,
+        "method": "Initial residual",
+        "seed": 23,
+        "variance_ratio": 1.0
+      },
+      {
+        "depth": 1,
+        "method": "Initial residual",
+        "seed": 23,
+        "variance_ratio": 0.4522660632855538
+      },
+      {
+        "depth": 2,
+        "method": "Initial residual",
+        "seed": 23,
+        "variance_ratio": 0.37158015337318046
+      },
+      {
+        "depth": 4,
+        "method": "Initial residual",
+        "seed": 23,
+        "variance_ratio": 0.2928720786800567
+      },
+      {
+        "depth": 8,
+        "method": "Initial residual",
+        "seed": 23,
+        "variance_ratio": 0.24695664168208578
+      },
+      {
+        "depth": 16,
+        "method": "Initial residual",
+        "seed": 23,
+        "variance_ratio": 0.2310177259795532
+      },
+      {
+        "depth": 32,
+        "method": "Initial residual",
+        "seed": 23,
+        "variance_ratio": 0.22887898963396458
+      },
+      {
+        "depth": 64,
+        "method": "Initial residual",
+        "seed": 23,
+        "variance_ratio": 0.2288194738406309
+      },
+      {
+        "depth": 0,
+        "method": "Plain diffusion",
+        "seed": 37,
+        "variance_ratio": 1.0
+      },
+      {
+        "depth": 1,
+        "method": "Plain diffusion",
+        "seed": 37,
+        "variance_ratio": 0.323254780691331
+      },
+      {
+        "depth": 2,
+        "method": "Plain diffusion",
+        "seed": 37,
+        "variance_ratio": 0.24310794509465153
+      },
+      {
+        "depth": 4,
+        "method": "Plain diffusion",
+        "seed": 37,
+        "variance_ratio": 0.19451993309803345
+      },
+      {
+        "depth": 8,
+        "method": "Plain diffusion",
+        "seed": 37,
+        "variance_ratio": 0.1513653518455825
+      },
+      {
+        "depth": 16,
+        "method": "Plain diffusion",
+        "seed": 37,
+        "variance_ratio": 0.11030980890512206
+      },
+      {
+        "depth": 32,
+        "method": "Plain diffusion",
+        "seed": 37,
+        "variance_ratio": 0.07050642308139066
+      },
+      {
+        "depth": 64,
+        "method": "Plain diffusion",
+        "seed": 37,
+        "variance_ratio": 0.03672113597159708
+      },
+      {
+        "depth": 0,
+        "method": "Initial residual",
+        "seed": 37,
+        "variance_ratio": 1.0
+      },
+      {
+        "depth": 1,
+        "method": "Initial residual",
+        "seed": 37,
+        "variance_ratio": 0.33787743090942607
+      },
+      {
+        "depth": 2,
+        "method": "Initial residual",
+        "seed": 37,
+        "variance_ratio": 0.28485106117922465
+      },
+      {
+        "depth": 4,
+        "method": "Initial residual",
+        "seed": 37,
+        "variance_ratio": 0.2445318490174626
+      },
+      {
+        "depth": 8,
+        "method": "Initial residual",
+        "seed": 37,
+        "variance_ratio": 0.2224291951075239
+      },
+      {
+        "depth": 16,
+        "method": "Initial residual",
+        "seed": 37,
+        "variance_ratio": 0.21301800930829304
+      },
+      {
+        "depth": 32,
+        "method": "Initial residual",
+        "seed": 37,
+        "variance_ratio": 0.21116097253935504
+      },
+      {
+        "depth": 64,
+        "method": "Initial residual",
+        "seed": 37,
+        "variance_ratio": 0.2110756963994478
+      },
+      {
+        "depth": 0,
+        "method": "Plain diffusion",
+        "seed": 53,
+        "variance_ratio": 1.0
+      },
+      {
+        "depth": 1,
+        "method": "Plain diffusion",
+        "seed": 53,
+        "variance_ratio": 0.41959869949975465
+      },
+      {
+        "depth": 2,
+        "method": "Plain diffusion",
+        "seed": 53,
+        "variance_ratio": 0.26288855679352946
+      },
+      {
+        "depth": 4,
+        "method": "Plain diffusion",
+        "seed": 53,
+        "variance_ratio": 0.14189878502072606
+      },
+      {
+        "depth": 8,
+        "method": "Plain diffusion",
+        "seed": 53,
+        "variance_ratio": 0.07637074795098077
+      },
+      {
+        "depth": 16,
+        "method": "Plain diffusion",
+        "seed": 53,
+        "variance_ratio": 0.04434806766985113
+      },
+      {
+        "depth": 32,
+        "method": "Plain diffusion",
+        "seed": 53,
+        "variance_ratio": 0.026273693515205105
+      },
+      {
+        "depth": 64,
+        "method": "Plain diffusion",
+        "seed": 53,
+        "variance_ratio": 0.01436814801868551
+      },
+      {
+        "depth": 0,
+        "method": "Initial residual",
+        "seed": 53,
+        "variance_ratio": 1.0
+      },
+      {
+        "depth": 1,
+        "method": "Initial residual",
+        "seed": 53,
+        "variance_ratio": 0.4539772983398864
+      },
+      {
+        "depth": 2,
+        "method": "Initial residual",
+        "seed": 53,
+        "variance_ratio": 0.3354521606701116
+      },
+      {
+        "depth": 4,
+        "method": "Initial residual",
+        "seed": 53,
+        "variance_ratio": 0.24036876114619282
+      },
+      {
+        "depth": 8,
+        "method": "Initial residual",
+        "seed": 53,
+        "variance_ratio": 0.19482340959372213
+      },
+      {
+        "depth": 16,
+        "method": "Initial residual",
+        "seed": 53,
+        "variance_ratio": 0.1830068426569414
+      },
+      {
+        "depth": 32,
+        "method": "Initial residual",
+        "seed": 53,
+        "variance_ratio": 0.18162632212154317
+      },
+      {
+        "depth": 64,
+        "method": "Initial residual",
+        "seed": 53,
+        "variance_ratio": 0.18158542443456607
+      },
+      {
+        "depth": 0,
+        "method": "Plain diffusion",
+        "seed": 71,
+        "variance_ratio": 1.0
+      },
+      {
+        "depth": 1,
+        "method": "Plain diffusion",
+        "seed": 71,
+        "variance_ratio": 0.24561869653911725
+      },
+      {
+        "depth": 2,
+        "method": "Plain diffusion",
+        "seed": 71,
+        "variance_ratio": 0.14016820865712462
+      },
+      {
+        "depth": 4,
+        "method": "Plain diffusion",
+        "seed": 71,
+        "variance_ratio": 0.07708934791541582
+      },
+      {
+        "depth": 8,
+        "method": "Plain diffusion",
+        "seed": 71,
+        "variance_ratio": 0.042998297684273136
+      },
+      {
+        "depth": 16,
+        "method": "Plain diffusion",
+        "seed": 71,
+        "variance_ratio": 0.02416199841169575
+      },
+      {
+        "depth": 32,
+        "method": "Plain diffusion",
+        "seed": 71,
+        "variance_ratio": 0.010922236186968559
+      },
+      {
+        "depth": 64,
+        "method": "Plain diffusion",
+        "seed": 71,
+        "variance_ratio": 0.003723142935190062
+      },
+      {
+        "depth": 0,
+        "method": "Initial residual",
+        "seed": 71,
+        "variance_ratio": 1.0
+      },
+      {
+        "depth": 1,
+        "method": "Initial residual",
+        "seed": 71,
+        "variance_ratio": 0.25432229895879244
+      },
+      {
+        "depth": 2,
+        "method": "Initial residual",
+        "seed": 71,
+        "variance_ratio": 0.19101918951258345
+      },
+      {
+        "depth": 4,
+        "method": "Initial residual",
+        "seed": 71,
+        "variance_ratio": 0.13748366805237952
+      },
+      {
+        "depth": 8,
+        "method": "Initial residual",
+        "seed": 71,
+        "variance_ratio": 0.11413577256366132
+      },
+      {
+        "depth": 16,
+        "method": "Initial residual",
+        "seed": 71,
+        "variance_ratio": 0.10781583371895964
+      },
+      {
+        "depth": 32,
+        "method": "Initial residual",
+        "seed": 71,
+        "variance_ratio": 0.10699116984654598
+      },
+      {
+        "depth": 64,
+        "method": "Initial residual",
+        "seed": 71,
+        "variance_ratio": 0.10696180967142245
+      }
+    ],
+    "seeds": [
+      11,
+      23,
+      37,
+      53,
+      71
+    ],
+    "series": [
+      {
+        "depth": 0,
+        "mean": 1.0,
+        "method": "Plain diffusion",
+        "sd": 0.0
+      },
+      {
+        "depth": 0,
+        "mean": 1.0,
+        "method": "Initial residual",
+        "sd": 0.0
+      },
+      {
+        "depth": 1,
+        "mean": 0.35119345525009077,
+        "method": "Plain diffusion",
+        "sd": 0.07933531492024895
+      },
+      {
+        "depth": 1,
+        "mean": 0.3698220076525471,
+        "method": "Initial residual",
+        "sd": 0.08456756220469182
+      },
+      {
+        "depth": 2,
+        "mean": 0.23227866252108617,
+        "method": "Plain diffusion",
+        "sd": 0.06614437765002186
+      },
+      {
+        "depth": 2,
+        "mean": 0.28862100512883615,
+        "method": "Initial residual",
+        "sd": 0.06968378210046552
+      },
+      {
+        "depth": 4,
+        "mean": 0.14848290068652423,
+        "method": "Plain diffusion",
+        "sd": 0.05436028888120744
+      },
+      {
+        "depth": 4,
+        "mean": 0.2216121495514439,
+        "method": "Initial residual",
+        "sd": 0.058869748091956595
+      },
+      {
+        "depth": 8,
+        "mean": 0.09244901321551316,
+        "method": "Plain diffusion",
+        "sd": 0.04554894676685888
+      },
+      {
+        "depth": 8,
+        "mean": 0.18768096670065804,
+        "method": "Initial residual",
+        "sd": 0.052306508053087265
+      },
+      {
+        "depth": 16,
+        "mean": 0.05691294892666165,
+        "method": "Plain diffusion",
+        "sd": 0.036804749949662444
+      },
+      {
+        "depth": 16,
+        "mean": 0.17674595330224377,
+        "method": "Initial residual",
+        "sd": 0.04956975064678036
+      },
+      {
+        "depth": 32,
+        "mean": 0.03423611410490771,
+        "method": "Plain diffusion",
+        "sd": 0.026158390719982456
+      },
+      {
+        "depth": 32,
+        "mean": 0.17519805139290057,
+        "method": "Initial residual",
+        "sd": 0.04910434873950397
+      },
+      {
+        "depth": 64,
+        "mean": 0.01803015897783315,
+        "method": "Plain diffusion",
+        "sd": 0.014758311999894332
+      },
+      {
+        "depth": 64,
+        "mean": 0.1751476822581451,
+        "method": "Initial residual",
+        "sd": 0.049086548499365314
+      }
+    ],
+    "source_ids": [
+      "oono2020"
+    ],
+    "status": "Preliminary",
+    "title": "Depth and representation collapse in graph diffusion"
+  },
+  "run_uuid": "a70e1abd6f374641b01d5cd68c3ca0d5",
+  "schema": "riza.run/1",
+  "seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "sources": [
+    "oono2020"
+  ],
+  "started_at": "2026-12-16T10:51:26Z",
+  "status": "completed",
+  "title": "Depth and representation collapse in graph diffusion",
+  "uncertainty": {
+    "variance_ratio[Initial residual,depth=0]": {
+      "mean": 1.0,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.0
+    },
+    "variance_ratio[Initial residual,depth=16]": {
+      "mean": 0.17674595330224377,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.04956975064678036
+    },
+    "variance_ratio[Initial residual,depth=1]": {
+      "mean": 0.3698220076525471,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.08456756220469182
+    },
+    "variance_ratio[Initial residual,depth=2]": {
+      "mean": 0.28862100512883615,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.06968378210046552
+    },
+    "variance_ratio[Initial residual,depth=32]": {
+      "mean": 0.17519805139290057,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.04910434873950397
+    },
+    "variance_ratio[Initial residual,depth=4]": {
+      "mean": 0.2216121495514439,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.058869748091956595
+    },
+    "variance_ratio[Initial residual,depth=64]": {
+      "mean": 0.1751476822581451,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.049086548499365314
+    },
+    "variance_ratio[Initial residual,depth=8]": {
+      "mean": 0.18768096670065804,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.052306508053087265
+    },
+    "variance_ratio[Plain diffusion,depth=0]": {
+      "mean": 1.0,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.0
+    },
+    "variance_ratio[Plain diffusion,depth=16]": {
+      "mean": 0.05691294892666165,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.036804749949662444
+    },
+    "variance_ratio[Plain diffusion,depth=1]": {
+      "mean": 0.35119345525009077,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.07933531492024895
+    },
+    "variance_ratio[Plain diffusion,depth=2]": {
+      "mean": 0.23227866252108617,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.06614437765002186
+    },
+    "variance_ratio[Plain diffusion,depth=32]": {
+      "mean": 0.03423611410490771,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.026158390719982456
+    },
+    "variance_ratio[Plain diffusion,depth=4]": {
+      "mean": 0.14848290068652423,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.05436028888120744
+    },
+    "variance_ratio[Plain diffusion,depth=64]": {
+      "mean": 0.01803015897783315,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.014758311999894332
+    },
+    "variance_ratio[Plain diffusion,depth=8]": {
+      "mean": 0.09244901321551316,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.04554894676685888
+    }
+  }
+}

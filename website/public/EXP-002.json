@@ -22,11 +22,11 @@
   "limitations": "Linear scalar diffusion, synthetic regular graph, no learning or attention; not a full GNN or original benchmark replication.",
   "method": "Repeated normalized averaging on a 40-node cycle with self loops; compare plain propagation to 0.15 initial-feature residual. Five independent random initial signals.",
   "provenance": {
-    "commit": "56db544cf807fe6e9bf77e0b7e8d9622e38c9399",
+    "commit": "2726c23b04839d81343f0719c83ce5904d588555",
     "experiment_code_sha256": "0e8d68256a2a5bf73f8b4ba1e589d3cbb5d1ec958213acef661f4f30efa9473a",
     "lab_version": "0.1.0",
-    "platform": "Linux",
-    "python": "3.12.16",
+    "platform": "Windows",
+    "python": "3.12.10",
     "run_day": "2026-12-16"
   },
   "runs": [
@@ -52,7 +52,7 @@
       "depth": 4,
       "method": "Plain diffusion",
       "seed": 11,
-      "variance_ratio": 0.11945175425360822
+      "variance_ratio": 0.1194517542536082
     },
     {
       "depth": 8,
@@ -70,13 +70,13 @@
       "depth": 32,
       "method": "Plain diffusion",
       "seed": 11,
-      "variance_ratio": 0.011712836233196638
+      "variance_ratio": 0.01171283623319664
     },
     {
       "depth": 64,
       "method": "Plain diffusion",
       "seed": 11,
-      "variance_ratio": 0.005350157373411356
+      "variance_ratio": 0.005350157373411358
     },
     {
       "depth": 0,
@@ -559,7 +559,7 @@
       "depth": 4,
       "mean": 0.14848290068652423,
       "method": "Plain diffusion",
-      "sd": 0.05436028888120743
+      "sd": 0.05436028888120744
     },
     {
       "depth": 4,

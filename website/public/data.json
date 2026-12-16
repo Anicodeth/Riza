@@ -1,0 +1,2270 @@
+{
+  "artifact_manifest": [
+    {
+      "path": "experiments/runs/2026-12-16/EXP-001-ef5fdc323ebc838f.json",
+      "sha256": "ef5fdc323ebc838f319da3b2781eec746f95106919658a878b07a20478ba25d4"
+    },
+    {
+      "path": "experiments/runs/2026-12-16/EXP-002-f92c8d8c6b9e1134.json",
+      "sha256": "f92c8d8c6b9e1134bfa99da6640e2948b54a924e53ecc795ffcee99451786b00"
+    }
+  ],
+  "corrections": [],
+  "counts": {
+    "curated_papers": 63,
+    "experiments": 2,
+    "independent_replications": 0,
+    "investigations": 5,
+    "open_problems": 20,
+    "papers": 71
+  },
+  "experiments": [
+    {
+      "config": {
+        "ece_bins": 10,
+        "logit_multiplier": 2.5,
+        "shift_factor": 0.45,
+        "shift_n": 2400,
+        "temperature_grid": [
+          0.25,
+          4.0,
+          0.025
+        ],
+        "test_n": 2400,
+        "validation_n": 1200
+      },
+      "domain": "AI reliability",
+      "falsification": "Scaling fails to improve held-out mean NLL, or improves IID while harming shifted NLL.",
+      "id": "EXP-001",
+      "limitations": "Synthetic binary data; temperature grid; no trained neural network. This is a mechanism probe, not a reproduction of the paper's datasets or reported benchmark.",
+      "method": "Binary synthetic logits with known overconfidence. Tune temperature on separate validation data by minimum negative log likelihood. Evaluate held-out IID and shifted labels over five seeds.",
+      "metrics": {
+        "baseline": {
+          "accuracy": {
+            "mean": 0.72975,
+            "sd": 0.00483764175789999
+          },
+          "brier": {
+            "mean": 0.1983491686532418,
+            "sd": 0.005940713337836089
+          },
+          "ece": {
+            "mean": 0.13682883526077716,
+            "sd": 0.007731143191580802
+          },
+          "nll": {
+            "mean": 0.6721496847246674,
+            "sd": 0.025812690407658486
+          }
+        },
+        "scaled": {
+          "accuracy": {
+            "mean": 0.72975,
+            "sd": 0.00483764175789999
+          },
+          "brier": {
+            "mean": 0.17714761293232895,
+            "sd": 0.0038434125984198875
+          },
+          "ece": {
+            "mean": 0.016994505981367113,
+            "sd": 0.007145725724081447
+          },
+          "nll": {
+            "mean": 0.5285196164968129,
+            "sd": 0.009987376994747634
+          }
+        },
+        "shift_baseline": {
+          "accuracy": {
+            "mean": 0.62975,
+            "sd": 0.010819702963677987
+          },
+          "brier": {
+            "mean": 0.288094911708442,
+            "sd": 0.008474047747451054
+          },
+          "ece": {
+            "mean": 0.2344836755197187,
+            "sd": 0.013829771741012655
+          },
+          "nll": {
+            "mean": 1.088962377077817,
+            "sd": 0.036820269955560564
+          }
+        },
+        "shift_scaled": {
+          "accuracy": {
+            "mean": 0.62975,
+            "sd": 0.010819702963677987
+          },
+          "brier": {
+            "mean": 0.23897648135642569,
+            "sd": 0.005668290729757358
+          },
+          "ece": {
+            "mean": 0.09919499609857714,
+            "sd": 0.015955313523246643
+          },
+          "nll": {
+            "mean": 0.6894811699005794,
+            "sd": 0.01647792464964364
+          }
+        }
+      },
+      "provenance": {
+        "commit": "2726c23b04839d81343f0719c83ce5904d588555",
+        "experiment_code_sha256": "0e8d68256a2a5bf73f8b4ba1e589d3cbb5d1ec958213acef661f4f30efa9473a",
+        "lab_version": "0.1.0",
+        "platform": "Windows",
+        "python": "3.12.10",
+        "run_day": "2026-12-16"
+      },
+      "runs": [
+        {
+          "baseline": {
+            "accuracy": 0.7316666666666667,
+            "brier": 0.19629198127469616,
+            "ece": 0.1327266296216924,
+            "nll": 0.6564966996393568
+          },
+          "scaled": {
+            "accuracy": 0.7316666666666667,
+            "brier": 0.1752351144859878,
+            "ece": 0.010653935773703414,
+            "nll": 0.5227137157876431
+          },
+          "seed": 11,
+          "shift_baseline": {
+            "accuracy": 0.6191666666666666,
+            "brier": 0.29457018887183756,
+            "ece": 0.24639633048200324,
+            "nll": 1.1137016362186944
+          },
+          "shift_scaled": {
+            "accuracy": 0.6191666666666666,
+            "brier": 0.24139845762073753,
+            "ece": 0.1071029718053137,
+            "nll": 0.6933656630559453
+          },
+          "temperature": 2.6750000000000003
+        },
+        {
+          "baseline": {
+            "accuracy": 0.7295833333333334,
+            "brier": 0.2050991649298207,
+            "ece": 0.139963000026891,
+            "nll": 0.7003107987704671
+          },
+          "scaled": {
+            "accuracy": 0.7295833333333334,
+            "brier": 0.18248803826027446,
+            "ece": 0.007868316537359732,
+            "nll": 0.5412552147235129
+          },
+          "seed": 23,
+          "shift_baseline": {
+            "accuracy": 0.6470833333333333,
+            "brier": 0.2745014118044609,
+            "ece": 0.21340692021428417,
+            "nll": 1.0259120487269338
+          },
+          "shift_scaled": {
+            "accuracy": 0.6470833333333333,
+            "brier": 0.23002959471822218,
+            "ece": 0.07483335044171577,
+            "nll": 0.6643368484682781
+          },
+          "temperature": 2.6750000000000003
+        },
+        {
+          "baseline": {
+            "accuracy": 0.7225,
+            "brier": 0.2027525323808042,
+            "ece": 0.1463485904008379,
+            "nll": 0.6970521696274409
+          },
+          "scaled": {
+            "accuracy": 0.7225,
+            "brier": 0.17945068254089377,
+            "ece": 0.021733227326843334,
+            "nll": 0.5365811212511098
+          },
+          "seed": 37,
+          "shift_baseline": {
+            "accuracy": 0.62875,
+            "brier": 0.29477337254773406,
+            "ece": 0.23932391910423814,
+            "nll": 1.1143711589915655
+          },
+          "shift_scaled": {
+            "accuracy": 0.62875,
+            "brier": 0.2454947538640331,
+            "ece": 0.11678653457858802,
+            "nll": 0.7099058377696017
+          },
+          "temperature": 2.45
+        },
+        {
+          "baseline": {
+            "accuracy": 0.7291666666666666,
+            "brier": 0.1977135010214243,
+            "ece": 0.1390813613087225,
+            "nll": 0.6658380231163276
+          },
+          "scaled": {
+            "accuracy": 0.7291666666666666,
+            "brier": 0.1758919591842518,
+            "ece": 0.022972747093250187,
+            "nll": 0.5246108607731818
+          },
+          "seed": 53,
+          "shift_baseline": {
+            "accuracy": 0.6225,
+            "brier": 0.29112788281718205,
+            "ece": 0.24519351465507208,
+            "nll": 1.1027180933804455
+          },
+          "shift_scaled": {
+            "accuracy": 0.6225,
+            "brier": 0.23873748733862077,
+            "ece": 0.10373256068912329,
+            "nll": 0.6866394548080786
+          },
+          "temperature": 2.7
+        },
+        {
+          "baseline": {
+            "accuracy": 0.7358333333333333,
+            "brier": 0.18988866365946364,
+            "ece": 0.12602459494574197,
+            "nll": 0.6410507324697449
+          },
+          "scaled": {
+            "accuracy": 0.7358333333333333,
+            "brier": 0.17267227019023684,
+            "ece": 0.021744303175678895,
+            "nll": 0.5174371699486168
+          },
+          "seed": 71,
+          "shift_baseline": {
+            "accuracy": 0.63125,
+            "brier": 0.2855017025009954,
+            "ece": 0.2280976931429958,
+            "nll": 1.088108948071446
+          },
+          "shift_scaled": {
+            "accuracy": 0.63125,
+            "brier": 0.23922211324051484,
+            "ece": 0.09351956297814494,
+            "nll": 0.6931580454009935
+          },
+          "temperature": 2.6
+        }
+      ],
+      "seeds": [
+        11,
+        23,
+        37,
+        53,
+        71
+      ],
+      "source_ids": [
+        "guo2017"
+      ],
+      "status": "Preliminary",
+      "title": "Temperature scaling under distribution shift"
+    },
+    {
+      "config": {
+        "depths": [
+          0,
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "nodes": 40,
+        "skip_values": [
+          0,
+          0.15
+        ]
+      },
+      "domain": "Graph learning",
+      "falsification": "Feature variance does not decay with plain diffusion, or residual fails to retain more variance at depth 64.",
+      "id": "EXP-002",
+      "limitations": "Linear scalar diffusion, synthetic regular graph, no learning or attention; not a full GNN or original benchmark replication.",
+      "method": "Repeated normalized averaging on a 40-node cycle with self loops; compare plain propagation to 0.15 initial-feature residual. Five independent random initial signals.",
+      "provenance": {
+        "commit": "2726c23b04839d81343f0719c83ce5904d588555",
+        "experiment_code_sha256": "0e8d68256a2a5bf73f8b4ba1e589d3cbb5d1ec958213acef661f4f30efa9473a",
+        "lab_version": "0.1.0",
+        "platform": "Windows",
+        "python": "3.12.10",
+        "run_day": "2026-12-16"
+      },
+      "runs": [
+        {
+          "depth": 0,
+          "method": "Plain diffusion",
+          "seed": 11,
+          "variance_ratio": 1.0
+        },
+        {
+          "depth": 1,
+          "method": "Plain diffusion",
+          "seed": 11,
+          "variance_ratio": 0.3269542667884261
+        },
+        {
+          "depth": 2,
+          "method": "Plain diffusion",
+          "seed": 11,
+          "variance_ratio": 0.19983043251095722
+        },
+        {
+          "depth": 4,
+          "method": "Plain diffusion",
+          "seed": 11,
+          "variance_ratio": 0.1194517542536082
+        },
+        {
+          "depth": 8,
+          "method": "Plain diffusion",
+          "seed": 11,
+          "variance_ratio": 0.06333663714661704
+        },
+        {
+          "depth": 16,
+          "method": "Plain diffusion",
+          "seed": 11,
+          "variance_ratio": 0.027338327135764753
+        },
+        {
+          "depth": 32,
+          "method": "Plain diffusion",
+          "seed": 11,
+          "variance_ratio": 0.01171283623319664
+        },
+        {
+          "depth": 64,
+          "method": "Plain diffusion",
+          "seed": 11,
+          "variance_ratio": 0.005350157373411358
+        },
+        {
+          "depth": 0,
+          "method": "Initial residual",
+          "seed": 11,
+          "variance_ratio": 1.0
+        },
+        {
+          "depth": 1,
+          "method": "Initial residual",
+          "seed": 11,
+          "variance_ratio": 0.35066694676907667
+        },
+        {
+          "depth": 2,
+          "method": "Initial residual",
+          "seed": 11,
+          "variance_ratio": 0.2602024609090805
+        },
+        {
+          "depth": 4,
+          "method": "Initial residual",
+          "seed": 11,
+          "variance_ratio": 0.19280439086112783
+        },
+        {
+          "depth": 8,
+          "method": "Initial residual",
+          "seed": 11,
+          "variance_ratio": 0.1600598145562971
+        },
+        {
+          "depth": 16,
+          "method": "Initial residual",
+          "seed": 11,
+          "variance_ratio": 0.1488713548474716
+        },
+        {
+          "depth": 32,
+          "method": "Initial residual",
+          "seed": 11,
+          "variance_ratio": 0.1473328028230941
+        },
+        {
+          "depth": 64,
+          "method": "Initial residual",
+          "seed": 11,
+          "variance_ratio": 0.1472960069446583
+        },
+        {
+          "depth": 0,
+          "method": "Plain diffusion",
+          "seed": 23,
+          "variance_ratio": 1.0
+        },
+        {
+          "depth": 1,
+          "method": "Plain diffusion",
+          "seed": 23,
+          "variance_ratio": 0.44054083273182476
+        },
+        {
+          "depth": 2,
+          "method": "Plain diffusion",
+          "seed": 23,
+          "variance_ratio": 0.315398169549168
+        },
+        {
+          "depth": 4,
+          "method": "Plain diffusion",
+          "seed": 23,
+          "variance_ratio": 0.20945468314483756
+        },
+        {
+          "depth": 8,
+          "method": "Plain diffusion",
+          "seed": 23,
+          "variance_ratio": 0.12817403145011239
+        },
+        {
+          "depth": 16,
+          "method": "Plain diffusion",
+          "seed": 23,
+          "variance_ratio": 0.07840654251087455
+        },
+        {
+          "depth": 32,
+          "method": "Plain diffusion",
+          "seed": 23,
+          "variance_ratio": 0.05176538150777761
+        },
+        {
+          "depth": 64,
+          "method": "Plain diffusion",
+          "seed": 23,
+          "variance_ratio": 0.02998821059028173
+        },
+        {
+          "depth": 0,
+          "method": "Initial residual",
+          "seed": 23,
+          "variance_ratio": 1.0
+        },
+        {
+          "depth": 1,
+          "method": "Initial residual",
+          "seed": 23,
+          "variance_ratio": 0.4522660632855538
+        },
+        {
+          "depth": 2,
+          "method": "Initial residual",
+          "seed": 23,
+          "variance_ratio": 0.37158015337318046
+        },
+        {
+          "depth": 4,
+          "method": "Initial residual",
+          "seed": 23,
+          "variance_ratio": 0.2928720786800567
+        },
+        {
+          "depth": 8,
+          "method": "Initial residual",
+          "seed": 23,
+          "variance_ratio": 0.24695664168208578
+        },
+        {
+          "depth": 16,
+          "method": "Initial residual",
+          "seed": 23,
+          "variance_ratio": 0.2310177259795532
+        },
+        {
+          "depth": 32,
+          "method": "Initial residual",
+          "seed": 23,
+          "variance_ratio": 0.22887898963396458
+        },
+        {
+          "depth": 64,
+          "method": "Initial residual",
+          "seed": 23,
+          "variance_ratio": 0.2288194738406309
+        },
+        {
+          "depth": 0,
+          "method": "Plain diffusion",
+          "seed": 37,
+          "variance_ratio": 1.0
+        },
+        {
+          "depth": 1,
+          "method": "Plain diffusion",
+          "seed": 37,
+          "variance_ratio": 0.323254780691331
+        },
+        {
+          "depth": 2,
+          "method": "Plain diffusion",
+          "seed": 37,
+          "variance_ratio": 0.24310794509465153
+        },
+        {
+          "depth": 4,
+          "method": "Plain diffusion",
+          "seed": 37,
+          "variance_ratio": 0.19451993309803345
+        },
+        {
+          "depth": 8,
+          "method": "Plain diffusion",
+          "seed": 37,
+          "variance_ratio": 0.1513653518455825
+        },
+        {
+          "depth": 16,
+          "method": "Plain diffusion",
+          "seed": 37,
+          "variance_ratio": 0.11030980890512206
+        },
+        {
+          "depth": 32,
+          "method": "Plain diffusion",
+          "seed": 37,
+          "variance_ratio": 0.07050642308139066
+        },
+        {
+          "depth": 64,
+          "method": "Plain diffusion",
+          "seed": 37,
+          "variance_ratio": 0.03672113597159708
+        },
+        {
+          "depth": 0,
+          "method": "Initial residual",
+          "seed": 37,
+          "variance_ratio": 1.0
+        },
+        {
+          "depth": 1,
+          "method": "Initial residual",
+          "seed": 37,
+          "variance_ratio": 0.33787743090942607
+        },
+        {
+          "depth": 2,
+          "method": "Initial residual",
+          "seed": 37,
+          "variance_ratio": 0.28485106117922465
+        },
+        {
+          "depth": 4,
+          "method": "Initial residual",
+          "seed": 37,
+          "variance_ratio": 0.2445318490174626
+        },
+        {
+          "depth": 8,
+          "method": "Initial residual",
+          "seed": 37,
+          "variance_ratio": 0.2224291951075239
+        },
+        {
+          "depth": 16,
+          "method": "Initial residual",
+          "seed": 37,
+          "variance_ratio": 0.21301800930829304
+        },
+        {
+          "depth": 32,
+          "method": "Initial residual",
+          "seed": 37,
+          "variance_ratio": 0.21116097253935504
+        },
+        {
+          "depth": 64,
+          "method": "Initial residual",
+          "seed": 37,
+          "variance_ratio": 0.2110756963994478
+        },
+        {
+          "depth": 0,
+          "method": "Plain diffusion",
+          "seed": 53,
+          "variance_ratio": 1.0
+        },
+        {
+          "depth": 1,
+          "method": "Plain diffusion",
+          "seed": 53,
+          "variance_ratio": 0.41959869949975465
+        },
+        {
+          "depth": 2,
+          "method": "Plain diffusion",
+          "seed": 53,
+          "variance_ratio": 0.26288855679352946
+        },
+        {
+          "depth": 4,
+          "method": "Plain diffusion",
+          "seed": 53,
+          "variance_ratio": 0.14189878502072606
+        },
+        {
+          "depth": 8,
+          "method": "Plain diffusion",
+          "seed": 53,
+          "variance_ratio": 0.07637074795098077
+        },
+        {
+          "depth": 16,
+          "method": "Plain diffusion",
+          "seed": 53,
+          "variance_ratio": 0.04434806766985113
+        },
+        {
+          "depth": 32,
+          "method": "Plain diffusion",
+          "seed": 53,
+          "variance_ratio": 0.026273693515205105
+        },
+        {
+          "depth": 64,
+          "method": "Plain diffusion",
+          "seed": 53,
+          "variance_ratio": 0.01436814801868551
+        },
+        {
+          "depth": 0,
+          "method": "Initial residual",
+          "seed": 53,
+          "variance_ratio": 1.0
+        },
+        {
+          "depth": 1,
+          "method": "Initial residual",
+          "seed": 53,
+          "variance_ratio": 0.4539772983398864
+        },
+        {
+          "depth": 2,
+          "method": "Initial residual",
+          "seed": 53,
+          "variance_ratio": 0.3354521606701116
+        },
+        {
+          "depth": 4,
+          "method": "Initial residual",
+          "seed": 53,
+          "variance_ratio": 0.24036876114619282
+        },
+        {
+          "depth": 8,
+          "method": "Initial residual",
+          "seed": 53,
+          "variance_ratio": 0.19482340959372213
+        },
+        {
+          "depth": 16,
+          "method": "Initial residual",
+          "seed": 53,
+          "variance_ratio": 0.1830068426569414
+        },
+        {
+          "depth": 32,
+          "method": "Initial residual",
+          "seed": 53,
+          "variance_ratio": 0.18162632212154317
+        },
+        {
+          "depth": 64,
+          "method": "Initial residual",
+          "seed": 53,
+          "variance_ratio": 0.18158542443456607
+        },
+        {
+          "depth": 0,
+          "method": "Plain diffusion",
+          "seed": 71,
+          "variance_ratio": 1.0
+        },
+        {
+          "depth": 1,
+          "method": "Plain diffusion",
+          "seed": 71,
+          "variance_ratio": 0.24561869653911725
+        },
+        {
+          "depth": 2,
+          "method": "Plain diffusion",
+          "seed": 71,
+          "variance_ratio": 0.14016820865712462
+        },
+        {
+          "depth": 4,
+          "method": "Plain diffusion",
+          "seed": 71,
+          "variance_ratio": 0.07708934791541582
+        },
+        {
+          "depth": 8,
+          "method": "Plain diffusion",
+          "seed": 71,
+          "variance_ratio": 0.042998297684273136
+        },
+        {
+          "depth": 16,
+          "method": "Plain diffusion",
+          "seed": 71,
+          "variance_ratio": 0.02416199841169575
+        },
+        {
+          "depth": 32,
+          "method": "Plain diffusion",
+          "seed": 71,
+          "variance_ratio": 0.010922236186968559
+        },
+        {
+          "depth": 64,
+          "method": "Plain diffusion",
+          "seed": 71,
+          "variance_ratio": 0.003723142935190062
+        },
+        {
+          "depth": 0,
+          "method": "Initial residual",
+          "seed": 71,
+          "variance_ratio": 1.0
+        },
+        {
+          "depth": 1,
+          "method": "Initial residual",
+          "seed": 71,
+          "variance_ratio": 0.25432229895879244
+        },
+        {
+          "depth": 2,
+          "method": "Initial residual",
+          "seed": 71,
+          "variance_ratio": 0.19101918951258345
+        },
+        {
+          "depth": 4,
+          "method": "Initial residual",
+          "seed": 71,
+          "variance_ratio": 0.13748366805237952
+        },
+        {
+          "depth": 8,
+          "method": "Initial residual",
+          "seed": 71,
+          "variance_ratio": 0.11413577256366132
+        },
+        {
+          "depth": 16,
+          "method": "Initial residual",
+          "seed": 71,
+          "variance_ratio": 0.10781583371895964
+        },
+        {
+          "depth": 32,
+          "method": "Initial residual",
+          "seed": 71,
+          "variance_ratio": 0.10699116984654598
+        },
+        {
+          "depth": 64,
+          "method": "Initial residual",
+          "seed": 71,
+          "variance_ratio": 0.10696180967142245
+        }
+      ],
+      "seeds": [
+        11,
+        23,
+        37,
+        53,
+        71
+      ],
+      "series": [
+        {
+          "depth": 0,
+          "mean": 1.0,
+          "method": "Plain diffusion",
+          "sd": 0.0
+        },
+        {
+          "depth": 0,
+          "mean": 1.0,
+          "method": "Initial residual",
+          "sd": 0.0
+        },
+        {
+          "depth": 1,
+          "mean": 0.35119345525009077,
+          "method": "Plain diffusion",
+          "sd": 0.07933531492024895
+        },
+        {
+          "depth": 1,
+          "mean": 0.3698220076525471,
+          "method": "Initial residual",
+          "sd": 0.08456756220469182
+        },
+        {
+          "depth": 2,
+          "mean": 0.23227866252108617,
+          "method": "Plain diffusion",
+          "sd": 0.06614437765002186
+        },
+        {
+          "depth": 2,
+          "mean": 0.28862100512883615,
+          "method": "Initial residual",
+          "sd": 0.06968378210046552
+        },
+        {
+          "depth": 4,
+          "mean": 0.14848290068652423,
+          "method": "Plain diffusion",
+          "sd": 0.05436028888120744
+        },
+        {
+          "depth": 4,
+          "mean": 0.2216121495514439,
+          "method": "Initial residual",
+          "sd": 0.058869748091956595
+        },
+        {
+          "depth": 8,
+          "mean": 0.09244901321551316,
+          "method": "Plain diffusion",
+          "sd": 0.04554894676685888
+        },
+        {
+          "depth": 8,
+          "mean": 0.18768096670065804,
+          "method": "Initial residual",
+          "sd": 0.052306508053087265
+        },
+        {
+          "depth": 16,
+          "mean": 0.05691294892666165,
+          "method": "Plain diffusion",
+          "sd": 0.036804749949662444
+        },
+        {
+          "depth": 16,
+          "mean": 0.17674595330224377,
+          "method": "Initial residual",
+          "sd": 0.04956975064678036
+        },
+        {
+          "depth": 32,
+          "mean": 0.03423611410490771,
+          "method": "Plain diffusion",
+          "sd": 0.026158390719982456
+        },
+        {
+          "depth": 32,
+          "mean": 0.17519805139290057,
+          "method": "Initial residual",
+          "sd": 0.04910434873950397
+        },
+        {
+          "depth": 64,
+          "mean": 0.01803015897783315,
+          "method": "Plain diffusion",
+          "sd": 0.014758311999894332
+        },
+        {
+          "depth": 64,
+          "mean": 0.1751476822581451,
+          "method": "Initial residual",
+          "sd": 0.049086548499365314
+        }
+      ],
+      "source_ids": [
+        "oono2020"
+      ],
+      "status": "Preliminary",
+      "title": "Depth and representation collapse in graph diffusion"
+    }
+  ],
+  "findings": [],
+  "journal": [
+    {
+      "artifacts": [
+        {
+          "path": "experiments/runs/2026-12-16/EXP-001-ef5fdc323ebc838f.json",
+          "sha256": "ef5fdc323ebc838f319da3b2781eec746f95106919658a878b07a20478ba25d4"
+        },
+        {
+          "path": "experiments/runs/2026-12-16/EXP-002-f92c8d8c6b9e1134.json",
+          "sha256": "f92c8d8c6b9e1134bfa99da6640e2948b54a924e53ecc795ffcee99451786b00"
+        }
+      ],
+      "date": "2026-12-16",
+      "focus_problem": "Q-007",
+      "focus_question": "Does attention avoid collapse independently of residuals and normalization?",
+      "limitations": "No independent replication or peer review performed. Discovery status is recorded separately.",
+      "next_steps": [
+        "Ablate attention, residual, normalization under matched parameters.",
+        "Repeat calibration on a trained model with locked validation/test split.",
+        "Test graph diffusion on irregular graphs and trained GNN baselines.",
+        "Verify full-text metadata before promoting new source candidates."
+      ],
+      "retrospective": "Separate method probes from dataset-level replications; retain raw runs and uncertainty; explicitly record unsuccessful source and agent calls.",
+      "status": {
+        "agent_mode": "disabled",
+        "discovery": "curated sources only",
+        "focus_problem": "Q-007",
+        "mode": "offline"
+      },
+      "summary": "Executed two CPU mechanism probes with five seeds each. IID NLL: 0.6721 → 0.5285.",
+      "title": "Mechanism probes and evidence audit"
+    }
+  ],
+  "lab": {
+    "as_of": "2026-12-16",
+    "description": "An open research institution for reproducible AI science.",
+    "name": "Riza Open Research Lab",
+    "version": "0.1.0"
+  },
+  "papers": [
+    {
+      "authors": "Chuan Guo, Geoff Pleiss, Yu Sun, Kilian Q. Weinberger",
+      "contribution": "Evaluates calibration and a single-parameter post-hoc scaling method.",
+      "domain": "AI reliability",
+      "id": "guo2017",
+      "limitation": "Study does not establish that calibration transfers across arbitrary distribution shifts.",
+      "status": "Peer-reviewed",
+      "title": "On Calibration of Modern Neural Networks",
+      "url": "https://proceedings.mlr.press/v70/guo17a.html",
+      "venue": "ICML / PMLR",
+      "verified_on": "2026-12-16",
+      "year": 2017
+    },
+    {
+      "authors": "Ashish Vaswani et al.",
+      "contribution": "Introduces the Transformer for sequence modeling using attention.",
+      "domain": "AI architectures",
+      "id": "vaswani2017",
+      "limitation": "Original translation experiments do not establish the best architecture across long-context or low-resource regimes.",
+      "status": "Peer-reviewed",
+      "title": "Attention Is All You Need",
+      "url": "https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html",
+      "venue": "NeurIPS",
+      "verified_on": "2026-12-16",
+      "year": 2017
+    },
+    {
+      "authors": "Kenta Oono, Taiji Suzuki",
+      "contribution": "Analyzes asymptotic expressive limitations using graph spectral properties.",
+      "domain": "Graph learning",
+      "id": "oono2020",
+      "limitation": "Theoretical assumptions matter; do not generalize the result to every GNN or attention model.",
+      "status": "Peer-reviewed",
+      "title": "Graph Neural Networks Exponentially Lose Expressive Power for Node Classification",
+      "url": "https://openreview.net/pdf?id=S1ldO2EFPr",
+      "venue": "ICLR",
+      "verified_on": "2026-12-16",
+      "year": 2020
+    },
+    {
+      "authors": "Brenden Lake, Marco Baroni",
+      "contribution": "Introduces SCAN and evaluates failures of systematic compositional generalization in recurrent models.",
+      "domain": "Reasoning",
+      "id": "lake2018",
+      "limitation": "Synthetic navigation tasks and RNN baselines cannot settle broader reasoning ability.",
+      "status": "Peer-reviewed",
+      "title": "Generalization without Systematicity: On the Compositional Skills of Sequence-to-Sequence Recurrent Networks",
+      "url": "https://proceedings.mlr.press/v80/lake18a.html",
+      "venue": "ICML / PMLR",
+      "verified_on": "2026-12-16",
+      "year": 2018
+    },
+    {
+      "authors": "Ilia Shumailov et al.",
+      "contribution": "Investigates degradation under repeated learning from generated datasets.",
+      "domain": "Synthetic data",
+      "id": "shumailov2024",
+      "limitation": "The outcome depends on data replacement, models and sampling; mixing real and generated data warrants separate tests.",
+      "status": "Peer-reviewed",
+      "title": "AI models collapse when trained on recursively generated data",
+      "url": "https://www.nature.com/articles/s41586-024-07566-y",
+      "venue": "Nature",
+      "verified_on": "2026-12-16",
+      "year": 2024
+    },
+    {
+      "authors": "Ilia Shumailov et al.",
+      "contribution": "Publisher correction associated with the 2024 model-collapse paper.",
+      "domain": "Synthetic data",
+      "id": "shumailov2025",
+      "limitation": "Consult correction alongside the original paper before quantitative reproduction.",
+      "status": "Publisher correction",
+      "title": "Author Correction: AI models collapse when trained on recursively generated data",
+      "url": "https://www.nature.com/articles/s41586-025-08905-3",
+      "venue": "Nature",
+      "verified_on": "2026-12-16",
+      "year": 2025
+    },
+    {
+      "authors": "Matthias Minderer et al.",
+      "contribution": "Re-measures calibration against accuracy for recent image classifiers and finds the newest models, notably non-convolutional ones, among the best calibrated; earlier trends such as calibration decaying with model size or distribution shift are weaker in recent architectures, and architecture rather than size or pretraining amount appears to be a major determinant.",
+      "domain": "AI reliability",
+      "id": "minderer2021",
+      "limitation": "Restricted to image classification and ImageNet-derived shift benchmarks; the evidence is correlational across model families, so the causal driver of calibration is not isolated.",
+      "status": "Peer-reviewed",
+      "title": "Revisiting the Calibration of Modern Neural Networks",
+      "url": "https://proceedings.neurips.cc/paper/2021/hash/8420d359404024567b5aefda1231af24-Abstract.html",
+      "venue": "NeurIPS",
+      "verified_on": "2026-12-16",
+      "year": 2021
+    },
+    {
+      "authors": "Yaniv Ovadia et al.",
+      "contribution": "Large-scale benchmark of predictive-uncertainty methods (post-hoc temperature scaling, MC dropout, variational inference, last-layer methods, deep ensembles) under increasing dataset shift; post-hoc calibration fitted on in-distribution validation data falls short under shift, while methods that marginalize over models, especially ensembles, are comparatively robust.",
+      "domain": "AI reliability",
+      "id": "ovadia2019",
+      "limitation": "Shifts are mostly synthetic corruptions, rotations and fixed out-of-distribution sets; method rankings depend on shift type, dataset and metric.",
+      "status": "Peer-reviewed",
+      "title": "Can You Trust Your Model's Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift",
+      "url": "https://proceedings.neurips.cc/paper/2019/hash/8558cb408c1d76621371888657d2eb1d-Abstract.html",
+      "venue": "NeurIPS",
+      "verified_on": "2026-12-16",
+      "year": 2019
+    },
+    {
+      "authors": "Balaji Lakshminarayanan, Alexander Pritzel, Charles Blundell",
+      "contribution": "Proposes deep ensembles of independently trained networks with proper scoring rules (and optional adversarial training) as a simple non-Bayesian uncertainty estimate; reports good calibration and higher predictive uncertainty on out-of-distribution inputs.",
+      "domain": "AI reliability",
+      "id": "lakshminarayanan2017",
+      "limitation": "Training and inference cost grow linearly with ensemble size; the paper gives no theory for when member disagreement tracks true uncertainty.",
+      "status": "Peer-reviewed",
+      "title": "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles",
+      "url": "https://proceedings.neurips.cc/paper/2017/hash/9ef2ed4b7fd2c810847ffa5fa85bce38-Abstract.html",
+      "venue": "NeurIPS",
+      "verified_on": "2026-12-16",
+      "year": 2017
+    },
+    {
+      "authors": "Yarin Gal, Zoubin Ghahramani",
+      "contribution": "Casts dropout training as approximate variational inference in a deep Gaussian process, giving Monte Carlo dropout as a cheap estimate of model uncertainty at test time.",
+      "domain": "AI reliability",
+      "id": "gal2016",
+      "limitation": "Quality of the uncertainty depends on the variational family implied by dropout and on the dropout rate; the estimates carry no calibration guarantee, especially under shift.",
+      "status": "Peer-reviewed",
+      "title": "Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning",
+      "url": "https://proceedings.mlr.press/v48/gal16.html",
+      "venue": "ICML / PMLR",
+      "verified_on": "2026-12-16",
+      "year": 2016
+    },
+    {
+      "authors": "Dan Hendrycks, Kevin Gimpel",
+      "contribution": "Establishes the maximum softmax probability as a baseline for detecting misclassified and out-of-distribution inputs across vision, language and speech tasks.",
+      "domain": "AI reliability",
+      "id": "hendrycks2017",
+      "limitation": "Presented explicitly as a baseline that the authors show can be surpassed; softmax confidence can remain high on out-of-distribution inputs.",
+      "status": "Peer-reviewed",
+      "title": "A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks",
+      "url": "https://openreview.net/forum?id=Hkg4TI9xl",
+      "venue": "ICLR",
+      "verified_on": "2026-12-16",
+      "year": 2017
+    },
+    {
+      "authors": "Yonatan Geifman, Ran El-Yaniv",
+      "contribution": "Builds a selective classifier from a trained network by choosing a confidence threshold (softmax response or MC dropout) that guarantees a target risk with high probability, evaluated with risk-coverage curves.",
+      "domain": "AI reliability",
+      "id": "geifman2017",
+      "limitation": "The risk guarantee assumes test data drawn i.i.d. from the training distribution; it does not hold under distribution shift.",
+      "status": "Peer-reviewed",
+      "title": "Selective Classification for Deep Neural Networks",
+      "url": "https://proceedings.neurips.cc/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html",
+      "venue": "NeurIPS",
+      "verified_on": "2026-12-16",
+      "year": 2017
+    },
+    {
+      "authors": "Anastasios Nikolas Angelopoulos, Stephen Bates, Michael Jordan, Jitendra Malik",
+      "contribution": "Regularized Adaptive Prediction Sets (RAPS): a conformal procedure for image classifiers giving finite-sample marginal coverage with smaller, more stable prediction sets than earlier adaptive conformal methods.",
+      "domain": "AI reliability",
+      "id": "angelopoulos2021",
+      "limitation": "Coverage is marginal and relies on exchangeability of calibration and test data; there is no conditional-coverage or distribution-shift guarantee.",
+      "status": "Peer-reviewed",
+      "title": "Uncertainty Sets for Image Classifiers using Conformal Prediction",
+      "url": "https://openreview.net/forum?id=eNdiU_DbM9",
+      "venue": "ICLR",
+      "verified_on": "2026-12-16",
+      "year": 2021
+    },
+    {
+      "authors": "Meelis Kull et al.",
+      "contribution": "Dirichlet calibration: a multiclass post-hoc calibration map derived from Dirichlet class-conditional distributions, with off-diagonal and intercept regularization; competitive with or better than temperature and matrix scaling across many classifiers and datasets in the authors' experiments.",
+      "domain": "AI reliability",
+      "id": "kull2019",
+      "limitation": "More parameters than temperature scaling, so it needs regularization and adequate calibration data; evaluation is in-distribution.",
+      "status": "Peer-reviewed",
+      "title": "Beyond temperature scaling: Obtaining well-calibrated multi-class probabilities with Dirichlet calibration",
+      "url": "https://proceedings.neurips.cc/paper/2019/hash/8ca01ea920679a0fe3728441494041b9-Abstract.html",
+      "venue": "NeurIPS",
+      "verified_on": "2026-12-16",
+      "year": 2019
+    },
+    {
+      "authors": "Jishnu Mukhoti et al.",
+      "contribution": "Shows that training with focal loss, with a sample-dependent choice of the focusing parameter, gives better-calibrated networks than cross-entropy at similar accuracy, and relates this to an entropy-regularization effect that limits over-confidence.",
+      "domain": "AI reliability",
+      "id": "mukhoti2020",
+      "limitation": "Calibration gains vary by dataset and are often reported together with temperature scaling; evaluation under distribution shift is limited.",
+      "status": "Peer-reviewed",
+      "title": "Calibrating Deep Neural Networks using Focal Loss",
+      "url": "https://proceedings.neurips.cc/paper/2020/hash/aeb7b30ef1d024a76f21a1d40e30c302-Abstract.html",
+      "venue": "NeurIPS",
+      "verified_on": "2026-12-16",
+      "year": 2020
+    },
+    {
+      "authors": "Ananya Kumar, Percy S. Liang, Tengyu Ma",
+      "contribution": "Shows that scaling methods such as Platt or temperature scaling can be less calibrated than binned estimates report, because binned calibration-error estimators are biased; proposes the scaling-binning calibrator and a debiased estimator with better sample efficiency.",
+      "domain": "AI reliability",
+      "id": "kumar2019",
+      "limitation": "Guarantees concern binned calibration error of a discretized output; analysis assumes i.i.d. calibration and test data.",
+      "status": "Peer-reviewed",
+      "title": "Verified Uncertainty Calibration",
+      "url": "https://proceedings.neurips.cc/paper/2019/hash/f8c0c968632845cd133308b1a494967f-Abstract.html",
+      "venue": "NeurIPS",
+      "verified_on": "2026-12-16",
+      "year": 2019
+    },
+    {
+      "authors": "Zachary Lipton, Yu-Xiang Wang, Alexander Smola",
+      "contribution": "Black Box Shift Estimation: estimates target class priors under label shift from a black-box classifier's confusion matrix and its predictions on unlabeled target data, with consistency guarantees, then reweights to correct the classifier.",
+      "domain": "AI reliability",
+      "id": "lipton2018",
+      "limitation": "Assumes pure label shift (p(x|y) fixed) and an invertible confusion matrix; covariate and conditional shift are out of scope.",
+      "status": "Peer-reviewed",
+      "title": "Detecting and Correcting for Label Shift with Black Box Predictors",
+      "url": "https://proceedings.mlr.press/v80/lipton18a.html",
+      "venue": "ICML / PMLR",
+      "verified_on": "2026-12-16",
+      "year": 2018
+    },
+    {
+      "authors": "Sangdon Park, Osbert Bastani, James Weimer, Insup Lee",
+      "contribution": "Calibrates predictions under covariate shift by estimating importance weights from unlabeled target data with domain-adaptation techniques and applying temperature scaling on reweighted source data.",
+      "domain": "AI reliability",
+      "id": "park2020",
+      "limitation": "Depends on the covariate-shift assumption and on accurate importance weights, which become unstable when source and target supports differ.",
+      "status": "Peer-reviewed",
+      "title": "Calibrated Prediction with Covariate Shift via Unsupervised Domain Adaptation",
+      "url": "https://proceedings.mlr.press/v108/park20b.html",
+      "venue": "AISTATS / PMLR",
+      "verified_on": "2026-12-16",
+      "year": 2020
+    },
+    {
+      "authors": "Saurav Kadavath et al.",
+      "contribution": "Finds that large language models are reasonably well calibrated on multiple-choice and true/false questions in suitable formats, and that models can be trained to predict whether they know an answer (P(IK)), with partial transfer across tasks.",
+      "domain": "AI reliability",
+      "id": "kadavath2022",
+      "limitation": "Preprint; results come from one proprietary model family, calibration depends on question format, and the authors report RLHF-tuned models are miscalibrated without a temperature adjustment.",
+      "status": "Preprint",
+      "title": "Language Models (Mostly) Know What They Know",
+      "url": "https://arxiv.org/abs/2207.05221",
+      "venue": "arXiv",
+      "verified_on": "2026-12-16",
+      "year": 2022
+    },
+    {
+      "authors": "Mahdi Pakdaman Naeini, Gregory Cooper, Milos Hauskrecht",
+      "contribution": "Bayesian Binning into Quantiles (BBQ): a non-parametric post-hoc calibration method that averages over binning models; the paper also reports the expected and maximum calibration error measures later widely used as ECE and MCE.",
+      "domain": "AI reliability",
+      "id": "naeini2015",
+      "limitation": "Designed for binary classifiers; binning-based calibration and its error measures depend on bin choices and calibration-set size.",
+      "status": "Peer-reviewed",
+      "title": "Obtaining Well Calibrated Probabilities Using Bayesian Binning",
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/view/9602",
+      "venue": "AAAI",
+      "verified_on": "2026-12-16",
+      "year": 2015
+    },
+    {
+      "authors": "Thomas N. Kipf, Max Welling",
+      "contribution": "Graph convolutional network (GCN): a layer-wise propagation rule from a first-order approximation of spectral graph convolutions, scaling linearly in the number of edges, for semi-supervised node classification.",
+      "domain": "Graph learning",
+      "id": "kipf2017",
+      "limitation": "Main experiments use two-layer models; the authors' appendix reports that deeper models become harder to train without residual connections, and the setting is transductive on a fixed graph.",
+      "status": "Peer-reviewed",
+      "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+      "url": "https://openreview.net/forum?id=SJU4ayYgl",
+      "venue": "ICLR",
+      "verified_on": "2026-12-16",
+      "year": 2017
+    },
+    {
+      "authors": "Petar Veličković et al.",
+      "contribution": "Graph attention networks (GAT): masked self-attention over first-order neighborhoods that learns per-edge weights without spectral operations or knowledge of the full graph, applicable inductively.",
+      "domain": "Graph learning",
+      "id": "velickovic2018",
+      "limitation": "Attention is restricted to immediate neighbors and the paper does not study depth; later theory (wu2023) shows attention alone does not prevent oversmoothing.",
+      "status": "Peer-reviewed",
+      "title": "Graph Attention Networks",
+      "url": "https://openreview.net/forum?id=rJXMpikCZ",
+      "venue": "ICLR",
+      "verified_on": "2026-12-16",
+      "year": 2018
+    },
+    {
+      "authors": "Keyulu Xu, Weihua Hu, Jure Leskovec, Stefanie Jegelka",
+      "contribution": "Shows message-passing GNNs are at most as discriminative as the 1-Weisfeiler-Lehman test and proposes GIN, which reaches this bound using injective sum aggregation.",
+      "domain": "Graph learning",
+      "id": "xu2019",
+      "limitation": "Expressivity concerns distinguishing graph structures, not optimization or generalization; GIN inherits 1-WL failures such as on regular graphs.",
+      "status": "Peer-reviewed",
+      "title": "How Powerful are Graph Neural Networks?",
+      "url": "https://openreview.net/forum?id=ryGs6iA5Km",
+      "venue": "ICLR",
+      "verified_on": "2026-12-16",
+      "year": 2019
+    },
+    {
+      "authors": "Christopher Morris et al.",
+      "contribution": "Proves message-passing GNNs have the same power as 1-WL in distinguishing non-isomorphic (sub)graphs and proposes higher-order k-GNNs based on the k-dimensional WL algorithm.",
+      "domain": "Graph learning",
+      "id": "morris2019",
+      "limitation": "k-GNNs operate on node subsets, so cost grows quickly with k; evaluation focuses on graph classification and regression.",
+      "status": "Peer-reviewed",
+      "title": "Weisfeiler and Leman Go Neural: Higher-Order Graph Neural Networks",
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/view/4384",
+      "venue": "AAAI",
+      "verified_on": "2026-12-16",
+      "year": 2019
+    },
+    {
+      "authors": "Qimai Li, Zhichao Han, Xiao-ming Wu",
+      "contribution": "Shows that GCN graph convolution is a special form of Laplacian smoothing, raises over-smoothing with many layers as a concern, and proposes co-training and self-training so GCNs can learn from very few labels.",
+      "domain": "Graph learning",
+      "id": "li2018",
+      "limitation": "The over-smoothing argument is a limiting analysis of repeated linear smoothing; it does not separate smoothing from optimization or generalization effects in trained deep nonlinear GCNs.",
+      "status": "Peer-reviewed",
+      "title": "Deeper Insights Into Graph Convolutional Networks for Semi-Supervised Learning",
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/view/11604",
+      "venue": "AAAI",
+      "verified_on": "2026-12-16",
+      "year": 2018
+    },
+    {
+      "authors": "Ming Chen et al.",
+      "contribution": "GCNII: GCN with initial residual connections and identity mapping, allowing deep (e.g. 64-layer) models that do not degrade on node classification, with an argument that it can express polynomial spectral filters with arbitrary coefficients.",
+      "domain": "Graph learning",
+      "id": "chen2020",
+      "limitation": "Gains over tuned shallow models on homophilous citation benchmarks are modest; the experiments do not show that depth helps because of useful long-range information rather than preserved input features.",
+      "status": "Peer-reviewed",
+      "title": "Simple and Deep Graph Convolutional Networks",
+      "url": "https://proceedings.mlr.press/v119/chen20v.html",
+      "venue": "ICML / PMLR",
+      "verified_on": "2026-12-16",
+      "year": 2020
+    },
+    {
+      "authors": "Uri Alon, Eran Yahav",
+      "contribution": "Identifies over-squashing: information from exponentially growing receptive fields is compressed into fixed-size node vectors, a bottleneck for long-range interactions; adding a fully-adjacent final layer improves several benchmarks.",
+      "domain": "Graph learning",
+      "id": "alon2021",
+      "limitation": "Evidence is mainly empirical on tasks with long-range dependencies, and the fully-adjacent layer is a diagnostic fix rather than a general architecture.",
+      "status": "Peer-reviewed",
+      "title": "On the Bottleneck of Graph Neural Networks and its Practical Implications",
+      "url": "https://openreview.net/forum?id=i80OPhOCVH2",
+      "venue": "ICLR",
+      "verified_on": "2026-12-16",
+      "year": 2021
+    },
+    {
+      "authors": "Jake Topping et al.",
+      "contribution": "Relates over-squashing to negatively curved edges through a Balanced Forman curvature and Jacobian sensitivity bounds, and proposes curvature-based rewiring (SDRF) to relieve bottlenecks.",
+      "domain": "Graph learning",
+      "id": "topping2022",
+      "limitation": "Rewiring alters the input graph and can trade over-squashing for over-smoothing; experiments use small node-classification benchmarks.",
+      "status": "Peer-reviewed",
+      "title": "Understanding over-squashing and bottlenecks on graphs via curvature",
+      "url": "https://openreview.net/forum?id=7UmjRGzp-A",
+      "venue": "ICLR",
+      "verified_on": "2026-12-16",
+      "year": 2022
+    },
+    {
+      "authors": "Weilin Cong, Morteza Ramezani, Mehrdad Mahdavi",
+      "contribution": "Argues that over-smoothing need not occur in practice: properly trained deeper GCNs are provably expressive, converge with high training accuracy, and instead generalize poorly; proposes a decoupled GCN that detaches weights from feature propagation.",
+      "domain": "Graph learning",
+      "id": "cong2021",
+      "limitation": "Generalization analysis relies on stability-style bounds and specific training strategies; the empirical scope is limited to standard node-classification datasets.",
+      "status": "Peer-reviewed",
+      "title": "On Provable Benefits of Depth in Training Graph Convolutional Networks",
+      "url": "https://proceedings.neurips.cc/paper/2021/hash/524265e8b942930fbbe8a5d979d29205-Abstract.html",
+      "venue": "NeurIPS",
+      "verified_on": "2026-12-16",
+      "year": 2021
+    },
+    {
+      "authors": "Jiong Zhu et al.",
+      "contribution": "Shows many GNNs underperform even an MLP under heterophily and identifies three designs (separating ego and neighbor embeddings, higher-order neighborhoods, combining intermediate representations), combined in H2GCN.",
+      "domain": "Graph learning",
+      "id": "zhu2020",
+      "limitation": "Relies partly on small heterophilous benchmarks later shown to have issues such as duplicated nodes (platonov2023), which weakens comparative conclusions.",
+      "status": "Peer-reviewed",
+      "title": "Beyond Homophily in Graph Neural Networks: Current Limitations and Effective Designs",
+      "url": "https://proceedings.neurips.cc/paper/2020/hash/58ae23d878a47004366189884c2f8440-Abstract.html",
+      "venue": "NeurIPS",
+      "verified_on": "2026-12-16",
+      "year": 2020
+    },
+    {
+      "authors": "Lingxiao Zhao, Leman Akoglu",
+      "contribution": "PairNorm: a normalization layer that keeps the total pairwise squared distance of node representations constant to prevent collapse as depth grows.",
+      "domain": "Graph learning",
+      "id": "zhao2020",
+      "limitation": "The clearest gains are in a missing-feature setting where depth is needed; on standard benchmarks deep PairNorm models do not beat shallow models.",
+      "status": "Peer-reviewed",
+      "title": "PairNorm: Tackling Oversmoothing in GNNs",
+      "url": "https://openreview.net/forum?id=rkecl1rtwB",
+      "venue": "ICLR",
+      "verified_on": "2026-12-16",
+      "year": 2020
+    },
+    {
+      "authors": "Xinyi Wu, Amir Ajorlou, Zihui Wu, Ali Jadbabaie",
+      "contribution": "Proves that graph attention cannot prevent oversmoothing: attention-based GNNs lose expressive power exponentially with depth, using products of inhomogeneous matrices and joint spectral radius arguments that cover asymmetric, state-dependent attention.",
+      "domain": "Graph learning",
+      "id": "wu2023",
+      "limitation": "Asymptotic result under assumptions on the attention function and nonlinearities; it does not quantify behaviour at the finite depths used in practice.",
+      "status": "Peer-reviewed",
+      "title": "Demystifying Oversmoothing in Attention-Based Graph Neural Networks",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/6e4cdfdd909ea4e34bfc85a12774cba0-Abstract-Conference.html",
+      "venue": "NeurIPS",
+      "verified_on": "2026-12-16",
+      "year": 2023
+    },
+    {
+      "authors": "Oleg Platonov et al.",
+      "contribution": "Shows that popular heterophilous benchmarks (e.g. squirrel, chameleon) contain duplicate nodes that leak between train and test splits, proposes new heterophilous datasets, and finds standard GNNs often match or beat heterophily-specific models on them.",
+      "domain": "Graph learning",
+      "id": "platonov2023",
+      "limitation": "The new benchmark suite is still a handful of datasets; method rankings are tied to these datasets and tuning protocols.",
+      "status": "Peer-reviewed",
+      "title": "A critical look at the evaluation of GNNs under heterophily: Are we really making progress?",
+      "url": "https://openreview.net/forum?id=tJbbQfw-5wv",
+      "venue": "ICLR",
+      "verified_on": "2026-12-16",
+      "year": 2023
+    },
+    {
+      "authors": "T. Konstantin Rusch, Michael M. Bronstein, Siddhartha Mishra",
+      "contribution": "Defines over-smoothing axiomatically as exponential convergence of node-similarity measures (such as Dirichlet energy) with depth, reviews mitigation methods, and argues that mitigating over-smoothing is necessary but not sufficient for useful deep GNNs.",
+      "domain": "Graph learning",
+      "id": "rusch2023",
+      "limitation": "Preprint survey; its empirical illustrations are not a systematic benchmark.",
+      "status": "Preprint",
+      "title": "A Survey on Oversmoothing in Graph Neural Networks",
+      "url": "https://arxiv.org/abs/2303.10993",
+      "venue": "arXiv",
+      "verified_on": "2026-12-16",
+      "year": 2023
+    },
+    {
+      "authors": "Felix Wu et al.",
+      "contribution": "Simple Graph Convolution (SGC): removes nonlinearities between GCN layers so K propagation steps collapse into a fixed low-pass filter followed by logistic regression, matching GCN on many benchmarks at far lower cost.",
+      "domain": "Graph learning",
+      "id": "wu2019",
+      "limitation": "As a fixed low-pass filter it inherits smoothing for large K and is poorly matched to heterophilous graphs.",
+      "status": "Peer-reviewed",
+      "title": "Simplifying Graph Convolutional Networks",
+      "url": "https://proceedings.mlr.press/v97/wu19e.html",
+      "venue": "ICML / PMLR",
+      "verified_on": "2026-12-16",
+      "year": 2019
+    },
+    {
+      "authors": "Daniel Keysers et al.",
+      "contribution": "Introduces the CFQ question-answering dataset and Distribution-Based Compositionality Assessment, building splits that maximize compound divergence while keeping atom divergence low; standard seq2seq models' accuracy drops sharply as compound divergence grows.",
+      "domain": "Reasoning",
+      "id": "keysers2020",
+      "limitation": "Questions are generated from templates over Freebase; compound divergence is one operationalization of compositionality.",
+      "status": "Peer-reviewed",
+      "title": "Measuring Compositional Generalization: A Comprehensive Method on Realistic Data",
+      "url": "https://openreview.net/forum?id=SygcCnNKwr",
+      "venue": "ICLR",
+      "verified_on": "2026-12-16",
+      "year": 2020
+    },
+    {
+      "authors": "Najoung Kim, Tal Linzen",
+      "contribution": "COGS: a semantic-parsing benchmark whose generalization set probes lexical and structural compositional generalization; LSTM and Transformer models are near-perfect in distribution but far weaker on generalization cases.",
+      "domain": "Reasoning",
+      "id": "kim2020",
+      "limitation": "A synthetic English fragment generated by a grammar; structural generalization covers only a few construction types.",
+      "status": "Peer-reviewed",
+      "title": "COGS: A Compositional Generalization Challenge Based on Semantic Interpretation",
+      "url": "https://aclanthology.org/2020.emnlp-main.731/",
+      "venue": "EMNLP",
+      "verified_on": "2026-12-16",
+      "year": 2020
+    },
+    {
+      "authors": "François Chollet",
+      "contribution": "Defines intelligence as skill-acquisition efficiency relative to priors, experience and generalization difficulty, and introduces the Abstraction and Reasoning Corpus (ARC) as a benchmark.",
+      "domain": "Reasoning",
+      "id": "chollet2019",
+      "limitation": "Preprint; the formal measure is not directly computable, and ARC's task distribution is hand-designed.",
+      "status": "Preprint",
+      "title": "On the Measure of Intelligence",
+      "url": "https://arxiv.org/abs/1911.01547",
+      "venue": "arXiv",
+      "verified_on": "2026-12-16",
+      "year": 2019
+    },
+    {
+      "authors": "Brenden M. Lake, Marco Baroni",
+      "contribution": "Meta-learning for compositionality (MLC): a standard transformer meta-trained on a stream of compositional tasks reaches human-like systematic generalization on instruction-learning tasks and improves systematic splits of SCAN and COGS.",
+      "domain": "Reasoning",
+      "id": "lake2023",
+      "limitation": "Success depends on a meta-training distribution designed to resemble the target grammars; the authors note it does not by itself generalize to compositional skills outside that distribution.",
+      "status": "Peer-reviewed",
+      "title": "Human-like systematic generalization through a meta-learning neural network",
+      "url": "https://www.nature.com/articles/s41586-023-06668-3",
+      "venue": "Nature",
+      "verified_on": "2026-12-16",
+      "year": 2023
+    },
+    {
+      "authors": "Jacob Andreas",
+      "contribution": "GECA: data augmentation that substitutes fragments appearing in shared contexts, improving compositional SCAN splits and low-resource semantic parsing and language modelling.",
+      "domain": "Reasoning",
+      "id": "andreas2020",
+      "limitation": "Assumes fragments sharing a context are interchangeable, which can produce invalid examples; it does not solve every SCAN split (for example the length split).",
+      "status": "Peer-reviewed",
+      "title": "Good-Enough Compositional Data Augmentation",
+      "url": "https://aclanthology.org/2020.acl-main.676/",
+      "venue": "ACL",
+      "verified_on": "2026-12-16",
+      "year": 2020
+    },
+    {
+      "authors": "Jason Wei et al.",
+      "contribution": "Shows that few-shot prompts containing intermediate reasoning steps substantially improve arithmetic, commonsense and symbolic reasoning in sufficiently large language models.",
+      "domain": "Reasoning",
+      "id": "wei2022cot",
+      "limitation": "Gains appear mainly at large scale, and the authors note that generated reasoning chains are not guaranteed to be correct.",
+      "status": "Peer-reviewed",
+      "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/9d5609613524ecf4f15af0f7b31abca4-Abstract-Conference.html",
+      "venue": "NeurIPS",
+      "verified_on": "2026-12-16",
+      "year": 2022
+    },
+    {
+      "authors": "Karl Cobbe et al.",
+      "contribution": "Introduces GSM8K and shows that training a verifier to rank many sampled solutions improves accuracy more than additional fine-tuning, with gains comparable to a large increase in model size.",
+      "domain": "Reasoning",
+      "id": "cobbe2021",
+      "limitation": "Preprint; verifier gains rely on sampling many candidates (extra inference compute), and verifiers can reward solutions reaching correct answers through flawed reasoning.",
+      "status": "Preprint",
+      "title": "Training Verifiers to Solve Math Word Problems",
+      "url": "https://arxiv.org/abs/2110.14168",
+      "venue": "arXiv",
+      "verified_on": "2026-12-16",
+      "year": 2021
+    },
+    {
+      "authors": "Xuezhi Wang et al.",
+      "contribution": "Self-consistency: sample diverse chain-of-thought reasoning paths and take a majority vote over final answers, improving accuracy over greedy chain-of-thought decoding on reasoning benchmarks.",
+      "domain": "Reasoning",
+      "id": "wang2023",
+      "limitation": "Cost grows with the number of samples, and voting requires answers drawn from a fixed answer set.",
+      "status": "Peer-reviewed",
+      "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+      "url": "https://openreview.net/forum?id=1PL1NIMMrw",
+      "venue": "ICLR",
+      "verified_on": "2026-12-16",
+      "year": 2023
+    },
+    {
+      "authors": "Nouha Dziri et al.",
+      "contribution": "Casts multi-digit multiplication, logic grid puzzles and a dynamic-programming problem as computation graphs and finds transformers largely solve them by linearized subgraph matching, with errors compounding as task complexity grows.",
+      "domain": "Reasoning",
+      "id": "dziri2023",
+      "limitation": "Three task families and specific models and training regimes; the error-compounding argument assumes errors at each step that accumulate independently.",
+      "status": "Peer-reviewed",
+      "title": "Faith and Fate: Limits of Transformers on Compositionality",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/deb3c28192f979302c157cb653c15e90-Abstract-Conference.html",
+      "venue": "NeurIPS",
+      "verified_on": "2026-12-16",
+      "year": 2023
+    },
+    {
+      "authors": "Róbert Csordás, Kazuki Irie, Jürgen Schmidhuber",
+      "contribution": "Shows that transformer systematic generalization on SCAN, CFQ, COGS, PCFG and mathematics tasks improves greatly with simple choices: relative positional embeddings, embedding scaling, Universal-Transformer weight sharing, and early stopping not tied to in-distribution validation accuracy.",
+      "domain": "Reasoning",
+      "id": "csordas2021",
+      "limitation": "Some choices interact with model selection, so the result depends on how generalization-split information is used; tasks remain synthetic.",
+      "status": "Peer-reviewed",
+      "title": "The Devil is in the Detail: Simple Tricks Improve Systematic Generalization of Transformers",
+      "url": "https://aclanthology.org/2021.emnlp-main.49/",
+      "venue": "EMNLP",
+      "verified_on": "2026-12-16",
+      "year": 2021
+    },
+    {
+      "authors": "Hunter Lightman et al.",
+      "contribution": "Compares outcome and process supervision for reward models on MATH; the process-supervised reward model selects correct solutions more often in best-of-N search, and the step-level labels are released as PRM800K.",
+      "domain": "Reasoning",
+      "id": "lightman2024",
+      "limitation": "Uses large proprietary models and costly human step labels; evaluation is best-of-N selection on mathematics, so transfer to other domains is not established.",
+      "status": "Peer-reviewed",
+      "title": "Let's Verify Step by Step",
+      "url": "https://openreview.net/forum?id=v8L0pN6EOi",
+      "venue": "ICLR",
+      "verified_on": "2026-12-16",
+      "year": 2024
+    },
+    {
+      "authors": "Sepp Hochreiter, Jürgen Schmidhuber",
+      "contribution": "LSTM: memory cells with a constant error carousel and multiplicative gates so gradient-based training can bridge time lags of more than 1000 steps.",
+      "domain": "AI architectures",
+      "id": "hochreiter1997",
+      "limitation": "Experiments are on artificial long-lag tasks; the original cell lacks the later forget gate, and step-by-step recurrence limits parallel training.",
+      "status": "Peer-reviewed",
+      "title": "Long Short-Term Memory",
+      "url": "https://direct.mit.edu/neco/article/9/8/1735/6109/Long-Short-Term-Memory",
+      "venue": "Neural Computation",
+      "verified_on": "2026-12-16",
+      "year": 1997
+    },
+    {
+      "authors": "Alex Graves",
+      "contribution": "Adaptive Computation Time (ACT): a halting unit and ponder cost let a recurrent network learn how many computation steps to take per input.",
+      "domain": "AI architectures",
+      "id": "graves2016",
+      "limitation": "Preprint; results are sensitive to the ponder-cost penalty, and the number of steps itself is not differentiable.",
+      "status": "Preprint",
+      "title": "Adaptive Computation Time for Recurrent Neural Networks",
+      "url": "https://arxiv.org/abs/1603.08983",
+      "venue": "arXiv",
+      "verified_on": "2026-12-16",
+      "year": 2016
+    },
+    {
+      "authors": "Mostafa Dehghani et al.",
+      "contribution": "Universal Transformer: applies one weight-shared transformer block recurrently over depth with per-position adaptive computation time, improving algorithmic tasks, bAbI and LAMBADA over a standard transformer.",
+      "domain": "AI architectures",
+      "id": "dehghani2019",
+      "limitation": "Weight sharing increases compute per parameter and ACT adds hyperparameters; benefits for large-scale language modelling are not established.",
+      "status": "Peer-reviewed",
+      "title": "Universal Transformers",
+      "url": "https://openreview.net/forum?id=HyzdRiR9Y7",
+      "venue": "ICLR",
+      "verified_on": "2026-12-16",
+      "year": 2019
+    },
+    {
+      "authors": "Albert Gu, Karan Goel, Christopher Ré",
+      "contribution": "S4: a structured state-space sequence model whose normal-plus-low-rank parameterization makes the long convolution kernel efficient to compute; strong results on Long Range Arena, including the Path-X task.",
+      "domain": "AI architectures",
+      "id": "gu2022",
+      "limitation": "Its dynamics are linear time-invariant, so it cannot select content based on the input, a weakness on discrete-token tasks identified by later work (gu2024).",
+      "status": "Peer-reviewed",
+      "title": "Efficiently Modeling Long Sequences with Structured State Spaces",
+      "url": "https://openreview.net/forum?id=uYLFoz1vlAC",
+      "venue": "ICLR",
+      "verified_on": "2026-12-16",
+      "year": 2022
+    },
+    {
+      "authors": "Albert Gu, Tri Dao",
+      "contribution": "Mamba: a selective state-space model with input-dependent parameters and a hardware-aware parallel scan, giving linear-time sequence modelling that matches same-size transformers on language modelling in the authors' experiments.",
+      "domain": "AI architectures",
+      "id": "gu2024",
+      "limitation": "The fixed-size recurrent state limits exact recall and copying from long contexts (jelassi2024); comparisons are at moderate scale.",
+      "status": "Peer-reviewed",
+      "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+      "url": "https://openreview.net/forum?id=tEYskw1VY2",
+      "venue": "COLM",
+      "verified_on": "2026-12-16",
+      "year": 2024
+    },
+    {
+      "authors": "Angelos Katharopoulos, Apoorv Vyas, Nikolaos Pappas, François Fleuret",
+      "contribution": "Linear attention via kernel feature maps reduces self-attention cost from quadratic to linear and shows causal transformers can be run as RNNs for fast autoregressive inference.",
+      "domain": "AI architectures",
+      "id": "katharopoulos2020",
+      "limitation": "Kernel feature maps lose the sharp content-based selection of softmax attention; quality trails softmax attention on some tasks.",
+      "status": "Peer-reviewed",
+      "title": "Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention",
+      "url": "https://proceedings.mlr.press/v119/katharopoulos20a.html",
+      "venue": "ICML / PMLR",
+      "verified_on": "2026-12-16",
+      "year": 2020
+    },
+    {
+      "authors": "Yi Tay et al.",
+      "contribution": "Long Range Arena: a benchmark of tasks with sequences from 1K to 16K tokens comparing efficient transformers on accuracy, speed and memory under one protocol.",
+      "domain": "AI architectures",
+      "id": "tay2021",
+      "limitation": "Small, largely synthetic tasks with fixed hyperparameter budgets; rankings may not transfer to large-scale language modelling.",
+      "status": "Peer-reviewed",
+      "title": "Long Range Arena: A Benchmark for Efficient Transformers",
+      "url": "https://openreview.net/forum?id=qVyeW-grC2k",
+      "venue": "ICLR",
+      "verified_on": "2026-12-16",
+      "year": 2021
+    },
+    {
+      "authors": "Ofir Press, Noah Smith, Mike Lewis",
+      "contribution": "ALiBi: replaces position embeddings with attention biases proportional to query-key distance, letting models extrapolate to inputs longer than those seen in training.",
+      "domain": "AI architectures",
+      "id": "press2022",
+      "limitation": "Extrapolation is shown mainly through language-modelling perplexity; the built-in recency bias may limit use of distant tokens in retrieval-style tasks.",
+      "status": "Peer-reviewed",
+      "title": "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation",
+      "url": "https://openreview.net/forum?id=R8sQPpGCv0",
+      "venue": "ICLR",
+      "verified_on": "2026-12-16",
+      "year": 2022
+    },
+    {
+      "authors": "Simran Arora et al.",
+      "contribution": "Shows most of the quality gap between gated-convolution language models and attention comes from associative recall, formalizes it as multi-query associative recall (MQAR), and relates the gap to sequence length and model dimension.",
+      "domain": "AI architectures",
+      "id": "arora2024",
+      "limitation": "MQAR is a synthetic proxy, and the language models studied are moderate in scale.",
+      "status": "Peer-reviewed",
+      "title": "Zoology: Measuring and Improving Recall in Efficient Language Models",
+      "url": "https://openreview.net/forum?id=LY3ukUANko",
+      "venue": "ICLR",
+      "verified_on": "2026-12-16",
+      "year": 2024
+    },
+    {
+      "authors": "Samy Jelassi, David Brandfonbrener, Sham M. Kakade, Eran Malach",
+      "contribution": "Proves a two-layer transformer can copy strings of length exponential in its size while generalized state-space models with fixed-size state cannot, and finds empirically that transformers beat state-space models on copying and retrieving from context.",
+      "domain": "AI architectures",
+      "id": "jelassi2024",
+      "limitation": "Copying and in-context retrieval are narrow capabilities; the results do not measure overall language-modelling quality.",
+      "status": "Peer-reviewed",
+      "title": "Repeat After Me: Transformers are Better than State Space Models at Copying",
+      "url": "https://proceedings.mlr.press/v235/jelassi24a.html",
+      "venue": "ICML / PMLR",
+      "verified_on": "2026-12-16",
+      "year": 2024
+    },
+    {
+      "authors": "Amirhossein Kazemnejad et al.",
+      "contribution": "Compares absolute, T5 relative, ALiBi, rotary and no positional encoding (NoPE) for length generalization in decoder-only transformers on reasoning and mathematical tasks; NoPE outperforms the explicit schemes, and scratchpads do not always help.",
+      "domain": "AI architectures",
+      "id": "kazemnejad2023",
+      "limitation": "Small models trained from scratch on synthetic tasks; the conclusions may not carry over to large pretrained language models.",
+      "status": "Peer-reviewed",
+      "title": "The Impact of Positional Encoding on Length Generalization in Transformers",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/4e85362c02172c0c6567ce593122d31c-Abstract-Conference.html",
+      "venue": "NeurIPS",
+      "verified_on": "2026-12-16",
+      "year": 2023
+    },
+    {
+      "authors": "William Fedus, Barret Zoph, Noam Shazeer",
+      "contribution": "Switch Transformer: simplified mixture-of-experts routing that sends each token to one expert, scaling to trillion-parameter sparse models with faster pretraining at fixed FLOPs per token.",
+      "domain": "AI architectures",
+      "id": "fedus2022",
+      "limitation": "Reports training instability, load-balancing and communication costs; pretraining gains do not always carry over to fine-tuning.",
+      "status": "Peer-reviewed",
+      "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+      "url": "https://jmlr.org/papers/v23/21-0998.html",
+      "venue": "JMLR",
+      "verified_on": "2026-12-16",
+      "year": 2022
+    },
+    {
+      "authors": "David Raposo et al.",
+      "contribution": "Mixture-of-Depths: top-k routing lets tokens skip blocks under a fixed total compute budget, allocating compute per token dynamically and matching baseline quality with fewer FLOPs per forward pass.",
+      "domain": "AI architectures",
+      "id": "raposo2024",
+      "limitation": "Preprint; top-k routing over a sequence is non-causal, so autoregressive sampling needs an auxiliary router or predictor.",
+      "status": "Preprint",
+      "title": "Mixture-of-Depths: Dynamically allocating compute in transformer-based language models",
+      "url": "https://arxiv.org/abs/2404.02258",
+      "venue": "arXiv",
+      "verified_on": "2026-12-16",
+      "year": 2024
+    },
+    {
+      "authors": "Sina Alemohammad et al.",
+      "contribution": "Studies self-consuming training loops of image generative models (fully synthetic, synthetic augmentation and fresh-data loops) and finds that without enough fresh real data each generation, quality or diversity progressively decreases ('Model Autophagy Disorder'); biased sampling trades diversity for quality.",
+      "domain": "Synthetic data",
+      "id": "alemohammad2024",
+      "limitation": "Uses specific generators and datasets; how much fresh data suffices is setup-dependent.",
+      "status": "Peer-reviewed",
+      "title": "Self-Consuming Generative Models Go MAD",
+      "url": "https://openreview.net/forum?id=ShjMHfmPs0",
+      "venue": "ICLR",
+      "verified_on": "2026-12-16",
+      "year": 2024
+    },
+    {
+      "authors": "Quentin Bertrand et al.",
+      "contribution": "Proves that iteratively retraining a generative model on a mix of real and self-generated data is stable when the initial model is close enough to the data distribution and the real-data proportion is large enough, with experiments on normalizing flows and diffusion models.",
+      "domain": "Synthetic data",
+      "id": "bertrand2024",
+      "limitation": "Stability holds under regularity assumptions near a maximum-likelihood solution; it does not cover full replacement of real data.",
+      "status": "Peer-reviewed",
+      "title": "On the Stability of Iterative Retraining of Generative Models on their own Data",
+      "url": "https://openreview.net/forum?id=JORAfH2xFd",
+      "venue": "ICLR",
+      "verified_on": "2026-12-16",
+      "year": 2024
+    },
+    {
+      "authors": "Elvis Dohmatob et al.",
+      "contribution": "Develops a theory of model collapse through scaling laws: synthetic data cuts off heavy tails, causing loss or shift of scaling, 'un-learning' of skills and grokking when human and synthetic data are mixed; validated on an arithmetic transformer and text from Llama 2.",
+      "domain": "Synthetic data",
+      "id": "dohmatob2024",
+      "limitation": "Theory uses stylized heavy-tailed data models; experiments cover a narrow set of tasks.",
+      "status": "Peer-reviewed",
+      "title": "A Tale of Tails: Model Collapse as a Change of Scaling Laws",
+      "url": "https://proceedings.mlr.press/v235/dohmatob24b.html",
+      "venue": "ICML / PMLR",
+      "verified_on": "2026-12-16",
+      "year": 2024
+    },
+    {
+      "authors": "Ryuichiro Hataya, Han Bao, Hiromi Arai",
+      "contribution": "Simulates contamination of ImageNet- and COCO-scale datasets with text-to-image generated images and finds generated images hurt downstream classification and generation, with effects depending on task and amount.",
+      "domain": "Synthetic data",
+      "id": "hataya2023",
+      "limitation": "Contamination is simulated with one generator rather than measured in the wild; single-round rather than recursive training.",
+      "status": "Peer-reviewed",
+      "title": "Will Large-scale Generative Models Corrupt Future Datasets?",
+      "url": "https://openaccess.thecvf.com/content/ICCV2023/html/Hataya_Will_Large-scale_Generative_Models_Corrupt_Future_Datasets_ICCV_2023_paper.html",
+      "venue": "ICCV",
+      "verified_on": "2026-12-16",
+      "year": 2023
+    },
+    {
+      "authors": "Chiyuan Zhang et al.",
+      "contribution": "Shows standard networks can fit random labels and random inputs to zero training error, so classical complexity measures and explicit regularization do not explain why they generalize.",
+      "domain": "Learning foundations",
+      "id": "zhang2017",
+      "limitation": "An empirical demonstration that rules out explanations without supplying an alternative theory.",
+      "status": "Peer-reviewed",
+      "title": "Understanding deep learning requires rethinking generalization",
+      "url": "https://openreview.net/forum?id=Sy8gdB9xx",
+      "venue": "ICLR",
+      "verified_on": "2026-12-16",
+      "year": 2017
+    },
+    {
+      "authors": "Jared Kaplan et al.",
+      "contribution": "Reports power-law scaling of language-model loss with parameters, data and compute over several orders of magnitude, and argues compute-efficient training uses very large models stopped well before convergence.",
+      "domain": "Learning foundations",
+      "id": "kaplan2020",
+      "limitation": "Preprint; fitted exponents depend on the training setup (e.g. learning-rate schedule), and the compute-optimal allocation was revised by hoffmann2022.",
+      "status": "Preprint",
+      "title": "Scaling Laws for Neural Language Models",
+      "url": "https://arxiv.org/abs/2001.08361",
+      "venue": "arXiv",
+      "verified_on": "2026-12-16",
+      "year": 2020
+    },
+    {
+      "authors": "Jordan Hoffmann et al.",
+      "contribution": "Finds that for compute-optimal training, parameters and training tokens should grow in roughly equal proportion, unlike earlier allocations, and supports this by training Chinchilla (70B), which outperforms larger models trained on fewer tokens.",
+      "domain": "Learning foundations",
+      "id": "hoffmann2022",
+      "limitation": "Fits depend on the model family, data and schedules studied; extrapolation outside the explored compute range is uncertain.",
+      "status": "Peer-reviewed",
+      "title": "An empirical analysis of compute-optimal large language model training",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/c1e2faff6f588870935f114ebe04a3e5-Abstract-Conference.html",
+      "venue": "NeurIPS",
+      "verified_on": "2026-12-16",
+      "year": 2022
+    },
+    {
+      "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun",
+      "contribution": "Residual learning with identity skip connections addresses the degradation problem of very deep plain networks and enables training networks with more than 100 layers.",
+      "domain": "Learning foundations",
+      "id": "he2016",
+      "limitation": "The explanation of why residual connections help is empirical; the paper's 1202-layer CIFAR-10 model performs worse than a 110-layer one, which the authors attribute to overfitting.",
+      "status": "Peer-reviewed",
+      "title": "Deep Residual Learning for Image Recognition",
+      "url": "https://openaccess.thecvf.com/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html",
+      "venue": "CVPR",
+      "verified_on": "2026-12-16",
+      "year": 2016
+    },
+    {
+      "authors": "Sergey Ioffe, Christian Szegedy",
+      "contribution": "Batch normalization normalizes layer inputs with mini-batch statistics, allowing higher learning rates and faster training.",
+      "domain": "Learning foundations",
+      "id": "ioffe2015",
+      "limitation": "The internal-covariate-shift explanation is the paper's hypothesis rather than a demonstrated mechanism; behaviour depends on batch size and differs between training and inference.",
+      "status": "Peer-reviewed",
+      "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+      "url": "https://proceedings.mlr.press/v37/ioffe15.html",
+      "venue": "ICML / PMLR",
+      "verified_on": "2026-12-16",
+      "year": 2015
+    },
+    {
+      "authors": "Jason Wei et al.",
+      "contribution": "Documents emergent abilities: capabilities absent in smaller language models that appear in larger ones and cannot be predicted by extrapolating smaller models' performance, across few-shot and augmented-prompting tasks.",
+      "domain": "Learning foundations",
+      "id": "wei2022emergent",
+      "limitation": "Emergence is read off plots of particular evaluation metrics; schaeffer2023 argues many such jumps are metric artifacts.",
+      "status": "Peer-reviewed",
+      "title": "Emergent Abilities of Large Language Models",
+      "url": "https://openreview.net/forum?id=yzkSU5zdwD",
+      "venue": "TMLR",
+      "verified_on": "2026-12-16",
+      "year": 2022
+    },
+    {
+      "authors": "Rylan Schaeffer, Brando Miranda, Sanmi Koyejo",
+      "contribution": "Argues that many reported emergent abilities come from nonlinear or discontinuous metrics; with continuous metrics, performance changes smoothly and predictably with scale.",
+      "domain": "Learning foundations",
+      "id": "schaeffer2023",
+      "limitation": "Does not show that every emergent ability is an artifact; the re-analysis depends on available model outputs and chosen metrics.",
+      "status": "Peer-reviewed",
+      "title": "Are Emergent Abilities of Large Language Models a Mirage?",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/adc98a266f45005c403b8311ca7e8bd7-Abstract-Conference.html",
+      "venue": "NeurIPS",
+      "verified_on": "2026-12-16",
+      "year": 2023
+    },
+    {
+      "authors": "Matthias Gerstgrasser et al.",
+      "contribution": "Contrasts replacing data with each generation's synthetic outputs against accumulating synthetic data alongside the original real data; in language models, diffusion models and VAEs, and in an analytically tractable linear-regression setting, accumulation keeps test error bounded while replacement degrades.",
+      "domain": "Synthetic data",
+      "id": "gerstgrasser2024",
+      "limitation": "Accumulation assumes the original real data stays available and the dataset keeps growing; it does not address a fixed total data budget, which is the setting of Q-017 and Q-020.",
+      "status": "Peer-reviewed",
+      "title": "Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data",
+      "url": "https://openreview.net/forum?id=5B2K4LRgmz",
+      "venue": "COLM",
+      "verified_on": "2026-12-16",
+      "year": 2024
+    }
+  ],
+  "problems": [
+    {
+      "domain": "AI reliability",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if improvement is not robust across seeds and splits.",
+      "id": "Q-001",
+      "method": "Compare NLL across controlled shift severities and held-out domains.",
+      "priority": "High",
+      "question": "When does temperature scaling break as the target distribution changes?",
+      "source_id": "guo2017",
+      "status": "Open",
+      "title": "Shift-aware calibration"
+    },
+    {
+      "domain": "AI reliability",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if oracle gap is not improved beyond trivial baselines.",
+      "id": "Q-002",
+      "method": "Compare unsupervised and supervised oracle recalibration under label and covariate shift.",
+      "priority": "Normal",
+      "question": "Can unlabeled target features identify a useful recalibration strategy?",
+      "source_id": "guo2017",
+      "status": "Open",
+      "title": "Calibration without target labels"
+    },
+    {
+      "domain": "AI reliability",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if area under risk-coverage is not improved.",
+      "id": "Q-003",
+      "method": "Plot risk-coverage curves against entropy and confidence baselines.",
+      "priority": "Normal",
+      "question": "Does calibrated uncertainty improve abstention at matched task difficulty?",
+      "source_id": "guo2017",
+      "status": "Open",
+      "title": "Selective prediction"
+    },
+    {
+      "domain": "AI reliability",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if improvements vanish at equal compute.",
+      "id": "Q-004",
+      "method": "Different seeds, separate validation and test sets, paired uncertainty intervals.",
+      "priority": "Normal",
+      "question": "Can ensemble disagreement distinguish errors from ambiguity at matched compute?",
+      "source_id": "guo2017",
+      "status": "Open",
+      "title": "Confidence versus correctness"
+    },
+    {
+      "domain": "Graph learning",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if proposed relation fails under controlled graph families.",
+      "id": "Q-005",
+      "method": "Vary cycle, grid, expander and irregular graphs, hold propagation fixed.",
+      "priority": "High",
+      "question": "How does spectral gap predict feature variance loss?",
+      "source_id": "oono2020",
+      "status": "Open",
+      "title": "Spectral conditions for collapse"
+    },
+    {
+      "domain": "Graph learning",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if preserved variance does not correlate with useful signal.",
+      "id": "Q-006",
+      "method": "Train matched GCN variants and measure classification and variance.",
+      "priority": "Normal",
+      "question": "Can initial residual preserve class-relevant rather than arbitrary features?",
+      "source_id": "oono2020",
+      "status": "Open",
+      "title": "Useful depth beyond smoothing"
+    },
+    {
+      "domain": "Graph learning",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if improvements are explained by residuals alone.",
+      "id": "Q-007",
+      "method": "Ablate attention, residual, normalization under matched parameters.",
+      "priority": "Normal",
+      "question": "Does attention avoid collapse independently of residuals and normalization?",
+      "source_id": "oono2020",
+      "status": "Open",
+      "title": "Attention and oversmoothing"
+    },
+    {
+      "domain": "Graph learning",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if performance advantage reverses across held-out graph families.",
+      "id": "Q-008",
+      "method": "Generate controlled class homophily and topology; compare graph baselines.",
+      "priority": "Normal",
+      "question": "When do deeper propagation layers help disassortative graphs?",
+      "source_id": "oono2020",
+      "status": "Open",
+      "title": "Heterophily-aware depth"
+    },
+    {
+      "domain": "Reasoning",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if gains disappear under token relabeling.",
+      "id": "Q-009",
+      "method": "Use SCAN compositional and length splits; match model budget.",
+      "priority": "High",
+      "question": "Can reusable operators improve systematically held-out compositions?",
+      "source_id": "lake2018",
+      "status": "Open",
+      "title": "Compositional generalization"
+    },
+    {
+      "domain": "Reasoning",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if errors do not correspond to the predicted compositional distinctions.",
+      "id": "Q-010",
+      "method": "Generate paired commands differing in one operator; categorize errors.",
+      "priority": "Normal",
+      "question": "Can minimal contrast pairs expose systematic operator confusion?",
+      "source_id": "lake2018",
+      "status": "Open",
+      "title": "Distribution of reasoning errors"
+    },
+    {
+      "domain": "Reasoning",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if chance or retrieval baselines match performance.",
+      "id": "Q-011",
+      "method": "Train on one lexicon; evaluate randomized lexicons without leakage.",
+      "priority": "Normal",
+      "question": "Can learned operation representations transfer to a novel vocabulary?",
+      "source_id": "lake2018",
+      "status": "Open",
+      "title": "Abstraction transfer"
+    },
+    {
+      "domain": "Reasoning",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if gain occurs only when extra inference budget is allowed.",
+      "id": "Q-012",
+      "method": "Compare verified selection with matched sampling and oracle verifier.",
+      "priority": "Normal",
+      "question": "Does a deterministic symbolic verifier improve generalization at equal inference cost?",
+      "source_id": "lake2018",
+      "status": "Open",
+      "title": "Verifier-assisted generation"
+    },
+    {
+      "domain": "AI architectures",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if memory savings sacrifice retrieval outside tolerance.",
+      "id": "Q-013",
+      "method": "Synthetic associative retrieval; benchmark exact attention and bounded memory.",
+      "priority": "High",
+      "question": "What memory-size and sequence-length tradeoffs preserve retrieval?",
+      "source_id": "vaswani2017",
+      "status": "Open",
+      "title": "Bounded sequence memory"
+    },
+    {
+      "domain": "AI architectures",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if no quality-cost crossover is observed.",
+      "id": "Q-014",
+      "method": "Profile wall time, memory and model accuracy across length buckets.",
+      "priority": "Normal",
+      "question": "Where does recurrence become more compute efficient at comparable accuracy?",
+      "source_id": "vaswani2017",
+      "status": "Open",
+      "title": "Recurrent versus attention"
+    },
+    {
+      "domain": "AI architectures",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if gains fail across two task families.",
+      "id": "Q-015",
+      "method": "Compare positional methods on held-out longer sequence lengths.",
+      "priority": "Normal",
+      "question": "Which position representation is best under extrapolation?",
+      "source_id": "vaswani2017",
+      "status": "Open",
+      "title": "Attention mechanism ablation"
+    },
+    {
+      "domain": "AI architectures",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if cost-matched quality does not exceed fixed computation.",
+      "id": "Q-016",
+      "method": "Control FLOPs and compare static and adaptive compute schedules.",
+      "priority": "Normal",
+      "question": "Can per-token compute budgets improve quality-cost tradeoffs?",
+      "source_id": "vaswani2017",
+      "status": "Open",
+      "title": "Adaptive computation"
+    },
+    {
+      "domain": "Synthetic data",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if rare-mode decay persists under tested mixing schedules.",
+      "id": "Q-017",
+      "method": "Controlled mixtures and repeated generation; estimate component mass.",
+      "priority": "High",
+      "question": "How much real data is needed to preserve tail modes in recursive generation?",
+      "source_id": "shumailov2024",
+      "status": "Open",
+      "title": "Rare-mode retention"
+    },
+    {
+      "domain": "Synthetic data",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if predicted compounding differs from simulated behavior.",
+      "id": "Q-018",
+      "method": "Simulate perturbed sampling distributions and track KL divergence.",
+      "priority": "Normal",
+      "question": "How do small generation biases compound across generations?",
+      "source_id": "shumailov2024",
+      "status": "Open",
+      "title": "Error accumulation"
+    },
+    {
+      "domain": "Synthetic data",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if no metric predicts held-out generation degradation.",
+      "id": "Q-019",
+      "method": "Compare coverage, distance and downstream accuracy at fixed sample count.",
+      "priority": "Normal",
+      "question": "Which diversity metric predicts downstream performance loss?",
+      "source_id": "shumailov2024",
+      "status": "Open",
+      "title": "Diversity metrics"
+    },
+    {
+      "domain": "Synthetic data",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if gains disappear under equal sample budgets.",
+      "id": "Q-020",
+      "method": "Compare random, confidence-only and diversity-aware selection.",
+      "priority": "Normal",
+      "question": "Does rare-mode-aware filtering prevent recursive collapse at fixed real-data budget?",
+      "source_id": "shumailov2024",
+      "status": "Open",
+      "title": "Selective synthetic filtering"
+    }
+  ],
+  "projects": [
+    {
+      "domain": "AI reliability",
+      "evidence_status": "Preliminary",
+      "experiment_id": "EXP-001",
+      "falsification": "If scaling worsens held-out NLL under shift, reject general transfer.",
+      "id": "R-001",
+      "method": "Measure held-out NLL, Brier score, ECE, accuracy across shifts; compare global and group calibration.",
+      "next_step": "Extend from synthetic logits to trained classifiers; compare adaptive methods on held-out domains.",
+      "question": "Does validation-fitted temperature scaling remain effective as conditional label probabilities change?",
+      "source_id": "guo2017",
+      "stage": "Active",
+      "title": "Reliable confidence under shift"
+    },
+    {
+      "domain": "Graph learning",
+      "evidence_status": "Preliminary",
+      "experiment_id": "EXP-002",
+      "falsification": "If residual/attention does not consistently preserve useful signal, reject general depth claim.",
+      "id": "R-002",
+      "method": "Use matched parameter budgets and examine variance, Dirichlet energy and classification accuracy.",
+      "next_step": "Repeat with irregular graph topologies; train GCN, GAT and initial-residual baselines.",
+      "question": "Which graph spectra and residual mechanisms preserve discriminative features as depth increases?",
+      "source_id": "oono2020",
+      "stage": "Active",
+      "title": "Depth without representation collapse"
+    },
+    {
+      "domain": "Reasoning",
+      "evidence_status": "Preliminary",
+      "experiment_id": "",
+      "falsification": "No improvement across held-out split families or gains vanish under vocabulary relabeling.",
+      "id": "R-003",
+      "method": "Use SCAN held-out compositional and length splits; compare parameter-matched baselines.",
+      "next_step": "Implement reproducible SCAN dataset and tests for split leakage.",
+      "question": "Can explicit operation composition improve systematic generalization without task-specific shortcuts?",
+      "source_id": "lake2018",
+      "stage": "Planned",
+      "title": "Systematic compositional generalization"
+    },
+    {
+      "domain": "AI architectures",
+      "evidence_status": "Preliminary",
+      "experiment_id": "",
+      "falsification": "No statistically meaningful cost-quality improvement at matched budgets.",
+      "id": "R-004",
+      "method": "Compare exact attention with sliding and recurrent memory on controlled synthetic sequences.",
+      "next_step": "Define FLOP/memory accounting and generate controlled sequence tasks.",
+      "question": "Can bounded-memory mechanisms preserve long-context retrieval at fixed compute budgets?",
+      "source_id": "vaswani2017",
+      "stage": "Planned",
+      "title": "Efficient sequence memory"
+    },
+    {
+      "domain": "Synthetic data",
+      "evidence_status": "Preliminary",
+      "experiment_id": "",
+      "falsification": "Rare-mode loss persists or does not depend on real-data mixture under matched conditions.",
+      "id": "R-005",
+      "method": "Study repeated density estimation with fixed total sample budgets and varied real-data mixture.",
+      "next_step": "Implement mixture-of-Gaussians simulation, then review the author correction.",
+      "question": "What real-data mixing fraction prevents loss of rare modes over iterative training?",
+      "source_id": "shumailov2024",
+      "stage": "Planned",
+      "title": "Synthetic distribution retention"
+    }
+  ],
+  "publications": [],
+  "tensions": [
+    {
+      "note": "TENSION: Guo et al. report that modern, larger, more accurate networks are poorly calibrated; Minderer et al. find the most recent (non-convolutional) models among the best calibrated and that size trends are weaker, pointing to architecture rather than modernity.",
+      "source": "minderer2021",
+      "target": "guo2017"
+    },
+    {
+      "note": "TENSION: temperature scaling fixes in-distribution miscalibration in Guo et al., but Ovadia et al. find post-hoc calibration fitted on in-distribution data falls short under dataset shift.",
+      "source": "ovadia2019",
+      "target": "guo2017"
+    },
+    {
+      "note": "CONTRADICTION: Li et al. attribute deep-GCN degradation to over-smoothing; Cong et al. argue over-smoothing need not occur in trained models and that poor generalization of deep models is the cause.",
+      "source": "cong2021",
+      "target": "li2018"
+    },
+    {
+      "note": "TENSION: Oono and Suzuki prove asymptotic expressivity loss under their assumptions; Cong et al. show deeper GCNs are provably expressive and trainable when properly trained, so the asymptotic result does not explain finite-depth failures.",
+      "source": "cong2021",
+      "target": "oono2020"
+    },
+    {
+      "note": "TENSION: alternative explanation; Alon and Yahav locate the failure on long-range tasks in over-squashing (bottlenecked information) rather than over-smoothing.",
+      "source": "alon2021",
+      "target": "li2018"
+    },
+    {
+      "note": "TENSION: Topping et al. tie poor long-range propagation to negatively curved bottleneck edges, a structural cause distinct from spectral smoothing; their rewiring can in turn increase smoothing.",
+      "source": "topping2022",
+      "target": "oono2020"
+    },
+    {
+      "note": "CONTRADICTION (of a common reading): attention was often assumed to avoid oversmoothing because weights adapt; Wu et al. prove attention-based GNNs still lose expressive power exponentially.",
+      "source": "wu2023",
+      "target": "velickovic2018"
+    },
+    {
+      "note": "CONTRADICTION: Zhu et al. argue standard GNNs fail under heterophily and need special designs; Platonov et al. find benchmark leakage and that standard GNNs match or beat heterophily-specific models on cleaned datasets.",
+      "source": "platonov2023",
+      "target": "zhu2020"
+    },
+    {
+      "note": "TENSION: Lake and Baroni show seq2seq failures on SCAN; Csordas et al. show much of the transformer gap closes with simple architectural and model-selection choices.",
+      "source": "csordas2021",
+      "target": "lake2018"
+    },
+    {
+      "note": "TENSION: the same first author later shows a standard transformer can reach human-like systematicity when meta-trained, so SCAN failures reflect training regime more than architecture.",
+      "source": "lake2023",
+      "target": "lake2018"
+    },
+    {
+      "note": "TENSION: chain-of-thought and scale improve multi-step reasoning benchmarks, but Dziri et al. find transformers solve compositional tasks by linearized subgraph matching with compounding errors.",
+      "source": "dziri2023",
+      "target": "wei2022cot"
+    },
+    {
+      "note": "CONTRADICTION: Kaplan et al. advise growing model size much faster than data; Hoffmann et al. find parameters and tokens should scale roughly equally.",
+      "source": "hoffmann2022",
+      "target": "kaplan2020"
+    },
+    {
+      "note": "CONTRADICTION: emergent abilities vs. metric artifacts; with continuous metrics, Schaeffer et al. observe smooth, predictable scaling.",
+      "source": "schaeffer2023",
+      "target": "wei2022emergent"
+    },
+    {
+      "note": "TENSION: Shumailov et al. show collapse when each generation trains on the previous one's outputs; Gerstgrasser et al. show accumulating real and synthetic data keeps error bounded. The two differ mainly in the data-replacement assumption.",
+      "source": "gerstgrasser2024",
+      "target": "shumailov2024"
+    },
+    {
+      "note": "TENSION: Bertrand et al. prove stability when enough real data is retained and the initial model is accurate, limiting the scope of inevitable collapse.",
+      "source": "bertrand2024",
+      "target": "shumailov2024"
+    },
+    {
+      "note": "TENSION: Mamba matches same-size transformers on language-modelling perplexity, but Jelassi et al. prove and observe that fixed-state SSMs are worse at copying and in-context retrieval.",
+      "source": "jelassi2024",
+      "target": "gu2024"
+    },
+    {
+      "note": "TENSION: strong long-range benchmark results for efficient sequence models coexist with a recall gap that Arora et al. measure with MQAR.",
+      "source": "arora2024",
+      "target": "gu2022"
+    },
+    {
+      "note": "CONTRADICTION: ALiBi is presented as enabling length extrapolation (perplexity); Kazemnejad et al. find ALiBi, rotary and absolute encodings poorly suited to downstream length generalization, with NoPE best on their tasks.",
+      "source": "kazemnejad2023",
+      "target": "press2022"
+    }
+  ]
+}

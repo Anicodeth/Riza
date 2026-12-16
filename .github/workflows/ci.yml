@@ -44,8 +44,23 @@ jobs:
       - run: python -m lab run --output ./ci-output
       - name: Verify staged run artifacts
         run: python -m lab verify --root ./ci-output
-      - run: node --check website/app.js
-      - name: Build permanent record pages, RSS and sitemap
-        run: python infrastructure/build_pages.py
       - name: Build public source archive (same step Vercel runs)
         run: python infrastructure/package_source.py
+
+  # The public site: a full production build catches type, route and prerender errors before Vercel does.
+  website:
+    name: website
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci
+      - run: npx next build
