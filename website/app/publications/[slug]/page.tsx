@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/publications/[slu
     title: p.title,
     description: p.abstract.slice(0, 160),
     alternates: { canonical: `/publications/${p.slug}` },
-    openGraph: { type: "article", title: p.title, description: p.abstract.slice(0, 200), url: `/publications/${p.slug}` },
+    openGraph: { type: "article", title: p.title, description: p.abstract.slice(0, 200), url: `/publications/${p.slug}`, images: ["/opengraph-image.jpg"] },
     other: { citation_title: p.title, citation_publication_date: p.published ?? "", citation_author: p.authors.map((a) => a.name).join("; ") },
   };
 }

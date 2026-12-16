@@ -26,6 +26,14 @@ const statusOf = (rec: Rec) => (rec.kind === "Investigation" ? rec.r.evidence_st
 const summaryOf = (rec: Rec) =>
   rec.kind === "Finding" ? rec.r.headline : rec.kind === "Experiment" ? rec.r.method : rec.r.question;
 
+/** 110-160 characters: the record's own summary, then its falsification criterion as context. */
+function describe(rec: Rec): string {
+  const lead = `${rec.kind} ${rec.r.id} (${rec.r.domain}): ${summaryOf(rec)}`;
+  const tail = "falsification" in rec.r && rec.r.falsification ? ` Falsified if: ${rec.r.falsification}` : "";
+  const text = (lead + tail).replace(/\s+/g, " ").trim();
+  return text.length <= 160 ? text : `${text.slice(0, 157).replace(/\s\S*$/, "")}…`;
+}
+
 export function generateStaticParams() {
   return allRecordIds().map((id) => ({ id }));
 }
@@ -35,10 +43,11 @@ export async function generateMetadata({ params }: PageProps<"/r/[id]">): Promis
   if (!rec) return {};
   const url = `/r/${rec.r.id}`;
   return {
-    title: `${rec.r.id}: ${rec.r.title}`,
-    description: summaryOf(rec).slice(0, 160),
+    title: rec.r.title.length > 44 ? rec.r.title : `${rec.r.id}: ${rec.r.title}`,
+    description: describe(rec),
     alternates: { canonical: url },
-    openGraph: { type: "article", url, title: rec.r.title, description: summaryOf(rec).slice(0, 200) },
+    // A page-level openGraph object replaces the inherited one, so the share image is restated here.
+    openGraph: { type: "article", url, title: rec.r.title, description: describe(rec), images: ["/opengraph-image.jpg"] },
     other: { citation_title: rec.r.title, citation_author: SITE_NAME },
   };
 }
