@@ -59,7 +59,7 @@ python -m experiments.gnn.figures experiments/runs/2026-12-16/EXP-003-5bf104ea81
 ## Artifacts, and why the first GAT numbers were superseded
 
 - **Current:** `experiments/runs/2026-12-16/EXP-003-5bf104ea814b9886.json` (registry status
-  `partial`). It holds new GAT runs at code commit `97face0`, plus the 300 GCN runs copied
+  `partial`). It holds new GAT runs at code commit `97face0` (a pre-rebase hash; tag `exp-gat-rerun-provenance`), plus the 300 GCN runs copied
   unchanged from the first artifact (`result.reused_from` records that artifact's path and
   sha256). GAT wall time was 2,264 s and GAT CPU time 6,310 s, on 3 single-thread workers. The
   registry marks the tree as dirty, because the generated bundle `website/public/data.json` had

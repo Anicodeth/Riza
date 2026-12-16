@@ -17,7 +17,7 @@ by `experiments/gnn/run.py:evaluate_hypotheses`, and the output is stored in the
 ## Run
 
 - **Current artifact:** `experiments/runs/2026-12-16/EXP-005-378ec7d014b4c193.json`,
-  recorded at code commit `97face0` with a clean tree. It contains 80 new GAT runs (Cora,
+  recorded at code commit `97face0` (a pre-rebase hash; tag `exp-gat-rerun-provenance`) with a clean tree. It contains 80 new GAT runs (Cora,
   Citeseer and Texas at every planned GAT depth, 5 seeds each) plus the 434 non-GAT runs
   copied unchanged from the first artifact. `result.reused_from` records the first artifact's
   path and sha256. The GAT re-run took 1,063 s wall and 3,026 s CPU on 3 single-thread workers.
