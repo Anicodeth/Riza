@@ -1,7 +1,7 @@
 {
   "slug": "gcn-gat-planetoid-reproduction",
   "title": "Reproducing GCN and GAT on the Planetoid public split: a from-scratch CPU reproduction",
-  "abstract": "We reimplemented the GCN of Kipf & Welling (ICLR 2017) and the GAT of Velickovic et al. (ICLR 2018) from scratch in PyTorch and trained them with the papers' hyperparameters on the public Planetoid split. Over 100 seeds, GCN reached 81.47% on Cora (95% bootstrap CI [81.33, 81.61]; published 81.5), 69.97% on Citeseer ([68.57, 70.94]; published 70.3) and 79.07% on Pubmed ([79.00, 79.14]; published 79.0). GAT reached 83.40% on Cora over 20 seeds ([83.17, 83.62]; published 83.0 +/- 0.7) and 72.46% on Citeseer over 12 seeds (published 72.5). GAT on Pubmed was not run within the CPU budget. Five of the six published numbers we attempted fall inside our intervals or on their boundary; GAT on Cora came out 0.4 points higher than published. We also document that the original GCN early-stopping rule stopped 2 of 100 Citeseer runs before epoch 17, and we list every deviation from the original implementations.",
+  "abstract": "We reimplemented the GCN of Kipf & Welling (ICLR 2017) and the GAT of Velickovic et al. (ICLR 2018) from scratch in PyTorch and trained them with the papers' hyperparameters on the public Planetoid split. Over 100 seeds, GCN reached 81.47% on Cora (95% bootstrap CI [81.33, 81.61]; published 81.5), 69.97% on Citeseer ([68.57, 70.94]; published 70.3) and 79.07% on Pubmed ([79.00, 79.14]; published 79.0). GAT reached 83.57% on Cora over 20 seeds ([83.34, 83.80]; published 83.0 +/- 0.7) and 72.22% on Citeseer over 20 seeds ([71.89, 72.58]; published 72.5). On Pubmed, 3 seeds averaged 77.93% against the published 79.0, which is too few seeds to conclude. A first GAT run that wrongly omitted the attention-projection biases is superseded and reported. We also document that the original GCN early-stopping rule stopped 2 of 100 Citeseer runs before epoch 17, and we list every deviation from the original implementations.",
   "type": "reproduction",
   "status": "in-review",
   "evidence_status": "Preliminary",
@@ -25,8 +25,8 @@
   ],
   "artifacts": [
     {
-      "path": "experiments/runs/2026-12-16/EXP-003-c40d27b6b3f7f216.json",
-      "sha256": "c40d27b6b3f7f216efa184c7d05e683c5230286b71426a9e52dfcdc038f13f3a"
+      "path": "experiments/runs/2026-12-16/EXP-003-5bf104ea814b9886.json",
+      "sha256": "5bf104ea814b988689e3c009cf4d5eef75cab101e1787f25566dc05d4e19b273"
     }
   ]
 }
