@@ -30,7 +30,7 @@ Empirical node moments: Cov_n(a,b) = (1/n) aᵀPb and Var_n(a) = Cov_n(a,a).
 * **Trivial-direction cross moment.** G_L := Σ_k λ_k^L c_k ψ_k / ‖y_c‖ = 𝟙ᵀÂ^L y_c / (√n ‖y_c‖).
 * **Noise moment.** N_{2L} := (1/n) tr(Â^L P Â^L) = (1/n) Σ_k λ_k^{2L} (1 − c_k²).
 * **Effective SNR.** S² := π(1−π) μ²/σ² when f = μ y_c.
-* **Degree-heterogeneity index.** For a connected component C, define c_C² := (Σ_{i∈C} √d̃_i)² / (n Σ_{i∈C} d̃_i). Then κ := 1 − n c_C² for a connected graph, which equals 1 − (mean √d̃)²/(mean d̃). It is ≥ 0, with equality iff the graph is regular (Jensen).
+* **Degree-heterogeneity index.** For a connected component C, define c_C² := (Σ_{i∈C} √d̃_i)² / (n Σ_{i∈C} d̃_i). Then κ := 1 − c_C² for a connected graph (C = V), which equals 1 − (mean √d̃)²/(mean d̃). It is ≥ 0, with equality iff the graph is regular (Jensen). For a regular connected graph c_C² = (n√d̃)²/(n·nd̃) = 1. Note c_C² = ⟨u_C, 𝟙⟩²/n for the unit vector u_C ∝ D̃^{1/2}𝟙_C. *(Corrected 2026-12-16: an earlier version had κ := 1 − n c_C², which is negative on regular graphs. The code always used 1 − c_C².)*
 * **Useful depth** L★ := argmax_{L≥0} J_L (or argmax of predicted accuracy). **Depth of no return** L₀ := min{L > 0 : J_L < J_0}.
 
 ## 3. Results
@@ -78,7 +78,7 @@ The spectral gap enters only through these measures. What matters is *where the 
 (i) Var_ρ(λ^L) − G_L² ≥ 0. It equals the within-class variance of the noiseless propagated label divided by π(1−π), and is checked exactly in `verify_identities`.
 (ii) N_{2L} is non-increasing in L. Each weight 1 − c_k² ≥ 0 and λ_k^{2L} is non-increasing because |λ_k| ≤ 1.
 (iii) [Std] With self-loops, every eigenvalue of Â is > −1. Proof: I + Â = D̃^{-1/2}(D̃ + Ã)D̃^{-1/2} and D̃ + Ã = (D + A) + 2I, where D + A is the PSD signless Laplacian, so I + Â ≻ 0. The eigenvalue 1 has multiplicity equal to the number of components, with eigenspace spanned by D̃^{1/2}𝟙_C. (Compare Wu et al. 2019, Thm 1, on spectrum shrinkage by self-loops.)
-(iv) [Lab] **Degree floor.** As L → ∞, N_{2L} → N_∞ = (1/n) Σ_C (1 − n c_C²). For a connected graph this is κ/n, which is zero iff the graph is regular. Also M_L → ρ₁ (the label's energy on the degree-stationary vector u₁ ∝ D̃^{1/2}𝟙), and for a connected graph
+(iv) [Lab] **Degree floor.** As L → ∞, N_{2L} → N_∞ = (1/n) Σ_C (1 − c_C²). For a connected graph this is κ/n, which is zero iff the graph is regular. Also M_L → ρ₁ (the label's energy on the degree-stationary vector u₁ ∝ D̃^{1/2}𝟙), and for a connected graph
 
   J_∞ = ρ₁² / ( ρ₁(κ − ρ₁) + κ/(nS²) ),
 
@@ -86,7 +86,7 @@ The spectral gap enters only through these measures. What matters is *where the 
 (v) [Lab] **Mechanism of linear oversmoothing for symmetric Â with a trained intercept.** The noise on u₁ never decays, and after centering it is not constant across nodes unless the graph is regular. It is a degree-shaped nuisance √d̃_i − mean of total variance κ/n. The class signal on non-trivial modes decays like λ^L. On a regular graph the floor vanishes and J_L tends to a positive plateau (when the label has energy on |λ| < 1 modes only, the limit is set by the top non-trivial label mode). This is the plateau-vs-degradation dichotomy that Wang et al. (2024) and Chen et al. (2026) obtain by explicitly removing that direction. Wu et al. (2023) use D⁻¹A, whose stationary direction *is* constant. Their σ²/N variance floor (Lemma 3) is the variance of a global shift, which a trained intercept removes. So the two analyses locate the floor in different places, and the operator choice matters.
 
 ### Theorem B [Std, elementary; cf. Dalle & Thiran 2024, Thm 2] (exact node-wise accuracy)
-Let w_L = PÂ^L x. Each coordinate w_{L,i} ~ N(m_i, v_i) with m = PÂ^L f and v_i = σ²‖(PÂ^L)_{i,:}‖². In spectral form, v_i = σ²[Σ_k λ_k^{2L}U_{ik}² − (2/n)Σ_k λ_k^{2L}U_{ik}√n c_k + Σ_k λ_k^{2L}c_k²]. For any *fixed* threshold t and orientation s ∈ {±1}:
+Let w_L = PÂ^L x. Each coordinate w_{L,i} ~ N(m_i, v_i) with m = PÂ^L f and v_i = σ²‖(PÂ^L)_{i,:}‖². In spectral form, v_i = σ²[Σ_k λ_k^{2L}U_{ik}² − (2/√n)Σ_k λ_k^{2L}U_{ik} c_k + (1/n)Σ_k λ_k^{2L}c_k²]. (Check: at L = 0 this gives σ²(1 − 2/n + 1/n) = σ²(1 − 1/n), the squared row norm of P. An earlier version omitted the 1/n on the last term; the code was correct.) For any *fixed* threshold t and orientation s ∈ {±1}:
 
   E_g[accuracy] = (1/n) Σ_i Φ( s·(2y_i − 1)(m_i − t)/√v_i ).
 

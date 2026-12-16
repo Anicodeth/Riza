@@ -170,6 +170,49 @@ class NumericTests(unittest.TestCase):
         self.assertLess(np.max(np.abs(X.mean(axis=1) - m)), 0.05)
         self.assertLess(np.max(np.abs(X.var(axis=1) / v - 1)), 0.15)
 
+    def test_degree_floor_is_limit_of_noise_moment(self):
+        """THEORY Prop. C(iv): N_2L -> (1/n) sum_C (1 - c_C^2); kappa = 1 - c^2 for connected graphs."""
+        np = self.np
+        import scipy.sparse.csgraph as csgraph
+        n = self.Ah.shape[0]
+        lam = np.linalg.eigvalsh(self.Ah.toarray())
+        Nf, K = ud.degree_floor(self.A)
+        self.assertEqual(K, csgraph.connected_components(self.A, directed=False)[0])
+        tr = ud.trace_powers(self.Ah, [400], mode="eig")
+        N_large = tr["tr2L_over_n"][0] - tr["one_term"][0]
+        self.assertAlmostEqual(N_large, Nf, places=9)
+        if K == 1:
+            deg = np.asarray(self.A.sum(axis=1)).ravel() + 1
+            kappa = 1 - np.mean(np.sqrt(deg)) ** 2 / np.mean(deg)
+            self.assertAlmostEqual(Nf, kappa / n, places=12)
+
+    def test_degree_floor_zero_on_regular_graph(self):
+        import scipy.sparse as sp
+        n = 10
+        rows = list(range(n)) + list(range(n)); cols = [(i + 1) % n for i in range(n)] + [(i - 1) % n for i in range(n)]
+        A = sp.csr_matrix(([1.0] * (2 * n), (rows, cols)), shape=(n, n))
+        Nf, K = ud.degree_floor(A)
+        self.assertEqual(K, 1)
+        self.assertAlmostEqual(Nf, 0.0, places=14)
+
+    def test_theorem_B_spectral_variance_formula(self):
+        """THEORY Theorem B spectral form with c_k = <u_k,1>/sqrt(n) (incl. the 1/n on the last term)."""
+        np = self.np
+        n = self.Ah.shape[0]
+        lam, U = np.linalg.eigh(self.Ah.toarray())
+        c = U.T @ np.ones(n) / math.sqrt(n)
+        for L in (0, 1, 4):
+            l2 = lam ** (2 * L)
+            v_formula = (U * U) @ l2 - (2 / math.sqrt(n)) * (U @ (l2 * c)) + np.sum(l2 * c * c) / n
+            _, v_code = ud.node_moments(lam, U, np.zeros(n), 1.0, L)
+            B = np.linalg.matrix_power(self.Ah.toarray(), L)
+            PB = B - B.mean(axis=0, keepdims=True)
+            v_def = np.sum(PB * PB, axis=1)
+            self.assertTrue(np.allclose(v_formula, v_def, atol=1e-10))
+            self.assertTrue(np.allclose(v_code, v_def, atol=1e-10))
+        v0 = (U * U) @ np.ones(n) - (2 / math.sqrt(n)) * (U @ c) + np.sum(c * c) / n
+        self.assertTrue(np.allclose(v0, 1 - 1 / n))     # row norm of P at L = 0
+
     def test_mean_field_reduces_to_S2_at_L0(self):
         mf = ud.mean_field_J(2000, 20, 0.6, 0.25, [0, 1])
         self.assertAlmostEqual(mf["J"][0], 0.25 / (1 + 1e-12), places=2)

@@ -283,6 +283,27 @@ def general_J_curve(Ahat, y, f, sigma2, Ls, traces=None, residual=None):
     return {"C": C, "V_signal": Vs, "V_noise": Ve, "J": J, "var_y": var_y}
 
 
+def degree_floor(A, self_loops: bool = True):
+    """Non-decaying (|lambda|=1) part of N_2L and its number of degrees of freedom.
+
+    With self-loops the lambda=1 eigenspace of Â is spanned by D̃^{1/2} 1_C (one vector per
+    connected component C) and there is no lambda=-1 eigenvalue, so
+        N_floor = (1/n) sum_C (1 - c_C^2),   c_C^2 = (sum_{i in C} sqrt(d̃_i))^2 / (n sum_{i in C} d̃_i).
+    For a connected graph this is kappa/n with kappa = 1 - c^2 = 1 - (mean sqrt d̃)^2 / mean d̃.
+    Returns (N_floor, number_of_components).
+    """
+    np = _np()
+    import scipy.sparse.csgraph as csgraph
+    n = A.shape[0]
+    deg = np.asarray(A.sum(axis=1)).ravel() + (1.0 if self_loops else 0.0)
+    ncomp, lab = csgraph.connected_components(A, directed=False)
+    sq = np.sqrt(deg)
+    num = np.bincount(lab, weights=sq, minlength=ncomp)
+    den = np.bincount(lab, weights=deg, minlength=ncomp)
+    c2 = num ** 2 / (n * den)
+    return float(np.sum(1 - c2) / n), int(ncomp)
+
+
 def sample_csbm(n: int, dbar: float, gamma: float, rng, self_check: bool = True):
     """Two-block balanced SBM with expected degree dbar and gamma=(p-q)/(p+q). Returns (A csr, y)."""
     np = _np()

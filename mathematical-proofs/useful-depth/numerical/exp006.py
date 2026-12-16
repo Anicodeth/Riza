@@ -1,25 +1,21 @@
 """EXP-006: useful depth of linear SGC-style propagation (CSBM Monte Carlo + Planetoid).
 
 Usage (from the worktree root):
-    "E:/Work Projects/riza-venv/Scripts/python" mathematical-proofs/useful-depth/numerical/exp006.py \
-        --out experiments/runs --planetoid data-cache/planetoid
-    add --quick for a seconds-long smoke run (not an evidence artifact).
+    "E:/Work Projects/riza-venv/Scripts/python" mathematical-proofs/useful-depth/numerical/exp006.py         --planetoid data-cache/planetoid
+    add --quick --registry-root <staging dir> for a smoke run (not an evidence artifact).
 
-Writes an immutable artifact experiments/runs/<day>/EXP-006-<sha16>.json, where sha16 is the first
-16 hex digits of sha256(json.dumps(result, sort_keys=True, ensure_ascii=False)) — same convention as
-lab/pipeline.py. Linear/analytic regime only; nonlinear GCN/GAT depth sweeps belong to EXP-005.
+The whole experiment runs inside lab.registry (AGENTS.md "Recording experiments"): the record
+experiments/runs/<day>/EXP-006-<sha256[:16]>.json and its line in experiments/registry.jsonl are
+written even if the run fails. Linear/analytic regime only; nonlinear GCN/GAT depth sweeps belong
+to EXP-005.
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
-import json
 import math
-import platform
-import subprocess
 import sys
 import time
-from datetime import date
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -40,19 +36,8 @@ import usefuldepth as ud  # noqa: E402
 
 
 def floor_terms(Ahat_unused, A, self_loops=True):
-    """Non-decaying (lambda=1) part of N_2L and its number of degrees of freedom.
-
-    For Â with self-loops the lambda=1 eigenspace is spanned by D̃^{1/2} 1_C, one per connected
-    component C, and there is no lambda=-1 eigenvalue. N_floor = (1/n) sum_C (1 - c_C^2).
-    """
-    n = A.shape[0]
-    deg = np.asarray(A.sum(axis=1)).ravel() + (1.0 if self_loops else 0.0)
-    ncomp, lab = csgraph.connected_components(A, directed=False)
-    sq = np.sqrt(deg)
-    num = np.bincount(lab, weights=sq, minlength=ncomp)
-    den = np.bincount(lab, weights=deg, minlength=ncomp)
-    c2 = num ** 2 / (n * den)
-    return float(np.sum(1 - c2) / n), int(ncomp)
+    """Non-decaying part of N_2L and its degrees of freedom (see ud.degree_floor)."""
+    return ud.degree_floor(A, self_loops=self_loops)
 
 
 def refined_accuracy(M, D_struct, N_bulk, N_floor, K, S2, nq=101):
@@ -76,11 +61,16 @@ def one_se_set(mean, se):
     return [int(k) for k in np.where(mean >= mean[i] - se[i])[0]], i
 
 
-def bootstrap_ci(values, rng, B=1000, stat=np.mean):
-    values = np.asarray(values)
-    idx = rng.integers(0, len(values), size=(B, len(values)))
-    boots = np.array([stat(values[r]) for r in idx])
-    return [float(np.quantile(boots, 0.025)), float(np.quantile(boots, 0.975))]
+def graph_bootstrap_mae(obs_by_graph, pred_by_graph, rng, B=2000):
+    """95% CI for MAE = mean_L |mean_g obs - mean_g pred|, resampling graphs (clusters).
+
+    Same estimand as the reported point estimate: each replicate recomputes both mean curves
+    over the resampled graphs and then the mean absolute difference.
+    """
+    G = obs_by_graph.shape[0]
+    idx = rng.integers(0, G, size=(B, G))
+    reps = np.array([np.mean(np.abs(obs_by_graph[r].mean(axis=0) - pred_by_graph[r].mean(axis=0))) for r in idx])
+    return [float(np.quantile(reps, 0.025)), float(np.quantile(reps, 0.975))]
 
 
 # ---------------------------------------------------------------------------
@@ -156,7 +146,12 @@ def csbm_cell(n, dbar, gamma, s, G, R, Ls, rng, self_loops=True, centered=True, 
     acc_node = np.array(acc_node)
     Jrm = np.array(Jratio_means_parts); Jmr = np.array(Jmean_ratios)
     acc_all = np.concatenate([a.T for a in acc_obs], axis=0)     # (G*R, |Ls|)
-    mean_acc = acc_all.mean(axis=0); se_acc = acc_all.std(axis=0, ddof=1) / math.sqrt(acc_all.shape[0])
+    # Feature draws on the same graph are not independent: cluster by graph. The SE is computed
+    # from the G graph-level mean curves (each the average of its R feature draws).
+    graph_means = np.array([a.mean(axis=1) for a in acc_obs])     # (G, |Ls|)
+    mean_acc = graph_means.mean(axis=0)
+    se_acc = (graph_means.std(axis=0, ddof=1) / math.sqrt(G)) if G > 1 else np.zeros(len(Ls))
+    se_naive = acc_all.std(axis=0, ddof=1) / math.sqrt(acc_all.shape[0]) if acc_all.shape[0] > 1 else np.zeros(len(Ls))
     one_se, i_emp = one_se_set(mean_acc, se_acc)
     mf = ud.mean_field_J(n, dbar, gamma, S2, Ls) if self_loops else None
     pred = {
@@ -172,15 +167,16 @@ def csbm_cell(n, dbar, gamma, s, G, R, Ls, rng, self_loops=True, centered=True, 
             if mf["eps"] < 1 else 0.0
         pred["closed_form"] = cf if math.isinf(cf) else int(round(cf))
     hits = {k: (v in [Ls[j] for j in one_se]) for k, v in pred.items() if not (isinstance(v, float) and math.isinf(v))}
+    exact_hits = {k: (v == Ls[i_emp]) for k, v in pred.items() if not (isinstance(v, float) and math.isinf(v))}
     # agreement statistics
     rel_rm = np.abs(Jrm.mean(axis=0) - J_thm.mean(axis=0)) / np.maximum(J_thm.mean(axis=0), 1e-12)
     rel_mr = np.abs(Jmr.mean(axis=0) - J_thm.mean(axis=0)) / np.maximum(J_thm.mean(axis=0), 1e-12)
     mae_gauss = float(np.mean(np.abs(acc_gauss.mean(axis=0) - mean_acc)))
     mae_ref = float(np.mean(np.abs(acc_ref.mean(axis=0) - mean_acc)))
     mae_node = float(np.mean(np.abs(acc_node.mean(axis=0) - mean_acc)))
-    per_curve_mae_node = np.mean(np.abs(acc_all - acc_node.mean(axis=0)[None, :]), axis=1)
-    per_curve_mae_ref = np.mean(np.abs(acc_all - acc_ref.mean(axis=0)[None, :]), axis=1)
     small = [i for i, L in enumerate(Ls) if L <= 8]
+    R2t = J_thm.mean(axis=0) / (1 + J_thm.mean(axis=0)); R2m = Jrm.mean(axis=0) / (1 + Jrm.mean(axis=0))
+    brng = np.random.default_rng([n, dbar, int(1000 * gamma) % 100000, int(100 * s), G, R, 7])
     return {
         "label": label, "n": n, "dbar": dbar, "gamma": gamma, "feature_snr_s": s, "S2": S2,
         "self_loops": self_loops, "centered_features": centered, "graphs": G, "feature_draws": R,
@@ -190,22 +186,30 @@ def csbm_cell(n, dbar, gamma, s, G, R, Ls, rng, self_loops=True, centered=True, 
         "J_mc_ratio_of_means": Jrm.mean(axis=0).tolist(),
         "J_mc_mean_of_ratios": Jmr.mean(axis=0).tolist(),
         "acc_observed_mean": mean_acc.tolist(), "acc_observed_se": se_acc.tolist(),
+        "acc_observed_se_method": "cluster-by-graph: sd of G graph-level mean curves / sqrt(G)",
+        "acc_observed_se_naive_iid": se_naive.tolist(),
+        "acc_observed_by_graph": graph_means.tolist(),
         "acc_pred_gaussian": acc_gauss.mean(axis=0).tolist(),
         "acc_pred_refined": acc_ref.mean(axis=0).tolist(),
         "acc_pred_node_exact": acc_node.mean(axis=0).tolist(),
         "J_mean_field": None if mf is None else mf["J"].tolist(),
         "mean_field_inputs": None if mf is None else {k: mf[k] for k in ("lam_s", "eps", "kappa", "R_edge")},
         "Lstar_empirical": int(Ls[i_emp]), "Lstar_empirical_one_se_set": [int(Ls[j]) for j in one_se],
-        "Lstar_predicted": pred, "Lstar_hit_within_one_se": hits,
+        "Lstar_predicted": pred, "Lstar_hit_within_one_se": hits, "Lstar_exact_match": exact_hits,
         "agreement": {
             "max_rel_err_theorem_vs_mc_ratio_of_means_all_L": float(rel_rm.max()),
             "max_rel_err_theorem_vs_mc_ratio_of_means_L_le_8": float(rel_rm[small].max()),
             "max_rel_err_theorem_vs_mc_mean_of_ratios_L_le_8": float(rel_mr[small].max()),
             "max_rel_err_theorem_vs_mc_mean_of_ratios_all_L": float(rel_mr.max()),
-            "mae_acc_gaussian_equiv": mae_gauss, "mae_acc_refined": mae_ref,
-            "mae_acc_refined_ci95_over_curves": bootstrap_ci(per_curve_mae_ref, rng),
+            "max_abs_R2_diff_theorem_vs_mc_ratio_of_means_L_le_8": float(np.max(np.abs(R2t - R2m)[small])),
+            "max_abs_R2_diff_theorem_vs_mc_ratio_of_means_all_L": float(np.max(np.abs(R2t - R2m))),
+            "mae_acc_gaussian_equiv": mae_gauss,
+            "mae_acc_gaussian_equiv_ci95_graph_bootstrap": graph_bootstrap_mae(graph_means, acc_gauss, brng),
+            "mae_acc_refined": mae_ref,
+            "mae_acc_refined_ci95_graph_bootstrap": graph_bootstrap_mae(graph_means, acc_ref, brng),
             "mae_acc_node_exact": mae_node,
-            "mae_acc_node_exact_ci95_over_curves": bootstrap_ci(per_curve_mae_node, rng),
+            "mae_acc_node_exact_ci95_graph_bootstrap": graph_bootstrap_mae(graph_means, acc_node, brng),
+            "mae_estimand": "mean over L of |mean-over-graphs observed accuracy - mean-over-graphs prediction|",
         },
     }
 
@@ -403,65 +407,106 @@ def _lf_sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
+def sanitize(obj):
+    """Make the payload strict-JSON: non-finite floats become strings ('inf', '-inf', 'nan')."""
+    if isinstance(obj, dict):
+        return {str(k): sanitize(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [sanitize(v) for v in obj]
+    if isinstance(obj, (np.floating, float)):
+        v = float(obj)
+        return v if math.isfinite(v) else ("nan" if v != v else ("inf" if v > 0 else "-inf"))
+    if isinstance(obj, (np.integer,)):
+        return int(obj)
+    if isinstance(obj, np.bool_):
+        return bool(obj)
+    return obj
+
+
+def summarize_hits(csbm):
+    cells = csbm["cells"]
+    keys = sorted({k for c in cells for k in c["Lstar_hit_within_one_se"]})
+    out = {}
+    for k in keys:
+        hs = [c["Lstar_hit_within_one_se"][k] for c in cells if k in c["Lstar_hit_within_one_se"]]
+        ex = [c["Lstar_exact_match"][k] for c in cells if k in c["Lstar_exact_match"]]
+        out[k] = {"hit_within_one_se": int(sum(hs)), "exact_match": int(sum(ex)), "cells": len(hs)}
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="experiments/runs")
+    ap.add_argument("--registry-root", default=str(HERE.parents[2]),
+                    help="registry root (repository root by default; use a staging dir for --quick)")
     ap.add_argument("--planetoid", default="data-cache/planetoid")
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--skip-planetoid", action="store_true")
     args = ap.parse_args()
-    seed = 20261216
-    rng = np.random.default_rng(seed)
-    t0 = time.time()
-    csbm = run_csbm(rng, quick=args.quick)
-    plan = None
-    if not args.skip_planetoid and Path(args.planetoid).exists():
-        plan = run_planetoid(args.planetoid, rng, quick=args.quick)
-    try:
-        commit = subprocess.run(["git", "-C", str(HERE), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-    except Exception:  # pragma: no cover
-        commit = ""
+    sys.path.insert(0, str(HERE.parents[2]))
+    from lab.registry import Dataset, Registry
     import torch
-    result = {
-        "id": "EXP-006",
-        "title": "Useful depth of linear SGC propagation: exact Fisher-ratio theory vs CSBM Monte Carlo and Planetoid",
-        "domain": "Graph learning",
-        "status": "Preliminary",
-        "source_ids": ["wu2023nonasymptotic", "keriven2022", "oono2020", "dalle2024", "wang2024corrected"],
-        "method": ("Theorem A (exact noise-expected Fisher ratio J_L of A_hat^L x for a fixed graph and a scalar "
-                   "Gaussian feature model) compared against Monte Carlo on CSBM graphs; trained logistic "
-                   "regression accuracy vs Gaussian-equivalent and floor-refined accuracy predictions; predicted "
-                   "vs empirical best depth. On Planetoid, theory curves (white-noise, colored-residual, realized, "
-                   "gap-only) vs linear SGC (multinomial logistic regression on A_hat^L X)."),
-        "limitations": ("Linear propagation only; scalar oracle projection for the theory; Planetoid predictors use "
-                        "all labels (oracle diagnostic, not a deployable predictor); 3 real datasets only; "
-                        "mean-field inputs rely on heuristic random-matrix approximations; CSBM grid is small."),
-        "falsification": ("Theorem A disagrees with the Monte Carlo ratio of means beyond MC error, or the label-profile "
-                          "predictor misses the observed best SGC depth (outside the one-SE set) on the majority of "
-                          "Planetoid datasets while the gap-only predictor does not."),
-        "seeds": [seed], "quick": bool(args.quick),
-        "config": {"csbm_L_grid": csbm["L_grid"], "csbm_graphs_per_cell": csbm["graphs_per_cell"],
-                   "csbm_feature_draws": csbm["feature_draws_per_graph"], "train_fraction_csbm": 0.5,
-                   "propagation": "symmetric normalized adjacency with self-loops (unless stated)",
-                   "planetoid_features": "row-normalized; per depth: centered on train mean and divided by train RMS row norm"},
-        "csbm": csbm, "planetoid": plan,
-        "provenance": {"commit": commit, "python": platform.python_version(), "platform": platform.system(),
-                       "numpy": np.__version__, "scipy": scipy.__version__, "torch": torch.__version__,
-                       "experiment_code_sha256": _lf_sha256(Path(__file__)),
-                       "core_code_sha256": _lf_sha256(HERE / "usefuldepth.py"),
-                       "code_hash_convention": "sha256 of LF-normalized bytes",
-                       "run_day": date.today().isoformat(), "wall_seconds": round(time.time() - t0, 1)},
-    }
-    blob = json.dumps(result, sort_keys=True, ensure_ascii=False)
-    digest = hashlib.sha256(blob.encode()).hexdigest()
-    outdir = Path(args.out) / date.today().isoformat()
-    outdir.mkdir(parents=True, exist_ok=True)
-    path = outdir / f"EXP-006-{digest[:16]}.json"
-    if args.quick:
-        path = outdir / f"EXP-006-quick-{digest[:16]}.json"
-    with open(path, "w", encoding="utf-8", newline="\n") as fh:   # LF on every OS (see .gitattributes)
-        fh.write(json.dumps(result, sort_keys=True, ensure_ascii=False, indent=1) + "\n")
-    print("wrote", path)
+    seed = 20261216
+    datasets = []
+    pl_root = Path(args.planetoid)
+    use_planetoid = not args.skip_planetoid and pl_root.exists()
+    if use_planetoid:
+        names = ["cora"] if args.quick else ["cora", "citeseer", "pubmed"]
+        for nm in names:
+            for suf in ("x", "y", "tx", "ty", "allx", "ally", "graph", "test.index"):
+                f = pl_root / f"ind.{nm}.{suf}"
+                datasets.append(Dataset.from_file(f, f"planetoid/{f.name}", "kimiyoung/planetoid@master"))
+    config = {"master_seed": seed, "quick": bool(args.quick), "train_fraction_csbm": 0.5,
+              "propagation": "symmetric normalized adjacency with self-loops (unless stated)",
+              "planetoid_features": "row-normalized; per depth: centered on train mean and divided by train RMS row norm",
+              "csbm_se": "cluster-by-graph (graph-level mean curves)",
+              "mae_ci": "graph-level bootstrap of the reported mean-curve MAE",
+              "experiment_code_sha256_lf": _lf_sha256(Path(__file__)),
+              "core_code_sha256_lf": _lf_sha256(HERE / "usefuldepth.py")}
+    reg = Registry(Path(args.registry_root))
+    with reg.run("EXP-006", hypothesis="UD-H1/H2/H3 (mathematical-proofs/useful-depth/PROGRAM.md)",
+                 sources=["oono2020", "kipf2017", "wu2019", "rusch2023"], config=config, seeds=[seed],
+                 datasets=datasets, packages=["numpy", "scipy", "torch"],
+                 title="Useful depth of linear SGC propagation: exact Fisher-ratio theory vs CSBM Monte Carlo and Planetoid") as run:
+        torch.set_num_threads(2)
+        rng = np.random.default_rng(seed)
+        t0 = time.time()
+        csbm = run_csbm(rng, quick=args.quick)
+        plan = run_planetoid(args.planetoid, rng, quick=args.quick) if use_planetoid else None
+        if not use_planetoid:
+            run.note_failure("Planetoid part skipped (flag or missing data-cache)", kind="skipped")
+        hits = summarize_hits(csbm)
+        for k, v in hits.items():
+            run.log_metric("csbm_Lstar_hit_within_one_se", v["hit_within_one_se"], predictor=k, cells=v["cells"])
+            run.log_metric("csbm_Lstar_exact_match", v["exact_match"], predictor=k, cells=v["cells"])
+        for c in csbm["cells"]:
+            run.log_metric("csbm_mae_acc_node_exact", c["agreement"]["mae_acc_node_exact"],
+                           cell=f"n{c['n']}_d{c['dbar']}_g{c['gamma']}_s{c['feature_snr_s']}")
+        if plan:
+            for nm, r in plan["datasets"].items():
+                run.log_metric("planetoid_Lstar_observed", r["Lstar_observed_random60"], dataset=nm)
+                for k, v in r["Lstar_predicted"].items():
+                    run.log_metric("planetoid_Lstar_predicted", v, dataset=nm, predictor=k)
+        run.set_uncertainty("csbm_accuracy", method="cluster-by-graph SE over graph-level mean curves; "
+                            "one-SE sets use it", graphs_per_cell=csbm["graphs_per_cell"],
+                            feature_draws_per_graph=csbm["feature_draws_per_graph"])
+        run.set_uncertainty("csbm_mae", method="95% graph-level bootstrap (2000 reps) of mean-curve MAE")
+        for lim in ("Linear propagation only; scalar oracle projection for the theory.",
+                    "Planetoid predictors use all labels (oracle diagnostic, not a deployable predictor); 3 datasets.",
+                    "Mean-field inputs rely on heuristic random-matrix approximations; CSBM grid is small (6 graphs/cell).",
+                    "Planetoid one-SE sets use 5 random splits of one graph (splits share the graph)."):
+            run.add_limitation(lim)
+        result = {
+            "falsification": ("Theorem A disagrees with the Monte Carlo ratio of means beyond MC error, or the "
+                              "label-profile predictor misses the observed best SGC depth (outside the one-SE set) on "
+                              "the majority of Planetoid datasets while the gap-only predictor does not."),
+            "non_catalog_references": ["arXiv:2212.10701 (Wu, Chen, Wang, Jadbabaie, ICLR 2023)",
+                                       "arXiv:2205.12156 (Keriven 2022)", "PMLR 269 (Dalle & Thiran 2024)",
+                                       "arXiv:2405.13987 (Wang, Baranwal, Fountoulakis 2024)"],
+            "csbm_hit_summary": hits, "csbm": csbm, "planetoid": plan,
+            "wall_seconds": round(time.time() - t0, 1),
+        }
+        run.attach_result(sanitize(result))
+    print("wrote", run.path, "status", run.record["status"])
 
 
 if __name__ == "__main__":
