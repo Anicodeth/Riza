@@ -104,6 +104,53 @@ class GNNTests(unittest.TestCase):
         self.assertLessEqual(float(t.abs().max()), bound)
         self.assertGreater(float(t.abs().max()), 0.9 * bound)
 
+    def test_gat_logit_bias_matters_only_across_the_leaky_relu_kink(self):
+        import numpy as np
+        import torch
+        from experiments.gnn.data import Graph
+        from experiments.gnn.models import GATLayer, edges_with_self_loops
+        # star: node 0 attends to itself and to nodes 1, 2; score_ij = x_i + x_j (+ b)
+        edges = np.array([[1, 2, 0, 0], [0, 0, 1, 2]])
+        g = Graph("star", np.zeros((3, 1), np.float32), np.zeros(3, np.int64), edges,
+                  np.arange(1), np.arange(1), np.arange(1))
+        ei = edges_with_self_loops(g)
+        layer = GATLayer(1, 1, 1, True, 0.0, 0.0).eval()
+        with torch.no_grad():
+            layer.weight.fill_(1.0)
+            layer.att_src.fill_(1.0)
+            layer.att_dst.fill_(1.0)
+
+        def out(x, b):
+            with torch.no_grad():
+                layer.att_src_bias.fill_(b)
+                return layer(torch.tensor(x).view(3, 1), ei)
+
+        straddle = [0.0, -1.0, 1.0]  # node-0 scores -1, 0, 1 straddle zero
+        self.assertFalse(torch.allclose(out(straddle, 0.0), out(straddle, 1.0), atol=1e-4))
+        positive = [1.0, 2.0, 3.0]  # all scores > 0: a shift stays in the linear region and cancels
+        self.assertTrue(torch.allclose(out(positive, 0.0), out(positive, 0.5), atol=1e-5))
+        names = {n for n, _ in layer.named_parameters()}
+        self.assertTrue({"att_src_bias", "att_dst_bias"} <= names)
+
+    def test_h4_requires_full_coverage_unless_refuted(self):
+        from experiments.gnn.run import DEPTHS, evaluate_hypotheses
+
+        def runs(model, depth, acc, n=5):
+            return [{"job": {"dataset": "texas", "model": model, "depth": depth, "seed": s},
+                     "result": {"test_acc": acc}} for s in range(n)]
+
+        fams = ("gcn", "gat", "gcn_res", "gcnii", "gcn_pairnorm")
+        planned = {("texas", "mlp", 2): 5, **{("texas", k, L): 5 for k in fams for L in DEPTHS if L >= 8}}
+        mlp = runs("mlp", 2, 0.8)
+        partial = mlp + runs("gcn", 8, 0.5)
+        self.assertEqual(evaluate_hypotheses(partial, planned)["H4"]["verdict"], "incomplete")
+        short = mlp + [r for k in fams for L in DEPTHS if L >= 8 for r in runs(k, L, 0.5)][:-1]
+        self.assertEqual(evaluate_hypotheses(short, planned)["H4"]["verdict"], "incomplete")
+        counter = partial + runs("gat", 16, 0.9, n=2)
+        self.assertEqual(evaluate_hypotheses(counter, planned)["H4"]["verdict"], "refuted")
+        full = mlp + [r for k in fams for L in DEPTHS if L >= 8 for r in runs(k, L, 0.5)]
+        self.assertEqual(evaluate_hypotheses(full, planned)["H4"]["verdict"], "supported")
+
     def test_bootstrap_ci_brackets_mean(self):
         from experiments.gnn.metrics import summarize
         s = summarize([1.0, 2.0, 3.0, 4.0, 5.0])
