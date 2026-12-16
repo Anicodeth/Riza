@@ -17,9 +17,10 @@ export default function Experiments() {
   ].sort((a, b) => b.id.localeCompare(a.id));
   return (
     <>
-      <PageIntro eyebrow="Experiments" title="Registered evidence">
-        Each run is written once, content-addressed by its sha256, indexed in the registry and verified in CI. Failed
-        and partial runs are kept. Status here is the evidence level, never a publication claim.
+      <PageIntro eyebrow="Experiments" title="Every run, on the record.">
+        Success or failure, every run stays here. Each is written once, fingerprinted by its sha256 and checked again
+        on every change, so you can see exactly what was done and run it yourself. Status is the evidence level, never
+        a publication claim.
       </PageIntro>
       <ul className="shell border-t border-rule">
         {rows.map((r) => (

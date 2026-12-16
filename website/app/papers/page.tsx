@@ -13,9 +13,10 @@ export default function Papers() {
   const statuses = [...new Set(papers.map((p) => p.status))];
   return (
     <>
-      <PageIntro eyebrow="Literature" title="The verified catalog">
-        {papers.length} papers, every title, author list, venue and status checked against the original page. Each entry
-        records what the paper contributed and one limitation worth investigating.
+      <PageIntro eyebrow="Literature" title="What we build on.">
+        New work starts from what is already known, so we check that first. These {papers.length} papers each have their
+        title, authors, venue and status checked against the original. Each entry says what the paper contributed and
+        names one limitation worth testing.
         <span className="eyebrow mt-4 block text-mute">{statuses.map((s) => `${papers.filter((p) => p.status === s).length} ${s}`).join(" · ")}</span>
       </PageIntro>
       <div className="shell">

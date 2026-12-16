@@ -14,8 +14,9 @@ export default function Problems() {
   return (
     <>
       <PageIntro eyebrow="Open problems" title="Take one. Prove us wrong.">
-        Every problem is a public <a className="link-under text-ink" href={`${REPO_URL}/issues`}>GitHub issue</a>. Claim
-        it by commenting, work on a branch, and submit evidence. Negative results count.
+        These are the questions we haven&apos;t answered yet. Each one is a public{" "}
+        <a className="link-under text-ink" href={`${REPO_URL}/issues`}>GitHub issue</a>. Claim it with a comment, work on a
+        branch and send back evidence. A result that says we were wrong counts as much as one that says we were right.
       </PageIntro>
       <div className="shell space-y-16">
         {PROGRAMS.map((p) => (
