@@ -1,0 +1,3242 @@
+{
+  "schema": {
+    "node_types": [
+      "paper",
+      "concept",
+      "method",
+      "benchmark",
+      "open-problem",
+      "project"
+    ],
+    "edge_types": [
+      "extends",
+      "proposes",
+      "evaluates-on",
+      "contradicts",
+      "limitation-of",
+      "addresses-problem"
+    ],
+    "notes": "Edge direction: source acts on target (e.g. A contradicts B; A limitation-of B means A exposes a limitation of B). Concept membership is listed on concept nodes under 'papers'. Evidence notes paraphrase the papers' own claims; tensions are labelled TENSION or CONTRADICTION and are claims about published findings, not lab results."
+  },
+  "generated_on": "2026-12-16",
+  "nodes": [
+    {
+      "id": "guo2017",
+      "type": "paper",
+      "label": "On Calibration of Modern Neural Networks",
+      "domain": "AI reliability",
+      "year": 2017,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "vaswani2017",
+      "type": "paper",
+      "label": "Attention Is All You Need",
+      "domain": "AI architectures",
+      "year": 2017,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "oono2020",
+      "type": "paper",
+      "label": "Graph Neural Networks Exponentially Lose Expressive Power for Node Classification",
+      "domain": "Graph learning",
+      "year": 2020,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "lake2018",
+      "type": "paper",
+      "label": "Generalization without Systematicity: On the Compositional Skills of Sequence-to-Sequence Recurrent Networks",
+      "domain": "Reasoning",
+      "year": 2018,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "shumailov2024",
+      "type": "paper",
+      "label": "AI models collapse when trained on recursively generated data",
+      "domain": "Synthetic data",
+      "year": 2024,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "shumailov2025",
+      "type": "paper",
+      "label": "Author Correction: AI models collapse when trained on recursively generated data",
+      "domain": "Synthetic data",
+      "year": 2025,
+      "status": "Publisher correction"
+    },
+    {
+      "id": "minderer2021",
+      "type": "paper",
+      "label": "Revisiting the Calibration of Modern Neural Networks",
+      "domain": "AI reliability",
+      "year": 2021,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "ovadia2019",
+      "type": "paper",
+      "label": "Can You Trust Your Model's Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift",
+      "domain": "AI reliability",
+      "year": 2019,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "lakshminarayanan2017",
+      "type": "paper",
+      "label": "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles",
+      "domain": "AI reliability",
+      "year": 2017,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "gal2016",
+      "type": "paper",
+      "label": "Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning",
+      "domain": "AI reliability",
+      "year": 2016,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "hendrycks2017",
+      "type": "paper",
+      "label": "A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks",
+      "domain": "AI reliability",
+      "year": 2017,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "geifman2017",
+      "type": "paper",
+      "label": "Selective Classification for Deep Neural Networks",
+      "domain": "AI reliability",
+      "year": 2017,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "angelopoulos2021",
+      "type": "paper",
+      "label": "Uncertainty Sets for Image Classifiers using Conformal Prediction",
+      "domain": "AI reliability",
+      "year": 2021,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "kull2019",
+      "type": "paper",
+      "label": "Beyond temperature scaling: Obtaining well-calibrated multi-class probabilities with Dirichlet calibration",
+      "domain": "AI reliability",
+      "year": 2019,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "mukhoti2020",
+      "type": "paper",
+      "label": "Calibrating Deep Neural Networks using Focal Loss",
+      "domain": "AI reliability",
+      "year": 2020,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "kumar2019",
+      "type": "paper",
+      "label": "Verified Uncertainty Calibration",
+      "domain": "AI reliability",
+      "year": 2019,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "lipton2018",
+      "type": "paper",
+      "label": "Detecting and Correcting for Label Shift with Black Box Predictors",
+      "domain": "AI reliability",
+      "year": 2018,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "park2020",
+      "type": "paper",
+      "label": "Calibrated Prediction with Covariate Shift via Unsupervised Domain Adaptation",
+      "domain": "AI reliability",
+      "year": 2020,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "kadavath2022",
+      "type": "paper",
+      "label": "Language Models (Mostly) Know What They Know",
+      "domain": "AI reliability",
+      "year": 2022,
+      "status": "Preprint"
+    },
+    {
+      "id": "naeini2015",
+      "type": "paper",
+      "label": "Obtaining Well Calibrated Probabilities Using Bayesian Binning",
+      "domain": "AI reliability",
+      "year": 2015,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "kipf2017",
+      "type": "paper",
+      "label": "Semi-Supervised Classification with Graph Convolutional Networks",
+      "domain": "Graph learning",
+      "year": 2017,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "velickovic2018",
+      "type": "paper",
+      "label": "Graph Attention Networks",
+      "domain": "Graph learning",
+      "year": 2018,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "xu2019",
+      "type": "paper",
+      "label": "How Powerful are Graph Neural Networks?",
+      "domain": "Graph learning",
+      "year": 2019,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "morris2019",
+      "type": "paper",
+      "label": "Weisfeiler and Leman Go Neural: Higher-Order Graph Neural Networks",
+      "domain": "Graph learning",
+      "year": 2019,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "li2018",
+      "type": "paper",
+      "label": "Deeper Insights Into Graph Convolutional Networks for Semi-Supervised Learning",
+      "domain": "Graph learning",
+      "year": 2018,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "chen2020",
+      "type": "paper",
+      "label": "Simple and Deep Graph Convolutional Networks",
+      "domain": "Graph learning",
+      "year": 2020,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "alon2021",
+      "type": "paper",
+      "label": "On the Bottleneck of Graph Neural Networks and its Practical Implications",
+      "domain": "Graph learning",
+      "year": 2021,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "topping2022",
+      "type": "paper",
+      "label": "Understanding over-squashing and bottlenecks on graphs via curvature",
+      "domain": "Graph learning",
+      "year": 2022,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "cong2021",
+      "type": "paper",
+      "label": "On Provable Benefits of Depth in Training Graph Convolutional Networks",
+      "domain": "Graph learning",
+      "year": 2021,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "zhu2020",
+      "type": "paper",
+      "label": "Beyond Homophily in Graph Neural Networks: Current Limitations and Effective Designs",
+      "domain": "Graph learning",
+      "year": 2020,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "zhao2020",
+      "type": "paper",
+      "label": "PairNorm: Tackling Oversmoothing in GNNs",
+      "domain": "Graph learning",
+      "year": 2020,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "wu2023",
+      "type": "paper",
+      "label": "Demystifying Oversmoothing in Attention-Based Graph Neural Networks",
+      "domain": "Graph learning",
+      "year": 2023,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "platonov2023",
+      "type": "paper",
+      "label": "A critical look at the evaluation of GNNs under heterophily: Are we really making progress?",
+      "domain": "Graph learning",
+      "year": 2023,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "rusch2023",
+      "type": "paper",
+      "label": "A Survey on Oversmoothing in Graph Neural Networks",
+      "domain": "Graph learning",
+      "year": 2023,
+      "status": "Preprint"
+    },
+    {
+      "id": "wu2019",
+      "type": "paper",
+      "label": "Simplifying Graph Convolutional Networks",
+      "domain": "Graph learning",
+      "year": 2019,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "keysers2020",
+      "type": "paper",
+      "label": "Measuring Compositional Generalization: A Comprehensive Method on Realistic Data",
+      "domain": "Reasoning",
+      "year": 2020,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "kim2020",
+      "type": "paper",
+      "label": "COGS: A Compositional Generalization Challenge Based on Semantic Interpretation",
+      "domain": "Reasoning",
+      "year": 2020,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "chollet2019",
+      "type": "paper",
+      "label": "On the Measure of Intelligence",
+      "domain": "Reasoning",
+      "year": 2019,
+      "status": "Preprint"
+    },
+    {
+      "id": "lake2023",
+      "type": "paper",
+      "label": "Human-like systematic generalization through a meta-learning neural network",
+      "domain": "Reasoning",
+      "year": 2023,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "andreas2020",
+      "type": "paper",
+      "label": "Good-Enough Compositional Data Augmentation",
+      "domain": "Reasoning",
+      "year": 2020,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "wei2022cot",
+      "type": "paper",
+      "label": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+      "domain": "Reasoning",
+      "year": 2022,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "cobbe2021",
+      "type": "paper",
+      "label": "Training Verifiers to Solve Math Word Problems",
+      "domain": "Reasoning",
+      "year": 2021,
+      "status": "Preprint"
+    },
+    {
+      "id": "wang2023",
+      "type": "paper",
+      "label": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+      "domain": "Reasoning",
+      "year": 2023,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "dziri2023",
+      "type": "paper",
+      "label": "Faith and Fate: Limits of Transformers on Compositionality",
+      "domain": "Reasoning",
+      "year": 2023,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "csordas2021",
+      "type": "paper",
+      "label": "The Devil is in the Detail: Simple Tricks Improve Systematic Generalization of Transformers",
+      "domain": "Reasoning",
+      "year": 2021,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "lightman2024",
+      "type": "paper",
+      "label": "Let's Verify Step by Step",
+      "domain": "Reasoning",
+      "year": 2024,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "hochreiter1997",
+      "type": "paper",
+      "label": "Long Short-Term Memory",
+      "domain": "AI architectures",
+      "year": 1997,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "graves2016",
+      "type": "paper",
+      "label": "Adaptive Computation Time for Recurrent Neural Networks",
+      "domain": "AI architectures",
+      "year": 2016,
+      "status": "Preprint"
+    },
+    {
+      "id": "dehghani2019",
+      "type": "paper",
+      "label": "Universal Transformers",
+      "domain": "AI architectures",
+      "year": 2019,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "gu2022",
+      "type": "paper",
+      "label": "Efficiently Modeling Long Sequences with Structured State Spaces",
+      "domain": "AI architectures",
+      "year": 2022,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "gu2024",
+      "type": "paper",
+      "label": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+      "domain": "AI architectures",
+      "year": 2024,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "katharopoulos2020",
+      "type": "paper",
+      "label": "Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention",
+      "domain": "AI architectures",
+      "year": 2020,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "tay2021",
+      "type": "paper",
+      "label": "Long Range Arena: A Benchmark for Efficient Transformers",
+      "domain": "AI architectures",
+      "year": 2021,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "press2022",
+      "type": "paper",
+      "label": "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation",
+      "domain": "AI architectures",
+      "year": 2022,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "arora2024",
+      "type": "paper",
+      "label": "Zoology: Measuring and Improving Recall in Efficient Language Models",
+      "domain": "AI architectures",
+      "year": 2024,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "jelassi2024",
+      "type": "paper",
+      "label": "Repeat After Me: Transformers are Better than State Space Models at Copying",
+      "domain": "AI architectures",
+      "year": 2024,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "kazemnejad2023",
+      "type": "paper",
+      "label": "The Impact of Positional Encoding on Length Generalization in Transformers",
+      "domain": "AI architectures",
+      "year": 2023,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "fedus2022",
+      "type": "paper",
+      "label": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+      "domain": "AI architectures",
+      "year": 2022,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "raposo2024",
+      "type": "paper",
+      "label": "Mixture-of-Depths: Dynamically allocating compute in transformer-based language models",
+      "domain": "AI architectures",
+      "year": 2024,
+      "status": "Preprint"
+    },
+    {
+      "id": "alemohammad2024",
+      "type": "paper",
+      "label": "Self-Consuming Generative Models Go MAD",
+      "domain": "Synthetic data",
+      "year": 2024,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "bertrand2024",
+      "type": "paper",
+      "label": "On the Stability of Iterative Retraining of Generative Models on their own Data",
+      "domain": "Synthetic data",
+      "year": 2024,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "dohmatob2024",
+      "type": "paper",
+      "label": "A Tale of Tails: Model Collapse as a Change of Scaling Laws",
+      "domain": "Synthetic data",
+      "year": 2024,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "hataya2023",
+      "type": "paper",
+      "label": "Will Large-scale Generative Models Corrupt Future Datasets?",
+      "domain": "Synthetic data",
+      "year": 2023,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "zhang2017",
+      "type": "paper",
+      "label": "Understanding deep learning requires rethinking generalization",
+      "domain": "Learning foundations",
+      "year": 2017,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "kaplan2020",
+      "type": "paper",
+      "label": "Scaling Laws for Neural Language Models",
+      "domain": "Learning foundations",
+      "year": 2020,
+      "status": "Preprint"
+    },
+    {
+      "id": "hoffmann2022",
+      "type": "paper",
+      "label": "An empirical analysis of compute-optimal large language model training",
+      "domain": "Learning foundations",
+      "year": 2022,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "he2016",
+      "type": "paper",
+      "label": "Deep Residual Learning for Image Recognition",
+      "domain": "Learning foundations",
+      "year": 2016,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "ioffe2015",
+      "type": "paper",
+      "label": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+      "domain": "Learning foundations",
+      "year": 2015,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "wei2022emergent",
+      "type": "paper",
+      "label": "Emergent Abilities of Large Language Models",
+      "domain": "Learning foundations",
+      "year": 2022,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "schaeffer2023",
+      "type": "paper",
+      "label": "Are Emergent Abilities of Large Language Models a Mirage?",
+      "domain": "Learning foundations",
+      "year": 2023,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "gerstgrasser2024",
+      "type": "paper",
+      "label": "Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data",
+      "domain": "Synthetic data",
+      "year": 2024,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "Q-001",
+      "type": "open-problem",
+      "label": "Shift-aware calibration",
+      "domain": "AI reliability",
+      "question": "When does temperature scaling break as the target distribution changes?"
+    },
+    {
+      "id": "Q-002",
+      "type": "open-problem",
+      "label": "Calibration without target labels",
+      "domain": "AI reliability",
+      "question": "Can unlabeled target features identify a useful recalibration strategy?"
+    },
+    {
+      "id": "Q-003",
+      "type": "open-problem",
+      "label": "Selective prediction",
+      "domain": "AI reliability",
+      "question": "Does calibrated uncertainty improve abstention at matched task difficulty?"
+    },
+    {
+      "id": "Q-004",
+      "type": "open-problem",
+      "label": "Confidence versus correctness",
+      "domain": "AI reliability",
+      "question": "Can ensemble disagreement distinguish errors from ambiguity at matched compute?"
+    },
+    {
+      "id": "Q-005",
+      "type": "open-problem",
+      "label": "Spectral conditions for collapse",
+      "domain": "Graph learning",
+      "question": "How does spectral gap predict feature variance loss?"
+    },
+    {
+      "id": "Q-006",
+      "type": "open-problem",
+      "label": "Useful depth beyond smoothing",
+      "domain": "Graph learning",
+      "question": "Can initial residual preserve class-relevant rather than arbitrary features?"
+    },
+    {
+      "id": "Q-007",
+      "type": "open-problem",
+      "label": "Attention and oversmoothing",
+      "domain": "Graph learning",
+      "question": "Does attention avoid collapse independently of residuals and normalization?"
+    },
+    {
+      "id": "Q-008",
+      "type": "open-problem",
+      "label": "Heterophily-aware depth",
+      "domain": "Graph learning",
+      "question": "When do deeper propagation layers help disassortative graphs?"
+    },
+    {
+      "id": "Q-009",
+      "type": "open-problem",
+      "label": "Compositional generalization",
+      "domain": "Reasoning",
+      "question": "Can reusable operators improve systematically held-out compositions?"
+    },
+    {
+      "id": "Q-010",
+      "type": "open-problem",
+      "label": "Distribution of reasoning errors",
+      "domain": "Reasoning",
+      "question": "Can minimal contrast pairs expose systematic operator confusion?"
+    },
+    {
+      "id": "Q-011",
+      "type": "open-problem",
+      "label": "Abstraction transfer",
+      "domain": "Reasoning",
+      "question": "Can learned operation representations transfer to a novel vocabulary?"
+    },
+    {
+      "id": "Q-012",
+      "type": "open-problem",
+      "label": "Verifier-assisted generation",
+      "domain": "Reasoning",
+      "question": "Does a deterministic symbolic verifier improve generalization at equal inference cost?"
+    },
+    {
+      "id": "Q-013",
+      "type": "open-problem",
+      "label": "Bounded sequence memory",
+      "domain": "AI architectures",
+      "question": "What memory-size and sequence-length tradeoffs preserve retrieval?"
+    },
+    {
+      "id": "Q-014",
+      "type": "open-problem",
+      "label": "Recurrent versus attention",
+      "domain": "AI architectures",
+      "question": "Where does recurrence become more compute efficient at comparable accuracy?"
+    },
+    {
+      "id": "Q-015",
+      "type": "open-problem",
+      "label": "Attention mechanism ablation",
+      "domain": "AI architectures",
+      "question": "Which position representation is best under extrapolation?"
+    },
+    {
+      "id": "Q-016",
+      "type": "open-problem",
+      "label": "Adaptive computation",
+      "domain": "AI architectures",
+      "question": "Can per-token compute budgets improve quality-cost tradeoffs?"
+    },
+    {
+      "id": "Q-017",
+      "type": "open-problem",
+      "label": "Rare-mode retention",
+      "domain": "Synthetic data",
+      "question": "How much real data is needed to preserve tail modes in recursive generation?"
+    },
+    {
+      "id": "Q-018",
+      "type": "open-problem",
+      "label": "Error accumulation",
+      "domain": "Synthetic data",
+      "question": "How do small generation biases compound across generations?"
+    },
+    {
+      "id": "Q-019",
+      "type": "open-problem",
+      "label": "Diversity metrics",
+      "domain": "Synthetic data",
+      "question": "Which diversity metric predicts downstream performance loss?"
+    },
+    {
+      "id": "Q-020",
+      "type": "open-problem",
+      "label": "Selective synthetic filtering",
+      "domain": "Synthetic data",
+      "question": "Does rare-mode-aware filtering prevent recursive collapse at fixed real-data budget?"
+    },
+    {
+      "id": "R-001",
+      "type": "project",
+      "label": "Reliable confidence under shift",
+      "domain": "AI reliability",
+      "question": "Does validation-fitted temperature scaling remain effective as conditional label probabilities change?"
+    },
+    {
+      "id": "R-002",
+      "type": "project",
+      "label": "Depth without representation collapse",
+      "domain": "Graph learning",
+      "question": "Which graph spectra and residual mechanisms preserve discriminative features as depth increases?"
+    },
+    {
+      "id": "R-003",
+      "type": "project",
+      "label": "Systematic compositional generalization",
+      "domain": "Reasoning",
+      "question": "Can explicit operation composition improve systematic generalization without task-specific shortcuts?"
+    },
+    {
+      "id": "R-004",
+      "type": "project",
+      "label": "Efficient sequence memory",
+      "domain": "AI architectures",
+      "question": "Can bounded-memory mechanisms preserve long-context retrieval at fixed compute budgets?"
+    },
+    {
+      "id": "R-005",
+      "type": "project",
+      "label": "Synthetic distribution retention",
+      "domain": "Synthetic data",
+      "question": "What real-data mixing fraction prevents loss of rare modes over iterative training?"
+    },
+    {
+      "id": "c-calibration",
+      "type": "concept",
+      "label": "Confidence calibration",
+      "papers": [
+        "guo2017",
+        "kadavath2022",
+        "kull2019",
+        "minderer2021",
+        "mukhoti2020",
+        "naeini2015"
+      ]
+    },
+    {
+      "id": "c-distribution-shift",
+      "type": "concept",
+      "label": "Distribution shift (covariate / label)",
+      "papers": [
+        "lipton2018",
+        "ovadia2019",
+        "park2020"
+      ]
+    },
+    {
+      "id": "c-selective-prediction",
+      "type": "concept",
+      "label": "Selective prediction and abstention",
+      "papers": [
+        "angelopoulos2021",
+        "geifman2017"
+      ]
+    },
+    {
+      "id": "c-ood-detection",
+      "type": "concept",
+      "label": "Out-of-distribution / error detection",
+      "papers": [
+        "hendrycks2017"
+      ]
+    },
+    {
+      "id": "c-calibration-metrics",
+      "type": "concept",
+      "label": "Calibration-error estimation (ECE and its bias)",
+      "papers": [
+        "kumar2019",
+        "naeini2015"
+      ]
+    },
+    {
+      "id": "c-oversmoothing",
+      "type": "concept",
+      "label": "Oversmoothing",
+      "papers": [
+        "li2018",
+        "oono2020",
+        "rusch2023",
+        "wu2023",
+        "zhao2020"
+      ]
+    },
+    {
+      "id": "c-oversquashing",
+      "type": "concept",
+      "label": "Over-squashing",
+      "papers": [
+        "alon2021",
+        "topping2022"
+      ]
+    },
+    {
+      "id": "c-heterophily",
+      "type": "concept",
+      "label": "Heterophily",
+      "papers": [
+        "platonov2023",
+        "zhu2020"
+      ]
+    },
+    {
+      "id": "c-wl-expressivity",
+      "type": "concept",
+      "label": "Weisfeiler-Lehman expressivity",
+      "papers": [
+        "morris2019",
+        "xu2019"
+      ]
+    },
+    {
+      "id": "c-gnn-trainability",
+      "type": "concept",
+      "label": "Trainability and generalization of deep GNNs",
+      "papers": [
+        "chen2020",
+        "cong2021"
+      ]
+    },
+    {
+      "id": "c-compositional-generalization",
+      "type": "concept",
+      "label": "Systematic compositional generalization",
+      "papers": [
+        "andreas2020",
+        "csordas2021",
+        "dziri2023",
+        "keysers2020",
+        "kim2020",
+        "lake2018",
+        "lake2023"
+      ]
+    },
+    {
+      "id": "c-length-generalization",
+      "type": "concept",
+      "label": "Length generalization",
+      "papers": [
+        "kazemnejad2023",
+        "press2022"
+      ]
+    },
+    {
+      "id": "c-abstraction",
+      "type": "concept",
+      "label": "Abstraction and skill-acquisition efficiency",
+      "papers": [
+        "chollet2019"
+      ]
+    },
+    {
+      "id": "c-inference-time-verification",
+      "type": "concept",
+      "label": "Inference-time sampling and verification",
+      "papers": [
+        "cobbe2021",
+        "lightman2024",
+        "wang2023"
+      ]
+    },
+    {
+      "id": "c-associative-recall",
+      "type": "concept",
+      "label": "Associative recall / copying from context",
+      "papers": [
+        "arora2024",
+        "jelassi2024"
+      ]
+    },
+    {
+      "id": "c-adaptive-computation",
+      "type": "concept",
+      "label": "Adaptive / conditional computation",
+      "papers": [
+        "dehghani2019",
+        "fedus2022",
+        "graves2016",
+        "raposo2024"
+      ]
+    },
+    {
+      "id": "c-long-sequence-efficiency",
+      "type": "concept",
+      "label": "Sub-quadratic long-sequence modelling",
+      "papers": [
+        "gu2022",
+        "gu2024",
+        "katharopoulos2020",
+        "tay2021"
+      ]
+    },
+    {
+      "id": "c-model-collapse",
+      "type": "concept",
+      "label": "Model collapse under recursive training",
+      "papers": [
+        "alemohammad2024",
+        "bertrand2024",
+        "gerstgrasser2024",
+        "hataya2023",
+        "shumailov2024"
+      ]
+    },
+    {
+      "id": "c-tail-loss",
+      "type": "concept",
+      "label": "Loss of distribution tails / rare modes",
+      "papers": [
+        "dohmatob2024",
+        "shumailov2024"
+      ]
+    },
+    {
+      "id": "c-scaling-laws",
+      "type": "concept",
+      "label": "Neural scaling laws",
+      "papers": [
+        "dohmatob2024",
+        "hoffmann2022",
+        "kaplan2020"
+      ]
+    },
+    {
+      "id": "c-emergence",
+      "type": "concept",
+      "label": "Emergent abilities and metric choice",
+      "papers": [
+        "schaeffer2023",
+        "wei2022emergent"
+      ]
+    },
+    {
+      "id": "c-memorization",
+      "type": "concept",
+      "label": "Memorization vs generalization",
+      "papers": [
+        "zhang2017"
+      ]
+    },
+    {
+      "id": "c-residual-normalization",
+      "type": "concept",
+      "label": "Residual connections and normalization in deep networks",
+      "papers": [
+        "he2016",
+        "ioffe2015"
+      ]
+    },
+    {
+      "id": "m-temperature-scaling",
+      "type": "method",
+      "label": "Temperature scaling"
+    },
+    {
+      "id": "m-deep-ensembles",
+      "type": "method",
+      "label": "Deep ensembles"
+    },
+    {
+      "id": "m-mc-dropout",
+      "type": "method",
+      "label": "Monte Carlo dropout"
+    },
+    {
+      "id": "m-msp",
+      "type": "method",
+      "label": "Maximum softmax probability baseline"
+    },
+    {
+      "id": "m-selective-threshold",
+      "type": "method",
+      "label": "Selection with guaranteed risk (SGR)"
+    },
+    {
+      "id": "m-raps",
+      "type": "method",
+      "label": "RAPS conformal prediction sets"
+    },
+    {
+      "id": "m-dirichlet-calibration",
+      "type": "method",
+      "label": "Dirichlet calibration"
+    },
+    {
+      "id": "m-focal-loss-calibration",
+      "type": "method",
+      "label": "Focal-loss calibration"
+    },
+    {
+      "id": "m-scaling-binning",
+      "type": "method",
+      "label": "Scaling-binning calibrator"
+    },
+    {
+      "id": "m-bbse",
+      "type": "method",
+      "label": "Black Box Shift Estimation"
+    },
+    {
+      "id": "m-iw-calibration",
+      "type": "method",
+      "label": "Importance-weighted calibration under covariate shift"
+    },
+    {
+      "id": "m-bbq",
+      "type": "method",
+      "label": "Bayesian Binning into Quantiles"
+    },
+    {
+      "id": "m-pik",
+      "type": "method",
+      "label": "P(IK) self-evaluation"
+    },
+    {
+      "id": "m-gcn",
+      "type": "method",
+      "label": "GCN"
+    },
+    {
+      "id": "m-gat",
+      "type": "method",
+      "label": "GAT"
+    },
+    {
+      "id": "m-gin",
+      "type": "method",
+      "label": "GIN"
+    },
+    {
+      "id": "m-k-gnn",
+      "type": "method",
+      "label": "k-GNN"
+    },
+    {
+      "id": "m-gcnii",
+      "type": "method",
+      "label": "GCNII (initial residual + identity map)"
+    },
+    {
+      "id": "m-fully-adjacent-layer",
+      "type": "method",
+      "label": "Fully-adjacent final layer"
+    },
+    {
+      "id": "m-sdrf",
+      "type": "method",
+      "label": "SDRF curvature rewiring"
+    },
+    {
+      "id": "m-decoupled-gcn",
+      "type": "method",
+      "label": "Decoupled GCN"
+    },
+    {
+      "id": "m-h2gcn",
+      "type": "method",
+      "label": "H2GCN"
+    },
+    {
+      "id": "m-pairnorm",
+      "type": "method",
+      "label": "PairNorm"
+    },
+    {
+      "id": "m-sgc",
+      "type": "method",
+      "label": "SGC"
+    },
+    {
+      "id": "m-dbca",
+      "type": "method",
+      "label": "Distribution-Based Compositionality Assessment"
+    },
+    {
+      "id": "m-mlc",
+      "type": "method",
+      "label": "Meta-learning for compositionality"
+    },
+    {
+      "id": "m-geca",
+      "type": "method",
+      "label": "GECA augmentation"
+    },
+    {
+      "id": "m-cot",
+      "type": "method",
+      "label": "Chain-of-thought prompting"
+    },
+    {
+      "id": "m-verifier",
+      "type": "method",
+      "label": "Trained outcome verifier"
+    },
+    {
+      "id": "m-self-consistency",
+      "type": "method",
+      "label": "Self-consistency voting"
+    },
+    {
+      "id": "m-prm",
+      "type": "method",
+      "label": "Process reward model"
+    },
+    {
+      "id": "m-transformer",
+      "type": "method",
+      "label": "Transformer"
+    },
+    {
+      "id": "m-lstm",
+      "type": "method",
+      "label": "LSTM"
+    },
+    {
+      "id": "m-act",
+      "type": "method",
+      "label": "Adaptive Computation Time"
+    },
+    {
+      "id": "m-universal-transformer",
+      "type": "method",
+      "label": "Universal Transformer"
+    },
+    {
+      "id": "m-s4",
+      "type": "method",
+      "label": "S4"
+    },
+    {
+      "id": "m-mamba",
+      "type": "method",
+      "label": "Mamba"
+    },
+    {
+      "id": "m-linear-attention",
+      "type": "method",
+      "label": "Linear attention"
+    },
+    {
+      "id": "m-alibi",
+      "type": "method",
+      "label": "ALiBi"
+    },
+    {
+      "id": "m-switch-moe",
+      "type": "method",
+      "label": "Switch mixture-of-experts"
+    },
+    {
+      "id": "m-mixture-of-depths",
+      "type": "method",
+      "label": "Mixture-of-Depths"
+    },
+    {
+      "id": "m-residual",
+      "type": "method",
+      "label": "Residual connections"
+    },
+    {
+      "id": "m-batchnorm",
+      "type": "method",
+      "label": "Batch normalization"
+    },
+    {
+      "id": "m-compute-optimal-allocation",
+      "type": "method",
+      "label": "Compute-optimal (Chinchilla) allocation"
+    },
+    {
+      "id": "m-data-accumulation",
+      "type": "method",
+      "label": "Accumulating real + synthetic data"
+    },
+    {
+      "id": "b-scan",
+      "type": "benchmark",
+      "label": "SCAN"
+    },
+    {
+      "id": "b-cfq",
+      "type": "benchmark",
+      "label": "CFQ"
+    },
+    {
+      "id": "b-cogs",
+      "type": "benchmark",
+      "label": "COGS"
+    },
+    {
+      "id": "b-arc",
+      "type": "benchmark",
+      "label": "ARC (Abstraction and Reasoning Corpus)"
+    },
+    {
+      "id": "b-gsm8k",
+      "type": "benchmark",
+      "label": "GSM8K"
+    },
+    {
+      "id": "b-math",
+      "type": "benchmark",
+      "label": "MATH / PRM800K"
+    },
+    {
+      "id": "b-lra",
+      "type": "benchmark",
+      "label": "Long Range Arena"
+    },
+    {
+      "id": "b-mqar",
+      "type": "benchmark",
+      "label": "Multi-query associative recall (MQAR)"
+    },
+    {
+      "id": "b-planetoid",
+      "type": "benchmark",
+      "label": "Cora / Citeseer / Pubmed citation graphs"
+    },
+    {
+      "id": "b-heterophily",
+      "type": "benchmark",
+      "label": "Heterophilous node-classification benchmarks"
+    },
+    {
+      "id": "b-imagenet-shift",
+      "type": "benchmark",
+      "label": "ImageNet and ImageNet shift variants"
+    },
+    {
+      "id": "b-cifar",
+      "type": "benchmark",
+      "label": "CIFAR-10/100"
+    }
+  ],
+  "edges": [
+    {
+      "source": "guo2017",
+      "target": "m-temperature-scaling",
+      "type": "proposes",
+      "evidence": "guo2017 introduces Temperature scaling."
+    },
+    {
+      "source": "lakshminarayanan2017",
+      "target": "m-deep-ensembles",
+      "type": "proposes",
+      "evidence": "lakshminarayanan2017 introduces Deep ensembles."
+    },
+    {
+      "source": "gal2016",
+      "target": "m-mc-dropout",
+      "type": "proposes",
+      "evidence": "gal2016 introduces Monte Carlo dropout."
+    },
+    {
+      "source": "hendrycks2017",
+      "target": "m-msp",
+      "type": "proposes",
+      "evidence": "hendrycks2017 introduces Maximum softmax probability baseline."
+    },
+    {
+      "source": "geifman2017",
+      "target": "m-selective-threshold",
+      "type": "proposes",
+      "evidence": "geifman2017 introduces Selection with guaranteed risk (SGR)."
+    },
+    {
+      "source": "angelopoulos2021",
+      "target": "m-raps",
+      "type": "proposes",
+      "evidence": "angelopoulos2021 introduces RAPS conformal prediction sets."
+    },
+    {
+      "source": "kull2019",
+      "target": "m-dirichlet-calibration",
+      "type": "proposes",
+      "evidence": "kull2019 introduces Dirichlet calibration."
+    },
+    {
+      "source": "mukhoti2020",
+      "target": "m-focal-loss-calibration",
+      "type": "proposes",
+      "evidence": "mukhoti2020 introduces Focal-loss calibration."
+    },
+    {
+      "source": "kumar2019",
+      "target": "m-scaling-binning",
+      "type": "proposes",
+      "evidence": "kumar2019 introduces Scaling-binning calibrator."
+    },
+    {
+      "source": "lipton2018",
+      "target": "m-bbse",
+      "type": "proposes",
+      "evidence": "lipton2018 introduces Black Box Shift Estimation."
+    },
+    {
+      "source": "park2020",
+      "target": "m-iw-calibration",
+      "type": "proposes",
+      "evidence": "park2020 introduces Importance-weighted calibration under covariate shift."
+    },
+    {
+      "source": "naeini2015",
+      "target": "m-bbq",
+      "type": "proposes",
+      "evidence": "naeini2015 introduces Bayesian Binning into Quantiles."
+    },
+    {
+      "source": "kadavath2022",
+      "target": "m-pik",
+      "type": "proposes",
+      "evidence": "kadavath2022 introduces P(IK) self-evaluation."
+    },
+    {
+      "source": "kipf2017",
+      "target": "m-gcn",
+      "type": "proposes",
+      "evidence": "kipf2017 introduces GCN."
+    },
+    {
+      "source": "velickovic2018",
+      "target": "m-gat",
+      "type": "proposes",
+      "evidence": "velickovic2018 introduces GAT."
+    },
+    {
+      "source": "xu2019",
+      "target": "m-gin",
+      "type": "proposes",
+      "evidence": "xu2019 introduces GIN."
+    },
+    {
+      "source": "morris2019",
+      "target": "m-k-gnn",
+      "type": "proposes",
+      "evidence": "morris2019 introduces k-GNN."
+    },
+    {
+      "source": "chen2020",
+      "target": "m-gcnii",
+      "type": "proposes",
+      "evidence": "chen2020 introduces GCNII (initial residual + identity map)."
+    },
+    {
+      "source": "alon2021",
+      "target": "m-fully-adjacent-layer",
+      "type": "proposes",
+      "evidence": "alon2021 introduces Fully-adjacent final layer."
+    },
+    {
+      "source": "topping2022",
+      "target": "m-sdrf",
+      "type": "proposes",
+      "evidence": "topping2022 introduces SDRF curvature rewiring."
+    },
+    {
+      "source": "cong2021",
+      "target": "m-decoupled-gcn",
+      "type": "proposes",
+      "evidence": "cong2021 introduces Decoupled GCN."
+    },
+    {
+      "source": "zhu2020",
+      "target": "m-h2gcn",
+      "type": "proposes",
+      "evidence": "zhu2020 introduces H2GCN."
+    },
+    {
+      "source": "zhao2020",
+      "target": "m-pairnorm",
+      "type": "proposes",
+      "evidence": "zhao2020 introduces PairNorm."
+    },
+    {
+      "source": "wu2019",
+      "target": "m-sgc",
+      "type": "proposes",
+      "evidence": "wu2019 introduces SGC."
+    },
+    {
+      "source": "keysers2020",
+      "target": "m-dbca",
+      "type": "proposes",
+      "evidence": "keysers2020 introduces Distribution-Based Compositionality Assessment."
+    },
+    {
+      "source": "lake2023",
+      "target": "m-mlc",
+      "type": "proposes",
+      "evidence": "lake2023 introduces Meta-learning for compositionality."
+    },
+    {
+      "source": "andreas2020",
+      "target": "m-geca",
+      "type": "proposes",
+      "evidence": "andreas2020 introduces GECA augmentation."
+    },
+    {
+      "source": "wei2022cot",
+      "target": "m-cot",
+      "type": "proposes",
+      "evidence": "wei2022cot introduces Chain-of-thought prompting."
+    },
+    {
+      "source": "cobbe2021",
+      "target": "m-verifier",
+      "type": "proposes",
+      "evidence": "cobbe2021 introduces Trained outcome verifier."
+    },
+    {
+      "source": "wang2023",
+      "target": "m-self-consistency",
+      "type": "proposes",
+      "evidence": "wang2023 introduces Self-consistency voting."
+    },
+    {
+      "source": "lightman2024",
+      "target": "m-prm",
+      "type": "proposes",
+      "evidence": "lightman2024 introduces Process reward model."
+    },
+    {
+      "source": "vaswani2017",
+      "target": "m-transformer",
+      "type": "proposes",
+      "evidence": "vaswani2017 introduces Transformer."
+    },
+    {
+      "source": "hochreiter1997",
+      "target": "m-lstm",
+      "type": "proposes",
+      "evidence": "hochreiter1997 introduces LSTM."
+    },
+    {
+      "source": "graves2016",
+      "target": "m-act",
+      "type": "proposes",
+      "evidence": "graves2016 introduces Adaptive Computation Time."
+    },
+    {
+      "source": "dehghani2019",
+      "target": "m-universal-transformer",
+      "type": "proposes",
+      "evidence": "dehghani2019 introduces Universal Transformer."
+    },
+    {
+      "source": "gu2022",
+      "target": "m-s4",
+      "type": "proposes",
+      "evidence": "gu2022 introduces S4."
+    },
+    {
+      "source": "gu2024",
+      "target": "m-mamba",
+      "type": "proposes",
+      "evidence": "gu2024 introduces Mamba."
+    },
+    {
+      "source": "katharopoulos2020",
+      "target": "m-linear-attention",
+      "type": "proposes",
+      "evidence": "katharopoulos2020 introduces Linear attention."
+    },
+    {
+      "source": "press2022",
+      "target": "m-alibi",
+      "type": "proposes",
+      "evidence": "press2022 introduces ALiBi."
+    },
+    {
+      "source": "fedus2022",
+      "target": "m-switch-moe",
+      "type": "proposes",
+      "evidence": "fedus2022 introduces Switch mixture-of-experts."
+    },
+    {
+      "source": "raposo2024",
+      "target": "m-mixture-of-depths",
+      "type": "proposes",
+      "evidence": "raposo2024 introduces Mixture-of-Depths."
+    },
+    {
+      "source": "he2016",
+      "target": "m-residual",
+      "type": "proposes",
+      "evidence": "he2016 introduces Residual connections."
+    },
+    {
+      "source": "ioffe2015",
+      "target": "m-batchnorm",
+      "type": "proposes",
+      "evidence": "ioffe2015 introduces Batch normalization."
+    },
+    {
+      "source": "hoffmann2022",
+      "target": "m-compute-optimal-allocation",
+      "type": "proposes",
+      "evidence": "hoffmann2022 introduces Compute-optimal (Chinchilla) allocation."
+    },
+    {
+      "source": "gerstgrasser2024",
+      "target": "m-data-accumulation",
+      "type": "proposes",
+      "evidence": "gerstgrasser2024 introduces Accumulating real + synthetic data."
+    },
+    {
+      "source": "keysers2020",
+      "target": "b-cfq",
+      "type": "proposes",
+      "evidence": "keysers2020 releases CFQ with MCD splits."
+    },
+    {
+      "source": "kim2020",
+      "target": "b-cogs",
+      "type": "proposes",
+      "evidence": "kim2020 introduces COGS."
+    },
+    {
+      "source": "lake2018",
+      "target": "b-scan",
+      "type": "proposes",
+      "evidence": "lake2018 introduces SCAN."
+    },
+    {
+      "source": "chollet2019",
+      "target": "b-arc",
+      "type": "proposes",
+      "evidence": "chollet2019 introduces ARC."
+    },
+    {
+      "source": "cobbe2021",
+      "target": "b-gsm8k",
+      "type": "proposes",
+      "evidence": "cobbe2021 introduces GSM8K."
+    },
+    {
+      "source": "tay2021",
+      "target": "b-lra",
+      "type": "proposes",
+      "evidence": "tay2021 introduces Long Range Arena."
+    },
+    {
+      "source": "arora2024",
+      "target": "b-mqar",
+      "type": "proposes",
+      "evidence": "arora2024 formalizes MQAR."
+    },
+    {
+      "source": "platonov2023",
+      "target": "b-heterophily",
+      "type": "proposes",
+      "evidence": "platonov2023 introduces new heterophilous datasets after finding duplicates in old ones."
+    },
+    {
+      "source": "andreas2020",
+      "target": "b-scan",
+      "type": "evaluates-on",
+      "evidence": "GECA evaluated on SCAN splits."
+    },
+    {
+      "source": "csordas2021",
+      "target": "b-scan",
+      "type": "evaluates-on",
+      "evidence": "Tricks evaluated on SCAN."
+    },
+    {
+      "source": "csordas2021",
+      "target": "b-cfq",
+      "type": "evaluates-on",
+      "evidence": "Tricks evaluated on CFQ."
+    },
+    {
+      "source": "csordas2021",
+      "target": "b-cogs",
+      "type": "evaluates-on",
+      "evidence": "Tricks evaluated on COGS."
+    },
+    {
+      "source": "lake2023",
+      "target": "b-scan",
+      "type": "evaluates-on",
+      "evidence": "MLC evaluated on SCAN systematic splits."
+    },
+    {
+      "source": "lake2023",
+      "target": "b-cogs",
+      "type": "evaluates-on",
+      "evidence": "MLC evaluated on COGS."
+    },
+    {
+      "source": "wei2022cot",
+      "target": "b-gsm8k",
+      "type": "evaluates-on",
+      "evidence": "CoT evaluated on GSM8K."
+    },
+    {
+      "source": "wang2023",
+      "target": "b-gsm8k",
+      "type": "evaluates-on",
+      "evidence": "Self-consistency evaluated on GSM8K."
+    },
+    {
+      "source": "lightman2024",
+      "target": "b-math",
+      "type": "evaluates-on",
+      "evidence": "PRM evaluated on MATH."
+    },
+    {
+      "source": "gu2022",
+      "target": "b-lra",
+      "type": "evaluates-on",
+      "evidence": "S4 evaluated on LRA incl. Path-X."
+    },
+    {
+      "source": "katharopoulos2020",
+      "target": "b-cifar",
+      "type": "evaluates-on",
+      "evidence": "Linear attention evaluated on image generation incl. CIFAR-10."
+    },
+    {
+      "source": "arora2024",
+      "target": "b-mqar",
+      "type": "evaluates-on",
+      "evidence": "Gated-convolution vs attention recall measured on MQAR."
+    },
+    {
+      "source": "jelassi2024",
+      "target": "b-mqar",
+      "type": "evaluates-on",
+      "evidence": "Copying/retrieval tasks probe the same recall capability; related, not identical to MQAR."
+    },
+    {
+      "source": "kipf2017",
+      "target": "b-planetoid",
+      "type": "evaluates-on",
+      "evidence": "GCN evaluated on Cora/Citeseer/Pubmed."
+    },
+    {
+      "source": "velickovic2018",
+      "target": "b-planetoid",
+      "type": "evaluates-on",
+      "evidence": "GAT evaluated on Cora/Citeseer/Pubmed."
+    },
+    {
+      "source": "chen2020",
+      "target": "b-planetoid",
+      "type": "evaluates-on",
+      "evidence": "GCNII evaluated on citation graphs."
+    },
+    {
+      "source": "wu2019",
+      "target": "b-planetoid",
+      "type": "evaluates-on",
+      "evidence": "SGC evaluated on citation graphs."
+    },
+    {
+      "source": "cong2021",
+      "target": "b-planetoid",
+      "type": "evaluates-on",
+      "evidence": "Depth analysis on standard node-classification sets."
+    },
+    {
+      "source": "li2018",
+      "target": "b-planetoid",
+      "type": "evaluates-on",
+      "evidence": "Few-label GCN training on citation graphs."
+    },
+    {
+      "source": "zhao2020",
+      "target": "b-planetoid",
+      "type": "evaluates-on",
+      "evidence": "PairNorm evaluated on citation graphs."
+    },
+    {
+      "source": "zhu2020",
+      "target": "b-heterophily",
+      "type": "evaluates-on",
+      "evidence": "H2GCN evaluated on heterophilous graphs."
+    },
+    {
+      "source": "topping2022",
+      "target": "b-heterophily",
+      "type": "evaluates-on",
+      "evidence": "SDRF evaluated on heterophilous graphs."
+    },
+    {
+      "source": "minderer2021",
+      "target": "b-imagenet-shift",
+      "type": "evaluates-on",
+      "evidence": "Calibration measured on ImageNet and shifted variants."
+    },
+    {
+      "source": "ovadia2019",
+      "target": "b-imagenet-shift",
+      "type": "evaluates-on",
+      "evidence": "Uncertainty measured on ImageNet-C style corruptions."
+    },
+    {
+      "source": "ovadia2019",
+      "target": "b-cifar",
+      "type": "evaluates-on",
+      "evidence": "Uncertainty measured on CIFAR-10 corruptions."
+    },
+    {
+      "source": "guo2017",
+      "target": "b-cifar",
+      "type": "evaluates-on",
+      "evidence": "Calibration measured on CIFAR."
+    },
+    {
+      "source": "angelopoulos2021",
+      "target": "b-imagenet-shift",
+      "type": "evaluates-on",
+      "evidence": "RAPS evaluated on ImageNet and ImageNet-V2."
+    },
+    {
+      "source": "mukhoti2020",
+      "target": "b-cifar",
+      "type": "evaluates-on",
+      "evidence": "Focal-loss calibration on CIFAR."
+    },
+    {
+      "source": "kull2019",
+      "target": "b-cifar",
+      "type": "evaluates-on",
+      "evidence": "Dirichlet calibration evaluated on CIFAR among others."
+    },
+    {
+      "source": "minderer2021",
+      "target": "guo2017",
+      "type": "extends",
+      "evidence": "Re-examines Guo et al.'s calibration trends on newer architectures."
+    },
+    {
+      "source": "kull2019",
+      "target": "guo2017",
+      "type": "extends",
+      "evidence": "Generalizes temperature/matrix scaling to Dirichlet calibration maps."
+    },
+    {
+      "source": "mukhoti2020",
+      "target": "guo2017",
+      "type": "extends",
+      "evidence": "Targets the over-confidence documented by Guo et al. through the training loss."
+    },
+    {
+      "source": "kumar2019",
+      "target": "guo2017",
+      "type": "extends",
+      "evidence": "Analyzes the sample efficiency and measurement of scaling-based calibrators."
+    },
+    {
+      "source": "ovadia2019",
+      "target": "guo2017",
+      "type": "extends",
+      "evidence": "Tests temperature scaling and alternatives under dataset shift."
+    },
+    {
+      "source": "park2020",
+      "target": "guo2017",
+      "type": "extends",
+      "evidence": "Extends temperature scaling to covariate shift via importance weights."
+    },
+    {
+      "source": "guo2017",
+      "target": "naeini2015",
+      "type": "extends",
+      "evidence": "Uses ECE-style binned calibration error and BBQ as a baseline."
+    },
+    {
+      "source": "angelopoulos2021",
+      "target": "geifman2017",
+      "type": "extends",
+      "evidence": "Moves from confidence thresholds to set-valued predictions with coverage guarantees."
+    },
+    {
+      "source": "ovadia2019",
+      "target": "lakshminarayanan2017",
+      "type": "extends",
+      "evidence": "Benchmarks deep ensembles under shift."
+    },
+    {
+      "source": "ovadia2019",
+      "target": "gal2016",
+      "type": "extends",
+      "evidence": "Benchmarks MC dropout under shift."
+    },
+    {
+      "source": "li2018",
+      "target": "kipf2017",
+      "type": "extends",
+      "evidence": "Analyzes GCN propagation as Laplacian smoothing."
+    },
+    {
+      "source": "oono2020",
+      "target": "li2018",
+      "type": "extends",
+      "evidence": "Formalizes asymptotic expressive-power loss of deep GCNs."
+    },
+    {
+      "source": "wu2019",
+      "target": "kipf2017",
+      "type": "extends",
+      "evidence": "Removes GCN nonlinearities."
+    },
+    {
+      "source": "velickovic2018",
+      "target": "kipf2017",
+      "type": "extends",
+      "evidence": "Replaces fixed normalized aggregation with learned attention."
+    },
+    {
+      "source": "xu2019",
+      "target": "kipf2017",
+      "type": "extends",
+      "evidence": "Characterizes the discriminative power of GCN-style aggregators."
+    },
+    {
+      "source": "morris2019",
+      "target": "xu2019",
+      "type": "extends",
+      "evidence": "Concurrent WL-equivalence result with higher-order extension (published separately)."
+    },
+    {
+      "source": "topping2022",
+      "target": "alon2021",
+      "type": "extends",
+      "evidence": "Gives a curvature-based account of the over-squashing bottleneck."
+    },
+    {
+      "source": "wu2023",
+      "target": "oono2020",
+      "type": "extends",
+      "evidence": "Extends exponential expressivity-loss analysis to attention-based GNNs."
+    },
+    {
+      "source": "rusch2023",
+      "target": "oono2020",
+      "type": "extends",
+      "evidence": "Unifies oversmoothing definitions including Oono and Suzuki's."
+    },
+    {
+      "source": "zhao2020",
+      "target": "li2018",
+      "type": "extends",
+      "evidence": "Proposes a normalization against the oversmoothing identified by Li et al."
+    },
+    {
+      "source": "cong2021",
+      "target": "kipf2017",
+      "type": "extends",
+      "evidence": "Re-analyzes depth in GCN training."
+    },
+    {
+      "source": "platonov2023",
+      "target": "zhu2020",
+      "type": "extends",
+      "evidence": "Re-evaluates heterophily-specific GNNs on corrected benchmarks."
+    },
+    {
+      "source": "keysers2020",
+      "target": "lake2018",
+      "type": "extends",
+      "evidence": "Builds a larger, more realistic compositional benchmark following SCAN."
+    },
+    {
+      "source": "kim2020",
+      "target": "lake2018",
+      "type": "extends",
+      "evidence": "Extends SCAN-style compositional tests to semantic parsing."
+    },
+    {
+      "source": "lake2023",
+      "target": "lake2018",
+      "type": "extends",
+      "evidence": "Same first author revisits SCAN-style systematicity with meta-learning."
+    },
+    {
+      "source": "andreas2020",
+      "target": "lake2018",
+      "type": "extends",
+      "evidence": "Targets SCAN compositional splits with data augmentation."
+    },
+    {
+      "source": "csordas2021",
+      "target": "lake2018",
+      "type": "extends",
+      "evidence": "Revisits transformer failures on SCAN and related datasets."
+    },
+    {
+      "source": "wang2023",
+      "target": "wei2022cot",
+      "type": "extends",
+      "evidence": "Adds sampling and majority voting to chain-of-thought."
+    },
+    {
+      "source": "lightman2024",
+      "target": "cobbe2021",
+      "type": "extends",
+      "evidence": "Moves from outcome verifiers to process supervision."
+    },
+    {
+      "source": "dehghani2019",
+      "target": "vaswani2017",
+      "type": "extends",
+      "evidence": "Adds recurrence over depth and ACT to the Transformer."
+    },
+    {
+      "source": "dehghani2019",
+      "target": "graves2016",
+      "type": "extends",
+      "evidence": "Uses ACT for per-position halting."
+    },
+    {
+      "source": "gu2024",
+      "target": "gu2022",
+      "type": "extends",
+      "evidence": "Makes S4-style state spaces input-selective."
+    },
+    {
+      "source": "katharopoulos2020",
+      "target": "vaswani2017",
+      "type": "extends",
+      "evidence": "Replaces softmax attention with a kernelized linear form."
+    },
+    {
+      "source": "press2022",
+      "target": "vaswani2017",
+      "type": "extends",
+      "evidence": "Replaces sinusoidal position embeddings with linear biases."
+    },
+    {
+      "source": "kazemnejad2023",
+      "target": "press2022",
+      "type": "extends",
+      "evidence": "Compares ALiBi with other encodings on length generalization."
+    },
+    {
+      "source": "fedus2022",
+      "target": "vaswani2017",
+      "type": "extends",
+      "evidence": "Sparse MoE feed-forward layers in the Transformer."
+    },
+    {
+      "source": "raposo2024",
+      "target": "fedus2022",
+      "type": "extends",
+      "evidence": "Applies expert-style routing to depth instead of width."
+    },
+    {
+      "source": "jelassi2024",
+      "target": "gu2024",
+      "type": "extends",
+      "evidence": "Compares transformers with Mamba-style SSMs on copying."
+    },
+    {
+      "source": "arora2024",
+      "target": "gu2022",
+      "type": "extends",
+      "evidence": "Analyzes recall weaknesses of gated-convolution/SSM models."
+    },
+    {
+      "source": "alemohammad2024",
+      "target": "shumailov2024",
+      "type": "extends",
+      "evidence": "Studies self-consuming loops for image generators."
+    },
+    {
+      "source": "bertrand2024",
+      "target": "shumailov2024",
+      "type": "extends",
+      "evidence": "Gives stability conditions for iterative retraining."
+    },
+    {
+      "source": "gerstgrasser2024",
+      "target": "shumailov2024",
+      "type": "extends",
+      "evidence": "Contrasts data replacement with data accumulation."
+    },
+    {
+      "source": "dohmatob2024",
+      "target": "shumailov2024",
+      "type": "extends",
+      "evidence": "Connects collapse to tail truncation and scaling laws."
+    },
+    {
+      "source": "hoffmann2022",
+      "target": "kaplan2020",
+      "type": "extends",
+      "evidence": "Re-estimates compute-optimal scaling."
+    },
+    {
+      "source": "schaeffer2023",
+      "target": "wei2022emergent",
+      "type": "extends",
+      "evidence": "Re-analyzes emergent abilities with continuous metrics."
+    },
+    {
+      "source": "chen2020",
+      "target": "he2016",
+      "type": "extends",
+      "evidence": "Adapts residual/identity mapping ideas to graph convolution."
+    },
+    {
+      "source": "minderer2021",
+      "target": "guo2017",
+      "type": "contradicts",
+      "evidence": "TENSION: Guo et al. report that modern, larger, more accurate networks are poorly calibrated; Minderer et al. find the most recent (non-convolutional) models among the best calibrated and that size trends are weaker, pointing to architecture rather than modernity."
+    },
+    {
+      "source": "ovadia2019",
+      "target": "guo2017",
+      "type": "contradicts",
+      "evidence": "TENSION: temperature scaling fixes in-distribution miscalibration in Guo et al., but Ovadia et al. find post-hoc calibration fitted on in-distribution data falls short under dataset shift."
+    },
+    {
+      "source": "cong2021",
+      "target": "li2018",
+      "type": "contradicts",
+      "evidence": "CONTRADICTION: Li et al. attribute deep-GCN degradation to over-smoothing; Cong et al. argue over-smoothing need not occur in trained models and that poor generalization of deep models is the cause."
+    },
+    {
+      "source": "cong2021",
+      "target": "oono2020",
+      "type": "contradicts",
+      "evidence": "TENSION: Oono and Suzuki prove asymptotic expressivity loss under their assumptions; Cong et al. show deeper GCNs are provably expressive and trainable when properly trained, so the asymptotic result does not explain finite-depth failures."
+    },
+    {
+      "source": "alon2021",
+      "target": "li2018",
+      "type": "contradicts",
+      "evidence": "TENSION: alternative explanation; Alon and Yahav locate the failure on long-range tasks in over-squashing (bottlenecked information) rather than over-smoothing."
+    },
+    {
+      "source": "topping2022",
+      "target": "oono2020",
+      "type": "contradicts",
+      "evidence": "TENSION: Topping et al. tie poor long-range propagation to negatively curved bottleneck edges, a structural cause distinct from spectral smoothing; their rewiring can in turn increase smoothing."
+    },
+    {
+      "source": "wu2023",
+      "target": "velickovic2018",
+      "type": "contradicts",
+      "evidence": "CONTRADICTION (of a common reading): attention was often assumed to avoid oversmoothing because weights adapt; Wu et al. prove attention-based GNNs still lose expressive power exponentially."
+    },
+    {
+      "source": "platonov2023",
+      "target": "zhu2020",
+      "type": "contradicts",
+      "evidence": "CONTRADICTION: Zhu et al. argue standard GNNs fail under heterophily and need special designs; Platonov et al. find benchmark leakage and that standard GNNs match or beat heterophily-specific models on cleaned datasets."
+    },
+    {
+      "source": "csordas2021",
+      "target": "lake2018",
+      "type": "contradicts",
+      "evidence": "TENSION: Lake and Baroni show seq2seq failures on SCAN; Csordas et al. show much of the transformer gap closes with simple architectural and model-selection choices."
+    },
+    {
+      "source": "lake2023",
+      "target": "lake2018",
+      "type": "contradicts",
+      "evidence": "TENSION: the same first author later shows a standard transformer can reach human-like systematicity when meta-trained, so SCAN failures reflect training regime more than architecture."
+    },
+    {
+      "source": "dziri2023",
+      "target": "wei2022cot",
+      "type": "contradicts",
+      "evidence": "TENSION: chain-of-thought and scale improve multi-step reasoning benchmarks, but Dziri et al. find transformers solve compositional tasks by linearized subgraph matching with compounding errors."
+    },
+    {
+      "source": "hoffmann2022",
+      "target": "kaplan2020",
+      "type": "contradicts",
+      "evidence": "CONTRADICTION: Kaplan et al. advise growing model size much faster than data; Hoffmann et al. find parameters and tokens should scale roughly equally."
+    },
+    {
+      "source": "schaeffer2023",
+      "target": "wei2022emergent",
+      "type": "contradicts",
+      "evidence": "CONTRADICTION: emergent abilities vs. metric artifacts; with continuous metrics, Schaeffer et al. observe smooth, predictable scaling."
+    },
+    {
+      "source": "gerstgrasser2024",
+      "target": "shumailov2024",
+      "type": "contradicts",
+      "evidence": "TENSION: Shumailov et al. show collapse when each generation trains on the previous one's outputs; Gerstgrasser et al. show accumulating real and synthetic data keeps error bounded. The two differ mainly in the data-replacement assumption."
+    },
+    {
+      "source": "bertrand2024",
+      "target": "shumailov2024",
+      "type": "contradicts",
+      "evidence": "TENSION: Bertrand et al. prove stability when enough real data is retained and the initial model is accurate, limiting the scope of inevitable collapse."
+    },
+    {
+      "source": "jelassi2024",
+      "target": "gu2024",
+      "type": "contradicts",
+      "evidence": "TENSION: Mamba matches same-size transformers on language-modelling perplexity, but Jelassi et al. prove and observe that fixed-state SSMs are worse at copying and in-context retrieval."
+    },
+    {
+      "source": "arora2024",
+      "target": "gu2022",
+      "type": "contradicts",
+      "evidence": "TENSION: strong long-range benchmark results for efficient sequence models coexist with a recall gap that Arora et al. measure with MQAR."
+    },
+    {
+      "source": "kazemnejad2023",
+      "target": "press2022",
+      "type": "contradicts",
+      "evidence": "CONTRADICTION: ALiBi is presented as enabling length extrapolation (perplexity); Kazemnejad et al. find ALiBi, rotary and absolute encodings poorly suited to downstream length generalization, with NoPE best on their tasks."
+    },
+    {
+      "source": "kumar2019",
+      "target": "guo2017",
+      "type": "limitation-of",
+      "evidence": "Binned ECE, as used to report calibration of scaling methods, underestimates true calibration error."
+    },
+    {
+      "source": "kumar2019",
+      "target": "naeini2015",
+      "type": "limitation-of",
+      "evidence": "Binning-based calibration-error estimates are biased; debiased estimators are proposed."
+    },
+    {
+      "source": "ovadia2019",
+      "target": "guo2017",
+      "type": "limitation-of",
+      "evidence": "Post-hoc calibration does not transfer to shifted data."
+    },
+    {
+      "source": "rusch2023",
+      "target": "zhao2020",
+      "type": "limitation-of",
+      "evidence": "Mitigating oversmoothing (e.g. normalization) is necessary but not sufficient for useful deep GNNs."
+    },
+    {
+      "source": "rusch2023",
+      "target": "chen2020",
+      "type": "limitation-of",
+      "evidence": "Same argument: keeping features distinct does not by itself make depth useful."
+    },
+    {
+      "source": "wu2023",
+      "target": "velickovic2018",
+      "type": "limitation-of",
+      "evidence": "Attention does not prevent exponential loss of expressive power with depth."
+    },
+    {
+      "source": "platonov2023",
+      "target": "zhu2020",
+      "type": "limitation-of",
+      "evidence": "Benchmark duplicates leak between train and test splits, so earlier comparisons may overstate the gains of heterophily-specific methods."
+    },
+    {
+      "source": "jelassi2024",
+      "target": "gu2024",
+      "type": "limitation-of",
+      "evidence": "Fixed-size state bounds copying capacity."
+    },
+    {
+      "source": "arora2024",
+      "target": "katharopoulos2020",
+      "type": "limitation-of",
+      "evidence": "Sub-quadratic models show an associative-recall gap."
+    },
+    {
+      "source": "gerstgrasser2024",
+      "target": "shumailov2024",
+      "type": "limitation-of",
+      "evidence": "The collapse result depends on replacing data each generation."
+    },
+    {
+      "source": "dohmatob2024",
+      "target": "kaplan2020",
+      "type": "limitation-of",
+      "evidence": "Synthetic data in the corpus can bend or break fitted scaling laws."
+    },
+    {
+      "source": "schaeffer2023",
+      "target": "wei2022emergent",
+      "type": "limitation-of",
+      "evidence": "Apparent emergence can come from discontinuous metrics."
+    },
+    {
+      "source": "hoffmann2022",
+      "target": "kaplan2020",
+      "type": "limitation-of",
+      "evidence": "Compute-optimal allocation revised."
+    },
+    {
+      "source": "dziri2023",
+      "target": "wei2022cot",
+      "type": "limitation-of",
+      "evidence": "Errors compound with reasoning depth; gains do not imply systematic composition."
+    },
+    {
+      "source": "cong2021",
+      "target": "li2018",
+      "type": "limitation-of",
+      "evidence": "Limiting smoothing analysis does not explain finite-depth trained behaviour."
+    },
+    {
+      "source": "minderer2021",
+      "target": "Q-001",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-001 (Shift-aware calibration): Re-measures calibration against accuracy for recent image classifiers and finds the newest models, notably ..."
+    },
+    {
+      "source": "minderer2021",
+      "target": "Q-004",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-004 (Confidence versus correctness): Re-measures calibration against accuracy for recent image classifiers and finds the newest models, notably ..."
+    },
+    {
+      "source": "minderer2021",
+      "target": "R-001",
+      "type": "addresses-problem",
+      "evidence": "Informs R-001 (Reliable confidence under shift): Re-measures calibration against accuracy for recent image classifiers and finds the newest models, notably ..."
+    },
+    {
+      "source": "ovadia2019",
+      "target": "Q-001",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-001 (Shift-aware calibration): Large-scale benchmark of predictive-uncertainty methods (post-hoc temperature scaling, MC dropout, variational ..."
+    },
+    {
+      "source": "ovadia2019",
+      "target": "Q-002",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-002 (Calibration without target labels): Large-scale benchmark of predictive-uncertainty methods (post-hoc temperature scaling, MC dropout, variational ..."
+    },
+    {
+      "source": "ovadia2019",
+      "target": "Q-004",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-004 (Confidence versus correctness): Large-scale benchmark of predictive-uncertainty methods (post-hoc temperature scaling, MC dropout, variational ..."
+    },
+    {
+      "source": "ovadia2019",
+      "target": "R-001",
+      "type": "addresses-problem",
+      "evidence": "Informs R-001 (Reliable confidence under shift): Large-scale benchmark of predictive-uncertainty methods (post-hoc temperature scaling, MC dropout, variational ..."
+    },
+    {
+      "source": "lakshminarayanan2017",
+      "target": "Q-003",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-003 (Selective prediction): Proposes deep ensembles of independently trained networks with proper scoring rules (and optional adversarial training) ..."
+    },
+    {
+      "source": "lakshminarayanan2017",
+      "target": "Q-004",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-004 (Confidence versus correctness): Proposes deep ensembles of independently trained networks with proper scoring rules (and optional adversarial training) ..."
+    },
+    {
+      "source": "gal2016",
+      "target": "Q-004",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-004 (Confidence versus correctness): Casts dropout training as approximate variational inference in a deep Gaussian process, giving Monte Carlo dropout as a ..."
+    },
+    {
+      "source": "hendrycks2017",
+      "target": "Q-003",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-003 (Selective prediction): Establishes the maximum softmax probability as a baseline for detecting misclassified and out-of-distribution inputs ..."
+    },
+    {
+      "source": "hendrycks2017",
+      "target": "Q-004",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-004 (Confidence versus correctness): Establishes the maximum softmax probability as a baseline for detecting misclassified and out-of-distribution inputs ..."
+    },
+    {
+      "source": "geifman2017",
+      "target": "Q-003",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-003 (Selective prediction): Builds a selective classifier from a trained network by choosing a confidence threshold (softmax response or MC ..."
+    },
+    {
+      "source": "angelopoulos2021",
+      "target": "Q-001",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-001 (Shift-aware calibration): Regularized Adaptive Prediction Sets (RAPS): a conformal procedure for image classifiers giving finite-sample marginal ..."
+    },
+    {
+      "source": "angelopoulos2021",
+      "target": "Q-003",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-003 (Selective prediction): Regularized Adaptive Prediction Sets (RAPS): a conformal procedure for image classifiers giving finite-sample marginal ..."
+    },
+    {
+      "source": "kull2019",
+      "target": "Q-001",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-001 (Shift-aware calibration): Dirichlet calibration: a multiclass post-hoc calibration map derived from Dirichlet class-conditional distributions, ..."
+    },
+    {
+      "source": "mukhoti2020",
+      "target": "Q-001",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-001 (Shift-aware calibration): Shows that training with focal loss, with a sample-dependent choice of the focusing parameter, gives better-calibrated ..."
+    },
+    {
+      "source": "kumar2019",
+      "target": "Q-001",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-001 (Shift-aware calibration): Shows that scaling methods such as Platt or temperature scaling can be less calibrated than binned estimates report, ..."
+    },
+    {
+      "source": "kumar2019",
+      "target": "Q-002",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-002 (Calibration without target labels): Shows that scaling methods such as Platt or temperature scaling can be less calibrated than binned estimates report, ..."
+    },
+    {
+      "source": "lipton2018",
+      "target": "Q-002",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-002 (Calibration without target labels): Black Box Shift Estimation: estimates target class priors under label shift from a black-box classifier's confusion ..."
+    },
+    {
+      "source": "lipton2018",
+      "target": "R-001",
+      "type": "addresses-problem",
+      "evidence": "Informs R-001 (Reliable confidence under shift): Black Box Shift Estimation: estimates target class priors under label shift from a black-box classifier's confusion ..."
+    },
+    {
+      "source": "park2020",
+      "target": "Q-001",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-001 (Shift-aware calibration): Calibrates predictions under covariate shift by estimating importance weights from unlabeled target data with ..."
+    },
+    {
+      "source": "park2020",
+      "target": "Q-002",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-002 (Calibration without target labels): Calibrates predictions under covariate shift by estimating importance weights from unlabeled target data with ..."
+    },
+    {
+      "source": "kadavath2022",
+      "target": "Q-001",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-001 (Shift-aware calibration): Finds that large language models are reasonably well calibrated on multiple-choice and true/false questions in suitable ..."
+    },
+    {
+      "source": "kadavath2022",
+      "target": "Q-003",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-003 (Selective prediction): Finds that large language models are reasonably well calibrated on multiple-choice and true/false questions in suitable ..."
+    },
+    {
+      "source": "kadavath2022",
+      "target": "Q-004",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-004 (Confidence versus correctness): Finds that large language models are reasonably well calibrated on multiple-choice and true/false questions in suitable ..."
+    },
+    {
+      "source": "naeini2015",
+      "target": "Q-001",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-001 (Shift-aware calibration): Bayesian Binning into Quantiles (BBQ): a non-parametric post-hoc calibration method that averages over binning models"
+    },
+    {
+      "source": "kipf2017",
+      "target": "Q-005",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-005 (Spectral conditions for collapse): Graph convolutional network (GCN): a layer-wise propagation rule from a first-order approximation of spectral graph ..."
+    },
+    {
+      "source": "kipf2017",
+      "target": "Q-006",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-006 (Useful depth beyond smoothing): Graph convolutional network (GCN): a layer-wise propagation rule from a first-order approximation of spectral graph ..."
+    },
+    {
+      "source": "kipf2017",
+      "target": "R-002",
+      "type": "addresses-problem",
+      "evidence": "Informs R-002 (Depth without representation collapse): Graph convolutional network (GCN): a layer-wise propagation rule from a first-order approximation of spectral graph ..."
+    },
+    {
+      "source": "velickovic2018",
+      "target": "Q-007",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-007 (Attention and oversmoothing): Graph attention networks (GAT): masked self-attention over first-order neighborhoods that learns per-edge weights ..."
+    },
+    {
+      "source": "velickovic2018",
+      "target": "R-002",
+      "type": "addresses-problem",
+      "evidence": "Informs R-002 (Depth without representation collapse): Graph attention networks (GAT): masked self-attention over first-order neighborhoods that learns per-edge weights ..."
+    },
+    {
+      "source": "xu2019",
+      "target": "R-002",
+      "type": "addresses-problem",
+      "evidence": "Informs R-002 (Depth without representation collapse): Shows message-passing GNNs are at most as discriminative as the 1-Weisfeiler-Lehman test and proposes GIN, which ..."
+    },
+    {
+      "source": "xu2019",
+      "target": "Q-005",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-005 (Spectral conditions for collapse): Shows message-passing GNNs are at most as discriminative as the 1-Weisfeiler-Lehman test and proposes GIN, which ..."
+    },
+    {
+      "source": "morris2019",
+      "target": "R-002",
+      "type": "addresses-problem",
+      "evidence": "Informs R-002 (Depth without representation collapse): Proves message-passing GNNs have the same power as 1-WL in distinguishing non-isomorphic (sub)graphs and proposes ..."
+    },
+    {
+      "source": "li2018",
+      "target": "Q-005",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-005 (Spectral conditions for collapse): Shows that GCN graph convolution is a special form of Laplacian smoothing, raises over-smoothing with many layers as a ..."
+    },
+    {
+      "source": "li2018",
+      "target": "Q-006",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-006 (Useful depth beyond smoothing): Shows that GCN graph convolution is a special form of Laplacian smoothing, raises over-smoothing with many layers as a ..."
+    },
+    {
+      "source": "li2018",
+      "target": "R-002",
+      "type": "addresses-problem",
+      "evidence": "Informs R-002 (Depth without representation collapse): Shows that GCN graph convolution is a special form of Laplacian smoothing, raises over-smoothing with many layers as a ..."
+    },
+    {
+      "source": "chen2020",
+      "target": "Q-006",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-006 (Useful depth beyond smoothing): GCNII: GCN with initial residual connections and identity mapping, allowing deep (e.g. 64-layer) models that do not ..."
+    },
+    {
+      "source": "chen2020",
+      "target": "R-002",
+      "type": "addresses-problem",
+      "evidence": "Informs R-002 (Depth without representation collapse): GCNII: GCN with initial residual connections and identity mapping, allowing deep (e.g. 64-layer) models that do not ..."
+    },
+    {
+      "source": "alon2021",
+      "target": "Q-005",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-005 (Spectral conditions for collapse): Identifies over-squashing: information from exponentially growing receptive fields is compressed into fixed-size node ..."
+    },
+    {
+      "source": "alon2021",
+      "target": "Q-008",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-008 (Heterophily-aware depth): Identifies over-squashing: information from exponentially growing receptive fields is compressed into fixed-size node ..."
+    },
+    {
+      "source": "alon2021",
+      "target": "R-002",
+      "type": "addresses-problem",
+      "evidence": "Informs R-002 (Depth without representation collapse): Identifies over-squashing: information from exponentially growing receptive fields is compressed into fixed-size node ..."
+    },
+    {
+      "source": "topping2022",
+      "target": "Q-005",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-005 (Spectral conditions for collapse): Relates over-squashing to negatively curved edges through a Balanced Forman curvature and Jacobian sensitivity bounds, ..."
+    },
+    {
+      "source": "topping2022",
+      "target": "Q-008",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-008 (Heterophily-aware depth): Relates over-squashing to negatively curved edges through a Balanced Forman curvature and Jacobian sensitivity bounds, ..."
+    },
+    {
+      "source": "topping2022",
+      "target": "R-002",
+      "type": "addresses-problem",
+      "evidence": "Informs R-002 (Depth without representation collapse): Relates over-squashing to negatively curved edges through a Balanced Forman curvature and Jacobian sensitivity bounds, ..."
+    },
+    {
+      "source": "cong2021",
+      "target": "Q-006",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-006 (Useful depth beyond smoothing): Argues that over-smoothing need not occur in practice: properly trained deeper GCNs are provably expressive, converge ..."
+    },
+    {
+      "source": "cong2021",
+      "target": "R-002",
+      "type": "addresses-problem",
+      "evidence": "Informs R-002 (Depth without representation collapse): Argues that over-smoothing need not occur in practice: properly trained deeper GCNs are provably expressive, converge ..."
+    },
+    {
+      "source": "zhu2020",
+      "target": "Q-008",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-008 (Heterophily-aware depth): Shows many GNNs underperform even an MLP under heterophily and identifies three designs (separating ego and neighbor ..."
+    },
+    {
+      "source": "zhao2020",
+      "target": "Q-006",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-006 (Useful depth beyond smoothing): PairNorm: a normalization layer that keeps the total pairwise squared distance of node representations constant to ..."
+    },
+    {
+      "source": "zhao2020",
+      "target": "Q-007",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-007 (Attention and oversmoothing): PairNorm: a normalization layer that keeps the total pairwise squared distance of node representations constant to ..."
+    },
+    {
+      "source": "wu2023",
+      "target": "Q-007",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-007 (Attention and oversmoothing): Proves that graph attention cannot prevent oversmoothing: attention-based GNNs lose expressive power exponentially with ..."
+    },
+    {
+      "source": "wu2023",
+      "target": "Q-005",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-005 (Spectral conditions for collapse): Proves that graph attention cannot prevent oversmoothing: attention-based GNNs lose expressive power exponentially with ..."
+    },
+    {
+      "source": "platonov2023",
+      "target": "Q-008",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-008 (Heterophily-aware depth): Shows that popular heterophilous benchmarks (e.g. squirrel, chameleon) contain duplicate nodes that leak between train ..."
+    },
+    {
+      "source": "rusch2023",
+      "target": "Q-005",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-005 (Spectral conditions for collapse): Defines over-smoothing axiomatically as exponential convergence of node-similarity measures (such as Dirichlet energy) ..."
+    },
+    {
+      "source": "rusch2023",
+      "target": "Q-006",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-006 (Useful depth beyond smoothing): Defines over-smoothing axiomatically as exponential convergence of node-similarity measures (such as Dirichlet energy) ..."
+    },
+    {
+      "source": "rusch2023",
+      "target": "R-002",
+      "type": "addresses-problem",
+      "evidence": "Informs R-002 (Depth without representation collapse): Defines over-smoothing axiomatically as exponential convergence of node-similarity measures (such as Dirichlet energy) ..."
+    },
+    {
+      "source": "wu2019",
+      "target": "Q-005",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-005 (Spectral conditions for collapse): Simple Graph Convolution (SGC): removes nonlinearities between GCN layers so K propagation steps collapse into a fixed ..."
+    },
+    {
+      "source": "wu2019",
+      "target": "Q-008",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-008 (Heterophily-aware depth): Simple Graph Convolution (SGC): removes nonlinearities between GCN layers so K propagation steps collapse into a fixed ..."
+    },
+    {
+      "source": "keysers2020",
+      "target": "Q-009",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-009 (Compositional generalization): Introduces the CFQ question-answering dataset and Distribution-Based Compositionality Assessment, building splits that ..."
+    },
+    {
+      "source": "keysers2020",
+      "target": "R-003",
+      "type": "addresses-problem",
+      "evidence": "Informs R-003 (Systematic compositional generalization): Introduces the CFQ question-answering dataset and Distribution-Based Compositionality Assessment, building splits that ..."
+    },
+    {
+      "source": "kim2020",
+      "target": "Q-009",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-009 (Compositional generalization): COGS: a semantic-parsing benchmark whose generalization set probes lexical and structural compositional generalization"
+    },
+    {
+      "source": "kim2020",
+      "target": "Q-011",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-011 (Abstraction transfer): COGS: a semantic-parsing benchmark whose generalization set probes lexical and structural compositional generalization"
+    },
+    {
+      "source": "kim2020",
+      "target": "R-003",
+      "type": "addresses-problem",
+      "evidence": "Informs R-003 (Systematic compositional generalization): COGS: a semantic-parsing benchmark whose generalization set probes lexical and structural compositional generalization"
+    },
+    {
+      "source": "chollet2019",
+      "target": "Q-011",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-011 (Abstraction transfer): Defines intelligence as skill-acquisition efficiency relative to priors, experience and generalization difficulty, and ..."
+    },
+    {
+      "source": "lake2023",
+      "target": "Q-009",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-009 (Compositional generalization): Meta-learning for compositionality (MLC): a standard transformer meta-trained on a stream of compositional tasks ..."
+    },
+    {
+      "source": "lake2023",
+      "target": "Q-011",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-011 (Abstraction transfer): Meta-learning for compositionality (MLC): a standard transformer meta-trained on a stream of compositional tasks ..."
+    },
+    {
+      "source": "lake2023",
+      "target": "R-003",
+      "type": "addresses-problem",
+      "evidence": "Informs R-003 (Systematic compositional generalization): Meta-learning for compositionality (MLC): a standard transformer meta-trained on a stream of compositional tasks ..."
+    },
+    {
+      "source": "andreas2020",
+      "target": "Q-009",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-009 (Compositional generalization): GECA: data augmentation that substitutes fragments appearing in shared contexts, improving compositional SCAN splits ..."
+    },
+    {
+      "source": "andreas2020",
+      "target": "R-003",
+      "type": "addresses-problem",
+      "evidence": "Informs R-003 (Systematic compositional generalization): GECA: data augmentation that substitutes fragments appearing in shared contexts, improving compositional SCAN splits ..."
+    },
+    {
+      "source": "wei2022cot",
+      "target": "Q-010",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-010 (Distribution of reasoning errors): Shows that few-shot prompts containing intermediate reasoning steps substantially improve arithmetic, commonsense and ..."
+    },
+    {
+      "source": "wei2022cot",
+      "target": "Q-012",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-012 (Verifier-assisted generation): Shows that few-shot prompts containing intermediate reasoning steps substantially improve arithmetic, commonsense and ..."
+    },
+    {
+      "source": "cobbe2021",
+      "target": "Q-012",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-012 (Verifier-assisted generation): Introduces GSM8K and shows that training a verifier to rank many sampled solutions improves accuracy more than ..."
+    },
+    {
+      "source": "cobbe2021",
+      "target": "R-003",
+      "type": "addresses-problem",
+      "evidence": "Informs R-003 (Systematic compositional generalization): Introduces GSM8K and shows that training a verifier to rank many sampled solutions improves accuracy more than ..."
+    },
+    {
+      "source": "wang2023",
+      "target": "Q-012",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-012 (Verifier-assisted generation): Self-consistency: sample diverse chain-of-thought reasoning paths and take a majority vote over final answers, ..."
+    },
+    {
+      "source": "dziri2023",
+      "target": "Q-009",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-009 (Compositional generalization): Casts multi-digit multiplication, logic grid puzzles and a dynamic-programming problem as computation graphs and finds ..."
+    },
+    {
+      "source": "dziri2023",
+      "target": "Q-010",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-010 (Distribution of reasoning errors): Casts multi-digit multiplication, logic grid puzzles and a dynamic-programming problem as computation graphs and finds ..."
+    },
+    {
+      "source": "csordas2021",
+      "target": "Q-009",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-009 (Compositional generalization): Shows that transformer systematic generalization on SCAN, CFQ, COGS, PCFG and mathematics tasks improves greatly with ..."
+    },
+    {
+      "source": "csordas2021",
+      "target": "Q-015",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-015 (Attention mechanism ablation): Shows that transformer systematic generalization on SCAN, CFQ, COGS, PCFG and mathematics tasks improves greatly with ..."
+    },
+    {
+      "source": "csordas2021",
+      "target": "R-003",
+      "type": "addresses-problem",
+      "evidence": "Informs R-003 (Systematic compositional generalization): Shows that transformer systematic generalization on SCAN, CFQ, COGS, PCFG and mathematics tasks improves greatly with ..."
+    },
+    {
+      "source": "lightman2024",
+      "target": "Q-012",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-012 (Verifier-assisted generation): Compares outcome and process supervision for reward models on MATH"
+    },
+    {
+      "source": "hochreiter1997",
+      "target": "Q-013",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-013 (Bounded sequence memory): LSTM: memory cells with a constant error carousel and multiplicative gates so gradient-based training can bridge time ..."
+    },
+    {
+      "source": "hochreiter1997",
+      "target": "Q-014",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-014 (Recurrent versus attention): LSTM: memory cells with a constant error carousel and multiplicative gates so gradient-based training can bridge time ..."
+    },
+    {
+      "source": "hochreiter1997",
+      "target": "R-004",
+      "type": "addresses-problem",
+      "evidence": "Informs R-004 (Efficient sequence memory): LSTM: memory cells with a constant error carousel and multiplicative gates so gradient-based training can bridge time ..."
+    },
+    {
+      "source": "graves2016",
+      "target": "Q-016",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-016 (Adaptive computation): Adaptive Computation Time (ACT): a halting unit and ponder cost let a recurrent network learn how many computation ..."
+    },
+    {
+      "source": "dehghani2019",
+      "target": "Q-016",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-016 (Adaptive computation): Universal Transformer: applies one weight-shared transformer block recurrently over depth with per-position adaptive ..."
+    },
+    {
+      "source": "dehghani2019",
+      "target": "Q-009",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-009 (Compositional generalization): Universal Transformer: applies one weight-shared transformer block recurrently over depth with per-position adaptive ..."
+    },
+    {
+      "source": "gu2022",
+      "target": "Q-013",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-013 (Bounded sequence memory): S4: a structured state-space sequence model whose normal-plus-low-rank parameterization makes the long convolution ..."
+    },
+    {
+      "source": "gu2022",
+      "target": "Q-014",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-014 (Recurrent versus attention): S4: a structured state-space sequence model whose normal-plus-low-rank parameterization makes the long convolution ..."
+    },
+    {
+      "source": "gu2022",
+      "target": "R-004",
+      "type": "addresses-problem",
+      "evidence": "Informs R-004 (Efficient sequence memory): S4: a structured state-space sequence model whose normal-plus-low-rank parameterization makes the long convolution ..."
+    },
+    {
+      "source": "gu2024",
+      "target": "Q-013",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-013 (Bounded sequence memory): Mamba: a selective state-space model with input-dependent parameters and a hardware-aware parallel scan, giving ..."
+    },
+    {
+      "source": "gu2024",
+      "target": "Q-014",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-014 (Recurrent versus attention): Mamba: a selective state-space model with input-dependent parameters and a hardware-aware parallel scan, giving ..."
+    },
+    {
+      "source": "gu2024",
+      "target": "R-004",
+      "type": "addresses-problem",
+      "evidence": "Informs R-004 (Efficient sequence memory): Mamba: a selective state-space model with input-dependent parameters and a hardware-aware parallel scan, giving ..."
+    },
+    {
+      "source": "katharopoulos2020",
+      "target": "Q-013",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-013 (Bounded sequence memory): Linear attention via kernel feature maps reduces self-attention cost from quadratic to linear and shows causal ..."
+    },
+    {
+      "source": "katharopoulos2020",
+      "target": "Q-014",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-014 (Recurrent versus attention): Linear attention via kernel feature maps reduces self-attention cost from quadratic to linear and shows causal ..."
+    },
+    {
+      "source": "katharopoulos2020",
+      "target": "R-004",
+      "type": "addresses-problem",
+      "evidence": "Informs R-004 (Efficient sequence memory): Linear attention via kernel feature maps reduces self-attention cost from quadratic to linear and shows causal ..."
+    },
+    {
+      "source": "tay2021",
+      "target": "Q-013",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-013 (Bounded sequence memory): Long Range Arena: a benchmark of tasks with sequences from 1K to 16K tokens comparing efficient transformers on ..."
+    },
+    {
+      "source": "tay2021",
+      "target": "Q-014",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-014 (Recurrent versus attention): Long Range Arena: a benchmark of tasks with sequences from 1K to 16K tokens comparing efficient transformers on ..."
+    },
+    {
+      "source": "tay2021",
+      "target": "R-004",
+      "type": "addresses-problem",
+      "evidence": "Informs R-004 (Efficient sequence memory): Long Range Arena: a benchmark of tasks with sequences from 1K to 16K tokens comparing efficient transformers on ..."
+    },
+    {
+      "source": "press2022",
+      "target": "Q-015",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-015 (Attention mechanism ablation): ALiBi: replaces position embeddings with attention biases proportional to query-key distance, letting models ..."
+    },
+    {
+      "source": "arora2024",
+      "target": "Q-013",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-013 (Bounded sequence memory): Shows most of the quality gap between gated-convolution language models and attention comes from associative recall, ..."
+    },
+    {
+      "source": "arora2024",
+      "target": "R-004",
+      "type": "addresses-problem",
+      "evidence": "Informs R-004 (Efficient sequence memory): Shows most of the quality gap between gated-convolution language models and attention comes from associative recall, ..."
+    },
+    {
+      "source": "jelassi2024",
+      "target": "Q-013",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-013 (Bounded sequence memory): Proves a two-layer transformer can copy strings of length exponential in its size while generalized state-space models ..."
+    },
+    {
+      "source": "jelassi2024",
+      "target": "Q-014",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-014 (Recurrent versus attention): Proves a two-layer transformer can copy strings of length exponential in its size while generalized state-space models ..."
+    },
+    {
+      "source": "jelassi2024",
+      "target": "R-004",
+      "type": "addresses-problem",
+      "evidence": "Informs R-004 (Efficient sequence memory): Proves a two-layer transformer can copy strings of length exponential in its size while generalized state-space models ..."
+    },
+    {
+      "source": "kazemnejad2023",
+      "target": "Q-015",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-015 (Attention mechanism ablation): Compares absolute, T5 relative, ALiBi, rotary and no positional encoding (NoPE) for length generalization in ..."
+    },
+    {
+      "source": "fedus2022",
+      "target": "Q-016",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-016 (Adaptive computation): Switch Transformer: simplified mixture-of-experts routing that sends each token to one expert, scaling to ..."
+    },
+    {
+      "source": "raposo2024",
+      "target": "Q-016",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-016 (Adaptive computation): Mixture-of-Depths: top-k routing lets tokens skip blocks under a fixed total compute budget, allocating compute per ..."
+    },
+    {
+      "source": "alemohammad2024",
+      "target": "Q-017",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-017 (Rare-mode retention): Studies self-consuming training loops of image generative models (fully synthetic, synthetic augmentation and ..."
+    },
+    {
+      "source": "alemohammad2024",
+      "target": "Q-019",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-019 (Diversity metrics): Studies self-consuming training loops of image generative models (fully synthetic, synthetic augmentation and ..."
+    },
+    {
+      "source": "alemohammad2024",
+      "target": "Q-020",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-020 (Selective synthetic filtering): Studies self-consuming training loops of image generative models (fully synthetic, synthetic augmentation and ..."
+    },
+    {
+      "source": "alemohammad2024",
+      "target": "R-005",
+      "type": "addresses-problem",
+      "evidence": "Informs R-005 (Synthetic distribution retention): Studies self-consuming training loops of image generative models (fully synthetic, synthetic augmentation and ..."
+    },
+    {
+      "source": "bertrand2024",
+      "target": "Q-017",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-017 (Rare-mode retention): Proves that iteratively retraining a generative model on a mix of real and self-generated data is stable when the ..."
+    },
+    {
+      "source": "bertrand2024",
+      "target": "Q-018",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-018 (Error accumulation): Proves that iteratively retraining a generative model on a mix of real and self-generated data is stable when the ..."
+    },
+    {
+      "source": "bertrand2024",
+      "target": "R-005",
+      "type": "addresses-problem",
+      "evidence": "Informs R-005 (Synthetic distribution retention): Proves that iteratively retraining a generative model on a mix of real and self-generated data is stable when the ..."
+    },
+    {
+      "source": "dohmatob2024",
+      "target": "Q-017",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-017 (Rare-mode retention): Develops a theory of model collapse through scaling laws: synthetic data cuts off heavy tails, causing loss or shift of ..."
+    },
+    {
+      "source": "dohmatob2024",
+      "target": "Q-018",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-018 (Error accumulation): Develops a theory of model collapse through scaling laws: synthetic data cuts off heavy tails, causing loss or shift of ..."
+    },
+    {
+      "source": "dohmatob2024",
+      "target": "Q-019",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-019 (Diversity metrics): Develops a theory of model collapse through scaling laws: synthetic data cuts off heavy tails, causing loss or shift of ..."
+    },
+    {
+      "source": "dohmatob2024",
+      "target": "R-005",
+      "type": "addresses-problem",
+      "evidence": "Informs R-005 (Synthetic distribution retention): Develops a theory of model collapse through scaling laws: synthetic data cuts off heavy tails, causing loss or shift of ..."
+    },
+    {
+      "source": "hataya2023",
+      "target": "Q-019",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-019 (Diversity metrics): Simulates contamination of ImageNet- and COCO-scale datasets with text-to-image generated images and finds generated ..."
+    },
+    {
+      "source": "hataya2023",
+      "target": "Q-020",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-020 (Selective synthetic filtering): Simulates contamination of ImageNet- and COCO-scale datasets with text-to-image generated images and finds generated ..."
+    },
+    {
+      "source": "zhang2017",
+      "target": "Q-001",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-001 (Shift-aware calibration): Shows standard networks can fit random labels and random inputs to zero training error, so classical complexity ..."
+    },
+    {
+      "source": "zhang2017",
+      "target": "R-001",
+      "type": "addresses-problem",
+      "evidence": "Informs R-001 (Reliable confidence under shift): Shows standard networks can fit random labels and random inputs to zero training error, so classical complexity ..."
+    },
+    {
+      "source": "kaplan2020",
+      "target": "Q-014",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-014 (Recurrent versus attention): Reports power-law scaling of language-model loss with parameters, data and compute over several orders of magnitude, ..."
+    },
+    {
+      "source": "kaplan2020",
+      "target": "Q-016",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-016 (Adaptive computation): Reports power-law scaling of language-model loss with parameters, data and compute over several orders of magnitude, ..."
+    },
+    {
+      "source": "hoffmann2022",
+      "target": "Q-014",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-014 (Recurrent versus attention): Finds that for compute-optimal training, parameters and training tokens should grow in roughly equal proportion, unlike ..."
+    },
+    {
+      "source": "hoffmann2022",
+      "target": "Q-016",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-016 (Adaptive computation): Finds that for compute-optimal training, parameters and training tokens should grow in roughly equal proportion, unlike ..."
+    },
+    {
+      "source": "he2016",
+      "target": "Q-006",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-006 (Useful depth beyond smoothing): Residual learning with identity skip connections addresses the degradation problem of very deep plain networks and ..."
+    },
+    {
+      "source": "he2016",
+      "target": "Q-007",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-007 (Attention and oversmoothing): Residual learning with identity skip connections addresses the degradation problem of very deep plain networks and ..."
+    },
+    {
+      "source": "he2016",
+      "target": "R-002",
+      "type": "addresses-problem",
+      "evidence": "Informs R-002 (Depth without representation collapse): Residual learning with identity skip connections addresses the degradation problem of very deep plain networks and ..."
+    },
+    {
+      "source": "ioffe2015",
+      "target": "Q-007",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-007 (Attention and oversmoothing): Batch normalization normalizes layer inputs with mini-batch statistics, allowing higher learning rates and faster ..."
+    },
+    {
+      "source": "wei2022emergent",
+      "target": "Q-010",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-010 (Distribution of reasoning errors): Documents emergent abilities: capabilities absent in smaller language models that appear in larger ones and cannot be ..."
+    },
+    {
+      "source": "wei2022emergent",
+      "target": "Q-016",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-016 (Adaptive computation): Documents emergent abilities: capabilities absent in smaller language models that appear in larger ones and cannot be ..."
+    },
+    {
+      "source": "schaeffer2023",
+      "target": "Q-010",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-010 (Distribution of reasoning errors): Argues that many reported emergent abilities come from nonlinear or discontinuous metrics"
+    },
+    {
+      "source": "schaeffer2023",
+      "target": "Q-019",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-019 (Diversity metrics): Argues that many reported emergent abilities come from nonlinear or discontinuous metrics"
+    },
+    {
+      "source": "gerstgrasser2024",
+      "target": "Q-017",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-017 (Rare-mode retention): Contrasts replacing data with each generation's synthetic outputs against accumulating synthetic data alongside the ..."
+    },
+    {
+      "source": "gerstgrasser2024",
+      "target": "Q-018",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-018 (Error accumulation): Contrasts replacing data with each generation's synthetic outputs against accumulating synthetic data alongside the ..."
+    },
+    {
+      "source": "gerstgrasser2024",
+      "target": "Q-020",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-020 (Selective synthetic filtering): Contrasts replacing data with each generation's synthetic outputs against accumulating synthetic data alongside the ..."
+    },
+    {
+      "source": "gerstgrasser2024",
+      "target": "R-005",
+      "type": "addresses-problem",
+      "evidence": "Informs R-005 (Synthetic distribution retention): Contrasts replacing data with each generation's synthetic outputs against accumulating synthetic data alongside the ..."
+    },
+    {
+      "source": "guo2017",
+      "target": "Q-001",
+      "type": "addresses-problem",
+      "evidence": "guo2017 is the seed source for this problem or project in the backlog."
+    },
+    {
+      "source": "guo2017",
+      "target": "Q-002",
+      "type": "addresses-problem",
+      "evidence": "guo2017 is the seed source for this problem or project in the backlog."
+    },
+    {
+      "source": "guo2017",
+      "target": "Q-003",
+      "type": "addresses-problem",
+      "evidence": "guo2017 is the seed source for this problem or project in the backlog."
+    },
+    {
+      "source": "guo2017",
+      "target": "Q-004",
+      "type": "addresses-problem",
+      "evidence": "guo2017 is the seed source for this problem or project in the backlog."
+    },
+    {
+      "source": "guo2017",
+      "target": "R-001",
+      "type": "addresses-problem",
+      "evidence": "guo2017 is the seed source for this problem or project in the backlog."
+    },
+    {
+      "source": "vaswani2017",
+      "target": "Q-013",
+      "type": "addresses-problem",
+      "evidence": "vaswani2017 is the seed source for this problem or project in the backlog."
+    },
+    {
+      "source": "vaswani2017",
+      "target": "Q-014",
+      "type": "addresses-problem",
+      "evidence": "vaswani2017 is the seed source for this problem or project in the backlog."
+    },
+    {
+      "source": "vaswani2017",
+      "target": "Q-015",
+      "type": "addresses-problem",
+      "evidence": "vaswani2017 is the seed source for this problem or project in the backlog."
+    },
+    {
+      "source": "vaswani2017",
+      "target": "Q-016",
+      "type": "addresses-problem",
+      "evidence": "vaswani2017 is the seed source for this problem or project in the backlog."
+    },
+    {
+      "source": "vaswani2017",
+      "target": "R-004",
+      "type": "addresses-problem",
+      "evidence": "vaswani2017 is the seed source for this problem or project in the backlog."
+    },
+    {
+      "source": "oono2020",
+      "target": "Q-005",
+      "type": "addresses-problem",
+      "evidence": "oono2020 is the seed source for this problem or project in the backlog."
+    },
+    {
+      "source": "oono2020",
+      "target": "Q-006",
+      "type": "addresses-problem",
+      "evidence": "oono2020 is the seed source for this problem or project in the backlog."
+    },
+    {
+      "source": "oono2020",
+      "target": "Q-007",
+      "type": "addresses-problem",
+      "evidence": "oono2020 is the seed source for this problem or project in the backlog."
+    },
+    {
+      "source": "oono2020",
+      "target": "Q-008",
+      "type": "addresses-problem",
+      "evidence": "oono2020 is the seed source for this problem or project in the backlog."
+    },
+    {
+      "source": "oono2020",
+      "target": "R-002",
+      "type": "addresses-problem",
+      "evidence": "oono2020 is the seed source for this problem or project in the backlog."
+    },
+    {
+      "source": "lake2018",
+      "target": "Q-009",
+      "type": "addresses-problem",
+      "evidence": "lake2018 is the seed source for this problem or project in the backlog."
+    },
+    {
+      "source": "lake2018",
+      "target": "Q-010",
+      "type": "addresses-problem",
+      "evidence": "lake2018 is the seed source for this problem or project in the backlog."
+    },
+    {
+      "source": "lake2018",
+      "target": "Q-011",
+      "type": "addresses-problem",
+      "evidence": "lake2018 is the seed source for this problem or project in the backlog."
+    },
+    {
+      "source": "lake2018",
+      "target": "Q-012",
+      "type": "addresses-problem",
+      "evidence": "lake2018 is the seed source for this problem or project in the backlog."
+    },
+    {
+      "source": "lake2018",
+      "target": "R-003",
+      "type": "addresses-problem",
+      "evidence": "lake2018 is the seed source for this problem or project in the backlog."
+    },
+    {
+      "source": "shumailov2024",
+      "target": "Q-017",
+      "type": "addresses-problem",
+      "evidence": "shumailov2024 is the seed source for this problem or project in the backlog."
+    },
+    {
+      "source": "shumailov2024",
+      "target": "Q-018",
+      "type": "addresses-problem",
+      "evidence": "shumailov2024 is the seed source for this problem or project in the backlog."
+    },
+    {
+      "source": "shumailov2024",
+      "target": "Q-019",
+      "type": "addresses-problem",
+      "evidence": "shumailov2024 is the seed source for this problem or project in the backlog."
+    },
+    {
+      "source": "shumailov2024",
+      "target": "Q-020",
+      "type": "addresses-problem",
+      "evidence": "shumailov2024 is the seed source for this problem or project in the backlog."
+    },
+    {
+      "source": "shumailov2024",
+      "target": "R-005",
+      "type": "addresses-problem",
+      "evidence": "shumailov2024 is the seed source for this problem or project in the backlog."
+    },
+    {
+      "source": "shumailov2025",
+      "target": "Q-017",
+      "type": "addresses-problem",
+      "evidence": "shumailov2025 is the seed source for this problem or project in the backlog."
+    },
+    {
+      "source": "shumailov2025",
+      "target": "R-005",
+      "type": "addresses-problem",
+      "evidence": "shumailov2025 is the seed source for this problem or project in the backlog."
+    }
+  ]
+}
