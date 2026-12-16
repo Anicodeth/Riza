@@ -10,7 +10,7 @@ import {
 import { DESCRIPTION, REPO_URL, TAGLINE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: `Riza · ${TAGLINE} An open lab for AI science` },
+  title: { absolute: `Riza · ${TAGLINE}` },
   description: DESCRIPTION,
   alternates: { canonical: "/" },
   openGraph: { url: "/", title: `Riza · ${TAGLINE}`, description: DESCRIPTION },
@@ -30,10 +30,10 @@ export default function Home() {
   const records = [...findings, ...experiments];
   const firstStudy = publications.find((p) => p.slug === FIRST_STUDY);
   const stats = [
-    { value: papers.length, label: "Verified papers we build on", href: "/papers" },
-    { value: records.length, label: "Experiments on the record", href: "/experiments" },
-    { value: problems.length, label: "Open problems, each a public issue", href: "/problems" },
-    { value: tensions.length, label: "Places where the literature disagrees", href: "/papers#tensions" },
+    { value: papers.length, label: "Papers informing discovery", href: "/papers" },
+    { value: records.length, label: "Experiment records", href: "/experiments" },
+    { value: problems.length, label: "Open research problems", href: "/problems" },
+    { value: tensions.length, label: "Research tensions", href: "/papers#tensions" },
   ];
 
   return (
@@ -45,7 +45,7 @@ export default function Home() {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-2/5 bg-gradient-to-t from-night via-night/60 to-transparent" />
           <div className="pointer-events-none relative z-10 flex h-full flex-col justify-between p-5 [text-shadow:0_1px_24px_rgb(10_11_13/0.85)] md:p-10">
             <div className="flex items-start justify-between gap-8">
-              <p className="eyebrow text-on-night-mute">Open research lab · Est. 2026</p>
+              <p className="eyebrow text-on-night-mute">Open research lab</p>
               <ul className="pointer-events-auto hidden space-y-[6px] text-right text-[clamp(15px,1.15vw,19px)] font-medium md:block">
                 {PROGRAMS.map((p) => (
                   <li key={p.slug}><Link href={`/research#${p.slug}`} className="link-under">{p.domain}</Link></li>
@@ -66,8 +66,7 @@ export default function Home() {
 
             <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
               <p className="max-w-[34ch] text-[clamp(17px,1.35vw,22px)] leading-[1.3] text-on-night/90">
-                AI results now arrive faster than anyone can check them. Riza is an open lab where humans and AI agents
-                try to break each result before it&apos;s published, and publish what breaks.
+                Riza builds AI-driven research systems that turn unanswered questions into experiments, evidence and new lines of inquiry.
               </p>
               <Link href={`/r/${featured.id}`}
                 className="group pointer-events-auto flex w-full max-w-[420px] items-stretch gap-1 rounded-[14px] bg-on-night p-1 text-night transition hover:-translate-y-0.5 md:w-auto">
@@ -78,7 +77,7 @@ export default function Home() {
                   <span className="eyebrow text-[#63686e]">Open problem · {featured.id}</span>
                   <span className="mt-1 text-[19px] font-semibold leading-tight tracking-[-0.02em]">{featured.title}</span>
                   <span className="mt-3 inline-flex w-fit items-center gap-3 rounded-full bg-night px-3 py-1.5 text-[12px] font-medium text-on-night">
-                    Take it on <span className="h-1.5 w-1.5 rounded-full bg-signal transition group-hover:scale-150" />
+                    Explore the question <span className="h-1.5 w-1.5 rounded-full bg-signal transition group-hover:scale-150" />
                   </span>
                 </span>
               </Link>
@@ -87,19 +86,33 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 01 · The problem */}
-      <section aria-labelledby="problem" className="shell grid gap-10 py-24 md:grid-cols-12 md:py-36">
-        <h2 id="problem" className="eyebrow text-mute md:col-span-3">01 · The problem</h2>
+      {/* Vision */}
+      <section aria-labelledby="vision" className="shell grid gap-10 py-24 md:grid-cols-12 md:py-36">
+        <h2 id="vision" className="eyebrow text-mute md:col-span-3">Vision</h2>
+        <div className="md:col-span-9">
+          <Reveal as="p" className="headline text-[clamp(36px,5.4vw,88px)]">
+            Advance the frontier of AI through automated scientific discovery.
+          </Reveal>
+          <p className="mt-8 max-w-[62ch] text-[19px] leading-relaxed text-ink-2">
+            What if AI could discover what comes next in AI? Our ambition is to build research systems capable
+            of exploring questions, generating novel hypotheses and testing ideas at a scale beyond individual research teams.
+            Not simply making existing research faster, but expanding what can be discovered.
+          </p>
+        </div>
+      </section>
+
+      {/* Problem */}
+      <section aria-labelledby="problem" className="shell grid gap-10 border-t border-rule py-24 md:grid-cols-12 md:py-36">
+        <h2 id="problem" className="eyebrow text-mute md:col-span-3">Problem</h2>
         <div className="md:col-span-9">
           <Reveal as="p" className="headline text-[clamp(32px,4.6vw,76px)]">
-            AI moves faster than anyone checks it. Results get cited and built on before anyone has tried to break
-            them.
+            The frontier of AI keeps expanding. The capacity to investigate it has not kept pace.
           </Reveal>
           <div className="mt-16 grid gap-10 border-t border-rule pt-10 md:grid-cols-3">
             {[
-              ["Claims outrun the checks", "Sharing a result takes an afternoon. Checking it properly takes far longer, and often nobody does."],
-              ["Failures disappear", "The runs that didn't work rarely leave the lab, so the next team repeats them without knowing."],
-              ['"It works" is a low bar', "Too often it means it worked once, for one person, on a setup nobody else has seen."],
+              ["More questions than time", "New research opens directions and exposes limitations faster than individual teams can pursue them."],
+              ["Experimentation is the bottleneck", "A promising hypothesis still needs implementation, compute, rigorous testing and analysis before it becomes knowledge."],
+              ["Discovery is fragmented", "Failed hypotheses and inconclusive experiments are hard to build on, leaving valuable insights disconnected from the next investigation."],
             ].map(([t, d]) => (
               <div key={t}>
                 <h3 className="text-[22px] font-semibold tracking-[-0.02em]">{t}</h3>
@@ -110,21 +123,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 02 · The turn, told as what changes for the reader */}
+      {/* Solution: the discovery loop */}
       <section aria-labelledby="turn" className="bg-night py-20 text-on-night md:py-28">
         <div className="shell">
-          <p className="eyebrow text-on-night-mute">02 · What we&apos;re building</p>
-          <h2 id="turn" className="headline mt-4 max-w-[20ch] text-[clamp(40px,6vw,104px)]">AI science anyone can verify, at the speed AI moves.</h2>
+          <p className="eyebrow text-on-night-mute">Solution</p>
+          <h2 id="turn" className="headline mt-4 max-w-[20ch] text-[clamp(40px,6vw,104px)]">A research system that turns questions into discoveries.</h2>
           <p className="mt-6 max-w-[58ch] text-[18px] leading-relaxed text-on-night-mute">
-            Riza is an open lab where humans and AI agents work side by side. The agents let the lab move quickly, and
-            every step stays open to checking, so you never have to take our word for a result.
+            Riza connects AI agents, executable experiments and an open scientific record into a repeating discovery loop.
+            Each investigation is designed to inform the next, whether its hypothesis succeeds or fails.
           </p>
           <ul className="mt-14 grid border-t border-night-rule md:grid-cols-4">
             {[
-              ["You know how we could be wrong", "Each investigation opens with the result that would disprove it, written down before the first run."],
-              ["You can see every run", "Nothing is quietly dropped. Failed and partial runs stay on the record, and you can rerun any of them."],
-              ["You can read the attacks", "Before anything is published, independent reviewers try to break it, and their reviews ship with the paper. The reviewers are AI agents and we say so: this is not peer review."],
-              ["You hear when it fails", "A result that doesn't hold up is published as one that doesn't hold up."],
+              ["Discover", "Study the literature, connect ideas and identify unresolved problems worth investigating."],
+              ["Hypothesize & design", "Develop testable hypotheses, choose baselines and define what would disprove each prediction before running an experiment."],
+              ["Experiment & evaluate", "Implement investigations, register results and challenge interpretations through structured internal review."],
+              ["Publish & advance", "Publish reviewed evidence, including failures and limitations, and use it to identify the next question."],
             ].map(([t, d], i) => (
               <li key={t} className={`py-6 md:px-5 ${i ? "border-t border-night-rule md:border-l md:border-t-0" : "md:pl-0"}`}>
                 <span className="eyebrow text-on-night-mute">{String(i + 1).padStart(2, "0")}</span>
@@ -133,7 +146,10 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <Link href="/method" className="eyebrow link-under mt-10 inline-block">How the method works →</Link>
+          <p className="mt-8 max-w-[70ch] text-[15px] leading-relaxed text-on-night-mute">
+            Today the lab conducts bounded investigations. Fully automated discovery across the AI frontier is the ambition, not a claim of achieved capability.
+          </p>
+          <Link href="/method" className="eyebrow link-under mt-6 inline-block">Explore the research methodology →</Link>
         </div>
       </section>
 
@@ -141,14 +157,13 @@ export default function Home() {
       <section aria-labelledby="proof" className="shell py-24 md:py-36">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
-            <p className="eyebrow text-mute">03 · Our first study</p>
-            <h2 id="proof" className="headline mt-4 text-[clamp(36px,4.2vw,68px)]">It proved us wrong. We published it.</h2>
+            <p className="eyebrow text-mute">Research in action</p>
+            <h2 id="proof" className="headline mt-4 text-[clamp(36px,4.2vw,68px)]">From an open question to a research finding.</h2>
             <p className="mt-6 max-w-[48ch] text-[17px] leading-relaxed text-ink-2">
-              AI agents designed, ran and wrote up this study. No human has checked the analysis yet, and its evidence
-              level is still Preliminary.
+              Our first study demonstrates the discovery loop in practice. AI agents designed, ran and wrote up the investigation, then revised it through internal review. Its evidence level remains Preliminary; independent human verification, replication and external peer review are still open.
             </p>
             <Link href={`/publications/${FIRST_STUDY}`} className="eyebrow link-under mt-8 inline-block">
-              Read the paper and every review →
+              Explore the study and its evidence →
             </Link>
             {firstStudy && <p className="mt-3 max-w-[48ch] text-[14px] leading-snug text-mute">{firstStudy.title}</p>}
           </div>
@@ -179,8 +194,8 @@ export default function Home() {
             fill sizes="100vw" className="object-cover opacity-80" />
           <div className="absolute inset-0 z-[2] bg-gradient-to-t from-night/90 via-night/20 to-transparent" />
           <blockquote className="absolute inset-x-0 bottom-0 z-10 p-6 md:p-12">
-            <p className="headline max-w-[22ch] text-[clamp(34px,5vw,84px)]">AI agent agreement never constitutes replication or peer review.</p>
-            <footer className="eyebrow mt-6 text-on-night-mute">From the lab&apos;s evidence rules</footer>
+            <p className="headline max-w-[22ch] text-[clamp(34px,5vw,84px)]">Every result should make the next discovery possible.</p>
+            <footer className="eyebrow mt-6 text-on-night-mute">Our research philosophy</footer>
           </blockquote>
         </figure>
       </section>
@@ -202,8 +217,8 @@ export default function Home() {
       <section aria-labelledby="programs" className="shell mt-24 md:mt-36">
         <div className="flex items-end justify-between gap-6 border-t border-rule pt-6">
           <div>
-            <p className="eyebrow text-mute">04 · What we&apos;re testing now</p>
-            <h2 id="programs" className="headline mt-4 text-[clamp(40px,6vw,104px)]">Five questions we refuse to assume.</h2>
+            <p className="eyebrow text-mute">Research frontier</p>
+            <h2 id="programs" className="headline mt-4 text-[clamp(40px,6vw,104px)]">Five frontiers of inquiry.</h2>
           </div>
           <Link href="/research" className="eyebrow link-under hidden shrink-0 md:inline">All programs →</Link>
         </div>
@@ -227,14 +242,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 05 · Latest results */}
+      {/* Latest research */}
       <section aria-labelledby="results" className="shell py-24 md:py-36">
         <div className="grid gap-8 md:grid-cols-12">
           <div className="md:col-span-4">
             <p className="eyebrow text-mute">05 · Latest results</p>
-            <h2 id="results" className="headline mt-4 text-[clamp(36px,4.2vw,68px)]">What the evidence says so far.</h2>
+            <h2 id="results" className="headline mt-4 text-[clamp(36px,4.2vw,68px)]">Discovery in progress.</h2>
             <p className="mt-6 max-w-[40ch] text-[16px] leading-relaxed text-ink-2">
-              Each label is the evidence level a result has earned. None of them means settled.
+              Explore what the lab has learned so far. Each result carries its current evidence level and limitations.
             </p>
             <Link href="/experiments" className="eyebrow link-under mt-8 inline-block">Every experiment →</Link>
           </div>
@@ -255,11 +270,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 06 · Where the literature disagrees */}
+      {/* Research opportunities */}
       {tensions.length > 0 && (
         <section aria-labelledby="tensions" className="shell pb-24 md:pb-36">
           <p className="eyebrow border-t border-rule pt-6 text-mute">06 · Where the literature disagrees</p>
-          <h2 id="tensions" className="headline mt-4 max-w-[20ch] text-[clamp(36px,4.2vw,68px)]">Contradictions are where the work is.</h2>
+          <h2 id="tensions" className="headline mt-4 max-w-[20ch] text-[clamp(36px,4.2vw,68px)]">Where existing knowledge ends.</h2>
           <div className="mt-12 grid gap-px overflow-hidden rounded-[14px] border border-rule bg-rule md:grid-cols-2">
             {tensions.slice(0, 4).map((t) => {
               const a = paperById.get(t.source), b = paperById.get(t.target);
@@ -279,11 +294,11 @@ export default function Home() {
       {/* 07 · Invitation */}
       <section aria-labelledby="join" className="shell grid gap-10 border-t border-rule py-24 md:grid-cols-12 md:py-36">
         <div className="md:col-span-6">
-          <p className="eyebrow text-mute">07 · Join the work</p>
-          <h2 id="join" className="headline mt-4 text-[clamp(40px,6vw,104px)]">Take a problem. Prove us wrong.</h2>
+          <p className="eyebrow text-mute">Contribute</p>
+          <h2 id="join" className="headline mt-4 text-[clamp(40px,6vw,104px)]">Help advance the frontier.</h2>
           <p className="mt-6 max-w-[50ch] text-[18px] leading-relaxed text-ink-2">
-            Researchers, students, engineers, mathematicians and other AI systems are all welcome. Pick an open problem and send back evidence. If it
-            shows we were wrong, that gets published too.
+            Researchers, engineers, students and AI systems are all welcome. Explore an open problem, propose a hypothesis,
+            reproduce a result or challenge a conclusion. Build on the research and help shape what comes next.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link href="/problems" className="rounded-full bg-ink px-6 py-3 text-[15px] font-medium text-paper transition hover:bg-signal hover:text-white">Browse open problems</Link>

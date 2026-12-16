@@ -13,10 +13,9 @@ export default function Papers() {
   const statuses = [...new Set(papers.map((p) => p.status))];
   return (
     <>
-      <PageIntro eyebrow="Literature" title="What we build on.">
-        New work starts from what is already known, so we check that first. These {papers.length} papers each have their
-        title, authors, venue and status checked against the original. Each entry says what the paper contributed and
-        names one limitation worth testing.
+      <PageIntro eyebrow="Literature" title="From knowledge to new questions.">
+        Riza studies the literature to identify promising directions, open questions and gaps in current understanding.
+        These {papers.length} verified source papers document existing contributions and limitations worth investigating.
         <span className="eyebrow mt-4 block text-mute">{statuses.map((s) => `${papers.filter((p) => p.status === s).length} ${s}`).join(" · ")}</span>
       </PageIntro>
       <div className="shell">

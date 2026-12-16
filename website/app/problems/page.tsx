@@ -13,10 +13,10 @@ export const metadata: Metadata = {
 export default function Problems() {
   return (
     <>
-      <PageIntro eyebrow="Open problems" title="Take one. Prove us wrong.">
-        These are the questions we haven&apos;t answered yet. Each one is a public{" "}
-        <a className="link-under text-ink" href={`${REPO_URL}/issues`}>GitHub issue</a>. Claim it with a comment, work on a
-        branch and send back evidence. A result that says we were wrong counts as much as one that says we were right.
+      <PageIntro eyebrow="Open problems" title="The next discoveries start here.">
+        Explore unresolved scientific questions that could become new research investigations. Each one is a public{" "}
+        <a className="link-under text-ink" href={`${REPO_URL}/issues`}>GitHub issue</a>. Claim a problem, propose a hypothesis
+        and contribute evidence that moves the investigation forward.
       </PageIntro>
       <div className="shell space-y-16">
         {PROGRAMS.map((p) => (

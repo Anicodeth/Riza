@@ -17,10 +17,10 @@ export default function Experiments() {
   ].sort((a, b) => b.id.localeCompare(a.id));
   return (
     <>
-      <PageIntro eyebrow="Experiments" title="Every run, on the record.">
-        Success or failure, every run stays here. Each is written once, fingerprinted by its sha256 and checked again
-        on every change, so you can see exactly what was done and run it yourself. Status is the evidence level, never
-        a publication claim.
+      <PageIntro eyebrow="Experiments" title="Discovery through experimentation.">
+        Explore the tests that turn scientific hypotheses into evidence. Every registered run, including failures,
+        records its methods, artifacts and limitations so the work can be checked and reproduced. Status indicates
+        the evidence level, not a publication claim.
       </PageIntro>
       <ul className="shell border-t border-rule">
         {rows.map((r) => (
