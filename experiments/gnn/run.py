@@ -12,6 +12,7 @@ import argparse
 import concurrent.futures as cf
 import datetime as dt
 import hashlib
+import json
 import os
 import platform
 import subprocess
@@ -210,43 +211,67 @@ def _vals(done, ds, model, depth, key):
             if r["job"]["dataset"] == ds and r["job"]["model"] == model and r["job"]["depth"] == depth]
 
 
-def evaluate_hypotheses(done: list[dict]) -> dict:
-    """Mechanical evaluation of the pre-registered criteria (PREREGISTRATION.md)."""
+def planned_cells(jobs: list[dict]) -> dict:
+    """(dataset, model, depth) -> number of planned runs."""
+    counts: dict = {}
+    for j in jobs:
+        key = (j["dataset"], j["model"], j["depth"])
+        counts[key] = counts.get(key, 0) + 1
+    return counts
+
+
+def evaluate_hypotheses(done: list[dict], planned: dict | None = None) -> dict:
+    """Mechanical evaluation of the pre-registered criteria (PREREGISTRATION.md).
+
+    A verdict other than "incomplete" requires every cell the criterion quantifies over to have
+    all of its planned runs (``planned``: see ``planned_cells``; default: the full 5-seed plan).
+    The one exception is H4, which an observed counterexample can refute on partial data.
+    """
+    planned = planned if planned is not None else planned_cells(plan_exp005(5))
     out = {}
 
     def mean(v):
         return float(np.mean(v)) if v else float("nan")
 
+    def covered(cells) -> bool:
+        return all(planned.get(c, 0) > 0 and len(_vals(done, *c, "test_acc")) >= planned[c]
+                   for c in cells)
+
     # H1
     a2, a32 = _vals(done, "cora", "gcn", 2, "test_acc"), _vals(done, "cora", "gcn", 32, "test_acc")
+    h1_cells = [("cora", "gcn", 2), ("cora", "gcn", 32)]
     if a2 and a32:
         drop = mean(a2) - mean(a32)
         out["H1"] = {"depth2_acc": mean(a2), "depth32_acc": mean(a32), "drop_points": drop,
-                     "drop_ci95": bootstrap_diff_ci(a2, a32),
-                     "verdict": "supported" if drop > 20 else "refuted"}
+                     "drop_ci95": bootstrap_diff_ci(a2, a32), "coverage_complete": covered(h1_cells),
+                     "verdict": ("incomplete" if not covered(h1_cells)
+                                 else "supported" if drop > 20 else "refuted")}
     # H2
-    h2 = {}
+    h2: dict = {}
     ok = True
+    h2_cells = [(ds, m, L) for ds in ("cora", "citeseer")
+                for m, L in (("gcnii", 2), ("gcnii", 32), ("gcn", 32))]
     for ds in ("cora", "citeseer"):
         e2, e32 = _vals(done, ds, "gcnii", 2, "eff_rank"), _vals(done, ds, "gcnii", 32, "eff_rank")
         g32 = _vals(done, ds, "gcn", 32, "eff_rank")
         if not (e2 and e32 and g32):
-            ok = None
             continue
         r1, r2 = mean(e32) / mean(e2), mean(e32) / mean(g32)
         h2[ds] = {"gcnii_eff_rank_d2": mean(e2), "gcnii_eff_rank_d32": mean(e32),
                   "gcn_eff_rank_d32": mean(g32), "ratio_d32_over_d2": r1, "ratio_over_gcn_d32": r2}
         ok = ok and r1 >= 0.5 and r2 >= 2.0
     if h2:
-        h2["verdict"] = "incomplete" if ok is None else ("supported" if ok else "refuted")
+        h2["coverage_complete"] = covered(h2_cells)
+        h2["verdict"] = "incomplete" if not covered(h2_cells) else ("supported" if ok else "refuted")
         out["H2"] = h2
     # H3
-    h3, sup, ref = {}, True, False
+    h3: dict = {}
+    sup, ref = True, False
+    h3_cells = [(ds, "gat", L) for ds in ("cora", "citeseer") for L in (2, 32)]
     for ds in ("cora", "citeseer"):
         d2, d32 = _vals(done, ds, "gat", 2, "dirichlet"), _vals(done, ds, "gat", 32, "dirichlet")
         a2, a32 = _vals(done, ds, "gat", 2, "test_acc"), _vals(done, ds, "gat", 32, "test_acc")
         if not (d2 and d32 and a2 and a32):
-            sup = None
             continue
         er, drop = mean(d32) / mean(d2), mean(a2) - mean(a32)
         h3[ds] = {"dirichlet_d2": mean(d2), "dirichlet_d32": mean(d32), "energy_ratio": er,
@@ -254,25 +279,33 @@ def evaluate_hypotheses(done: list[dict]) -> dict:
         sup = sup and er <= 0.1 and drop >= 20
         ref = ref or (er >= 0.5 and drop <= 5)
     if h3:
-        h3["verdict"] = ("incomplete" if sup is None else "supported" if sup
+        h3["coverage_complete"] = covered(h3_cells)
+        h3["verdict"] = ("incomplete" if not covered(h3_cells) else "supported" if sup
                          else "refuted" if ref else "inconclusive")
         out["H3"] = h3
-    # H4
+    # H4: the MLP must beat every message-passing family at every planned depth >= 8
     mlp = _vals(done, "texas", "mlp", 2, "test_acc")
     if mlp:
-        best = []
-        for k in ("gcn", "gat", "gcn_res", "gcnii", "gcn_pairnorm"):
-            for L in DEPTHS:
-                if L >= 8:
-                    v = _vals(done, "texas", k, L, "test_acc")
-                    if v:
-                        best.append({"model": k, "depth": L, "acc": mean(v)})
-        beaten = [b for b in best if b["acc"] >= mean(mlp)]
+        required = [("texas", k, L) for k in ("gcn", "gat", "gcn_res", "gcnii", "gcn_pairnorm")
+                    for L in DEPTHS if L >= 8]
+        best, missing = [], []
+        for c in required:
+            v = _vals(done, *c, "test_acc")
+            if v:
+                best.append({"model": c[1], "depth": c[2], "acc": mean(v), "n": len(v),
+                             "planned": planned.get(c, 0)})
+            if not covered([c]):
+                missing.append({"model": c[1], "depth": c[2], "n": len(v), "planned": planned.get(c, 0)})
+        mlp_complete = covered([("texas", "mlp", 2)])
+        beaten = [x for x in best if x["acc"] >= mean(mlp)]
         tr = [{"depth": L, "acc": mean(_vals(done, "texas", "transformer", L, "test_acc"))}
               for L in DEPTHS if _vals(done, "texas", "transformer", L, "test_acc") and L >= 8]
-        out["H4"] = {"mlp_depth2_acc": mean(mlp), "deep_gnn_means": best, "not_beaten_by_mlp": beaten,
-                     "transformer_secondary": tr,
-                     "verdict": "supported" if best and not beaten else ("refuted" if beaten else "incomplete")}
+        verdict = ("refuted" if beaten else
+                   "supported" if (not missing and mlp_complete) else "incomplete")
+        out["H4"] = {"mlp_depth2_acc": mean(mlp), "mlp_depth2_n": len(mlp), "deep_gnn_means": best,
+                     "not_beaten_by_mlp": beaten, "missing_or_incomplete_cells": missing,
+                     "coverage_complete": not missing and mlp_complete,
+                     "transformer_secondary": tr, "verdict": verdict}
     return out
 
 
@@ -315,6 +348,10 @@ def main(argv: list[str] | None = None) -> Path:
     ap.add_argument("--seeds", type=int, default=5)
     ap.add_argument("--quick", action="store_true", help="tiny smoke run (tests only)")
     ap.add_argument("--figures", type=Path, default=None)
+    ap.add_argument("--models", default=None,
+                    help="comma list: run only these model families (others may come from --reuse)")
+    ap.add_argument("--reuse", type=Path, default=None,
+                    help="earlier artifact whose runs of the models NOT in --models are copied in")
     args = ap.parse_args(argv)
     overrides: dict = {}
     if args.exp == "EXP-003":
@@ -327,6 +364,24 @@ def main(argv: list[str] | None = None) -> Path:
         if args.quick:
             overrides = {"depth": {"max_epochs": 3, "patience": 2}}
         text, ds = EXP005_TEXT, [("cora", None), ("citeseer", None), ("texas", 0)]
+    full_plan = jobs
+    rerun = set(args.models.split(",")) if args.models else None
+    if rerun:
+        jobs = [j for j in jobs if j["model"] in rerun]
+    reused, reused_from = [], None
+    if args.reuse:
+        if not rerun:
+            ap.error("--reuse needs --models")
+        old_bytes = args.reuse.read_bytes()
+        old = json.loads(old_bytes)
+        if old["experiment_id"] != args.exp:
+            ap.error("--reuse artifact is for a different experiment")
+        src = args.reuse.resolve()
+        reused_from = {"path": src.relative_to(ROOT).as_posix() if src.is_relative_to(ROOT) else str(src),
+                       "sha256": hashlib.sha256(old_bytes).hexdigest(),
+                       "models_copied": sorted({r["model"] for r in old["result"]["runs"]} - rerun)}
+        reused = [{"job": {**r, "reused": True}, "result": r, "ok": True}
+                  for r in old["result"]["runs"] if r["model"] not in rerun]
     prov = provenance(argv)
     datasets = dataset_records(ds)
     from lab.registry import Dataset, Registry
@@ -345,12 +400,14 @@ def main(argv: list[str] | None = None) -> Path:
                       config={**configs, "overrides": overrides, "workers": args.workers,
                               "budget_minutes": args.budget_min},
                       datasets=refs, packages=["torch", "numpy", "scipy"]) as run:
-        done, failed, not_run, wall = execute(jobs, overrides, args.workers, args.budget_min * 60)
+        fresh, failed, not_run, wall = execute(jobs, overrides, args.workers, args.budget_min * 60)
+        done = reused + fresh
         record = {"id": args.exp, **text, "provenance": prov, "datasets": datasets, "config": configs,
                   "overrides": overrides, "workers": args.workers, "budget_minutes": args.budget_min,
                   "seeds": sorted({r["job"]["seed"] for r in done}), "wall_seconds": wall,
-                  "cpu_seconds_in_jobs": float(sum(r["result"]["seconds"] for r in done)),
-                  "runs": [{**r["job"], **r["result"]} for r in done],
+                  "cpu_seconds_in_jobs": float(sum(r["result"]["seconds"] for r in fresh)),
+                  "reused_from": reused_from, "rerun_models": sorted(rerun) if rerun else None,
+                  "runs": [{**r["result"], **r["job"]} for r in done],
                   "failed_runs": [{**r["job"], "error": r["error"], "trace": r["trace"]} for r in failed],
                   "not_run": not_run}
         if args.exp == "EXP-003":
@@ -362,7 +419,7 @@ def main(argv: list[str] | None = None) -> Path:
                     ), method="percentile bootstrap of the mean over seeds, 10000 resamples")
         else:
             record["aggregates"] = aggregate_exp005(done)
-            record["hypotheses"] = evaluate_hypotheses(done)
+            record["hypotheses"] = evaluate_hypotheses(done, planned_cells(full_plan))
         run.seeds = record["seeds"]
         for r in failed:
             run.note_failure(f"{r['job']}: {r['error']}", seed=r["job"]["seed"], kind="job")
