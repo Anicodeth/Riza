@@ -1,0 +1,80 @@
+{
+  "reviewer": {
+    "id": "g1-gnn-reproduction",
+    "expertise": "Graph neural networks and reproduction (domain)",
+    "kind": "ai-agent",
+    "model": "claude-opus-5-5"
+  },
+  "round": 1,
+  "recommendation": "major-revision",
+  "confidence": 4,
+  "summary": "I compared the code line by line with the two papers and the reference repositories. The v3 GCN and GAT implementations are faithful to tkipf/gcn and PetarV-/GAT, and every reported number recomputes exactly from the registered artifacts. The central claim stands as a Preliminary replication by the lab for GCN on Cora, Citeseer and Pubmed and GAT on Cora and Citeseer, and the evidence labelling is correct. Three framings in the abstract and headline go beyond the record. (1) GCN Pubmed fails the pre-specified agreement rule (79.0 < CI lower edge 79.002; the artifact records published_inside_ci95 = false), but the manuscript reports it as 'on the boundary' and counts it as agreement. (2) The Citeseer early-stopping 'failure mode of the original rule' belongs to the released code's moving-mean rule. The paper itself describes a different rule (stop when the validation loss has not decreased for 10 consecutive epochs), and the deviation table does not record this paper-vs-code difference. (3) The causal attribution of the v1/v2 Cora gap to the shared dropout mask rests on 20-seed independent-sample comparisons that are borderline (v3-v2 Cora -0.43, bootstrap CI [-0.84, -0.02], Welch p = 0.052) and that reverse sign on Citeseer (+0.62). These need corrected wording or new analysis, not new code. The companion depth study (EXP-005) applies its pre-registered criteria faithfully, and the 'inconclusive' H3 verdict is fair. Its post-hoc metric post-mortem, however, should acknowledge that deep GAT ends exactly where the deep MLP does.",
+  "strengths": [
+    "GCN matches tkipf/gcn on every point I checked: symmetric normalisation of A+I with networkx-style raw self loops (A_ii = 1), row-normalised features, sparse input dropout, dropout before both layers, no bias, Glorot-uniform init, L2 of 5e-4 * l2_loss (sum/2) on the first layer only, Adam 0.01, 200 epochs, and the exact train.py stopping line (epoch > 10 and cost_val[-1] > mean of the previous 10, with cost_val including the L2 term). The model at the stopping epoch is tested.",
+    "The v3 GAT matches PetarV-/GAT utils/layers.py attn_head: input dropout drawn independently per head, bias-free projection, f_1/f_2 conv1d with zero-initialised trainable biases before LeakyReLU(0.2), masked softmax with self loops, dropout on the coefficients and on seq_fts (f_1/f_2 computed before that dropout), and a per-head output bias. The execute_cora.py early stopping (patience 100 on acc-or-loss, checkpoint saved only when both improve, validation loss without L2) is reproduced exactly. The Pubmed configuration (8 averaged output heads, lr 0.01, L2 1e-3) matches the paper.",
+    "L2 on all GAT parameters, biases included, matches the reference's effective behaviour. base_gattn.training filters by exact names ('bias', 'b', ...), which never match TF variable names such as '.../bias:0', so the reference also decays its biases.",
+    "The supersession record is exemplary. Three append-only artifacts, each with a clean-tree commit, are disclosed with their numbers, and the README and manuscript report the earlier, more flattering Cora numbers rather than hiding them.",
+    "The evidence status is labelled correctly ('Preliminary', 'preliminary replication by the lab', not Replicated or peer reviewed), and the missing GAT Pubmed arm is reported as not run, with the superseded 3-seed estimate explicitly marked as supporting no claim.",
+    "The v3 GAT seed sd (0.78 Cora, 0.81 Citeseer) is close to the published 0.7. This is useful corroboration beyond the mean."
+  ],
+  "concerns": [
+    {
+      "severity": "major",
+      "location": "manuscript.md Abstract ('All five published numbers ... lie inside our intervals or on their boundary'); Section 5 table (GCN Pubmed row, 'lower edge 79.003'); Section 6; experiments/summaries/EXP-003.json headline",
+      "text": "GCN Pubmed does not meet the pre-specified rule. The artifact stores ci95_low = 79.00200 (not 79.003) and published_inside_ci95 = false for gcn/pubmed. The README already says 'no, at the boundary', but the manuscript abstract and the EXP-003 summary headline ('matched ... within 95% bootstrap CIs (Pubmed at the CI boundary)') count it as agreement. Report it as a nominal miss of 0.002 points under the pre-specified rule. Present the rounding argument (published value in [78.95, 79.05)) as a post-hoc interpretation. Correct 79.003 to 79.002 in the table and README."
+    },
+    {
+      "severity": "major",
+      "location": "manuscript.md Abstract, Section 3 'GCN', Section 4 deviations table, Section 6 paragraph 2",
+      "text": "Kipf & Welling (Section 5.2 of arXiv:1609.02907) describe early stopping as 'we stop training if the validation loss does not decrease for 10 consecutive epochs'. The released train.py instead stops when the current validation loss exceeds the mean of the previous 10 epochs. The implementation follows the code, which is a defensible choice, but the manuscript calls this 'the original GCN early-stopping rule' and presents its Citeseer failure (seeds 20 and 61 stopping at epochs 16 and 14, with 28.5% and 22.5% accuracy) as a property of the original method. Add a paper-vs-code row to the deviations table. Attribute the failure mode to the released code's rule. Ideally, also add a registered sensitivity run of the paper's stated rule on Citeseer, labelled post hoc, so readers can see whether the 2/100 early stops are specific to the moving-mean rule."
+    },
+    {
+      "severity": "major",
+      "location": "manuscript.md Abstract ('the shared mask had put our Cora result 0.4-0.6 points above'), Section 5.1 last paragraph ('The shared mask is the change that matters here'), Section 6; papers/reproductions/gcn-gat-planetoid/README.md ('The shared input mask, not the missing biases, accounts for the Cora gap'); experiments/summaries/EXP-003.json findings[2]",
+      "text": "I recomputed from the three artifacts with independent-samples bootstraps (experiments.gnn.metrics.bootstrap_diff_ci, 10,000 resamples). Cora v2-v1 (bias effect) is +0.175, CI [-0.14, 0.49]. Cora v3-v2 (mask effect) is -0.425, CI [-0.84, -0.02], Welch p = 0.052. Citeseer v3-v2 is +0.615, CI [0.11, 1.09], so on Citeseer the shared mask lowered accuracy. With 20 seeds per arm, the bias change has no detectable effect, the mask effect on Cora is borderline, and the effect has opposite signs on the two datasets. 'Restoring the biases alone moved Cora further from the published value' describes noise, and 'sharing one input-dropout mask ... moved the Cora mean by about 0.4 points' is not established. Either soften these to 'v3 agrees with the published means while v1/v2 did not, but our seed counts cannot attribute the change to a single fix', or run a larger, seed-matched ablation through the registry."
+    },
+    {
+      "severity": "minor",
+      "location": "manuscript.md Section 4 deviations table",
+      "text": "The 'Original' column mixes the paper and the reference code. Add the cases where they differ and the implementation followed the code. (a) The GAT paper states that dropout is applied 'to both layers' inputs, as well as to the normalized attention coefficients', but attn_head also drops the projected features seq_fts. (b) The f_1/f_2 biases and the per-head input masks appear only in the code. (c) The GCN stopping rule (see the major concern above). (d) The GAT L2 exclusion list in base_gattn.py is ineffective, so biases are decayed. These all support the authors' fidelity to the code, but the skill asks for every difference from the published description."
+    },
+    {
+      "severity": "minor",
+      "location": "manuscript.md Section 3 'Statistics'; skills/paper-reproduction step 2",
+      "text": "The agreement rule 'published mean inside our CI' ignores the published values' own uncertainty: GAT sd 0.7 over 100 runs, so SE about 0.07, and GCN means rounded to 0.1 with no sd. It also becomes stricter as seeds increase. This is why GCN Pubmed misses by 0.002 while being substantively equal. The rule is acceptable as pre-specified in run.py, but the manuscript should say it is not a tolerance band in the sense of the paper-reproduction skill. A future revision should pre-declare an equivalence band, e.g. +/-0.5 pp, or a CI of the difference that accounts for the published SE."
+    },
+    {
+      "severity": "minor",
+      "location": "manuscript.md Section 7 Limitations; Section 5 GAT Pubmed row",
+      "text": "GAT Pubmed is the only configuration that exercises the averaged multi-head output layer (8 heads, each with its own input-dropout mask in layer 2) and the lr 0.01 / L2 1e-3 settings. The only evidence on that code path, superseded v2 with 3 seeds, sits 1.07 points below published. State explicitly that the Pubmed-specific GAT path is unvalidated, rather than treating the gap only as a compute limit."
+    },
+    {
+      "severity": "minor",
+      "location": "research/active/gnn-depth/REPORT.md Interpretation item 1; experiments/summaries/EXP-005.json headline",
+      "text": "The H3 post-mortem is right that constant rows have nonzero energy under Â, because Â's dominant eigenvector is proportional to sqrt(deg+1). For GCN, however, that direction is exactly the Oono & Suzuki collapse subspace, so the energy was the right instrument there. For GAT the propagation operator is the row-stochastic attention matrix, whose dominant eigenvector is the constant vector (cf. Wu et al., NeurIPS 2023, on oversmoothing in attention-based GNNs). The mismatch is therefore specific to GAT and should be stated that way. More importantly, recomputed from EXP-005-0a03c955937cf719.json, deep GAT and deep MLP are indistinguishable at depth 32. On Cora, E is 0.07485 vs 0.07484 (the constant-row value is 0.07484) and train accuracy 14.6% vs 14.3% (chance is 1/7). On Citeseer, E is 0.0418 vs 0.0419. 'Under a post-hoc rank criterion H3 would hold' therefore shows untrainability to a constant, not attention-specific oversmoothing. The headline 'Attention alone did not prevent rank collapse' should carry the MLP caveat (item 3) in the same sentence. Keeping the pre-registered verdict as 'inconclusive' is correct and fair."
+    },
+    {
+      "severity": "minor",
+      "location": "research/active/gnn-depth/PREREGISTRATION.md H4; REPORT.md H4 row",
+      "text": "H4 compares a depth-2 MLP with GNNs at depth >= 8. Under this protocol the MLP itself collapses by depth 8 (Texas 61.1%), so H4's support is driven largely by depth-induced trainability failure rather than heterophily. The informative heterophily comparison is depth 2 vs depth 2 (MLP 78.9 vs GCN 63.2, GAT 58.4), and the report should make it explicitly. The H4 verdict is correctly computed as pre-registered."
+    },
+    {
+      "severity": "minor",
+      "location": "manuscript.md Section 6 ('Head-level independence of the dropout masks is part of the GAT method as published in code')",
+      "text": "Given the statistics in the third major concern, this sentence should not be used to argue that mask sharing is consequential. The defensible statement is that v3 matches the reference code and the published means."
+    }
+  ],
+  "checks_performed": [
+    "git pull (fast-forward to 359e409) and read skills/editorial-review and skills/paper-reproduction; did not open this publication's reviews/ or responses/ content.",
+    "python -m lab verify: 25 registry entries, 0 problems.",
+    "Recomputed from EXP-003-34e478592cff9c4c.json (sha256 verified 34e47859...), EXP-003-5bf104ea814b9886.json and EXP-003-c40d27b6b3f7f216.json with experiments.gnn.metrics.summarize: GCN Cora 81.473 [81.332, 81.607], Citeseer 69.972 [68.570, 70.939], Pubmed 79.070 [79.002, 79.136]; GAT v3 Cora 83.145 [82.800, 83.470], Citeseer 72.830 [72.485, 73.170]; v1 and v2 rows. All match the manuscript except the Pubmed lower edge (79.002, not 79.003).",
+    "Recomputed the Citeseer early stops (seeds 20 and 61 at epochs 16 and 14; 28.5% and 22.5%), the 98-seed sensitivity (70.88 [70.75, 71.01]), 86 full-length runs, and GAT epoch and best-epoch ranges (Cora 655-1176 / 67-797, Citeseer 560-1092 / 54-558).",
+    "Computed v1/v2/v3 GAT pairwise differences with bootstrap_diff_ci and Welch t-tests (Cora v3-v2 -0.425, CI [-0.84, -0.02], p = 0.052; Citeseer v3-v2 +0.615, CI [0.11, 1.09], p = 0.021; Cora v2-v1 +0.175, CI [-0.14, 0.49]).",
+    "Fetched and compared tkipf/gcn gcn/train.py (flags, the early-stopping line, cost_val from evaluate including L2) and PetarV-/GAT utils/layers.py attn_head, models/base_gattn.py training() (L2 filter) and execute_cora.py (hyperparameters, early stopping, validation loss without L2) against experiments/gnn/models.py, train.py and data.py.",
+    "Read the arXiv:1609.02907 (via ar5iv) training paragraph: early stopping described as 'does not decrease for 10 consecutive epochs', and 100 runs with random weight initialisations. Read the arXiv:1710.10903 setup: dropout on inputs and coefficients, Pubmed 8 output heads, L2 0.001, lr 0.01, patience 100, 100 runs.",
+    "Ran python -m unittest tests.test_gnn: 16 tests OK, including per-head Glorot, the logit-bias-across-the-LeakyReLU-kink test and the per-head input-dropout-mask test.",
+    "Recomputed from EXP-005-0a03c955937cf719.json (sha256 verified 0a03c955...): H1 drop 63.92, CI [60.66, 67.34]; GAT energy ratios 0.603 (Cora) and 0.656 (Citeseer), accuracy drops 69.76 and 55.24; evaluator verdicts H1/H2/H4 supported and H3 inconclusive. I computed the constant-row energy under Â directly (Cora 0.07484, Citeseer 0.04194) and compared it with the depth-32 GAT and MLP energies and train accuracies.",
+    "Checked that the EXP-003 agreement rule (EXP003_TEXT.falsification in run.py) was in the code commit preceding the first registered run (artifact c40d27b6 started at commit 5b2d12f)."
+  ],
+  "date": "2026-12-16"
+}
