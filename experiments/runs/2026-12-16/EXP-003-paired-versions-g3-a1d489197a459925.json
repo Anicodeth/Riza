@@ -1,0 +1,495 @@
+{
+  "config": {
+    "boot_rng_seed": 0,
+    "comparisons": [
+      "v2-v1",
+      "v3-v2",
+      "v3-v1"
+    ],
+    "datasets": [
+      "cora",
+      "citeseer"
+    ],
+    "family": "6 comparisons, Holm",
+    "inputs": {
+      "v1": {
+        "path": "experiments/runs/2026-12-16/EXP-003-c40d27b6b3f7f216.json",
+        "sha256": "c40d27b6b3f7f216efa184c7d05e683c5230286b71426a9e52dfcdc038f13f3a"
+      },
+      "v2": {
+        "path": "experiments/runs/2026-12-16/EXP-003-5bf104ea814b9886.json",
+        "sha256": "5bf104ea814b988689e3c009cf4d5eef75cab101e1787f25566dc05d4e19b273"
+      },
+      "v3": {
+        "path": "experiments/runs/2026-12-16/EXP-003-34e478592cff9c4c.json",
+        "sha256": "34e478592cff9c4c12bd3eb6f0a3e3c67d45088ae3b38a52bab2799aa6a94d52"
+      }
+    },
+    "method": "Reviewer g3 (round 1, revision): paired comparison of the three EXP-003 GAT code versions.\n\nRun from the repository root:\n\n    python -m experiments.replications.g3_exp003_paired_versions\n\nResponds to PR #48 thread PRRT_kwDOWVg31s7FCHoa. The three EXP-003 records train GAT with the\nsame seeds on the same public split, so a version effect must be estimated per seed:\nd_i = acc(version B, seed i) - acc(version A, seed i), over the seeds both records contain\n(20 for Cora; 12 for Citeseer whenever v1 is involved, because v1 stopped after 12 Citeseer seeds).\nThe unpaired bootstrap in the first version of the g3 review ignored this pairing.\n\nFor each comparison: per-seed differences, mean(d), a percentile bootstrap interval of mean(d)\n(B = 10000 resamples of seeds, numpy default_rng(0)), a paired t-interval, the paired t-test\np-value, Cohen's d_z, and Holm-Bonferroni over the family of 6 comparisons\n({v2-v1, v3-v2, v3-v1} x {Cora, Citeseer}). Analysis only: no training. Units are accuracy points.\n",
+    "n_boot": 10000
+  },
+  "datasets": [],
+  "environment": {
+    "implementation": "CPython",
+    "lab_version": "0.1.0",
+    "machine": "AMD64",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "system": "Windows"
+  },
+  "experiment_id": "EXP-003-paired-versions-g3",
+  "failures": [],
+  "finished_at": "2026-12-16T16:52:47Z",
+  "git": {
+    "commit": "2ae6d9975631633951b2338be0216d105dd40893",
+    "dirty": false
+  },
+  "hypothesis": "R-002",
+  "limitations": [
+    "Paired over common seeds only; Citeseer comparisons with v1 use 12 seeds. Tests are on the same 1000 test nodes, so seed is the only replicated unit."
+  ],
+  "metrics": [],
+  "open_problems": [],
+  "resources": {
+    "peak_memory_bytes": 95367168,
+    "peak_memory_source": "GetProcessMemoryInfo PeakWorkingSetSize; process lifetime peak",
+    "wall_time_s": 0.022304
+  },
+  "result": {
+    "comparisons": [
+      {
+        "boot_ci95": [
+          -0.010000169277191162,
+          0.39499998092651367
+        ],
+        "change": "attention biases restored",
+        "comparison": "v2-v1",
+        "d": [
+          0.29999613761901855,
+          0.8000016212463379,
+          -0.20000338554382324,
+          1.5999972820281982,
+          -0.40000081062316895,
+          0.0,
+          -0.09999871253967285,
+          0.1999974250793457,
+          -0.1999974250793457,
+          0.0,
+          0.40000081062316895,
+          0.40000081062316895,
+          0.3000020980834961,
+          -0.40000081062316895,
+          0.4999995231628418,
+          0.4999995231628418,
+          0.0,
+          0.3000020980834961,
+          -0.29999613761901855,
+          -0.1999974250793457
+        ],
+        "d_z": 0.36969053386645384,
+        "dataset": "cora",
+        "mean_d": 0.1750001311302185,
+        "n": 20,
+        "p": 0.11469663635918668,
+        "p_holm": 0.34408990907756004,
+        "reject_at_0.05": false,
+        "sd_d": 0.4733692510326357,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "t": 1.6533063287271579,
+        "t_ci95": [
+          -0.04654349790926243,
+          0.39654376016969944
+        ]
+      },
+      {
+        "boot_ci95": [
+          -0.8500009775161743,
+          -5.960464477539062e-07
+        ],
+        "change": "per-head input-dropout masks",
+        "comparison": "v3-v2",
+        "d": [
+          0.0,
+          -1.3000011444091797,
+          1.3999998569488525,
+          -0.8000016212463379,
+          -1.3999998569488525,
+          0.29999613761901855,
+          0.7999956607818604,
+          -0.6999969482421875,
+          0.0,
+          -0.09999871253967285,
+          -1.2000024318695068,
+          -0.9000003337860107,
+          -0.10000467300415039,
+          1.1999964714050293,
+          -1.3000011444091797,
+          -1.1999964714050293,
+          0.1999974250793457,
+          -2.7000010013580322,
+          0.1999974250793457,
+          -0.9000003337860107
+        ],
+        "d_z": -0.4263781548788772,
+        "dataset": "cora",
+        "mean_d": -0.4250010848045349,
+        "n": 20,
+        "p": 0.07178057336404799,
+        "p_holm": 0.31968187201896225,
+        "reject_at_0.05": false,
+        "sd_d": 0.9967703080972019,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "t": -1.906821076860206,
+        "t_ci95": [
+          -0.8915039488856473,
+          0.0415017792765775
+        ]
+      },
+      {
+        "boot_ci95": [
+          -0.6400004029273987,
+          0.11512408405542192
+        ],
+        "change": "both changes",
+        "comparison": "v3-v1",
+        "d": [
+          0.29999613761901855,
+          -0.4999995231628418,
+          1.1999964714050293,
+          0.7999956607818604,
+          -1.8000006675720215,
+          0.29999613761901855,
+          0.6999969482421875,
+          -0.4999995231628418,
+          -0.1999974250793457,
+          -0.09999871253967285,
+          -0.8000016212463379,
+          -0.4999995231628418,
+          0.1999974250793457,
+          0.7999956607818604,
+          -0.8000016212463379,
+          -0.6999969482421875,
+          0.1999974250793457,
+          -2.399998903274536,
+          -0.09999871253967285,
+          -1.0999977588653564
+        ],
+        "d_z": -0.2812735420627133,
+        "dataset": "cora",
+        "mean_d": -0.2500009536743164,
+        "n": 20,
+        "p": 0.2236707203228605,
+        "p_holm": 0.4357813478548682,
+        "reject_at_0.05": false,
+        "sd_d": 0.8888178811307311,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "t": -1.2578935206487467,
+        "t_ci95": [
+          -0.6659805267271263,
+          0.16597861937849345
+        ]
+      },
+      {
+        "boot_ci95": [
+          -0.8000001311302185,
+          -0.07478974759579007
+        ],
+        "change": "attention biases restored",
+        "comparison": "v2-v1",
+        "d": [
+          0.1999974250793457,
+          -1.4999985694885254,
+          -0.40000081062316895,
+          -0.09999871253967285,
+          0.20000338554382324,
+          0.0,
+          -0.29999613761901855,
+          -0.700002908706665,
+          -0.09999871253967285,
+          -0.40000081062316895,
+          -1.8999993801116943,
+          0.20000338554382324
+        ],
+        "d_z": -0.5944847883364377,
+        "dataset": "citeseer",
+        "mean_d": -0.39999932050704956,
+        "n": 12,
+        "p": 0.06393637440379245,
+        "p_holm": 0.31968187201896225,
+        "reject_at_0.05": false,
+        "sd_d": 0.6728503880248612,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "t": -2.05935571545108,
+        "t_ci95": [
+          -0.8275080611667052,
+          0.027509420152606046
+        ]
+      },
+      {
+        "boot_ci95": [
+          0.16999929398298264,
+          1.0549995303153992
+        ],
+        "change": "per-head input-dropout masks",
+        "comparison": "v3-v2",
+        "d": [
+          0.0,
+          0.09999871253967285,
+          0.3000020980834961,
+          1.8999993801116943,
+          0.09999871253967285,
+          0.40000081062316895,
+          0.4999995231628418,
+          0.3000020980834961,
+          1.699995994567871,
+          0.3000020980834961,
+          2.3000001907348633,
+          0.8000016212463379,
+          0.29999613761901855,
+          0.29999613761901855,
+          -2.0000040531158447,
+          0.6999969482421875,
+          -0.6999969482421875,
+          0.5999982357025146,
+          2.399998903274536,
+          1.9999980926513672
+        ],
+        "d_z": 0.5871448293476956,
+        "dataset": "citeseer",
+        "mean_d": 0.6149992346763611,
+        "n": 20,
+        "p": 0.016642231933919373,
+        "p_holm": 0.09985339160351624,
+        "reject_at_0.05": false,
+        "sd_d": 1.047440433665423,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "t": 2.625791502117922,
+        "t_ci95": [
+          0.12478202185421489,
+          1.1052164474985073
+        ]
+      },
+      {
+        "boot_ci95": [
+          -0.14999907463788986,
+          0.8000006278355917
+        ],
+        "change": "both changes",
+        "comparison": "v3-v1",
+        "d": [
+          0.1999974250793457,
+          -1.3999998569488525,
+          -0.09999871253967285,
+          1.8000006675720215,
+          0.3000020980834961,
+          0.40000081062316895,
+          0.20000338554382324,
+          -0.40000081062316895,
+          1.5999972820281982,
+          -0.09999871253967285,
+          0.40000081062316895,
+          1.0000050067901611
+        ],
+        "d_z": 0.37728465899805413,
+        "dataset": "citeseer",
+        "mean_d": 0.32500078280766803,
+        "n": 12,
+        "p": 0.2178906739274341,
+        "p_holm": 0.4357813478548682,
+        "reject_at_0.05": false,
+        "sd_d": 0.8614206145321807,
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "t": 1.3069523966018564,
+        "t_ci95": [
+          -0.2223197637078111,
+          0.8723213293231471
+        ]
+      }
+    ]
+  },
+  "run_uuid": "b2a00608c3ec4fcebfc8087c7a83e674",
+  "schema": "riza.run/1",
+  "seeds": [],
+  "sources": [
+    "velickovic2018"
+  ],
+  "started_at": "2026-12-16T16:52:46Z",
+  "status": "completed",
+  "title": "Reviewer g3: paired per-seed comparison of EXP-003 GAT code versions",
+  "uncertainty": {
+    "gat/citeseer/v2-v1/paired_diff_pct": {
+      "ci95_high": -0.07478974759579007,
+      "ci95_low": -0.8000001311302185,
+      "mean": -0.39999932050704956,
+      "method": "paired percentile bootstrap over seeds, B=10000, rng 0; paired t",
+      "n": 12,
+      "sd": 0.6728503880248612,
+      "t_ci95_high": 0.027509420152606046,
+      "t_ci95_low": -0.8275080611667052
+    },
+    "gat/citeseer/v3-v1/paired_diff_pct": {
+      "ci95_high": 0.8000006278355917,
+      "ci95_low": -0.14999907463788986,
+      "mean": 0.32500078280766803,
+      "method": "paired percentile bootstrap over seeds, B=10000, rng 0; paired t",
+      "n": 12,
+      "sd": 0.8614206145321807,
+      "t_ci95_high": 0.8723213293231471,
+      "t_ci95_low": -0.2223197637078111
+    },
+    "gat/citeseer/v3-v2/paired_diff_pct": {
+      "ci95_high": 1.0549995303153992,
+      "ci95_low": 0.16999929398298264,
+      "mean": 0.6149992346763611,
+      "method": "paired percentile bootstrap over seeds, B=10000, rng 0; paired t",
+      "n": 20,
+      "sd": 1.047440433665423,
+      "t_ci95_high": 1.1052164474985073,
+      "t_ci95_low": 0.12478202185421489
+    },
+    "gat/cora/v2-v1/paired_diff_pct": {
+      "ci95_high": 0.39499998092651367,
+      "ci95_low": -0.010000169277191162,
+      "mean": 0.1750001311302185,
+      "method": "paired percentile bootstrap over seeds, B=10000, rng 0; paired t",
+      "n": 20,
+      "sd": 0.4733692510326357,
+      "t_ci95_high": 0.39654376016969944,
+      "t_ci95_low": -0.04654349790926243
+    },
+    "gat/cora/v3-v1/paired_diff_pct": {
+      "ci95_high": 0.11512408405542192,
+      "ci95_low": -0.6400004029273987,
+      "mean": -0.2500009536743164,
+      "method": "paired percentile bootstrap over seeds, B=10000, rng 0; paired t",
+      "n": 20,
+      "sd": 0.8888178811307311,
+      "t_ci95_high": 0.16597861937849345,
+      "t_ci95_low": -0.6659805267271263
+    },
+    "gat/cora/v3-v2/paired_diff_pct": {
+      "ci95_high": -5.960464477539062e-07,
+      "ci95_low": -0.8500009775161743,
+      "mean": -0.4250010848045349,
+      "method": "paired percentile bootstrap over seeds, B=10000, rng 0; paired t",
+      "n": 20,
+      "sd": 0.9967703080972019,
+      "t_ci95_high": 0.0415017792765775,
+      "t_ci95_low": -0.8915039488856473
+    }
+  }
+}
