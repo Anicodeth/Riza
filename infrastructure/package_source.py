@@ -1,4 +1,4 @@
-"""Write website/source.zip: a deterministic archive of the repository for public download.
+"""Write website/public/source.zip: a deterministic archive of the repository for public download.
 
 Runs as the Vercel build step. Entries are sorted and carry a fixed timestamp, so the same
 tree always yields the same bytes and the published archive can be checksum-verified.
@@ -10,9 +10,9 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "website" / "source.zip"
+OUT = ROOT / "website" / "public" / "source.zip"
 EXCLUDED_DIRS = {".git", ".vercel", ".venv", "node_modules", "__pycache__", "private-drafts",
-                 ".pytest_cache", ".ruff_cache", "data-cache", "ci-output", "run-output"}
+                 ".pytest_cache", ".ruff_cache", ".next", "data-cache", "ci-output", "run-output"}
 EXCLUDED_FILES = {".env", "source.zip", "source.zip.sha256"}
 FIXED_TIME = (2026, 1, 1, 0, 0, 0)
 
