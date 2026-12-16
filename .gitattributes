@@ -1,0 +1,5 @@
+# Provenance hashes (sha256 of code and artifacts) must be identical on every OS.
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.zip binary
