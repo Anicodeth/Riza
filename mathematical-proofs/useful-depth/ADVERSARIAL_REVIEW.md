@@ -132,6 +132,10 @@ Linear SGC: multinomial logistic regression on Â^L X, with depths {0,…,6,8,�
 
     *Fixed:* `noise_moment_spectral` sums the decaying modes term by term and takes the λ = 1 part analytically from `degree_floor`. A test checks a regular cycle at L = 60. The pre-registered protocol and thresholds were not changed between runs. The same cancellation can still affect `exact_J_curve` (which uses `trace_powers`) on regular graphs at very large L, but not EXP-006's reported curves (item 17).
 
+21. **Loop bugs found by the third Codex review (fixed).**
+    * *Yield clobbering:* in the sweep branch, `judge_auto` overwrote the yield dictionary with the depth-error list, so the next sweep iteration would crash in `main()` and `policy_state()`. No committed outcome was affected: iterations 2 and 3 predate the policy layer and their yields are recomputed from their records, and iteration 4 used the screen branch. There is now a regression test.
+    * *Unrecorded screening:* `design_screen` sampled ~100 candidate graphs outside any registry context. That violates the "record every experiment" rule: a crashed screen left no record, and a finished one kept only the 6 picks and the error distribution. *Fixed:* screening now runs as its own registry run `EXP-006.loop<k>-screen`, with every candidate attached, and the proposal cites that record. *Not fixable retroactively:* iteration 4's 99-candidate screen is not in the registry. Only its picks and predicted-error distribution survive, in `loop/proposals/iter-4.json`. Iteration 4's design choice is therefore not fully reproducible from recorded evidence, though it is reproducible from code and seed.
+
 ## C. Net assessment
 * **Theorem A and Theorem B:** correct as identities, by exact checks and by MC with enough draws. Usefulness: B is a sharp *explanatory* tool on CSBM. A's J is a lossy accuracy proxy on sparse graphs.
 * **A-priori depth prediction from (n, d̄, γ, s):** weak. Mean-field gets 15/24 (12 exact) and the closed form is badly calibrated.

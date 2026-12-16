@@ -350,6 +350,30 @@ class RecursiveLoopTests(unittest.TestCase):
         out = self.rl.judge_auto(prop, cells)
         self.assertEqual(out["verdict"], "supported")
         self.assertEqual(out["H2_out_of_sample"]["node_exact_hit"], 6)
+        # regression (Codex P1): the sweep branch must keep the yield dictionary intact
+        self.assertIsInstance(out["yield"], dict)
+        self.assertIn("yield", out["yield"])
+        self.assertEqual(len(out["dL_by_factor"]), 6)
+
+    def test_screen_is_recorded_in_registry_with_all_candidates(self):
+        """Regression (Codex P1): screening runs inside its own registry context, candidates attached."""
+        import json, tempfile
+        cells = self.synthetic()
+        old = self.rl.REGISTRY_ROOT
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                self.rl.REGISTRY_ROOT = Path(tmp)
+                p, grid, info = self.rl.design_screen(cells, 99, n_pick=2, n_screen=60,
+                                                      candidates=[(6, 0.6, 1.0), (10, 0.6, 1.0), (10, 0.9, 1.0)])
+            finally:
+                self.rl.REGISTRY_ROOT = old
+            rec = info["screen_record"]
+            data = json.loads((Path(tmp) / rec["path"]).read_text(encoding="utf-8"))
+            self.assertEqual(data["experiment_id"], "EXP-006.loop99-screen")
+            self.assertEqual(data["status"], "completed")
+            self.assertEqual(len(data["result"]["all_candidates"]), 3)
+            self.assertEqual(len(grid), 2)
+            self.assertNotIn("all_candidates", info)
 
 
 if __name__ == "__main__":

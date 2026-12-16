@@ -55,6 +55,7 @@ NUM = HERE.parent / "numerical"
 sys.path.insert(0, str(NUM))
 sys.path.insert(0, str(ROOT))
 
+REGISTRY_ROOT = ROOT                            # overridable (tests use a temporary registry)
 FACTORS = ("n", "dbar", "gamma", "feature_snr_s")
 A_PRIORI = ("mean_field", "closed_form")        # predictors that see only (n, dbar, gamma, s)
 STATUS_ORDER = ("Speculative", "Hypothesis", "Preliminary")   # the loop may never propose above this
@@ -289,14 +290,36 @@ def strongest_apriori(cells) -> str:
     return max(rates, key=rates.get)
 
 
-def design_screen(cells, k, n_pick: int = 6, n_screen: int = 600):
-    """Value-of-experiment screening with the theory as a fast evaluator."""
+def _lf_sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def design_screen(cells, k, n_pick: int = 6, n_screen: int = 600, record: bool = True, candidates=None):
+    """Value-of-experiment screening with the theory as a fast evaluator.
+
+    The screen is itself a stochastic experiment (it samples graphs), so it runs inside its own
+    lab.registry context, EXP-006.loop<k>-screen, and attaches EVERY candidate's result before the
+    proposal is built. An interrupted or failed screen is therefore recorded as failed.
+    """
+    if record:
+        from lab.registry import Registry
+        with Registry(REGISTRY_ROOT).run(f"EXP-006.loop{k}-screen", hypothesis="value-of-experiment screening (fast evaluator)",
+                                sources=["oono2020", "wu2019"], seeds=[20261216 + 1000 * k + 1],
+                                config={"n_pick": n_pick, "n_screen": n_screen,
+                                        "loop_code_sha256_lf": _lf_sha256(Path(__file__))},
+                                packages=["numpy", "scipy"], title=f"Loop iteration {k}: screening candidate designs") as run:
+            p, grid, info = design_screen(cells, k, n_pick, n_screen, record=False, candidates=candidates)
+            run.attach_result({"strongest_apriori": p, "picked_grid": grid, **info})
+        info = {kk: v for kk, v in info.items() if kk != "all_candidates"}
+        info["screen_record"] = {"path": str(run.path.relative_to(REGISTRY_ROOT)).replace("\\", "/"), "sha256": run.sha256}
+        return p, grid, info
     import numpy as np
     import usefuldepth as ud
     p = strongest_apriori(cells)
     seen = {(c["dbar"], c["gamma"], c["feature_snr_s"]) for c in cells}
-    cands = [(d, g, s_) for d in (4, 5, 6, 8, 10, 12, 16, 20, 30) for g in (0.3, 0.5, 0.7, 0.9)
-             for s_ in (0.5, 1.0, 2.0) if (d, g, s_) not in seen]
+    cands = candidates if candidates is not None else [
+        (d, g, s_) for d in (4, 5, 6, 8, 10, 12, 16, 20, 30) for g in (0.3, 0.5, 0.7, 0.9)
+        for s_ in (0.5, 1.0, 2.0) if (d, g, s_) not in seen]
     Ls = list(range(0, 25))
     rng = np.random.default_rng(20261216 + 1000 * k + 1)
     scored = []
@@ -323,7 +346,8 @@ def design_screen(cells, k, n_pick: int = 6, n_screen: int = 600):
             break
     grid = [{"n": 1000, "dbar": r["dbar"], "gamma": r["gamma"], "feature_snr_s": r["feature_snr_s"]} for r in picked]
     return p, grid, {"candidates": len(scored), "n_screen": n_screen, "picked": picked,
-                     "predicted_dL_distribution": sorted(r["predicted_dL"] for r in scored)}
+                     "predicted_dL_distribution": sorted(r["predicted_dL"] for r in scored),
+                     "all_candidates": scored}
 
 
 def make_proposal(k, records, evaluation, diag, grid, parent):
@@ -394,7 +418,7 @@ def execute(proposal, proposal_path, proposal_sha):
     from lab.registry import Registry
     k = proposal["iteration"]
     d = proposal["design"]
-    reg = Registry(ROOT)
+    reg = Registry(REGISTRY_ROOT)
     with reg.run(f"EXP-006.loop{k}", hypothesis=proposal["auto_hypothesis"]["id"] + " + H2 out-of-sample",
                  sources=["oono2020", "kipf2017", "wu2019", "rusch2023"],
                  config={"proposal": str(proposal_path.relative_to(ROOT)).replace("\\", "/"),
@@ -445,15 +469,15 @@ def judge_auto(proposal, new_cells):
                 "proposed_status": "Preliminary" if ok else "Hypothesis (falsified by loop; needs review)"}
     diag = proposal["diagnosis"]; f = diag["factor"]; p = diag["predictor"]
     rows = misses(new_cells, p)
-    x = [r["cell"][f] for r in rows]; y = [r["dL"] for r in rows]
-    rho = spearmanr(x, y).correlation if len(set(x)) > 1 and len(set(y)) > 1 else float("nan")
+    x = [r["cell"][f] for r in rows]; dls = [r["dL"] for r in rows]     # do not reuse `y` (the yield dict)
+    rho = spearmanr(x, dls).correlation if len(set(x)) > 1 and len(set(dls)) > 1 else float("nan")
     sign = diag["assoc"][f]
     ok = rho == rho and abs(rho) >= 0.3 and (rho > 0) == (sign > 0)
     node = misses(new_cells, "node_exact_accuracy")
     return {"auto_hypothesis": proposal["auto_hypothesis"]["id"], "strategy": "sweep", "yield": y,
             "verdict": "supported" if ok else "falsified",
             "spearman_new_cells": None if rho != rho else round(float(rho), 4),
-            "dL_by_factor": sorted(zip(x, y)),
+            "dL_by_factor": sorted(zip(x, dls)),
             "H2_out_of_sample": {"node_exact_hit": sum(r["hit"] for r in node), "node_exact_exact": sum(r["exact"] for r in node),
                                  "cells": len(node),
                                  "mean_field_hit": sum(r["hit"] for r in misses(new_cells, "mean_field")),
