@@ -291,7 +291,9 @@ def per_example_analysis(logits_dir: Path, record: dict, b_seed_level: int = 100
     # sampled seed; statistic = mean over the sampled seeds of the paired difference.
     b = b_seed_level
     seed_idx = rng.integers(0, len(seeds), (b, len(seeds)))
-    ex_idx = rng.integers(0, w_ex.shape[0], (b, len(seeds)))
+    # One example-weight draw per replicate, shared by every sampled network: the networks were
+    # scored on the same test images, so their test-sampling errors are correlated.
+    ex_idx = np.repeat(rng.integers(0, w_ex.shape[0], (b, 1)), len(seeds), axis=1)
 
     def ece_draws(m: str, name: str) -> np.ndarray:
         arr = np.stack([metrics_from_sums(sums[(s, m, name)], n, N_BINS)["ece"] for s in seeds])  # (n_seeds, B_ex)
@@ -304,7 +306,7 @@ def per_example_analysis(logits_dir: Path, record: dict, b_seed_level: int = 100
 
     h = out["hierarchical"]
     h["note"] = ("Percentile intervals of the seed-mean paired difference under a two-stage bootstrap: seeds resampled with "
-                 f"replacement (n = {len(seeds)}), then test examples. With 3 seeds the seed stage has only 10 distinct "
+                 f"replacement (n = {len(seeds)}), then one test-example draw shared by all sampled networks. With 3 seeds the seed stage has only 10 distinct "
                  "multisets, so these intervals are coarse and optimistic; read them with the t-intervals.")
     h["H2_uncal_minus_ts"] = {c: summarize(ece_draws("uncal", f"{c}_5") - ece_draws("ts", f"{c}_5")) for c in CORRUPTIONS}
     h["H4_ts_sev5_minus_clean"] = {c: summarize(ece_draws("ts", f"{c}_5") - ece_draws("ts", "clean")) for c in CORRUPTIONS}

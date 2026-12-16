@@ -305,5 +305,34 @@ class PosthocTests(unittest.TestCase):
         self.assertTrue(all(r["all_same_sign"] for r in sl["H2"].values()))
 
 
+@unittest.skipUnless(HAS_DEPS, "torch/numpy/scipy not installed (research extras)")
+class RecordRerunTests(unittest.TestCase):
+    def test_after_the_fact_record_is_partial_and_compares_hashes(self):
+        import hashlib
+        import json
+
+        from experiments.calibration.record_rerun import main
+        from lab.registry import Registry
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out, reg = Path(tmp) / "out", Path(tmp) / "reg"
+            (out / "ckpt").mkdir(parents=True)
+            (out / "logits" / "seed11").mkdir(parents=True)
+            (out / "ckpt" / "seed11.pt").write_bytes(b"not the registered checkpoint")
+            (out / "logits" / "seed11" / "val.npy").write_bytes(b"x")
+            (out / "run.log").write_text("[00:00:00] seed 11: training
+", encoding="utf-8")
+            (out / "train_meta.json").write_text(json.dumps({
+                "seeds": {"11": {}}, "seeds_requested": [11, 23], "config": {"epochs": 10},
+                "dataset_md5": "c" * 32, "dataset_sha256": hashlib.sha256(b"d").hexdigest()}), encoding="utf-8")
+            main(["--out", str(out), "--reason", "stopped for budget", "--registry-root", str(reg)])
+            entries = Registry(reg).entries()
+            self.assertEqual([e["status"] for e in entries], ["partial"])
+            rec = json.loads((reg / entries[0]["path"]).read_text(encoding="utf-8"))
+            self.assertFalse(rec["result"]["checkpoint_matches_registered"]["11"])
+            self.assertTrue(any("seed 23" in f["message"] for f in rec["failures"]))
+            self.assertEqual(Registry(reg).verify(), [])
+
+
 if __name__ == "__main__":
     unittest.main()
