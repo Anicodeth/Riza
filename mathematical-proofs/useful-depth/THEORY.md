@@ -83,7 +83,26 @@ The spectral gap enters only through these measures. What matters is *where the 
   J_∞ = ρ₁² / ( ρ₁(κ − ρ₁) + κ/(nS²) ),
 
   which with (i) implies **ρ₁ ≤ κ**: the label's energy on the stationary direction is bounded by the degree heterogeneity.
-(v) [Lab] **Mechanism of linear oversmoothing for symmetric Â with a trained intercept.** The noise on u₁ never decays, and after centering it is not constant across nodes unless the graph is regular. It is a degree-shaped nuisance √d̃_i − mean of total variance κ/n. The class signal on non-trivial modes decays like λ^L. On a regular graph the floor vanishes and J_L tends to a positive plateau (when the label has energy on |λ| < 1 modes only, the limit is set by the top non-trivial label mode). This is the plateau-vs-degradation dichotomy that Wang et al. (2024) and Chen et al. (2026) obtain by explicitly removing that direction. Wu et al. (2023) use D⁻¹A, whose stationary direction *is* constant. Their σ²/N variance floor (Lemma 3) is the variance of a global shift, which a trained intercept removes. So the two analyses locate the floor in different places, and the operator choice matters.
+(v) [Lab] **Mechanism of linear oversmoothing for symmetric Â with a trained intercept.** The noise on u₁ never decays, and after centering it is not constant across nodes unless the graph is regular. It is a degree-shaped nuisance √d̃_i − mean of total variance κ/n. The class signal on non-trivial modes decays like λ^L. On a regular graph the floor vanishes. That is **necessary but not sufficient** for a positive plateau: by Proposition E below, J_L stays bounded away from 0 only if the label has energy on the *dominant* non-constant modes, i.e. its slowest-decaying mode decays no faster than the noise's slowest (and, if label energy sits on both ±Λ, with unequal mass). The self-looped 6-cycle with an alternating label is a regular graph on which J_L → 0 (Counterexample E.1). *(Corrected 2026-12-16 after PR #31 review: an earlier version claimed a positive plateau on every regular graph.)* This is the plateau-vs-degradation dichotomy that Wang et al. (2024) and Chen et al. (2026) obtain by explicitly removing that direction. Wu et al. (2023) use D⁻¹A, whose stationary direction *is* constant. Their σ²/N variance floor (Lemma 3) is the variance of a global shift, which a trained intercept removes. So the two analyses locate the floor in different places, and the operator choice matters.
+
+### Proposition E [Lab] (when does J_L plateau on a regular graph?)
+Let G be connected and regular, with self-loops. Then u₁ = 𝟙/√n, c₁ = 1, c_k = 0 for k ≥ 2, and κ = 0. Also ρ₁ = 0 and G_L = 0, since y_c ⊥ 𝟙. Theorem A becomes
+
+  J_L = M_L² / (M_{2L} − M_L² + N_{2L}/S²), with N_{2L} = (1/n) Σ_{k≥2} λ_k^{2L}.
+
+Define:
+* Λ := max_{k≥2} |λ_k| < 1, the slowest non-constant decay of the noise, which has m_N := #{k ≥ 2 : |λ_k| = Λ} modes;
+* ℓ := max{|λ_k| : ρ_k > 0}, the label's slowest decay;
+* ρ₊ and ρ₋, the label mass on the eigenvalues +Λ and −Λ.
+
+Then:
+(a) If ℓ < Λ, then J_L ≤ (n S²/m_N)(ℓ/Λ)^{2L} → 0. Propagation eventually destroys the signal, even with κ = 0.
+(b) If ℓ = Λ, then along even L, J_L → (ρ₊+ρ₋)² / ((ρ₊+ρ₋)(1−ρ₊−ρ₋) + m_N/(nS²)) > 0. Along odd L, J_L → (ρ₊−ρ₋)² / ((ρ₊+ρ₋) − (ρ₊−ρ₋)² + m_N/(nS²)). So lim inf J_L > 0 **iff** ρ₊ ≠ ρ₋. In particular, if the label mass on |λ| = Λ has one sign (e.g. homophilous labels on the top eigenvalue λ₂ = Λ), then J_L → ρ★²/(ρ★(1−ρ★) + m_N/(nS²)) > 0 with ρ★ = ρ₊ + ρ₋.
+
+*Proof.* (a) The denominator is ≥ N_{2L}/S² ≥ m_N Λ^{2L}/(nS²), because the dispersion is ≥ 0 (Prop. C(i)). The numerator is M_L² ≤ (Σρ_k|λ_k|^L)² ≤ ℓ^{2L}.
+(b) Write M_L = (ρ₊ + (−1)^L ρ₋)Λ^L + O(ℓ'^L) and M_{2L} = (ρ₊+ρ₋)Λ^{2L} + O(ℓ'^{2L}), where ℓ' < Λ is the next label decay, and N_{2L} = (m_N/n)Λ^{2L}(1 + o(1)). Dividing numerator and denominator by Λ^{2L} and letting L → ∞ along each parity gives the two limits. The odd-L limit is 0 iff ρ₊ = ρ₋. The even-L limit is positive because ρ₊+ρ₋ > 0 when ℓ = Λ. ∎
+
+**Counterexample E.1 (regular graph, J_L → 0).** Take the self-looped 6-cycle Â = (A+I)/3. Its spectrum is 1, 2/3 (twice), 0 (twice) and −1/3. Let y = (1,0,1,0,1,0). Then y_c is the −1/3 eigenvector, so ℓ = 1/3 < Λ = 2/3 and m_N = 2. Theorem A gives exactly, for L ≥ 1, J_L = (1/9)^L S² / ((2(4/9)^L + (1/9)^L)/6) = **6S²/(2·4^L + 1) → 0**. This is checked exactly with `Fraction` in `tests/test_useful_depth.py`, together with the positive case y = (1,1,1,0,0,0), whose label sits on Λ = 2/3 with one sign and plateaus at the (b) limit. The lesson: regularity removes the degree floor, but noise on modes slower than the label's still wins.
 
 ### Theorem B [Std, elementary; cf. Dalle & Thiran 2024, Thm 2] (exact node-wise accuracy)
 Let w_L = PÂ^L x. Each coordinate w_{L,i} ~ N(m_i, v_i) with m = PÂ^L f and v_i = σ²‖(PÂ^L)_{i,:}‖². In spectral form, v_i = σ²[Σ_k λ_k^{2L}U_{ik}² − (2/√n)Σ_k λ_k^{2L}U_{ik} c_k + (1/n)Σ_k λ_k^{2L}c_k²]. (Check: at L = 0 this gives σ²(1 − 2/n + 1/n) = σ²(1 − 1/n), the squared row norm of P. An earlier version omitted the 1/n on the last term; the code was correct.) For any *fixed* threshold t and orientation s ∈ {±1}:
@@ -110,7 +129,7 @@ clipped at 0. The integer optimum is ⌊L★⌋ or ⌈L★⌉.
 
 Consequences (all [Lab], under the ansatz):
 * (D1) **Logarithmic size dependence.** ∂L★/∂log n = 1/(2 log(1/r)). For dense CSBM, r ≈ 2/√d̄, so L★ ≈ log n / log(d̄/4). With d̄ ≍ log n this is Θ(log n / log log n), the rate of Wu et al. (2023, Thm 2). This is a **consistency check, not a new result**.
-* (D2) **Regular graphs** (κ = 0): L★ = ∞ (plateau). Larger κ gives shallower useful depth.
+* (D2) **Regular graphs** (κ = 0): L★ = ∞ (plateau) *under the ansatz*, which assumes r < λ_s, i.e. the label's outlier mode decays more slowly than the noise bulk. Without that assumption, a regular graph can still degrade (Proposition E(a), Counterexample E.1). Larger κ gives shallower useful depth.
 * (D3) If λ_s ≤ r (label outlier inside the bulk, e.g. below the Kesten–Stigum-type threshold): L★ = 0.
 * (D4) **Weak SNR dependence.** S² enters only through log(1+εS²). If the label is an exact eigenvector (ε = 0), L★ does not depend on S² at all.
 * (D5) The ansatz is an asymptotic simplification. For a semicircle bulk the moments decay like R^{2L}L^{−3/2}, not R^{2L}, and at small L N₂ ≈ 1/(d̄+1) ≪ R². Taking r = R_edge therefore *overestimates* L★. EXP-006 confirms this (§7).
@@ -157,6 +176,7 @@ Artifact `experiments/runs/2026-12-16/EXP-006-8b691fd437fcde2b.json`, a registry
 | Lemma 1, Lemma 2, Prop. C(iii), Theorem B | [Std] / elementary |
 | Theorem A (master formula in label-spectral-measure form) | [Lab]; elementary; exact-rational checked |
 | Prop. C(i),(ii),(iv),(v): dispersion sign, monotone noise, degree floor κ/n, ρ₁ ≤ κ, mechanism comparison | [Lab] |
+| Prop. E (plateau iff the label reaches the dominant non-constant modes, on regular graphs) and Counterexample E.1 | [Lab]; E.1 exact-rational checked |
 | Prop. D closed form and D1–D5 | [Lab]; D1's rate is Wu et al.'s |
 | §5 mean-field inputs | [Heur], built from BBP / Benaych-Georges–Nadakuditi / Kesten–Stigum-type results |
 | CSBM optimal depth, O(log N/log log N) | Wu et al. 2023 (not ours) |

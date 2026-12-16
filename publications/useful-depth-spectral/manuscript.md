@@ -11,7 +11,7 @@ We show (Theorem 1) that $J_L$ depends on the graph only through three spectral 
 - a degree-weighted **noise moment**,
 - a cross term with the stationary direction.
 
-For the symmetric operator with a trained intercept, the noise moment tends to a **degree-heterogeneity floor** $\kappa/n$ that vanishes exactly on regular graphs (Proposition 2). That floor is the term that eventually defeats propagation. We pair this with an elementary node-wise exact accuracy formula (Theorem 3) and with a closed-form useful depth under a two-scale ansatz (Proposition 4).
+For the symmetric operator with a trained intercept, the noise moment tends to a **degree-heterogeneity floor** $\kappa/n$ that vanishes exactly on regular graphs (Proposition 2). That floor is one term that eventually defeats propagation. Removing it gives a plateau only when the label has energy on the dominant non-constant modes (Proposition 5); a regular 6-cycle shows that the floor's absence alone is not enough. We pair this with an elementary node-wise exact accuracy formula (Theorem 3) and with a closed-form useful depth under a two-scale ansatz (Proposition 4).
 
 On 24 CSBM settings, the node-exact predictor puts the best depth inside the one-standard-error set of a trained readout in 24/24 cells, with 19/24 exact matches. These predictors use the true graph and labels, so part of that agreement is built in. Predictors that see only $(n,\bar d,\gamma,s)$ are much weaker: the mean-field predictor scores 15/24 and the closed form 2/24.
 
@@ -25,7 +25,7 @@ Practitioners often pick depth from folklore tied to the spectral gap: well-conn
 
 Contributions. All are derived by the lab and elementary; novelty is unverified beyond the searches listed in `PRIOR_ART.md`.
 1. An exact fixed-graph identity (Theorem 1). For $x=\mu Py+\sigma g$, the noise-expected Fisher ratio of $\hat A^Lx$ is $J_L = M_L^2/(\mathrm{Var}_\rho(\lambda^L)-G_L^2+N_{2L}/S^2)$. It separates signal, structural dispersion (mixing) and feature noise (denoising) in terms of the label spectral measure $\rho$.
-2. A degree-heterogeneity floor $\kappa/n$, and the inequality $\rho_1\le\kappa$ (Proposition 2). Together they explain why the symmetric operator with a trained intercept degrades at depth while regular graphs plateau.
+2. A degree-heterogeneity floor $\kappa/n$, and the inequality $\rho_1\le\kappa$ (Proposition 2). Together with a plateau criterion (Proposition 5), they explain when the symmetric operator with a trained intercept degrades at depth. On regular graphs the floor vanishes, and $J_L$ plateaus iff the label reaches the slowest-decaying non-constant modes.
 3. A closed-form useful depth under an explicit ansatz (Proposition 4). It reproduces the known $\log n$ scaling as a consistency check and predicts weak SNR dependence. Empirically it is badly calibrated, and we say so.
 4. A pre-specified CSBM test and a post-hoc real-graph test, both with a self-review that lists what is partly guaranteed by construction.
 
@@ -70,7 +70,13 @@ $$N_{2L}\;\longrightarrow\;N_\infty=\frac1n\sum_{C}\bigl(1-c_C^2\bigr),\qquad c_
 with one term per connected component $C$. For a connected graph, $N_\infty=\kappa/n$ with $\kappa=1-(\overline{\sqrt{\tilde d}})^2/\overline{\tilde d}\ge0$, and $\kappa=0$ iff the graph is regular. Furthermore $M_L\to\rho_1$, and
 $$J_\infty=\frac{\rho_1^2}{\rho_1(\kappa-\rho_1)+\kappa/(nS^2)},\qquad\text{so}\qquad \rho_1\le\kappa .$$
 
-The noise along the stationary vector $u_1\propto\tilde D^{1/2}\mathbf 1$ never decays, and after centering it is degree-shaped rather than constant. That is the mechanism of linear oversmoothing for this operator with a trained intercept. On a regular graph the floor vanishes and $J_L$ plateaus. This matches what corrected convolutions achieve by explicitly removing that direction (Wang et al., 2024; Chen et al., 2026). Wu et al. (2023) analyze $D^{-1}A$, whose stationary direction is constant. Their $\sigma^2/N$ variance floor is the variance of a global shift, which a trained intercept absorbs.
+The noise along the stationary vector $u_1\propto\tilde D^{1/2}\mathbf 1$ never decays, and after centering it is degree-shaped rather than constant. That is the mechanism of linear oversmoothing for this operator with a trained intercept. On a regular graph the floor vanishes, but that alone does not give a plateau (Proposition 5). This matches what corrected convolutions achieve by explicitly removing that direction (Wang et al., 2024; Chen et al., 2026). Wu et al. (2023) analyze $D^{-1}A$, whose stationary direction is constant. Their $\sigma^2/N$ variance floor is the variance of a global shift, which a trained intercept absorbs.
+
+**Proposition 5 (plateau criterion on regular graphs).** Let $G$ be connected and regular, with self-loops, so $\kappa=0$ and $G_L=0$. Define $\Lambda=\max_{k\ge2}|\lambda_k|$ with multiplicity $m_N$, $\ell=\max\{|\lambda_k|:\rho_k>0\}$, and $\rho_\pm$ the label mass on $\pm\Lambda$.
+- If $\ell<\Lambda$, then $J_L\le (nS^2/m_N)(\ell/\Lambda)^{2L}\to0$.
+- If $\ell=\Lambda$, then $J_L$ converges along even and odd $L$ to $(\rho_+\pm\rho_-)^2/\bigl((\rho_++\rho_-)-(\rho_+\pm\rho_-)^2+m_N/(nS^2)\bigr)$. So $\liminf J_L>0$ iff $\rho_+\neq\rho_-$.
+
+*Counterexample.* On the self-looped 6-cycle with alternating labels, $y_c$ is the $-1/3$ eigenvector while the noise also occupies the two $2/3$ modes. Then $J_L=6S^2/(2\cdot4^L+1)\to0$ (checked exactly). *Proof:* the dispersion is $\ge0$ and $N_{2L}\ge m_N\Lambda^{2L}/n$; then expand $M_L$ and $M_{2L}$ around their $\Lambda^L$ terms along each parity (see `THEORY.md`, Prop. E). $\square$
 
 **Theorem 3 (node-exact accuracy; elementary, cf. Dalle & Thiran 2024).** Each coordinate of $P\hat A^Lx$ is Gaussian with mean $m_i=(P\hat A^Lf)_i$ and variance
 $$v_i=\sigma^2\Bigl[\sum_k\lambda_k^{2L}U_{ik}^2-\tfrac{2}{\sqrt n}\sum_k\lambda_k^{2L}U_{ik}c_k+\tfrac1n\sum_k\lambda_k^{2L}c_k^2\Bigr].$$
@@ -82,7 +88,7 @@ $$L^\star=\frac{\log(an/\kappa)+\log(1+\varepsilon S^2)+\log\bigl(\log(\lambda_s
 Consequences:
 - $L^\star$ grows like $\log n/(2\log(1/r))$. For dense CSBMs, $r\approx2/\sqrt{\bar d}$, which recovers Wu et al.'s $\log N/\log\log N$ rate. Since the rate is built into the ansatz, this is a consistency check, not independent evidence.
 - $S^2$ enters only through $\log(1+\varepsilon S^2)$.
-- $L^\star=\infty$ if $\kappa=0$, and $L^\star=0$ if $\lambda_s\le r$.
+- $L^\star=\infty$ if $\kappa=0$ (under the ansatz, which assumes the label's mode $\lambda_s$ decays more slowly than the noise bulk $r$; compare Proposition 5), and $L^\star=0$ if $\lambda_s\le r$.
 
 The derivative condition and convexity were checked at 60 decimal digits. Because the semicircle bulk's moments decay like $R^{2L}L^{-3/2}$, setting $r$ to the bulk edge overestimates $L^\star$.
 

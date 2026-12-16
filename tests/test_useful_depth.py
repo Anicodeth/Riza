@@ -50,6 +50,43 @@ class ExactIdentityTests(unittest.TestCase):
             self.assertEqual(M2 - M * M - Gsq, 0)       # no structural dispersion
 
 
+class PlateauTests(unittest.TestCase):
+    """THEORY Prop. E / Counterexample E.1: kappa = 0 does not by itself give a plateau."""
+
+    def test_six_cycle_alternating_label_decays_exactly(self):
+        B = vi.regular_cycle_with_loops(6)
+        y = [1, 0, 1, 0, 1, 0]
+        mu, sigma2 = Fraction(3, 2), Fraction(1)
+        S2 = Fraction(1, 4) * mu * mu / sigma2
+        for L in range(1, 5):
+            J = ud.fisher_from_master_exact(B, y, mu, sigma2, L)
+            self.assertEqual(J, 6 * S2 / (2 * 4 ** L + 1))
+            self.assertEqual(J, ud.fisher_from_definition(B, y, [mu * (Fraction(v) - Fraction(1, 2)) for v in y], sigma2, L))
+            self.assertLessEqual(J, 6 * S2 / 2 * Fraction(1, 4) ** L)       # Prop. E(a) bound n S^2/m_N (l/Lambda)^{2L}
+
+    @unittest.skipUnless(HAVE_NUMPY, "numpy/scipy not installed")
+    def test_six_cycle_half_label_plateaus_at_prop_E_limit(self):
+        import numpy as np
+        import scipy.sparse as sp
+        n = 6
+        A = sp.csr_matrix(([1.0] * (2 * n), (list(range(n)) * 2, [(i + 1) % n for i in range(n)] + [(i - 1) % n for i in range(n)])), shape=(n, n))
+        Ah = ud.normalized_adjacency(A)
+        y = np.array([1, 1, 1, 0, 0, 0])
+        lam, U = np.linalg.eigh(Ah.toarray())
+        yc = y - y.mean()
+        rho = (U.T @ yc) ** 2 / (yc @ yc)
+        Lam = 2 / 3
+        on = np.isclose(np.abs(lam), Lam)
+        rho_star, m_N = float(rho[on & (lam > 0)].sum()), int(on.sum())
+        self.assertGreater(rho_star, 0.5)
+        S2 = 0.25
+        limit = rho_star ** 2 / (rho_star * (1 - rho_star) + m_N / (n * S2))
+        # L=20: next label decay is (1/3)/(2/3) per step, so the limit is reached to ~1e-6; larger L would
+        # hit cancellation in N_2L = tr/n - ||A^L 1||^2/n^2 (both ~1/6 here), see ADVERSARIAL_REVIEW 17.
+        J = ud.exact_J_curve(Ah, y, S2, [20])["J"][0]
+        self.assertAlmostEqual(J, limit, places=5)
+
+
 class ClosedFormTests(unittest.TestCase):
     def test_conventions(self):
         self.assertEqual(ud.closed_form_Lstar(1000, 0.01, 0.4, 0.5, 0.1, 1.0), 0.0)     # lam_s <= r
@@ -212,6 +249,21 @@ class NumericTests(unittest.TestCase):
             self.assertTrue(np.allclose(v_code, v_def, atol=1e-10))
         v0 = (U * U) @ np.ones(n) - (2 / math.sqrt(n)) * (U @ c) + np.sum(c * c) / n
         self.assertTrue(np.allclose(v0, 1 - 1 / n))     # row norm of P at L = 0
+
+    def test_best_fixed_readout_includes_constants_and_wide_thresholds(self):
+        """Codex example: L=0, nine 0-labels, one 1-label, f=0.1*(y-mean), sigma2=1 -> >= 0.9 (constant)."""
+        np = self.np
+        import scipy.sparse as sp
+        n = 10
+        A = sp.csr_matrix(([1.0] * (2 * n), (list(range(n)) * 2, [(i + 1) % n for i in range(n)] + [(i - 1) % n for i in range(n)])), shape=(n, n))
+        lam, U = np.linalg.eigh(ud.normalized_adjacency(A).toarray())
+        y = np.array([0] * 9 + [1])
+        acc = ud.node_exact_accuracy(lam, U, 0.1 * (y - y.mean()), y, 1.0, [0, 2])
+        self.assertTrue(np.all(acc >= 0.9 - 1e-12))
+        # an optimum outside the range of node means is found: one shifted node, huge variances elsewhere
+        m = np.array([0.0, 0.0, 0.0, 5.0]); sd = np.array([1.0, 1.0, 1.0, 0.1]); yy = np.array([0, 0, 0, 1])
+        best, t, _ = ud.best_fixed_readout(m, sd, yy)
+        self.assertGreater(best, 0.9)
 
     def test_mean_field_reduces_to_S2_at_L0(self):
         mf = ud.mean_field_J(2000, 20, 0.6, 0.25, [0, 1])

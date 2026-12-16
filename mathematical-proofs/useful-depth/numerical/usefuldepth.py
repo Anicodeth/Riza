@@ -387,30 +387,65 @@ def node_moments(lam, U, f, sigma2, L):
     return _node_moments(lam, U, U * U, U.T @ np.ones(n), U.T @ np.asarray(f, dtype=np.float64), sigma2, L)
 
 
-def node_exact_accuracy(lam, U, f, y, sigma2, Ls, n_thresh: int = 401):
+def best_fixed_readout(m, sd, y, n_grid: int = 401, n_refine: int = 3):
+    """max over fixed 1-D readouts of E[accuracy] = mean_i Phi(sgn_i * s * (m_i - t) / sd_i).
+
+    Candidates:
+      * constant classifiers (t -> +/- infinity), accuracy max(pi, 1 - pi);
+      * a threshold grid over the variance-aware range [min(m - 8 sd), max(m + 8 sd)], outside which
+        every Phi term is within 1e-15 of its limit, so the constants cover it;
+      * bounded scalar refinement (Brent) around the best grid points of both orientations.
+    A(t) is smooth, so the grid plus local refinement finds the global maximum up to grid resolution
+    for multimodal A(t); returns (accuracy, threshold or None for a constant, orientation).
+    """
+    np = _np()
+    from scipy.optimize import minimize_scalar
+    from scipy.stats import norm
+    y = np.asarray(y)
+    sgn = np.where(y == 1, 1.0, -1.0)
+    pi = float(np.mean(y == 1))
+    best = (max(pi, 1.0 - pi), None, 0)
+    lo = float(np.min(m - 8.0 * sd)); hi = float(np.max(m + 8.0 * sd))
+    if not hi > lo:
+        return best
+    ts = np.linspace(lo, hi, n_grid)
+    acc_pos = norm.cdf(sgn[:, None] * (m[:, None] - ts[None, :]) / sd[:, None]).mean(axis=0)
+
+    def A(t):
+        return float(norm.cdf(sgn * (m - t) / sd).mean())
+    step = ts[1] - ts[0]
+    for orient, vals in ((1, acc_pos), (-1, 1.0 - acc_pos)):
+        for j in np.argsort(vals)[::-1][:n_refine]:
+            cand = (float(vals[j]), float(ts[j]), orient)
+            if cand[0] > best[0]:
+                best = cand
+            a_, b_ = ts[j] - step, ts[j] + step
+            r = minimize_scalar(lambda t: -(A(t) if orient == 1 else 1.0 - A(t)), bounds=(a_, b_), method="bounded",
+                                options={"xatol": 1e-10 * max(1.0, abs(hi - lo))})
+            val = -float(r.fun)
+            if val > best[0]:
+                best = (val, float(r.x), orient)
+    return best
+
+
+def node_exact_accuracy(lam, U, f, y, sigma2, Ls):
     """Theorem B: exact noise-expected accuracy of the best fixed affine 1-D readout on P Â^L x.
 
     For x = f + sigma g, every coordinate of w_L := P Â^L x is Gaussian with mean m_i = (P Â^L f)_i and
     variance v_i = sigma^2 ||(P Â^L)_i||^2 (exact, no Gaussian-mixture approximation). For a fixed
     threshold t and orientation s in {+1,-1}, E[acc] = mean_i Phi(s * sgn_i * (m_i - t) / sqrt(v_i)) with
-    sgn_i = +1 for y_i=1 and -1 otherwise. Returns max over (t, s) for each L (oracle threshold).
+    sgn_i = +1 for y_i=1 and -1 otherwise. Returns, for each L, the max over (t, s) including constant
+    classifiers (oracle readout; see best_fixed_readout).
     """
     np = _np()
-    from scipy.stats import norm
     n = len(y)
-    sgn = np.where(np.asarray(y) == 1, 1.0, -1.0)
     U2 = U * U
     c = U.T @ np.ones(n)                       # U^T 1
     Utf = U.T @ np.asarray(f, dtype=np.float64)
     out = []
     for L in Ls:
         m, v = _node_moments(lam, U, U2, c, Utf, sigma2, L)
-        sd = np.sqrt(v)
-        ts = np.quantile(m, np.linspace(0.0, 1.0, n_thresh))
-        Z = (m[:, None] - ts[None, :]) / sd[:, None]
-        acc_pos = norm.cdf(sgn[:, None] * Z).mean(axis=0)
-        acc = np.maximum(acc_pos, 1.0 - acc_pos)
-        out.append(float(acc.max()))
+        out.append(best_fixed_readout(m, np.sqrt(v), y)[0])
     return np.array(out)
 
 
