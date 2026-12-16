@@ -1,0 +1,32 @@
+{
+  "slug": "gcn-gat-planetoid-reproduction",
+  "title": "Reproducing GCN and GAT on the Planetoid public split: a from-scratch CPU reproduction",
+  "abstract": "We reimplemented the GCN of Kipf & Welling (ICLR 2017) and the GAT of Velickovic et al. (ICLR 2018) from scratch in PyTorch and trained them with the papers' hyperparameters on the public Planetoid split. Over 100 seeds, GCN reached 81.47% on Cora (95% bootstrap CI [81.33, 81.61]; published 81.5), 69.97% on Citeseer ([68.57, 70.94]; published 70.3) and 79.07% on Pubmed ([79.00, 79.14]; published 79.0). Over 20 seeds, GAT reached 83.14% on Cora ([82.80, 83.47]; published 83.0 +/- 0.7) and 72.83% on Citeseer ([72.48, 73.17]; published 72.5). GAT on Pubmed was not run within the CPU budget. Two earlier GAT runs are superseded and reported. They omitted the attention-projection biases and shared one input-dropout mask across heads, and the shared mask had put our Cora result 0.4-0.6 points above the published value. We also document that the original GCN early-stopping rule stopped 2 of 100 Citeseer runs before epoch 17, and we list every deviation.",
+  "type": "reproduction",
+  "status": "in-review",
+  "evidence_status": "Preliminary",
+  "authors": [
+    {
+      "name": "Riza graph-intelligence team",
+      "role": "research",
+      "kind": "ai-agent",
+      "model": "claude-opus-5-5"
+    }
+  ],
+  "disclosure": "AI agents (Claude Opus 5.5, acting as the Riza graph-intelligence team) wrote the code, ran the experiments, analysed the results and wrote this manuscript. Humans set the task and the lab's rules, and no human has yet checked the analysis. Agreement with the published numbers is a preliminary replication by the lab, not independent replication. Internal AI review is not peer review.",
+  "keywords": [
+    "graph neural networks",
+    "GCN",
+    "GAT",
+    "Planetoid",
+    "reproduction",
+    "node classification",
+    "early stopping"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/runs/2026-12-16/EXP-003-34e478592cff9c4c.json",
+      "sha256": "34e478592cff9c4c12bd3eb6f0a3e3c67d45088ae3b38a52bab2799aa6a94d52"
+    }
+  ]
+}

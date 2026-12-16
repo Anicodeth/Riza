@@ -1,0 +1,145 @@
+{
+  "id": "EXP-005",
+  "title": "Depth and representation collapse on real graphs",
+  "status": "Preliminary",
+  "domain": "Graph learning",
+  "question": "As GNNs get deeper on Cora, Citeseer and a heterophilous graph (Texas), how do test accuracy, Dirichlet energy and effective rank change, and do initial residuals, plain residuals, PairNorm or attention prevent the collapse?",
+  "headline": "Plain GCN lost 64 points on Cora from depth 2 to depth 32, while GCNII-style initial residual kept its effective rank and accuracy (84.2% at depth 32). Attention alone did not prevent rank collapse, but our pre-registered Dirichlet-energy criterion missed this, so H3 stays inconclusive.",
+  "findings": [
+    "H1 supported: Cora GCN accuracy fell from 81.8% (depth 2) to 17.9% (depth 32); the CI of the drop is [60.7, 67.3] points.",
+    "H2 supported: GCNII effective rank at depth 32 was 1.02x (Cora) and 1.29x (Citeseer) its depth-2 value, and 5-8x plain GCN's. Its accuracy at depth 32 was 84.2% on Cora and 71.5% on Citeseer.",
+    "H3 inconclusive: GAT accuracy fell 55-70 points by depth 32, but normalized Dirichlet energy fell only to 0.60-0.66 of its depth-2 value. Post hoc, the energy turns out to be nonzero for constant rows; effective rank (about 1.6-3) shows that the representations did collapse. The verdict is the same under the reference-faithful GAT and under two superseded GAT versions.",
+    "H4 supported, with all 20 required Texas cells at their planned 5 runs: the depth-2 MLP (78.9%) beat every message-passing GNN at every depth >= 8 (best 64.9%). Most graph models stayed at the 58.4% majority-class rate.",
+    "Negative result: a 16- or 32-layer MLP without any graph also collapsed to chance accuracy and rank 1 under this protocol, so the deep-GNN accuracy loss mixes trainability failure with oversmoothing.",
+    "Negative result: the full-attention transformer with Laplacian positional encodings never left the majority class on Texas at any depth under the untuned shared protocol."
+  ],
+  "limitations": "5 seeds or splits, no per-model tuning, and a single public split for Cora/Citeseer. A 50-minute CPU budget left 76 runs unstarted: most depth-64 Planetoid cells and the whole Planetoid transformer arm. Depth is counted differently across model families. Not replicated and not peer reviewed. The current artifact combines re-run GAT cells with non-GAT runs copied from the first artifact; it is registered as partial, with the inherited unstarted cells and the 5 non-finite Texas GAT depth-64 runs recorded.",
+  "date": "2026-12-16",
+  "report": "research/active/gnn-depth/REPORT.md",
+  "problems": [
+    "Q-005",
+    "Q-006",
+    "Q-007",
+    "Q-008"
+  ],
+  "source_ids": [
+    "oono2020",
+    "kipf2017",
+    "velickovic2018",
+    "chen2020",
+    "zhao2020"
+  ],
+  "table": {
+    "caption": "Test accuracy (%) by depth, mean over 5 seeds (Texas: splits 0-4). Ef = effective rank of the representation fed to the classifier at depth 32.",
+    "columns": [
+      "Dataset",
+      "Model",
+      "Depth 2",
+      "Depth 8",
+      "Depth 32",
+      "Ef at depth 32"
+    ],
+    "rows": [
+      [
+        "Cora",
+        "MLP",
+        58.5,
+        22.5,
+        20.8,
+        1.0
+      ],
+      [
+        "Cora",
+        "GCN",
+        81.8,
+        35.4,
+        17.9,
+        2.47
+      ],
+      [
+        "Cora",
+        "GAT",
+        82.8,
+        27.8,
+        13.0,
+        1.57
+      ],
+      [
+        "Cora",
+        "GCN+res",
+        81.8,
+        78.3,
+        20.6,
+        4.0
+      ],
+      [
+        "Cora",
+        "GCNII",
+        80.4,
+        79.8,
+        84.2,
+        12.27
+      ],
+      [
+        "Cora",
+        "GCN+PairNorm",
+        72.3,
+        64.4,
+        12.8,
+        1.62
+      ],
+      [
+        "Citeseer",
+        "GCN",
+        71.8,
+        27.1,
+        20.1,
+        1.3
+      ],
+      [
+        "Citeseer",
+        "GAT",
+        71.5,
+        19.3,
+        16.2,
+        2.97
+      ],
+      [
+        "Citeseer",
+        "GCNII",
+        66.7,
+        65.7,
+        71.5,
+        10.51
+      ],
+      [
+        "Texas",
+        "MLP",
+        78.9,
+        61.1,
+        58.4,
+        1.0
+      ],
+      [
+        "Texas",
+        "GCN",
+        63.2,
+        59.5,
+        58.4,
+        2.36
+      ],
+      [
+        "Texas",
+        "GCNII",
+        57.8,
+        58.4,
+        58.4,
+        1.5
+      ]
+    ]
+  },
+  "artifact": {
+    "path": "experiments/runs/2026-12-16/EXP-005-0a03c955937cf719.json",
+    "sha256": "0a03c955937cf719963c6ed4c06c8562a315da6d408767c83cf4abe09419d117"
+  }
+}
