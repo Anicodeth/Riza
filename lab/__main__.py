@@ -3,7 +3,7 @@ import datetime
 import json
 import sys
 from pathlib import Path
-from .pipeline import run
+from .pipeline import export, run
 from .io import ROOT
 from . import artifacts
 from .registry import Registry
@@ -81,6 +81,7 @@ def main() -> None:
     ex.add_argument("paths",nargs="*",help="validate only these record files (default: all)")
     ex.add_argument("--kind",choices=sorted(artifacts.KINDS))
     ex.add_argument("--root",type=Path,default=ROOT)
+    sub.add_parser("export",help="Refresh the public bundle from curated sources without running experiments")
     rv=sub.add_parser("review",help="Validate publication review records or show their status")
     rv.add_argument("action",choices=["status","validate"])
     rv.add_argument("--root",type=Path,default=ROOT)
@@ -92,6 +93,8 @@ def main() -> None:
         sys.exit(verify(args.root.resolve()))
     elif args.command=="exchange":
         sys.exit(exchange(args))
+    elif args.command=="export":
+        print(json.dumps(export()["counts"],indent=2))
     elif args.command=="review":
         sys.exit(review(args))
 if __name__=="__main__":
