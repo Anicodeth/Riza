@@ -15,11 +15,15 @@ python mathematical-proofs/useful-depth/numerical/verify_identities.py
 mkdir -p data-cache/planetoid   # gitignored
 for d in cora citeseer pubmed; do for s in x y tx ty allx ally graph test.index; do
   curl -sSL -o data-cache/planetoid/ind.$d.$s https://github.com/kimiyoung/planetoid/raw/master/data/ind.$d.$s; done; done
-"E:/Work Projects/riza-venv/Scripts/python" mathematical-proofs/useful-depth/numerical/exp006.py --out experiments/runs --planetoid data-cache/planetoid
+# commit first so the registry records git.dirty = false
+"E:/Work Projects/riza-venv/Scripts/python" mathematical-proofs/useful-depth/numerical/exp006.py --planetoid data-cache/planetoid
+python -m lab verify
 ```
 
-The artifact name is `experiments/runs/<day>/EXP-006-<sha16>.json`, where sha16 = sha256 of the sorted-key JSON (the `lab/pipeline.py` convention). `--quick` writes `EXP-006-quick-*` files, which are smoke tests and not evidence. torch is used with 2 threads. The full run takes about 25 minutes on CPU.
+The experiment runs inside `lab.registry` (AGENTS.md "Recording experiments"). It writes `experiments/runs/<day>/EXP-006-<sha256[:16]>.json` (the hash is of the record's own bytes) and appends a line to `experiments/registry.jsonl`, also when the run fails. The payload is under `result`. For a smoke run, use `--quick --registry-root <staging dir>`; it is not evidence. torch uses 2 threads, and the full run took 36–49 minutes on a shared CPU.
 
-Code hashes in `EXP-006-cd8f0766075662a1.json` were computed over CRLF working-copy bytes. They match the CRLF rendering of the first committed `exp006.py`/`usefuldepth.py` (see ADVERSARIAL_REVIEW §B.13). Later runs hash LF-normalized bytes. `usefuldepth.py` was refactored after the run (the `node_moments` helper was extracted, with no behavioural change; covered by `test_node_moments_match_monte_carlo`).
+Artifacts:
+* **Current:** `EXP-006-8b691fd437fcde2b.json` (registry record, cluster-by-graph SE, graph-bootstrap MAE CIs).
+* **Superseded and kept:** `EXP-006-cd8f0766075662a1.json`. It was written outside the registry, and its code hashes were computed over CRLF working-copy bytes that match the CRLF rendering of the first committed files (ADVERSARIAL_REVIEW §B.13, §D).
 
-Seeds: a master numpy seed of 20261216 drives all CSBM graphs, feature draws and train/test splits. Planetoid random splits use seeds 1000–1004, and torch uses seed 0. File hashes of the downloaded Planetoid data are recorded in the artifact.
+Seeds: a master numpy seed of 20261216 drives all CSBM graphs, feature draws and train/test splits. The re-run preserves the superseded run's RNG stream. Bootstrap CIs use a separate per-cell generator. Planetoid random splits use seeds 1000–1004, and torch uses seed 0. Planetoid file hashes are recorded as registry datasets.

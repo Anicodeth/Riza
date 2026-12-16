@@ -1,22 +1,36 @@
 # Adversarial review of the useful-depth program (self-review, same agent)
 
-**Caveat up front:** this review was written by the agent that wrote the theory, after switching roles. By the lab's rules it is **not** independent review and does not raise any evidence status. Artifact: `experiments/runs/2026-12-16/EXP-006-cd8f0766075662a1.json`. Wall time was 2149 s on a shared 8-core CPU (2 torch threads). Code hashes in the artifact match the committed `usefuldepth.py` and `exp006.py`.
+**Caveat up front:** this review was written by the agent that wrote the theory, after switching roles. By the lab's rules it is **not** independent review and does not raise any evidence status.
+
+**Current artifact:** `experiments/runs/2026-12-16/EXP-006-8b691fd437fcde2b.json` (registry record, status `completed`, git commit `babfdad`, `dirty: false`, wall 2943 s on a shared 8-core CPU).
+**Superseded artifact:** `EXP-006-cd8f0766075662a1.json`. It is kept because the registry is append-only. See §D for why it was superseded.
 
 ## A. What EXP-006 measured
 
 ### CSBM grid
-24 cells: n ∈ {500, 2000}, d̄ ∈ {6, 20}, γ ∈ {0.3, 0.6}, s ∈ {0.5, 1, 2}. Each cell uses 6 graphs × 6 feature draws, depths L = 0..32, and a 1-D logistic readout trained on a random 50% of nodes.
+24 cells: n ∈ {500, 2000}, d̄ ∈ {6, 20}, γ ∈ {0.3, 0.6}, s ∈ {0.5, 1, 2}. Each cell uses 6 graphs × 6 feature draws, depths L = 0..32, and a 1-D logistic readout trained on a random 50% of nodes. The one-SE set uses a **cluster-by-graph SE**: the sd of the 6 graph-level mean curves divided by √6.
 
-| Best-depth predictor | Inputs | Hit (in one-SE set of trained-readout accuracy) | mean abs(ΔL★) |
-|---|---|---|---|
-| node-exact (Theorem B) | realized graph, true labels, true SNR, oracle threshold | **23/24** | 0.29 |
-| exact J (Theorem A) | realized graph, true labels, true SNR | 20/24 | 0.88 |
-| floor-refined J | same | 20/24 | 0.88 |
-| mean-field (§5, no graph) | n, d̄, γ, s only | 14/24 | 1.29 |
-| closed form (Prop. D, r = R_edge) | n, d̄, γ, s only | 2/24 | 7.38 |
-| gap-only (label := λ₂ eigvec) | realized graph, true SNR | 7/24 | 9.79 |
+| Best-depth predictor | Inputs | Hit (in one-SE set), superseded iid SE | **Hit, cluster-by-graph SE** | Exact argmax match | mean abs(ΔL★) |
+|---|---|---|---|---|---|
+| node-exact (Theorem B) | realized graph, true labels, true SNR, oracle threshold | 23/24 | **24/24** | 19/24 | 0.29 |
+| exact J (Theorem A) | realized graph, true labels, true SNR | 20/24 | 20/24 | 16/24 | 0.88 |
+| floor-refined J | same | 20/24 | 20/24 | 16/24 | 0.88 |
+| mean-field (§5, no graph) | n, d̄, γ, s only | 14/24 | **15/24** | 12/24 | 1.29 |
+| closed form (Prop. D, r = R_edge) | n, d̄, γ, s only | 2/24 | 2/24 | 2/24 | 7.38 |
+| gap-only (label := λ₂ eigvec) | realized graph, true SNR | 7/24 | 7/24 | 3/24 | 9.79 |
 
-Accuracy-curve agreement (mean absolute error over L = 0..32, per cell):
+What changed. The data are identical to the superseded run: the main RNG stream was deliberately kept the same, all 24 empirical L★ are unchanged, and so are all predictions. Only the one-SE sets changed, because the cluster SE is wider. Mean set size went from 2.00 to 2.29 depths. Four cells' sets grew:
+
+| Cell (n, d̄, γ, s) | Old set | New set |
+|---|---|---|
+| (500, 6, 0.6, 1.0) | {6..10} | {5..12} |
+| (500, 20, 0.3, 0.5) | {4} | {3, 4} |
+| (2000, 6, 0.6, 1.0) | {6, 7} | {6, 7, 8, 10} |
+| (2000, 20, 0.6, 1.0) | {4..6} | {4..7} |
+
+That turned one node-exact miss (prediction 8 in cell (2000, 6, 0.6, 1.0)) and one mean-field miss into hits. Wider sets make the hit criterion *more lenient*, so the exact-match column is reported as the stricter metric.
+
+Accuracy-curve agreement. MAE is the mean over L = 0..32 of |mean-over-graphs observed − mean-over-graphs prediction|. The 95% CI is a graph-level bootstrap of that *same* statistic (2000 replicates).
 
 | Prediction | median MAE | max MAE |
 |---|---|---|
@@ -24,21 +38,21 @@ Accuracy-curve agreement (mean absolute error over L = 0..32, per cell):
 | floor-refined | 0.017 | 0.147 |
 | Gaussian-equivalent Φ(√J) | 0.027 | 0.149 |
 
-Theorem A vs Monte Carlo (ratio of means):
-* On the J scale, the median of per-cell max relative error at L ≤ 8 is 0.09 and the max is 0.96.
-* On the bounded R² = J/(1+J) scale, the median abs difference at L ≤ 8 is 0.013 and the max is 0.070. Over all L the max is 0.23.
+Example: cell (500, 6, 0.3, 0.5) has node-exact MAE 0.0138 with CI [0.0099, 0.0185]. The superseded artifact paired the same MAE with an interval for a different estimand, [0.0316, 0.0379]. For 22 of 24 cells the point estimate lies inside its percentile interval. The other 2 reflect the upward bias of bootstrapping an absolute value near 0.
 
-### Counterexample cells
+Theorem A vs Monte Carlo (ratio of means), on the bounded R² = J/(1+J) scale: median of per-cell max abs difference at L ≤ 8 is 0.013, max 0.070. On the J scale the relative error can look large (up to 0.96) because J = R²/(1−R²) amplifies noise near R² = 1.
 
-| Cell | What happened |
-|---|---|
-| heterophily γ = −0.6 | node-exact hits (L★ = 4) |
-| disconnected (q = 0, 2 components) | accuracy saturates at 1.0, so the one-SE set is {4,…,11+}; Prop. D returns ∞ and gap-only returns 32 |
-| bipartite without self-loops | saturates at 1.0, parity effects invisible |
-| uncentered features | node-exact and exact J hit (L★ = 3); gap-only says 16, Prop. D says 31 |
+### Counterexample cells (cluster SE)
+
+| Cell | Empirical L★ (one-SE set) | Notes |
+|---|---|---|
+| heterophily γ = −0.6 | 4 ({4,5,6}) | node-exact 4 ✓ |
+| disconnected (q = 0) | 4 ({4..13}) | accuracy saturates at 1.0, so this tests little; Prop. D returns ∞ |
+| bipartite without self-loops | 4 ({4,6,…,22}) | saturated; parity untested |
+| uncentered features | 3 ({3,4}) | node-exact 3 ✓, gap-only 16 ✗, Prop. D 31 ✗ |
 
 ### Planetoid
-Linear SGC: multinomial logistic regression on Â^L X, with depths {0,…,6,8,…,64}, 5 random 60/20/20 splits plus the public split, and weight decay chosen on validation.
+Linear SGC: multinomial logistic regression on Â^L X, with depths {0,…,6,8,…,64}, 5 random 60/20/20 splits plus the public split, and weight decay chosen on validation. This part is unchanged from the superseded run: same code path, and the SE is across the 5 splits.
 
 | Dataset | Observed L★ (one-SE set) | Public-split L★ | white | colored | realized | gap-only | Spearman(curve, observed): white / gap |
 |---|---|---|---|---|---|---|---|
@@ -51,8 +65,8 @@ Linear SGC: multinomial logistic regression on Â^L X, with depths {0,…,6,8,�
 1. **The Monte Carlo check of Theorem A is close to tautological.** Theorem A is an *identity* given Lemma 2. Matching the ratio-of-means MC only checks the code, not any modelling claim.
    *What was done:* the real check is the exact-rational verification (240 instances, `FORMALIZATION.md`), plus a 4000-draw test in `tests/`. The artifact's MC uses only 36 draws per cell, and J = R²/(1−R²) amplifies noise when R² is near 1. That explains the 0.96 relative error, which shrinks to ≤ 0.07 on the R² scale. *Remaining:* the large-L discrepancy (up to 0.23 in R²) reflects that the floor noise has one degree of freedom per component, so 36 draws estimate its variance poorly. The artifact MC is **underpowered** and should not be cited as strong confirmation.
 
-2. **The CSBM best-depth agreement is partly guaranteed.** Node-exact computes the exact expected accuracy of the same 1-D model the classifier sees, with the oracle threshold. The only things it can miss are learned-vs-oracle threshold effects and test-split noise. So 23/24 mostly shows that a trained 1-D logistic readout reaches near-oracle thresholds.
-   The **genuinely a-priori predictors are weak**: mean-field 14/24, closed form 2/24.
+2. **The CSBM best-depth agreement is partly guaranteed.** Node-exact computes the exact expected accuracy of the same 1-D model the classifier sees, with the oracle threshold. The only things it can miss are learned-vs-oracle threshold effects and test-split noise. So 24/24 (19/24 exact matches) mostly shows that a trained 1-D logistic readout reaches near-oracle thresholds.
+   The **genuinely a-priori predictors are weak**: mean-field 15/24 (12 exact), closed form 2/24.
    *What was done:* stated explicitly here and in `PROGRAM.md` (H2 wording). *Remaining:* an a-priori predictor that works on sparse graphs (d̄ = 6) does not exist yet.
 
 3. **The Gaussian-equivalent accuracy is wrong on sparse graphs.** The pooled-variance J undercounts accuracy at depth. At d̄ = 6, γ = 0.6, the trained readout peaks at L★ = 6–11 while argmax J says 4–5. *Cause:* node values are heavy-tailed mixtures (degree heterogeneity), and the floor noise has few degrees of freedom.
@@ -87,11 +101,30 @@ Linear SGC: multinomial logistic regression on Â^L X, with depths {0,…,6,8,�
     * Ratio of expectations: J ≠ E[J] when noise has few degrees of freedom (point 1).
     * Hutchinson traces (64 probes) were used for Pubmed's white curve, adding noise that is not propagated into a CI.
 
-12. **Statistical reporting gaps.** The one-SE set uses SE over 36 curves that share 6 graphs, so it is not independent and the SE is optimistic. Bootstrap CIs in the artifact are over curves, not over graphs. The Planetoid one-SE set uses only 5 splits.
+12. **Statistical reporting gaps.** *Fixed after PR review:*
+    * The one-SE sets now use a cluster-by-graph SE. Previously the SE treated 36 curves sharing 6 graphs as independent, which made it optimistic.
+    * MAE CIs now bootstrap the reported estimand by resampling graphs. Previously they bootstrapped per-curve MAE, a different and larger quantity.
+
+    *Remaining:* 6 clusters per cell give a noisy SE. The Planetoid one-SE set uses 5 splits of one fixed graph, so it captures split variance only.
 
 13. **Provenance hashes depended on line endings.** EXP-006 ran on Windows from CRLF working-copy files, while the repository stores LF (`.gitattributes: eol=lf`). The artifact's `experiment_code_sha256` and `core_code_sha256` are therefore hashes of the *CRLF rendering* of the committed code. Converting the committed blobs to CRLF reproduces them exactly; this was checked, and the LF blob hashes are recorded in the registry note. The artifact itself is immutable and was not edited. The registry sha256 is over the LF bytes stored in git (`python -m lab verify` passes). *Fixed for future runs:* `exp006.py` now hashes LF-normalized bytes and writes artifacts with LF line endings.
 
+14. **Run recording (fixed after PR review).** The superseded run wrote its JSON outside `lab.registry` and was back-filled into the index by hand. EXP-006 now runs inside `Registry.run`, so a crash is recorded as `failed`. One honest gap remains: an operator-aborted re-run (hard-killed to fix the RNG stream, §D) left no record, because a hard kill cannot be caught by the context manager.
+
+15. **Normalization errors in THEORY.md (fixed after PR review).** κ and N_∞ carried a spurious factor n (κ := 1 − n c_C², negative on regular graphs). Theorem B's spectral variance lacked a 1/n on its last term. The code (`degree_floor`, `node_moments`) was correct throughout, so no number changes. New tests pin the corrected forms: N_{2L} → degree floor, floor = 0 on a regular graph, and spectral v_i = row norm of PÂ^L, including 1 − 1/n at L = 0. FORMALIZATION.md and `verify_identities.py` did not encode these formulas.
+
+16. **Catalog id clash.** `knowledge-base/papers.json` id `wu2023` is Wu et al. 2023, "Demystifying Oversmoothing in Attention-Based GNNs", not the non-asymptotic oversmoothing paper (arXiv:2212.10701). The registry record therefore lists only matching catalog ids (`oono2020`, `kipf2017`, `wu2019`, `rusch2023`), and the other references are kept as non-catalog strings in the result.
+
 ## C. Net assessment
 * **Theorem A and Theorem B:** correct as identities, by exact checks and by MC with enough draws. Usefulness: B is a sharp *explanatory* tool on CSBM. A's J is a lossy accuracy proxy on sparse graphs.
-* **A-priori depth prediction from (n, d̄, γ, s):** weak. Mean-field gets 14/24 and the closed form is badly calibrated.
+* **A-priori depth prediction from (n, d̄, γ, s):** weak. Mean-field gets 15/24 (12 exact) and the closed form is badly calibrated.
 * **Real graphs:** an encouraging but fragile signal. The label-spectral curves correlate with observed SGC accuracy (Spearman 0.73–0.98), while the gap-only rule is anti-correlated (−0.44 to −0.99) and predicts depths of 24–64. Three datasets, oracle labels and a post-hoc choice among variants mean this is **Preliminary**, not "Experimentally supported".
+
+## D. Superseded artifact (EXP-006-cd8f0766075662a1.json)
+Kept, not deleted (the registry is append-only). It was superseded on 2026-12-16 after PR #31 review because:
+1. it was produced outside `lab.registry` and back-filled;
+2. its one-SE sets used an iid SE over feature draws that share a graph;
+3. its MAE CIs targeted a different estimand from the reported MAE;
+4. its code hashes were over CRLF bytes (§B.13).
+
+The re-run uses the same master seed. Main-RNG consumption is preserved, so graphs, features, splits and all point estimates are identical. Only the uncertainty quantification and the recording path differ. Every number in THEORY.md, PROGRAM.md and this file now refers to `EXP-006-8b691fd437fcde2b.json`.
