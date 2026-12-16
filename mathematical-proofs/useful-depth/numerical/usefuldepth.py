@@ -428,7 +428,7 @@ def best_fixed_readout(m, sd, y, n_grid: int = 401, n_refine: int = 3):
     return best
 
 
-def node_exact_accuracy(lam, U, f, y, sigma2, Ls):
+def node_exact_accuracy(lam, U, f, y, sigma2, Ls, n_grid: int = 401, n_refine: int = 3):
     """Theorem B: exact noise-expected accuracy of the best fixed affine 1-D readout on P Â^L x.
 
     For x = f + sigma g, every coordinate of w_L := P Â^L x is Gaussian with mean m_i = (P Â^L f)_i and
@@ -445,7 +445,7 @@ def node_exact_accuracy(lam, U, f, y, sigma2, Ls):
     out = []
     for L in Ls:
         m, v = _node_moments(lam, U, U2, c, Utf, sigma2, L)
-        out.append(best_fixed_readout(m, np.sqrt(v), y)[0])
+        out.append(best_fixed_readout(m, np.sqrt(v), y, n_grid=n_grid, n_refine=n_refine)[0])
     return np.array(out)
 
 

@@ -15,6 +15,20 @@ Each iteration turns the latest registered evidence into the next registered exp
   5. RECURSE   evaluate the new record, update the auto-hypothesis verdict, and go to 2, until a stop
                rule fires (budget, no misses left, no factor associated with error, or max iterations).
 
+Policy layer (the proposer improves itself, in the sense of Dean's distinction between self-improvement
+and recursive self-improvement; see PROGRAM.md "Recursive research loop"):
+  * two proposal STRATEGIES:
+      - "sweep":  sweep the factor most associated with the most-missing a-priori predictor's error;
+      - "screen": value-of-experiment screening. Score ~100 candidate designs with a FAST EVALUATOR (the
+                  theory's node-exact best depth on one small sampled graph, about 2 s per design, instead
+                  of about 1 min per executed cell) and run only the designs where the strongest a-priori
+                  predictor is predicted to fail most.
+  * each judged iteration records its realized information YIELD (new failures found per cell; a failure
+    of the main theory, i.e. a node-exact miss, counts 3x);
+  * the next strategy is chosen by UCB1 over those yields, so the loop's own track record decides how it
+    proposes. The yields and UCB scores are written into every proposal (a ledger of the proposer's
+    performance).
+
 Guard rails (RESEARCH_CHARTER.md): the loop never edits evidence statuses in PROGRAM.md or any
 summary; it writes *proposed* status changes into outcome files for human or independent review.
 It never deletes or rewrites registry records.
@@ -162,7 +176,8 @@ def tested_pairs() -> set[tuple[str, str]]:
         k = f.stem.split("-")[1]
         prop = HERE / "proposals" / f"iter-{k}.json"
         d = json.loads(prop.read_text(encoding="utf-8"))["diagnosis"]
-        out.add((d["predictor"], d["factor"]))
+        if "factor" in d:
+            out.add((d["predictor"], d["factor"]))
     return out
 
 
@@ -222,7 +237,119 @@ def design_sweep(diag, cells, k):
     return grid
 
 
+STRATEGIES = ("sweep", "screen")
+
+
+def _cells_of(record_path: str) -> list[dict]:
+    return json.loads((ROOT / record_path).read_text(encoding="utf-8"))["result"]["csbm"]["cells"]
+
+
+def realized_yield(proposal: dict, new_cells: list[dict]) -> dict:
+    """Information yield of an executed design: new a-priori failures plus 3x main-theory failures, per cell."""
+    p = proposal["diagnosis"]["predictor"]
+    rows = misses(new_cells, p)
+    a_miss = sum(not r["hit"] for r in rows)
+    inf_pred = sum(1 for c in new_cells if isinstance(c["Lstar_predicted"].get(p), str))   # 'inf': a failure too
+    node = misses(new_cells, "node_exact_accuracy")
+    n_miss = sum(not r["hit"] for r in node)
+    cells = max(1, len(new_cells))
+    return {"apriori_predictor": p, "apriori_failures": a_miss + inf_pred, "theory_failures": n_miss,
+            "cells": len(new_cells), "yield": round((a_miss + inf_pred + 3 * n_miss) / cells, 4)}
+
+
+def policy_state() -> dict:
+    """Per-strategy yields from judged iterations, and UCB1 scores for choosing the next strategy."""
+    hist = {s_: [] for s_ in STRATEGIES}
+    for f in sorted((HERE / "outcomes").glob("iter-*.json")):
+        o = json.loads(f.read_text(encoding="utf-8"))
+        prop = json.loads((HERE / "proposals" / f"iter-{f.stem.split('-')[1]}.json").read_text(encoding="utf-8"))
+        strat = prop.get("strategy", "sweep")
+        y = o.get("yield") or realized_yield(prop, _cells_of(o["record"]["path"]))
+        hist.setdefault(strat, []).append(y["yield"])
+    total = sum(len(v) for v in hist.values())
+    ucb = {}
+    for s_, ys in hist.items():
+        ucb[s_] = float("inf") if not ys else round(sum(ys) / len(ys) + math.sqrt(2 * math.log(max(total, 1)) / len(ys)), 4)
+    return {"yields": hist, "ucb": ucb, "n_judged": total}
+
+
+def choose_strategy(state: dict) -> str:
+    """UCB1; untried strategies first (inf), ties broken by STRATEGIES order."""
+    best = max(STRATEGIES, key=lambda s_: (state["ucb"].get(s_, float("inf")), -STRATEGIES.index(s_)))
+    return best
+
+
+def strongest_apriori(cells) -> str:
+    """The a-priori predictor with the highest one-SE hit rate: the one worth stress-testing."""
+    rates = {}
+    for p in A_PRIORI:
+        rows = misses(cells, p)
+        if rows:
+            rates[p] = sum(r["hit"] for r in rows) / len(rows)
+    return max(rates, key=rates.get)
+
+
+def design_screen(cells, k, n_pick: int = 6, n_screen: int = 600):
+    """Value-of-experiment screening with the theory as a fast evaluator."""
+    import numpy as np
+    import usefuldepth as ud
+    p = strongest_apriori(cells)
+    seen = {(c["dbar"], c["gamma"], c["feature_snr_s"]) for c in cells}
+    cands = [(d, g, s_) for d in (4, 5, 6, 8, 10, 12, 16, 20, 30) for g in (0.3, 0.5, 0.7, 0.9)
+             for s_ in (0.5, 1.0, 2.0) if (d, g, s_) not in seen]
+    Ls = list(range(0, 25))
+    rng = np.random.default_rng(20261216 + 1000 * k + 1)
+    scored = []
+    for d, g, s_ in cands:
+        A, y, _, _ = ud.sample_csbm(n_screen, d, g, rng)
+        lam, U = np.linalg.eigh(ud.normalized_adjacency(A).toarray())
+        node = int(np.argmax(ud.node_exact_accuracy(lam, U, s_ * (y - 0.5), y, 1.0, Ls, n_grid=101, n_refine=1)))
+        S2 = 0.25 * s_ * s_
+        if p == "mean_field":
+            ap = int(np.argmax(ud.mean_field_J(n_screen, d, g, S2, Ls)["J"]))
+        else:
+            mf = ud.mean_field_J(n_screen, d, g, S2, Ls)
+            cf = ud.closed_form_Lstar(n_screen, mf["kappa"], abs(mf["lam_s"]), min(mf["R_edge"], 0.999), mf["eps"], S2) if mf["eps"] < 1 else 0.0
+            ap = 99 if math.isinf(cf) else int(round(cf))
+        scored.append({"dbar": d, "gamma": g, "feature_snr_s": s_, "screen_node_exact": node, "screen_apriori": ap,
+                       "predicted_dL": abs(ap - node)})
+    scored.sort(key=lambda r: (-r["predicted_dL"], r["dbar"], r["gamma"], r["feature_snr_s"]))
+    picked, used = [], set()
+    for r in scored:                      # diversity: at most one pick per (dbar, gamma)
+        if (r["dbar"], r["gamma"]) in used:
+            continue
+        used.add((r["dbar"], r["gamma"])); picked.append(r)
+        if len(picked) == n_pick:
+            break
+    grid = [{"n": 1000, "dbar": r["dbar"], "gamma": r["gamma"], "feature_snr_s": r["feature_snr_s"]} for r in picked]
+    return p, grid, {"candidates": len(scored), "n_screen": n_screen, "picked": picked,
+                     "predicted_dL_distribution": sorted(r["predicted_dL"] for r in scored)}
+
+
 def make_proposal(k, records, evaluation, diag, grid, parent):
+    if diag.get("strategy") == "screen":
+        auto_h = {
+            "id": f"UD-AUTO-{k}",
+            "statement": (f"The a-priori predictor '{diag['predictor']}' misses the one-SE set at least half of the "
+                          f"{len(grid)} designs that the fast evaluator ranked as its worst (out of "
+                          f"{diag['screening']['candidates']} screened)."),
+            "status": "Hypothesis",
+            "generated_by": "recursive_loop.py strategy 'screen' (value-of-experiment screening with Theorem B as fast evaluator)",
+            "falsification": "It hits the one-SE set in more than half of the screened designs (the screen did not find real failures).",
+        }
+        return {
+            "iteration": k, "date": date.today().isoformat(), "strategy": "screen", "policy": diag["policy"],
+            "parent_records": [{"path": e["path"], "sha256": e["sha256"]} for e, _ in records],
+            "evaluation_of_registered_hypotheses": evaluation,
+            "diagnosis": {kk: v for kk, v in diag.items() if kk not in ("rows", "policy")},
+            "auto_hypothesis": auto_h,
+            "also_tests": "H2 out of sample, at designs chosen to be hard",
+            "design": {"cells": grid, "graphs_per_cell": 6, "feature_draws_per_graph": 6, "L_grid": list(range(0, 33)),
+                       "seed": 20261216 + 1000 * k},
+            "stop_rules": ["budget exhausted", "max iterations"],
+            "guard_rails": "Statuses are proposed only; PROGRAM.md and summaries are edited by humans after review.",
+            "parent": parent,
+        }
     sign = diag["assoc"][diag["factor"]]
     direction = "increasing" if sign > 0 else "decreasing"
     auto_h = {
@@ -235,10 +362,10 @@ def make_proposal(k, records, evaluation, diag, grid, parent):
                           "or absolute value below 0.3."),
     }
     return {
-        "iteration": k, "date": date.today().isoformat(),
+        "iteration": k, "date": date.today().isoformat(), "strategy": "sweep", "policy": diag.get("policy"),
         "parent_records": [{"path": e["path"], "sha256": e["sha256"]} for e, _ in records],
         "evaluation_of_registered_hypotheses": evaluation,
-        "diagnosis": {kk: v for kk, v in diag.items() if kk != "rows"},
+        "diagnosis": {kk: v for kk, v in diag.items() if kk not in ("rows", "policy")},
         "auto_hypothesis": auto_h,
         "also_tests": "H2 out of sample (node-exact hit rate on new graphs and new design points)",
         "design": {"cells": grid, "graphs_per_cell": 6, "feature_draws_per_graph": 6, "L_grid": list(range(0, 33)),
@@ -298,6 +425,24 @@ def execute(proposal, proposal_path, proposal_sha):
 
 def judge_auto(proposal, new_cells):
     from scipy.stats import spearmanr
+    y = realized_yield(proposal, new_cells)
+    if proposal.get("strategy") == "screen":
+        p = proposal["diagnosis"]["predictor"]
+        fails = y["apriori_failures"]
+        ok = fails * 2 >= len(new_cells)
+        node = misses(new_cells, "node_exact_accuracy")
+        return {"auto_hypothesis": proposal["auto_hypothesis"]["id"], "strategy": "screen", "yield": y,
+                "verdict": "supported" if ok else "falsified",
+                "apriori_failures": fails, "cells": len(new_cells),
+                "screen_predicted_vs_realized": [
+                    {"design": {k_: c[k_] for k_ in ("dbar", "gamma", "feature_snr_s")},
+                     "realized_Lstar": c["Lstar_empirical"], "realized_apriori": c["Lstar_predicted"].get(p),
+                     "realized_node_exact": c["Lstar_predicted"].get("node_exact_accuracy")} for c in new_cells],
+                "H2_out_of_sample": {"node_exact_hit": sum(r["hit"] for r in node), "node_exact_exact": sum(r["exact"] for r in node),
+                                     "cells": len(node),
+                                     "mean_field_hit": sum(r["hit"] for r in misses(new_cells, "mean_field")),
+                                     "gap_only_hit": sum(r["hit"] for r in misses(new_cells, "gap_only"))},
+                "proposed_status": "Preliminary" if ok else "Hypothesis (falsified by loop; needs review)"}
     diag = proposal["diagnosis"]; f = diag["factor"]; p = diag["predictor"]
     rows = misses(new_cells, p)
     x = [r["cell"][f] for r in rows]; y = [r["dL"] for r in rows]
@@ -305,7 +450,7 @@ def judge_auto(proposal, new_cells):
     sign = diag["assoc"][f]
     ok = rho == rho and abs(rho) >= 0.3 and (rho > 0) == (sign > 0)
     node = misses(new_cells, "node_exact_accuracy")
-    return {"auto_hypothesis": proposal["auto_hypothesis"]["id"],
+    return {"auto_hypothesis": proposal["auto_hypothesis"]["id"], "strategy": "sweep", "yield": y,
             "verdict": "supported" if ok else "falsified",
             "spearman_new_cells": None if rho != rho else round(float(rho), 4),
             "dL_by_factor": sorted(zip(x, y)),
@@ -330,10 +475,18 @@ def main():
         records = evidence_records()
         cells = all_cells(records)
         evaluation = evaluate_hypotheses(records, hyps)
-        diag = diagnose(cells, frozenset(tested_pairs()))
-        if diag is None:
-            print("stop: no a-priori misses or no associated factor"); break
-        grid = design_sweep(diag, cells, k)
+        state = policy_state()
+        strategy = choose_strategy(state)
+        print(f"[policy] yields={state['yields']} ucb={state['ucb']} -> strategy={strategy}")
+        if strategy == "screen":
+            p_, grid, screening = design_screen(cells, k)
+            diag = {"predictor": p_, "strategy": "screen", "screening": screening, "policy": state}
+        else:
+            diag = diagnose(cells, frozenset(tested_pairs()))
+            if diag is None:
+                print("stop: no a-priori misses or no associated factor"); break
+            diag["policy"] = state
+            grid = design_sweep(diag, cells, k)
         if not grid:
             print("stop: design space exhausted"); break
         proposal = make_proposal(k, records, evaluation, diag, grid, parent)
@@ -353,7 +506,7 @@ def main():
                         "proposal": {"path": f"mathematical-proofs/useful-depth/loop/proposals/{ppath.name}", "sha256": psha},
                         "evaluation_after": evaluate_hypotheses(evidence_records(), hyps)})
         write_json(HERE / "outcomes" / f"iter-{k}.json", outcome)
-        print(f"[loop] iter {k}: {outcome['verdict']} (rho={outcome['spearman_new_cells']}); H2 oos {outcome['H2_out_of_sample']}")
+        print(f"[loop] iter {k} [{outcome['strategy']}]: {outcome['verdict']} yield={outcome['yield']['yield']}; H2 oos {outcome['H2_out_of_sample']}")
         parent = {"iteration": k, "verdict": outcome["verdict"]}
         k += 1
         if (time.time() - t0) / 60 > args.budget_min:

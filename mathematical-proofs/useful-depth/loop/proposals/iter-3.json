@@ -1,0 +1,174 @@
+{
+ "also_tests": "H2 out of sample (node-exact hit rate on new graphs and new design points)",
+ "auto_hypothesis": {
+  "falsification": "On the new cells, Spearman(dbar, |dL|) has the opposite sign of -0.4384 or absolute value below 0.3.",
+  "generated_by": "recursive_loop.py (diagnose: most-missing a-priori predictor, most-associated factor)",
+  "id": "UD-AUTO-3",
+  "statement": "The best-depth error |dL| of the a-priori predictor 'mean_field' is monotone decreasing in dbar (Spearman on the cells seen so far: -0.4384).",
+  "status": "Hypothesis"
+ },
+ "date": "2026-12-16",
+ "design": {
+  "L_grid": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "cells": [
+   {
+    "dbar": 4,
+    "feature_snr_s": 1.0,
+    "gamma": 0.6,
+    "n": 1000
+   },
+   {
+    "dbar": 5,
+    "feature_snr_s": 1.0,
+    "gamma": 0.6,
+    "n": 1000
+   },
+   {
+    "dbar": 8,
+    "feature_snr_s": 1.0,
+    "gamma": 0.6,
+    "n": 1000
+   },
+   {
+    "dbar": 12,
+    "feature_snr_s": 1.0,
+    "gamma": 0.6,
+    "n": 1000
+   },
+   {
+    "dbar": 16,
+    "feature_snr_s": 1.0,
+    "gamma": 0.6,
+    "n": 1000
+   },
+   {
+    "dbar": 30,
+    "feature_snr_s": 1.0,
+    "gamma": 0.6,
+    "n": 1000
+   }
+  ],
+  "feature_draws_per_graph": 6,
+  "graphs_per_cell": 6,
+  "seed": 20264216
+ },
+ "diagnosis": {
+  "assoc": {
+   "dbar": -0.4384,
+   "feature_snr_s": -0.2887,
+   "gamma": 0.2867,
+   "n": 0.1075
+  },
+  "cells": 30,
+  "factor": "dbar",
+  "misses": 13,
+  "predictor": "mean_field",
+  "skipped_pairs": [
+   [
+    "closed_form",
+    "gamma"
+   ]
+  ]
+ },
+ "evaluation_of_registered_hypotheses": [
+  {
+   "current_status": "Preliminary",
+   "detail": {
+    "baseline": {
+     "hit_rate": 0.2333,
+     "predictor": "gap_only"
+    },
+    "cells": 30,
+    "exact_rate": 0.7667,
+    "hit_rate": 0.9667,
+    "min_rate": 0.8
+   },
+   "id": "H2",
+   "proposed_status": "Preliminary",
+   "verdict": "supported"
+  },
+  {
+   "current_status": "Hypothesis",
+   "detail": {
+    "cells": 30,
+    "exact_rate": 0.4667,
+    "hit_rate": 0.5667,
+    "min_rate": 0.8
+   },
+   "id": "H2-apriori",
+   "proposed_status": "Hypothesis (falsified by loop; needs review)",
+   "verdict": "falsified"
+  },
+  {
+   "current_status": "Preliminary",
+   "detail": {
+    "datasets": 3,
+    "hits": {
+     "gap": 0,
+     "white": 3
+    },
+    "note": "post hoc and oracle labels; cannot move status above Preliminary"
+   },
+   "id": "H3",
+   "proposed_status": "Preliminary",
+   "verdict": "supported"
+  }
+ ],
+ "guard_rails": "Statuses are proposed only; PROGRAM.md and summaries are edited by humans after review.",
+ "iteration": 3,
+ "parent": {
+  "iteration": 2,
+  "verdict": "supported"
+ },
+ "parent_records": [
+  {
+   "path": "experiments/runs/2026-12-16/EXP-006-98fa1d125915d00a.json",
+   "sha256": "98fa1d125915d00ac1f16081cc4a46893a1a5dcce81c076d3adb1e0268a06daa"
+  },
+  {
+   "path": "experiments/runs/2026-12-16/EXP-006.loop2-e054f7f505fd3417.json",
+   "sha256": "e054f7f505fd34176822720ca575ffa27835faa5721950e5c9d7885a3ebee7a2"
+  }
+ ],
+ "stop_rules": [
+  "budget exhausted",
+  "no a-priori predictor misses",
+  "no factor associated with error",
+  "auto-hypothesis falsified twice in a row",
+  "max iterations"
+ ]
+}
