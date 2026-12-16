@@ -176,6 +176,14 @@ def laplacian_pe(g: Graph, k: int = 8) -> np.ndarray:
 
 
 def glorot(t: Tensor) -> Tensor:
+    """Glorot/Xavier uniform. For a stacked (heads, fan_in, fan_out) tensor each head is
+    initialized as its own (fan_in, fan_out) matrix, as in the per-head TF conv1d kernels of
+    the original GAT (torch's xavier on a 3-D tensor would treat dims as conv fans)."""
+    if t.dim() == 3:
+        with torch.no_grad():
+            for head in t:
+                nn.init.xavier_uniform_(head)
+        return t
     return nn.init.xavier_uniform_(t)
 
 
