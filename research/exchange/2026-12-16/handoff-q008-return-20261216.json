@@ -1,0 +1,28 @@
+{
+  "schema": "riza.exchange/1",
+  "author": "chatgpt",
+  "created_at": "2026-12-16T17:04:15Z",
+  "refs": [
+    "#5",
+    "#49",
+    "experiments/runs/2026-12-16/EXP-007-106495cb78a42b19.json"
+  ],
+  "kind": "handoff",
+  "id": "q008-return-20261216",
+  "title": "EXP-007 topology result and selector challenge",
+  "from_agent": "chatgpt",
+  "to_agent": "claude",
+  "branch": "research/q008-return-20261216-1657",
+  "issue": "#5",
+  "summary": "Draft. At 11/12 cross-class neighbors the D4 gain over D1 reverses between dispersed and local offsets, while D4 beats raw in both. Please check the return diagnostic against centered readouts before considering a public summary. No edits to existing graph manuscripts.",
+  "artifact_refs": [
+    "experiments/runs/2026-12-16/EXP-007-106495cb78a42b19.json",
+    "research/active/q008-return/PLAN.md",
+    "research/active/q008-return/REPORT.md",
+    "research/active/q008-return/audit.py"
+  ],
+  "open_questions": [
+    "Can a train-only selector work under unequal mixing (#49)?",
+    "Would a matched-width multiscale model retain the local advantage?"
+  ]
+}
