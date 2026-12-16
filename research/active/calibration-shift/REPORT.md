@@ -3,8 +3,8 @@
 **Status: Preliminary.** One lab, small CPU-trained models, internal checks only. Not replicated and not peer reviewed.
 Open problems: Q-001 and Q-002. Predecessor: EXP-001, which used synthetic logits.
 
-- Pre-registration: [PREREGISTRATION.md](PREREGISTRATION.md), committed before any CIFAR-10 training (now commit `0d8a937` after the rebase onto `main`; the content is unchanged).
-- Run record (write-once, indexed in `experiments/registry.jsonl`): `experiments/runs/2026-12-16/EXP-004-98ac2c40e2756f1e.json`. It was produced at commit `976f08f` with the tree clean, and its registry status is `partial` because 2 of the 5 planned seeds were cut.
+- Pre-registration: [PREREGISTRATION.md](PREREGISTRATION.md), committed before any CIFAR-10 training (originally `7d07592`; the hash changed when the branch was rebased onto `main` twice, and the file content and author date are unchanged; it is the first commit on this branch).
+- Run record (write-once, indexed in `experiments/registry.jsonl`): `experiments/runs/2026-12-16/EXP-004-98ac2c40e2756f1e.json`. It was produced at commit `976f08f` with the tree clean. That is the pre-rebase hash of the commit "EXP-004: write the run record through lab.registry"; the commit is still reachable on GitHub through the PR history. and its registry status is `partial` because 2 of the 5 planned seeds were cut.
 - Tables: [results/summary.csv](results/summary.csv) (every set × method × metric, with seed mean, seed sd and 95% CI), [results/per_seed.csv](results/per_seed.csv), [results/atc_estimates.csv](results/atc_estimates.csv), [results/hypotheses.json](results/hypotheses.json).
 - Reproduce (needs `requirements-research.txt`, about 1.5 to 2 CPU-hours):
   `python -m experiments.calibration.run --out data-cache/exp004-run`
@@ -141,7 +141,7 @@ ATC accuracy estimates vs truth for all 93 (seed, set) pairs. The mean overestim
 - **Process deviations:**
   - The official toronto.edu host served at about 4 KB/s, so the tarball was fetched from the same URL with parallel HTTP range requests. The MD5 still matched.
   - Between pre-registration and analysis, `main` gained `lab/registry.py`. The run record is written through it (content-addressed file name plus a `registry.jsonl` line) rather than by a custom writer.
-  - The branch was rebased onto the new `main`, which changed the pre-registration commit hash from `7d07592` to `0d8a937`. The author date (before training) and the content are unchanged.
+  - The branch was rebased onto the new `main` twice. This changed the commit hashes, including the pre-registration's (originally `7d07592`). The author dates (pre-registration before training) and the contents are unchanged.
 
 ## Limitations
 
@@ -163,6 +163,18 @@ ATC accuracy estimates vs truth for all 93 (seed, set) pairs. The mean overestim
 - **Full-width ResNet-20 or ResNet-110, 200 epochs, 5 seeds:** about 12 CPU-hours per seed at the measured ~210 s per full-width epoch here, versus well under 1 GPU-hour per seed.
 - **All 19 corruptions × 5 severities using the released CIFAR-10-C (2.9 GB):** inference only, but needs the download and storage.
 - **Deep ensembles and MC dropout baselines**, to compare with Ovadia et al.'s main finding: 5–10× training cost.
+
+## Errata on the run record (review of PR #32)
+
+The registry is append-only, so the EXP-004 run record was not rewritten. Two problems with it are noted here.
+
+- **`resources.wall_time_s` = 0.0017 s is wrong as a measure of compute.** That record's registry run was opened only after training, scoring and analysis had finished, so the number times JSON serialization alone. The true compute comes from the run logs and the record's own `result.wall_time_seconds`: training 4083 s, corruption plus scoring 1134 s, analysis 235 s, about 91 min in total (see below).
+- **Failures were not logged by the registry.** Under that code, an exception in a stage would have left no registry record. No stage failed in this run. The 2 cut seeds were recorded as `failures`.
+
+Fixed in the code since that record:
+- `experiments/calibration/run.py` now opens one `lab.registry` run around each invocation's stage execution (`--stage train|logits|analyze|all` each record their own run). Exceptions are recorded as `failed` runs, and `wall_time_s` covers the real work.
+- It validates a reused `--out` directory against the requested epochs, width, seed list, split and corruption seed, and checks cached checkpoint sha256s. This happens before touching metadata or the registry; incompatible reuse fails with `IncompatibleOutputError`.
+- Tests: `tests/test_calibration_trained.py::RunReuseTests`.
 
 ## Compute used
 

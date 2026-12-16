@@ -67,7 +67,12 @@ def _versions() -> dict:
             "scipy": scipy.__version__, "matplotlib": matplotlib.__version__, "platform": platform.platform()}
 
 
-def analyze(out: Path, cfg, n_boot: int, registry_root: Path, report_dir: Path, commit: str, dirty: bool, log) -> Path:
+def analyze(out: Path, cfg, n_boot: int, report_dir: Path, commit: str, dirty: bool, log) -> dict:
+    """Fit calibrators, bootstrap metrics, evaluate H1-H5, write CSVs/figures; return the result payload.
+
+    The caller (run.py) owns the lab.registry run that stores this payload, so failures and the
+    true wall time of every stage are recorded.
+    """
     t0 = time.time()
     meta = json.loads((out / "train_meta.json").read_text())
     seeds = sorted(int(s) for s in meta["seeds"])
@@ -279,7 +284,7 @@ def analyze(out: Path, cfg, n_boot: int, registry_root: Path, report_dir: Path, 
     }
     artifact = _finite_json(artifact)
     (res / "hypotheses.json").write_text(json.dumps(_finite_json(hyp), indent=2), encoding="utf-8")
-    return _write_registry_record(artifact, registry_root, log)
+    return artifact
 
 
 def _finite_json(x):
@@ -295,34 +300,6 @@ def _finite_json(x):
     if isinstance(x, np.bool_):
         return bool(x)
     return x
-
-
-def _write_registry_record(artifact: dict, registry_root: Path, log) -> Path:
-    """Write the write-once, content-addressed record via the lab registry (lab/registry.py)."""
-    from lab.registry import Dataset, Registry
-
-    reg = Registry(registry_root)
-    ds = artifact["dataset"]
-    with reg.run("EXP-004", title=artifact["title"], hypothesis="; ".join(f"{k}: {v}" for k, v in artifact["hypothesis"].items()),
-                 open_problems=artifact["open_problems"], sources=[s["id"] for s in artifact["sources"]],
-                 config=artifact["config"], seeds=artifact["seeds"],
-                 datasets=[Dataset("cifar-10-python.tar.gz", "md5:" + ds["md5_verified"], ds["sha256"])],
-                 packages=["torch", "numpy", "scipy", "matplotlib"]) as run:
-        for r in artifact["summary"]:
-            if r["metric"] in ("ece", "nll", "accuracy") and (r["set"] == "clean" or r["severity"] == 5):
-                run.log_metric(f"{r['metric']}_seed_mean", r["seed_mean"], split=r["set"], method=r["method"],
-                               ci95=[r["ci95_lo"], r["ci95_hi"]], seed_sd=r["seed_sd"])
-        run.set_uncertainty("all_metrics", method="95% percentile bootstrap over test examples (paired, B in config) of the seed mean; plus sd across trained seeds",
-                            n_seeds=len(artifact["seeds"]))
-        for f in artifact["failures"]:
-            run.note_failure(f)
-        run.add_limitation(artifact["limitations"])
-        for d in artifact["deviations"]:
-            run.add_limitation("deviation: " + d)
-        run.attach_result(artifact)
-    log(f"registry record {run.path} sha256 {run.sha256}")
-    assert run.path is not None
-    return run.path
 
 
 def _figures(get, rel_curves, adapt, res: Path) -> list[str]:

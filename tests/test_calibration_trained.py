@@ -186,5 +186,93 @@ class CorruptionAndDataTests(unittest.TestCase):
         self.assertAlmostEqual(kendall_w(np.array([[1, 2, 3], [3, 2, 1]])), 0.0)
 
 
+@unittest.skipUnless(HAS_DEPS, "torch/numpy/scipy not installed (research extras)")
+class RunReuseTests(unittest.TestCase):
+    """Cached output directories must match the requested configuration before anything is touched."""
+
+    def _meta(self, out, **over):
+        import json
+        from experiments.calibration.run import expected_meta
+        from experiments.calibration.train import TrainConfig
+
+        meta = {"seeds": {}, "skipped_seeds": [], "dataset_sha256": "a" * 64, "dataset_md5": "b" * 32,
+                **expected_meta(TrainConfig(epochs=10, width=8), (11, 23)), **over}
+        (out / "train_meta.json").write_text(json.dumps(meta))
+        return meta
+
+    def test_fresh_and_matching_dirs_are_accepted(self):
+        from experiments.calibration.run import check_compatible
+        from experiments.calibration.train import TrainConfig
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            self.assertIsNone(check_compatible(out, TrainConfig(), (11, 23)))
+            meta = self._meta(out)
+            self.assertEqual(check_compatible(out, TrainConfig(epochs=10, width=8), (11, 23)), meta)
+
+    def test_mismatches_are_rejected(self):
+        from experiments.calibration.run import IncompatibleOutputError, check_compatible
+        from experiments.calibration.train import TrainConfig
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            self._meta(out)
+            for cfg, seeds, word in ((TrainConfig(epochs=12, width=8), (11, 23), "epochs"),
+                                     (TrainConfig(epochs=10, width=16), (11, 23), "width"),
+                                     (TrainConfig(epochs=10, width=8), (11, 37), "seeds_requested")):
+                with self.assertRaises(IncompatibleOutputError) as ctx:
+                    check_compatible(out, cfg, seeds)
+                self.assertIn(word, str(ctx.exception))
+
+    def test_tampered_checkpoint_and_extra_seed_rejected(self):
+        from experiments.calibration.run import IncompatibleOutputError, check_compatible
+        from experiments.calibration.train import TrainConfig
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            (out / "ckpt").mkdir()
+            (out / "ckpt" / "seed11.pt").write_bytes(b"changed")
+            self._meta(out, seeds={"11": {"checkpoint_sha256": "0" * 64}})
+            with self.assertRaises(IncompatibleOutputError):
+                check_compatible(out, TrainConfig(epochs=10, width=8), (11, 23))
+            self._meta(out, seeds={"71": {}})
+            with self.assertRaises(IncompatibleOutputError):
+                check_compatible(out, TrainConfig(epochs=10, width=8), (11, 23))
+
+    def test_cli_rejects_before_touching_metadata_or_registry(self):
+        from experiments.calibration.run import IncompatibleOutputError, main
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out, reg = Path(tmp) / "out", Path(tmp) / "reg"
+            out.mkdir()
+            self._meta(out)
+            before = (out / "train_meta.json").read_bytes()
+            with self.assertRaises(IncompatibleOutputError):
+                main(["--out", str(out), "--stage", "analyze", "--epochs", "12", "--seeds", "11", "23",
+                      "--registry-root", str(reg), "--report-dir", str(Path(tmp) / "rep")])
+            self.assertEqual((out / "train_meta.json").read_bytes(), before)
+            self.assertFalse((reg / "experiments" / "registry.jsonl").exists())
+            self.assertFalse((out / "run.log").exists())
+
+    def test_stage_failure_is_recorded_as_failed_run(self):
+        import json
+
+        from experiments.calibration.run import main
+        from lab.registry import Registry
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out, reg = Path(tmp) / "out", Path(tmp) / "reg"
+            out.mkdir()
+            self._meta(out)  # compatible metadata but no logits: analysis must fail inside the run
+            with self.assertRaises(FileNotFoundError):
+                main(["--out", str(out), "--stage", "analyze", "--seeds", "11", "23",
+                      "--registry-root", str(reg), "--report-dir", str(Path(tmp) / "rep")])
+            entries = Registry(reg).entries()
+            self.assertEqual([e["status"] for e in entries], ["failed"])
+            record = json.loads((reg / entries[0]["path"]).read_text(encoding="utf-8"))
+            self.assertEqual(record["failures"][0]["kind"], "exception")
+            self.assertEqual(Registry(reg).verify(), [])
+
+
 if __name__ == "__main__":
     unittest.main()
