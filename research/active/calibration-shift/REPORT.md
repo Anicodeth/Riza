@@ -190,15 +190,15 @@ None of the pre-registered verdicts changes. The claims "ATC-TS significantly be
 **What ECE measures.**
 - At severity 5, ECE equals the mean overconfidence gap: ECE − |mean confidence − accuracy| ≤ 0.05 points for every non-oracle method except ATC-TS on contrast. Method rankings there only reflect how far each map lowers confidence. ATC-TS's ECE is bounded below by its ATC-MC accuracy error.
 - On clean data, the plug-in 15-bin ECE of a perfectly calibrated model with the same confidence histogram is about 0.89% ± 0.20% at n = 10k. TS's 1.06% is at that floor.
-- The pooled signed gap fell from 1.59% to 0.16% (about 90%), and a Kumar et al.-style debiased RMS calibration error fell from 1.76% to 0.
+- The pooled signed gap fell from 1.59% to 0.16% (about 90%), and a Kumar et al.-style debiased RMS calibration error (an L2 measure, not on the ECE scale) fell from 1.76% to 0.
 
 **Reproduction.** The cached logits and checkpoints had been deleted with the original worktree, so we retrained seed 11 from the committed code. The retrained checkpoint and its validation, clean and severity-5 logits match the registered sha256s bit for bit, and the re-fitted per-seed ECEs match exactly. Seeds 23 and 37 were not retrained (CPU budget). The retraining invocation was stopped after seed 11, before it could write a registry record. The record was created afterwards from its log and outputs by `experiments/calibration/record_rerun.py`: `experiments/runs/2026-12-16/EXP-004-91e47ddc02435b59.json`, status `partial`.
 
-**Seed 11, descriptive.** ATC-NE was 2–6 ECE points better than ATC-MC under noise, blur and pixelation, but still overestimated accuracy by 13–36 points. It was worse under contrast. The trivial average-confidence estimator was close to ATC-MC under noise and pixelation.
+**Seed 11, descriptive.** ATC-NE was 2–6 ECE points better than ATC-MC under noise, blur and pixelation, but still overestimated accuracy by 12–36 points. It was worse under contrast. The trivial average-confidence estimator was close to ATC-MC under noise and pixelation.
 
 **Provenance (disclosed).**
 - The pre-registration was committed as `7d07592` at 12:15:51 +0300 (tag `provenance/exp004-preregistration`).
-- Training started at 12:16:21 +0300 according to the original stage log (`results/original_stage_log.txt`). That is 30 s later, and before the experiment code was committed (`f6a01c6`, 12:25:29 +0300).
+- Training started at 12:16:21 +0300 according to the original stage log (`results/original_stage_log.txt`, a console transcript of the train and logits stages only). That is 30 s later, and before the experiment code was committed (`f6a01c6`, 12:25:29 +0300).
 - The training code files are byte-identical between `f6a01c6` and the analysis-time commit `976f08f` (tag `provenance/exp004-run-record-commit`). The run record's commit and clean-tree flag were captured at analysis time only.
 - All of these timestamps are self-asserted local git metadata. The first external timestamp, the branch push at 13:56 +0300, postdates the results. Future studies should push or externally timestamp a pre-registration before training.
 

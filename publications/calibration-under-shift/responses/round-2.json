@@ -1,0 +1,64 @@
+{
+  "answers": [
+    {
+      "reviewer": "r1-calibration",
+      "concern": 0,
+      "action": "fixed",
+      "text": "Abstract, 'Severity 5' bullet: the statement now covers only the in-distribution maps (and ATC-TS except on contrast) and says it does not hold for the target-fitted temperature. The meta.json abstract and the public summary (experiments/summaries/EXP-004.json) were qualified in the same way."
+    },
+    {
+      "reviewer": "r1-calibration",
+      "concern": 1,
+      "action": "fixed",
+      "text": "experiments/calibration/posthoc.py _debiased now takes bin membership from each example's equal-width bin index (bins_keep), not from gap_cols != 0. DebiasedMembershipTests covers a zero-gap example with a hand-computed value. Section 4.4 explains why the registered seed-11 values are unaffected: probabilities are clipped and renormalised, so top-label confidence is strictly between 0 and 1 and no example has a gap of exactly zero. That record was not rewritten."
+    },
+    {
+      "reviewer": "r1-calibration",
+      "concern": 2,
+      "action": "fixed",
+      "text": "Section 4.3: the table headers now give the scale and sample size of each column, 'ECE floor (L1, per 10k)' and 'debiased RMS calibration error (L2, pooled 30k)'. A sentence says the columns are not on the same scale and should not be compared directly. The seed-11 debiased figure in section 4.4 and the REPORT.md bullet carry the same L2 label."
+    },
+    {
+      "reviewer": "r2-statistics",
+      "concern": 0,
+      "action": "fixed",
+      "text": "The manuscript abstract now reads '1.5–2.3 points on seed means (1.25–2.78 across individual seeds), positive in every seed and corruption'. meta.json reads '1.5-2.3 points on seed means (1.25-2.78 per seed), in every network'. The public summary headline and the H2 finding were changed the same way."
+    },
+    {
+      "reviewer": "r2-statistics",
+      "concern": 1,
+      "action": "fixed",
+      "text": "The section 6.1 run.py bullet is replaced. The timing field (score_seconds) was added to the uncommitted working tree between the training start (12:16:21) and the code commit f6a01c6 (12:25:29). The running training process had already loaded run.py without it, and git cannot show that change. Between f6a01c6 and 976f08f, run.py differs only in --artifact-dir becoming --registry-root and the analyze() call that uses it, and analysis.py only in the registry writer and _finite_json; these are analysis-stage I/O, and the hypothesis logic is unchanged."
+    },
+    {
+      "reviewer": "r2-statistics",
+      "concern": 2,
+      "action": "fixed",
+      "text": "Section 5, H5 'Part 1, example level' now says the 99.17% percentile intervals come from B = 1000 resamples, about 4 draws per tail, so their endpoints carry Monte Carlo error, and that the part-1 conclusion rests on the seed-level test."
+    },
+    {
+      "reviewer": "r3-replication",
+      "concern": 0,
+      "action": "fixed",
+      "text": "Section 4.4: seed-11 Gaussian-noise true accuracy now prints as 0.32 (record value 0.3249). The ATC-NE overestimate range is now 12–36 points (blur 0.4953 - 0.3709 = 12.4 pp), corrected in both manuscript.md and REPORT.md. No conclusion changes."
+    },
+    {
+      "reviewer": "r3-replication",
+      "concern": 1,
+      "action": "fixed",
+      "text": "Section 8 now cites the commits behind both revision records with their tags: EXP-004-9046b646 at 1ca0dc8 (provenance/exp004-posthoc-run) and EXP-004-91e47ddc at 9143d71 (provenance/exp004-seed11-retrain). Both tags resolve on origin."
+    },
+    {
+      "reviewer": "r3-replication",
+      "concern": 2,
+      "action": "fixed",
+      "text": "Going forward, posthoc.py stores every recomputed per-file logit sha256 in the run record (result.rerun_logits_recomputed_sha256), via verify_logits(..., hashes). As instructed, existing append-only records were not rewritten. Section 8 states the limitation: EXP-004-9046b646 records only a per-seed verdict, EXP-004-91e47ddc has hashes for val.npy and clean.npy only, and the posthoc.py at head (shared example draws, bin-index membership, stored hashes) has not yet produced a registered result."
+    },
+    {
+      "reviewer": "r3-replication",
+      "concern": 3,
+      "action": "fixed",
+      "text": "Section 6.1 and REPORT.md now describe original_stage_log.txt as a console transcript of the background job that ran the train and logits stages only. It ends with the shell's exit line at 13:45:01, and the analyze stage ran separately, finishing at 13:49:12. The usage lines in run.py and posthoc.py now show --registry-root <scratch dir> and warn that without it each invocation appends to this repository's lab registry; section 8 repeats the warning. The default itself is unchanged, because the lab's own runs are meant to be registered."
+    }
+  ]
+}
