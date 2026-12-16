@@ -1,0 +1,14 @@
+{
+ "note": "Machine-checkable mirror of PROGRAM.md hypotheses. The loop reads statuses from here and only PROPOSES changes (outcomes/*.json); humans edit statuses after review.",
+ "hypotheses": [
+  {"id": "H2", "status": "Preliminary",
+   "statement": "Theory (node-exact, Theorem B) predicts the empirically best linear-SGC depth on CSBM within the one-SE set in at least 80% of cells and beats the gap-only predictor.",
+   "check": {"kind": "csbm_hit_rate", "predictor": "node_exact_accuracy", "min_rate": 0.8, "beats": "gap_only"}},
+  {"id": "H2-apriori", "status": "Hypothesis",
+   "statement": "The a-priori mean-field predictor (sees only n, dbar, gamma, s) hits the one-SE set in at least 80% of CSBM cells.",
+   "check": {"kind": "csbm_hit_rate", "predictor": "mean_field", "min_rate": 0.8}},
+  {"id": "H3", "status": "Preliminary",
+   "statement": "On real graphs the label-spectral (white) predictor hits the observed best SGC depth at least as often as the gap-only rule.",
+   "check": {"kind": "planetoid_hits", "predictor": "white", "baseline": "gap"}}
+ ]
+}

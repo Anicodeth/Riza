@@ -1,0 +1,139 @@
+{
+  "config": {
+    "core_code_sha256_lf": "111cdd7dfbacfc3adf3822b1afece0dcd50df9995527ca7f3c642d1fe33ad27a",
+    "design": {
+      "L_grid": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "cells": [
+        {
+          "dbar": 6,
+          "feature_snr_s": 2.0,
+          "gamma": 0.2,
+          "n": 1000
+        },
+        {
+          "dbar": 6,
+          "feature_snr_s": 2.0,
+          "gamma": 0.4,
+          "n": 1000
+        },
+        {
+          "dbar": 6,
+          "feature_snr_s": 2.0,
+          "gamma": 0.5,
+          "n": 1000
+        },
+        {
+          "dbar": 6,
+          "feature_snr_s": 2.0,
+          "gamma": 0.7,
+          "n": 1000
+        },
+        {
+          "dbar": 6,
+          "feature_snr_s": 2.0,
+          "gamma": 0.8,
+          "n": 1000
+        },
+        {
+          "dbar": 6,
+          "feature_snr_s": 2.0,
+          "gamma": 0.9,
+          "n": 1000
+        }
+      ],
+      "feature_draws_per_graph": 6,
+      "graphs_per_cell": 6,
+      "seed": 20262216
+    },
+    "experiment_code_sha256_lf": "a38cf2f8f990a90d97a6b29c35db18388f462a775b5e167a7908aa28711d04f5",
+    "loop_code_sha256_lf": "b32b1d1a95518683b984c3d9fd9d8ec943e28095ff1fb443bc18cd0a896aafd3",
+    "proposal": "mathematical-proofs/useful-depth/loop/proposals/iter-1.json",
+    "proposal_sha256": "5bfd18802feb97a523e4ed8cae4ac7d6849f3a2d1c344cf473815d31614e42d9"
+  },
+  "datasets": [],
+  "environment": {
+    "implementation": "CPython",
+    "lab_version": "0.1.0",
+    "machine": "AMD64",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "system": "Windows"
+  },
+  "experiment_id": "EXP-006.loop1",
+  "failures": [
+    {
+      "kind": "exception",
+      "message": "seed must be integer",
+      "traceback": "Traceback (most recent call last):\n  File \"E:\\Work Projects\\riza-wt\\theory\\lab\\registry.py\", line 353, in run\n    yield run\n  File \"E:\\Work Projects\\riza-wt\\theory\\mathematical-proofs\\useful-depth\\loop\\recursive_loop.py\", line 280, in execute\n    cell = exp006.csbm_cell(int(c[\"n\"]), float(c[\"dbar\"]), float(c[\"gamma\"]), float(c[\"feature_snr_s\"]),\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\Work Projects\\riza-wt\\theory\\mathematical-proofs\\useful-depth\\numerical\\exp006.py\", line 184, in csbm_cell\n    brng = np.random.default_rng([n, dbar, int(1000 * gamma) % 100000, int(100 * s), G, R, 7])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"numpy/random/_generator.pyx\", line 5083, in numpy.random._generator.default_rng\n  File \"numpy/random/_pcg64.pyx\", line 123, in numpy.random._pcg64.PCG64.__init__\n  File \"numpy/random/bit_generator.pyx\", line 548, in numpy.random.bit_generator.BitGenerator.__init__\n  File \"numpy/random/bit_generator.pyx\", line 325, in numpy.random.bit_generator.SeedSequence.__init__\n  File \"numpy/random/bit_generator.pyx\", line 399, in numpy.random.bit_generator.SeedSequence.get_assembled_entropy\n  File \"numpy/random/bit_generator.pyx\", line 153, in numpy.random.bit_generator._coerce_to_uint32_array\n  File \"numpy/random/bit_generator.pyx\", line 141, in numpy.random.bit_generator._coerce_to_uint32_array\nTypeError: seed must be integer\n",
+      "type": "TypeError"
+    }
+  ],
+  "finished_at": "2026-12-16T12:56:28Z",
+  "git": {
+    "commit": "42aed81848e3259dcc402ac58c74c4f2eecc7e68",
+    "dirty": false
+  },
+  "hypothesis": "UD-AUTO-1 + H2 out-of-sample",
+  "limitations": [],
+  "metrics": [],
+  "open_problems": [],
+  "resources": {
+    "peak_memory_bytes": 149151744,
+    "peak_memory_source": "GetProcessMemoryInfo PeakWorkingSetSize; process lifetime peak",
+    "wall_time_s": 14.944194
+  },
+  "result": null,
+  "run_uuid": "843835ffdbd947ef82e753b73656fc60",
+  "schema": "riza.run/1",
+  "seeds": [
+    20262216
+  ],
+  "sources": [
+    "oono2020",
+    "kipf2017",
+    "wu2019",
+    "rusch2023"
+  ],
+  "started_at": "2026-12-16T12:56:13Z",
+  "status": "failed",
+  "title": "Recursive loop iteration 1: The best-depth error |dL| of the a-priori predictor 'closed_form' is monotone increasing in gamma (Spearman on the cells",
+  "uncertainty": {}
+}

@@ -1,0 +1,83 @@
+{
+ "H2_out_of_sample": {
+  "cells": 6,
+  "gap_only_hit": 0,
+  "mean_field_hit": 2,
+  "node_exact_exact": 4,
+  "node_exact_hit": 5
+ },
+ "auto_hypothesis": "UD-AUTO-2",
+ "dL_by_factor": [
+  [
+   0.2,
+   0
+  ],
+  [
+   0.4,
+   2
+  ],
+  [
+   0.5,
+   23
+  ],
+  [
+   0.7,
+   31
+  ]
+ ],
+ "evaluation_after": [
+  {
+   "current_status": "Preliminary",
+   "detail": {
+    "baseline": {
+     "hit_rate": 0.2333,
+     "predictor": "gap_only"
+    },
+    "cells": 30,
+    "exact_rate": 0.7667,
+    "hit_rate": 0.9667,
+    "min_rate": 0.8
+   },
+   "id": "H2",
+   "proposed_status": "Preliminary",
+   "verdict": "supported"
+  },
+  {
+   "current_status": "Hypothesis",
+   "detail": {
+    "cells": 30,
+    "exact_rate": 0.4667,
+    "hit_rate": 0.5667,
+    "min_rate": 0.8
+   },
+   "id": "H2-apriori",
+   "proposed_status": "Hypothesis (falsified by loop; needs review)",
+   "verdict": "falsified"
+  },
+  {
+   "current_status": "Preliminary",
+   "detail": {
+    "datasets": 3,
+    "hits": {
+     "gap": 0,
+     "white": 3
+    },
+    "note": "post hoc and oracle labels; cannot move status above Preliminary"
+   },
+   "id": "H3",
+   "proposed_status": "Preliminary",
+   "verdict": "supported"
+  }
+ ],
+ "proposal": {
+  "path": "mathematical-proofs/useful-depth/loop/proposals/iter-2.json",
+  "sha256": "58d80b134a86743ef9e4dc1485ff768bb56fb6c596c08e5129785debcdfd8ca5"
+ },
+ "proposed_status": "Preliminary",
+ "record": {
+  "path": "experiments/runs/2026-12-16/EXP-006.loop2-e054f7f505fd3417.json",
+  "sha256": "e054f7f505fd34176822720ca575ffa27835faa5721950e5c9d7885a3ebee7a2"
+ },
+ "spearman_new_cells": 1.0,
+ "verdict": "supported"
+}
