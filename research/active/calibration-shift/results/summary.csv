@@ -1,0 +1,1086 @@
+set,corruption,severity,method,group,metric,seed_mean,seed_sd,ci95_lo,ci95_hi,n_seeds
+clean,clean,0,uncal,none,accuracy,0.811100,0.002524,0.804500,0.817435,3
+clean,clean,0,uncal,none,nll,0.551525,0.007399,0.534265,0.569969,3
+clean,clean,0,uncal,none,brier,0.267640,0.003007,0.259556,0.276054,3
+clean,clean,0,uncal,none,ece,0.018755,0.001002,0.016544,0.024773,3
+clean,clean,0,uncal,none,ace,0.016450,0.001791,0.014113,0.022394,3
+clean,clean,0,ts,id-fitted,accuracy,0.811100,0.002524,0.804500,0.817435,3
+clean,clean,0,ts,id-fitted,nll,0.549092,0.007157,0.532913,0.566863,3
+clean,clean,0,ts,id-fitted,brier,0.267182,0.002926,0.259328,0.275341,3
+clean,clean,0,ts,id-fitted,ece,0.010596,0.001289,0.010710,0.016985,3
+clean,clean,0,ts,id-fitted,ace,0.008144,0.001550,0.009157,0.015206,3
+clean,clean,0,vs,id-fitted,accuracy,0.811767,0.002810,0.805066,0.818033,3
+clean,clean,0,vs,id-fitted,nll,0.548227,0.007682,0.531772,0.566058,3
+clean,clean,0,vs,id-fitted,brier,0.266802,0.002978,0.258700,0.274888,3
+clean,clean,0,vs,id-fitted,ece,0.009347,0.004031,0.010295,0.016773,3
+clean,clean,0,vs,id-fitted,ace,0.009365,0.003055,0.010197,0.016121,3
+clean,clean,0,hist,id-fitted,accuracy,0.810300,0.003175,0.803665,0.816668,3
+clean,clean,0,hist,id-fitted,nll,0.629633,0.022918,0.608149,0.651259,3
+clean,clean,0,hist,id-fitted,brier,0.273281,0.002861,0.264948,0.281885,3
+clean,clean,0,hist,id-fitted,ece,0.024454,0.004275,0.022467,0.030204,3
+clean,clean,0,hist,id-fitted,ace,0.027295,0.004589,0.024489,0.032741,3
+clean,clean,0,iso,id-fitted,accuracy,0.811067,0.002548,0.804400,0.817703,3
+clean,clean,0,iso,id-fitted,nll,0.614269,0.004850,0.586725,0.643277,3
+clean,clean,0,iso,id-fitted,brier,0.268708,0.002674,0.260481,0.276872,3
+clean,clean,0,iso,id-fitted,ece,0.013497,0.000210,0.012788,0.019933,3
+clean,clean,0,iso,id-fitted,ace,0.011842,0.000446,0.010865,0.017959,3
+clean,clean,0,atc_ts,label-free target adaptation,accuracy,0.811100,0.002524,0.804500,0.817435,3
+clean,clean,0,atc_ts,label-free target adaptation,nll,0.549405,0.006820,0.532830,0.567338,3
+clean,clean,0,atc_ts,label-free target adaptation,brier,0.267231,0.002883,0.259301,0.275478,3
+clean,clean,0,atc_ts,label-free target adaptation,ece,0.011436,0.001162,0.011515,0.018213,3
+clean,clean,0,atc_ts,label-free target adaptation,ace,0.009007,0.002239,0.009840,0.016095,3
+clean,clean,0,oracle_ts,oracle (target labels),accuracy,0.811100,0.002524,0.804500,0.817435,3
+clean,clean,0,oracle_ts,oracle (target labels),nll,0.549000,0.007092,0.532950,0.566633,3
+clean,clean,0,oracle_ts,oracle (target labels),brier,0.267188,0.002924,0.259389,0.275270,3
+clean,clean,0,oracle_ts,oracle (target labels),ece,0.010174,0.000860,0.010401,0.016642,3
+clean,clean,0,oracle_ts,oracle (target labels),ace,0.008206,0.001306,0.009140,0.015151,3
+gaussian_noise_1,gaussian_noise,1,uncal,none,accuracy,0.649833,0.011486,0.641467,0.658002,3
+gaussian_noise_1,gaussian_noise,1,uncal,none,nll,1.070520,0.051148,1.043860,1.098902,3
+gaussian_noise_1,gaussian_noise,1,uncal,none,brier,0.485972,0.016223,0.475504,0.496858,3
+gaussian_noise_1,gaussian_noise,1,uncal,none,ece,0.107359,0.011077,0.100614,0.113910,3
+gaussian_noise_1,gaussian_noise,1,uncal,none,ace,0.107248,0.011230,0.100316,0.113905,3
+gaussian_noise_1,gaussian_noise,1,ts,id-fitted,accuracy,0.649833,0.011486,0.641467,0.658002,3
+gaussian_noise_1,gaussian_noise,1,ts,id-fitted,nll,1.044130,0.046615,1.019140,1.070815,3
+gaussian_noise_1,gaussian_noise,1,ts,id-fitted,brier,0.480176,0.015413,0.470002,0.490668,3
+gaussian_noise_1,gaussian_noise,1,ts,id-fitted,ece,0.089543,0.009036,0.082796,0.096331,3
+gaussian_noise_1,gaussian_noise,1,ts,id-fitted,ace,0.089423,0.009227,0.082577,0.096033,3
+gaussian_noise_1,gaussian_noise,1,vs,id-fitted,accuracy,0.653533,0.007430,0.645263,0.661667,3
+gaussian_noise_1,gaussian_noise,1,vs,id-fitted,nll,1.028858,0.038132,1.004330,1.055302,3
+gaussian_noise_1,gaussian_noise,1,vs,id-fitted,brier,0.475262,0.012495,0.465051,0.485815,3
+gaussian_noise_1,gaussian_noise,1,vs,id-fitted,ece,0.089517,0.008259,0.082727,0.096484,3
+gaussian_noise_1,gaussian_noise,1,vs,id-fitted,ace,0.089497,0.008238,0.082592,0.096381,3
+gaussian_noise_1,gaussian_noise,1,hist,id-fitted,accuracy,0.649900,0.011265,0.641624,0.657871,3
+gaussian_noise_1,gaussian_noise,1,hist,id-fitted,nll,1.194824,0.066904,1.165937,1.225167,3
+gaussian_noise_1,gaussian_noise,1,hist,id-fitted,brier,0.493579,0.013471,0.483287,0.504582,3
+gaussian_noise_1,gaussian_noise,1,hist,id-fitted,ece,0.103149,0.005588,0.096750,0.110511,3
+gaussian_noise_1,gaussian_noise,1,hist,id-fitted,ace,0.104780,0.007754,0.098988,0.112092,3
+gaussian_noise_1,gaussian_noise,1,iso,id-fitted,accuracy,0.649867,0.007965,0.641332,0.657806,3
+gaussian_noise_1,gaussian_noise,1,iso,id-fitted,nll,1.234527,0.071413,1.187854,1.281931,3
+gaussian_noise_1,gaussian_noise,1,iso,id-fitted,brier,0.481884,0.013297,0.471655,0.492592,3
+gaussian_noise_1,gaussian_noise,1,iso,id-fitted,ece,0.097160,0.002283,0.090544,0.104206,3
+gaussian_noise_1,gaussian_noise,1,iso,id-fitted,ace,0.097103,0.002264,0.090356,0.103864,3
+gaussian_noise_1,gaussian_noise,1,atc_ts,label-free target adaptation,accuracy,0.649833,0.011486,0.641467,0.658002,3
+gaussian_noise_1,gaussian_noise,1,atc_ts,label-free target adaptation,nll,1.021056,0.040671,0.997874,1.046075,3
+gaussian_noise_1,gaussian_noise,1,atc_ts,label-free target adaptation,brier,0.474615,0.014230,0.464844,0.484726,3
+gaussian_noise_1,gaussian_noise,1,atc_ts,label-free target adaptation,ece,0.067891,0.005651,0.061394,0.074592,3
+gaussian_noise_1,gaussian_noise,1,atc_ts,label-free target adaptation,ace,0.067533,0.005814,0.060772,0.074132,3
+gaussian_noise_1,gaussian_noise,1,oracle_ts,oracle (target labels),accuracy,0.649833,0.011486,0.641467,0.658002,3
+gaussian_noise_1,gaussian_noise,1,oracle_ts,oracle (target labels),nll,0.997114,0.035780,0.977386,1.018128,3
+gaussian_noise_1,gaussian_noise,1,oracle_ts,oracle (target labels),brier,0.467593,0.013453,0.458632,0.476543,3
+gaussian_noise_1,gaussian_noise,1,oracle_ts,oracle (target labels),ece,0.012934,0.003134,0.013499,0.021067,3
+gaussian_noise_1,gaussian_noise,1,oracle_ts,oracle (target labels),ace,0.015491,0.005316,0.015782,0.023379,3
+gaussian_noise_2,gaussian_noise,2,uncal,none,accuracy,0.490500,0.031174,0.481698,0.499438,3
+gaussian_noise_2,gaussian_noise,2,uncal,none,nll,1.747455,0.167919,1.713154,1.786172,3
+gaussian_noise_2,gaussian_noise,2,uncal,none,brier,0.724125,0.048643,0.711623,0.736331,3
+gaussian_noise_2,gaussian_noise,2,uncal,none,ece,0.234810,0.023871,0.227131,0.242632,3
+gaussian_noise_2,gaussian_noise,2,uncal,none,ace,0.234733,0.023874,0.226977,0.242504,3
+gaussian_noise_2,gaussian_noise,2,ts,id-fitted,accuracy,0.490500,0.031174,0.481698,0.499438,3
+gaussian_noise_2,gaussian_noise,2,ts,id-fitted,nll,1.678703,0.159564,1.646433,1.714607,3
+gaussian_noise_2,gaussian_noise,2,ts,id-fitted,brier,0.711618,0.048643,0.699493,0.723390,3
+gaussian_noise_2,gaussian_noise,2,ts,id-fitted,ece,0.215409,0.025843,0.207798,0.223177,3
+gaussian_noise_2,gaussian_noise,2,ts,id-fitted,ace,0.215316,0.025691,0.207619,0.223049,3
+gaussian_noise_2,gaussian_noise,2,vs,id-fitted,accuracy,0.500233,0.031979,0.491733,0.508834,3
+gaussian_noise_2,gaussian_noise,2,vs,id-fitted,nll,1.647647,0.148139,1.615349,1.684080,3
+gaussian_noise_2,gaussian_noise,2,vs,id-fitted,brier,0.702524,0.049422,0.690266,0.714477,3
+gaussian_noise_2,gaussian_noise,2,vs,id-fitted,ece,0.209654,0.034238,0.202036,0.217185,3
+gaussian_noise_2,gaussian_noise,2,vs,id-fitted,ace,0.209247,0.034517,0.201524,0.216884,3
+gaussian_noise_2,gaussian_noise,2,hist,id-fitted,accuracy,0.491667,0.030286,0.482965,0.500467,3
+gaussian_noise_2,gaussian_noise,2,hist,id-fitted,nll,1.873158,0.157513,1.838457,1.912203,3
+gaussian_noise_2,gaussian_noise,2,hist,id-fitted,brier,0.732352,0.045694,0.719260,0.744857,3
+gaussian_noise_2,gaussian_noise,2,hist,id-fitted,ece,0.233048,0.018451,0.225311,0.241052,3
+gaussian_noise_2,gaussian_noise,2,hist,id-fitted,ace,0.232733,0.018605,0.224771,0.240707,3
+gaussian_noise_2,gaussian_noise,2,iso,id-fitted,accuracy,0.495533,0.029801,0.486966,0.504403,3
+gaussian_noise_2,gaussian_noise,2,iso,id-fitted,nll,2.133961,0.304443,2.067511,2.206173,3
+gaussian_noise_2,gaussian_noise,2,iso,id-fitted,brier,0.711462,0.046919,0.699162,0.723388,3
+gaussian_noise_2,gaussian_noise,2,iso,id-fitted,ece,0.217142,0.022995,0.209662,0.225253,3
+gaussian_noise_2,gaussian_noise,2,iso,id-fitted,ace,0.217018,0.023096,0.209242,0.224584,3
+gaussian_noise_2,gaussian_noise,2,atc_ts,label-free target adaptation,accuracy,0.490500,0.031174,0.481698,0.499438,3
+gaussian_noise_2,gaussian_noise,2,atc_ts,label-free target adaptation,nll,1.583105,0.121619,1.554358,1.615010,3
+gaussian_noise_2,gaussian_noise,2,atc_ts,label-free target adaptation,brier,0.691988,0.042412,0.680703,0.703000,3
+gaussian_noise_2,gaussian_noise,2,atc_ts,label-free target adaptation,ece,0.181128,0.022259,0.173745,0.188924,3
+gaussian_noise_2,gaussian_noise,2,atc_ts,label-free target adaptation,ace,0.180967,0.022207,0.173321,0.188578,3
+gaussian_noise_2,gaussian_noise,2,oracle_ts,oracle (target labels),accuracy,0.490500,0.031174,0.481698,0.499438,3
+gaussian_noise_2,gaussian_noise,2,oracle_ts,oracle (target labels),nll,1.425108,0.092058,1.405857,1.445505,3
+gaussian_noise_2,gaussian_noise,2,oracle_ts,oracle (target labels),brier,0.644613,0.034726,0.636372,0.652678,3
+gaussian_noise_2,gaussian_noise,2,oracle_ts,oracle (target labels),ece,0.026309,0.007753,0.023916,0.034879,3
+gaussian_noise_2,gaussian_noise,2,oracle_ts,oracle (target labels),ace,0.028201,0.004885,0.026358,0.036761,3
+gaussian_noise_3,gaussian_noise,3,uncal,none,accuracy,0.355633,0.042799,0.348033,0.363633,3
+gaussian_noise_3,gaussian_noise,3,uncal,none,nll,2.481170,0.307571,2.438167,2.521395,3
+gaussian_noise_3,gaussian_noise,3,uncal,none,brier,0.944796,0.080854,0.932400,0.956917,3
+gaussian_noise_3,gaussian_noise,3,uncal,none,ece,0.366100,0.043953,0.358384,0.373635,3
+gaussian_noise_3,gaussian_noise,3,uncal,none,ace,0.366046,0.043867,0.358257,0.373538,3
+gaussian_noise_3,gaussian_noise,3,ts,id-fitted,accuracy,0.355633,0.042799,0.348033,0.363633,3
+gaussian_noise_3,gaussian_noise,3,ts,id-fitted,nll,2.360961,0.291498,2.321111,2.397989,3
+gaussian_noise_3,gaussian_noise,3,ts,id-fitted,brier,0.925967,0.080952,0.913924,0.937601,3
+gaussian_noise_3,gaussian_noise,3,ts,id-fitted,ece,0.346095,0.046277,0.338362,0.353649,3
+gaussian_noise_3,gaussian_noise,3,ts,id-fitted,ace,0.346041,0.046188,0.338306,0.353475,3
+gaussian_noise_3,gaussian_noise,3,vs,id-fitted,accuracy,0.364033,0.041621,0.356067,0.372237,3
+gaussian_noise_3,gaussian_noise,3,vs,id-fitted,nll,2.317234,0.279828,2.278145,2.353630,3
+gaussian_noise_3,gaussian_noise,3,vs,id-fitted,brier,0.915559,0.085870,0.903391,0.927115,3
+gaussian_noise_3,gaussian_noise,3,vs,id-fitted,ece,0.339745,0.054943,0.331922,0.347492,3
+gaussian_noise_3,gaussian_noise,3,vs,id-fitted,ace,0.339620,0.054950,0.331849,0.347135,3
+gaussian_noise_3,gaussian_noise,3,hist,id-fitted,accuracy,0.358900,0.039738,0.351100,0.367303,3
+gaussian_noise_3,gaussian_noise,3,hist,id-fitted,nll,2.509231,0.253377,2.469321,2.545639,3
+gaussian_noise_3,gaussian_noise,3,hist,id-fitted,brier,0.950240,0.075773,0.937674,0.962461,3
+gaussian_noise_3,gaussian_noise,3,hist,id-fitted,ece,0.362782,0.035933,0.354850,0.370163,3
+gaussian_noise_3,gaussian_noise,3,hist,id-fitted,ace,0.362782,0.035933,0.354849,0.370163,3
+gaussian_noise_3,gaussian_noise,3,iso,id-fitted,accuracy,0.361000,0.039725,0.353298,0.369402,3
+gaussian_noise_3,gaussian_noise,3,iso,id-fitted,nll,3.337455,0.695326,3.248551,3.430956,3
+gaussian_noise_3,gaussian_noise,3,iso,id-fitted,brier,0.925806,0.080481,0.913792,0.937825,3
+gaussian_noise_3,gaussian_noise,3,iso,id-fitted,ece,0.346276,0.042496,0.338457,0.354005,3
+gaussian_noise_3,gaussian_noise,3,iso,id-fitted,ace,0.346276,0.042496,0.338189,0.353945,3
+gaussian_noise_3,gaussian_noise,3,atc_ts,label-free target adaptation,accuracy,0.355633,0.042799,0.348033,0.363633,3
+gaussian_noise_3,gaussian_noise,3,atc_ts,label-free target adaptation,nll,2.194272,0.255314,2.159137,2.226842,3
+gaussian_noise_3,gaussian_noise,3,atc_ts,label-free target adaptation,brier,0.895983,0.079238,0.884527,0.907049,3
+gaussian_noise_3,gaussian_noise,3,atc_ts,label-free target adaptation,ece,0.311639,0.051687,0.303888,0.319069,3
+gaussian_noise_3,gaussian_noise,3,atc_ts,label-free target adaptation,ace,0.311633,0.051687,0.303887,0.318951,3
+gaussian_noise_3,gaussian_noise,3,oracle_ts,oracle (target labels),accuracy,0.355633,0.042799,0.348033,0.363633,3
+gaussian_noise_3,gaussian_noise,3,oracle_ts,oracle (target labels),nll,1.741380,0.114105,1.725608,1.757602,3
+gaussian_noise_3,gaussian_noise,3,oracle_ts,oracle (target labels),brier,0.760158,0.037793,0.754161,0.766285,3
+gaussian_noise_3,gaussian_noise,3,oracle_ts,oracle (target labels),ece,0.055958,0.013537,0.050183,0.063220,3
+gaussian_noise_3,gaussian_noise,3,oracle_ts,oracle (target labels),ace,0.057282,0.014544,0.052999,0.065171,3
+gaussian_noise_4,gaussian_noise,4,uncal,none,accuracy,0.308800,0.050304,0.300966,0.316502,3
+gaussian_noise_4,gaussian_noise,4,uncal,none,nll,2.826337,0.372520,2.779087,2.873143,3
+gaussian_noise_4,gaussian_noise,4,uncal,none,brier,1.035976,0.095744,1.023507,1.048268,3
+gaussian_noise_4,gaussian_noise,4,uncal,none,ece,0.426060,0.057409,0.418387,0.433636,3
+gaussian_noise_4,gaussian_noise,4,uncal,none,ace,0.426044,0.057414,0.418305,0.433636,3
+gaussian_noise_4,gaussian_noise,4,ts,id-fitted,accuracy,0.308800,0.050304,0.300966,0.316502,3
+gaussian_noise_4,gaussian_noise,4,ts,id-fitted,nll,2.679390,0.351831,2.635819,2.722920,3
+gaussian_noise_4,gaussian_noise,4,ts,id-fitted,brier,1.014750,0.096066,1.002614,1.026755,3
+gaussian_noise_4,gaussian_noise,4,ts,id-fitted,ece,0.405974,0.059975,0.398340,0.413669,3
+gaussian_noise_4,gaussian_noise,4,ts,id-fitted,ace,0.405966,0.059981,0.398246,0.413589,3
+gaussian_noise_4,gaussian_noise,4,vs,id-fitted,accuracy,0.317267,0.047761,0.309332,0.325267,3
+gaussian_noise_4,gaussian_noise,4,vs,id-fitted,nll,2.632369,0.340465,2.589789,2.674779,3
+gaussian_noise_4,gaussian_noise,4,vs,id-fitted,brier,1.004529,0.103350,0.992363,1.016553,3
+gaussian_noise_4,gaussian_noise,4,vs,id-fitted,ece,0.398388,0.068666,0.390672,0.405881,3
+gaussian_noise_4,gaussian_noise,4,vs,id-fitted,ace,0.398355,0.068686,0.390539,0.405711,3
+gaussian_noise_4,gaussian_noise,4,hist,id-fitted,accuracy,0.313200,0.047054,0.305432,0.321034,3
+gaussian_noise_4,gaussian_noise,4,hist,id-fitted,nll,2.779892,0.311817,2.739830,2.818133,3
+gaussian_noise_4,gaussian_noise,4,hist,id-fitted,brier,1.039964,0.091726,1.027399,1.052215,3
+gaussian_noise_4,gaussian_noise,4,hist,id-fitted,ece,0.420691,0.048667,0.412992,0.428242,3
+gaussian_noise_4,gaussian_noise,4,hist,id-fitted,ace,0.420382,0.048648,0.412569,0.428000,3
+gaussian_noise_4,gaussian_noise,4,iso,id-fitted,accuracy,0.315900,0.047169,0.307928,0.323703,3
+gaussian_noise_4,gaussian_noise,4,iso,id-fitted,nll,3.983623,0.870243,3.879614,4.094478,3
+gaussian_noise_4,gaussian_noise,4,iso,id-fitted,brier,1.015020,0.097360,1.002922,1.027052,3
+gaussian_noise_4,gaussian_noise,4,iso,id-fitted,ece,0.403845,0.056384,0.396216,0.411238,3
+gaussian_noise_4,gaussian_noise,4,iso,id-fitted,ace,0.403797,0.056411,0.396036,0.411238,3
+gaussian_noise_4,gaussian_noise,4,atc_ts,label-free target adaptation,accuracy,0.308800,0.050304,0.300966,0.316502,3
+gaussian_noise_4,gaussian_noise,4,atc_ts,label-free target adaptation,nll,2.541410,0.315364,2.501179,2.581792,3
+gaussian_noise_4,gaussian_noise,4,atc_ts,label-free target adaptation,brier,0.992488,0.095038,0.980766,1.004085,3
+gaussian_noise_4,gaussian_noise,4,atc_ts,label-free target adaptation,ece,0.383767,0.063891,0.376037,0.391441,3
+gaussian_noise_4,gaussian_noise,4,atc_ts,label-free target adaptation,ace,0.383767,0.063891,0.376008,0.391437,3
+gaussian_noise_4,gaussian_noise,4,oracle_ts,oracle (target labels),accuracy,0.308800,0.050304,0.300966,0.316502,3
+gaussian_noise_4,gaussian_noise,4,oracle_ts,oracle (target labels),nll,1.845763,0.115002,1.830969,1.860950,3
+gaussian_noise_4,gaussian_noise,4,oracle_ts,oracle (target labels),brier,0.793043,0.036257,0.787788,0.798535,3
+gaussian_noise_4,gaussian_noise,4,oracle_ts,oracle (target labels),ece,0.067452,0.016420,0.061796,0.074628,3
+gaussian_noise_4,gaussian_noise,4,oracle_ts,oracle (target labels),ace,0.066659,0.017654,0.062696,0.074884,3
+gaussian_noise_5,gaussian_noise,5,uncal,none,accuracy,0.267967,0.053321,0.260398,0.274967,3
+gaussian_noise_5,gaussian_noise,5,uncal,none,nll,3.130328,0.448509,3.084267,3.175118,3
+gaussian_noise_5,gaussian_noise,5,uncal,none,brier,1.118908,0.111484,1.106793,1.131154,3
+gaussian_noise_5,gaussian_noise,5,uncal,none,ece,0.478123,0.071122,0.470740,0.485820,3
+gaussian_noise_5,gaussian_noise,5,uncal,none,ace,0.478123,0.071122,0.470740,0.485789,3
+gaussian_noise_5,gaussian_noise,5,ts,id-fitted,accuracy,0.267967,0.053321,0.260398,0.274967,3
+gaussian_noise_5,gaussian_noise,5,ts,id-fitted,nll,2.960147,0.422559,2.917389,3.001936,3
+gaussian_noise_5,gaussian_noise,5,ts,id-fitted,brier,1.095507,0.111725,1.083715,1.107337,3
+gaussian_noise_5,gaussian_noise,5,ts,id-fitted,ece,0.457989,0.073809,0.450756,0.465667,3
+gaussian_noise_5,gaussian_noise,5,ts,id-fitted,ace,0.457972,0.073814,0.450683,0.465646,3
+gaussian_noise_5,gaussian_noise,5,vs,id-fitted,accuracy,0.274667,0.049544,0.266832,0.282134,3
+gaussian_noise_5,gaussian_noise,5,vs,id-fitted,nll,2.909929,0.413872,2.867657,2.951650,3
+gaussian_noise_5,gaussian_noise,5,vs,id-fitted,brier,1.085394,0.120221,1.073415,1.097186,3
+gaussian_noise_5,gaussian_noise,5,vs,id-fitted,ece,0.451270,0.079646,0.444102,0.459146,3
+gaussian_noise_5,gaussian_noise,5,vs,id-fitted,ace,0.451073,0.079852,0.443819,0.458788,3
+gaussian_noise_5,gaussian_noise,5,hist,id-fitted,accuracy,0.271967,0.049582,0.264298,0.279267,3
+gaussian_noise_5,gaussian_noise,5,hist,id-fitted,nll,3.013318,0.338247,2.975932,3.051966,3
+gaussian_noise_5,gaussian_noise,5,hist,id-fitted,brier,1.122161,0.106914,1.109805,1.134331,3
+gaussian_noise_5,gaussian_noise,5,hist,id-fitted,ece,0.472637,0.062049,0.465341,0.480315,3
+gaussian_noise_5,gaussian_noise,5,hist,id-fitted,ace,0.472596,0.062067,0.465316,0.480295,3
+gaussian_noise_5,gaussian_noise,5,iso,id-fitted,accuracy,0.273533,0.048511,0.266126,0.280734,3
+gaussian_noise_5,gaussian_noise,5,iso,id-fitted,nll,4.571174,1.157973,4.462075,4.682872,3
+gaussian_noise_5,gaussian_noise,5,iso,id-fitted,brier,1.096416,0.113470,1.084523,1.108423,3
+gaussian_noise_5,gaussian_noise,5,iso,id-fitted,ece,0.456876,0.068960,0.449715,0.464538,3
+gaussian_noise_5,gaussian_noise,5,iso,id-fitted,ace,0.456846,0.068975,0.449668,0.464489,3
+gaussian_noise_5,gaussian_noise,5,atc_ts,label-free target adaptation,accuracy,0.267967,0.053321,0.260398,0.274967,3
+gaussian_noise_5,gaussian_noise,5,atc_ts,label-free target adaptation,nll,2.869656,0.484917,2.828617,2.909574,3
+gaussian_noise_5,gaussian_noise,5,atc_ts,label-free target adaptation,brier,1.080592,0.125918,1.069011,1.092252,3
+gaussian_noise_5,gaussian_noise,5,atc_ts,label-free target adaptation,ece,0.443433,0.088390,0.436257,0.451084,3
+gaussian_noise_5,gaussian_noise,5,atc_ts,label-free target adaptation,ace,0.443400,0.088409,0.436095,0.450999,3
+gaussian_noise_5,gaussian_noise,5,oracle_ts,oracle (target labels),accuracy,0.267967,0.053321,0.260398,0.274967,3
+gaussian_noise_5,gaussian_noise,5,oracle_ts,oracle (target labels),nll,1.926981,0.112452,1.913941,1.941124,3
+gaussian_noise_5,gaussian_noise,5,oracle_ts,oracle (target labels),brier,0.817517,0.031994,0.812939,0.822406,3
+gaussian_noise_5,gaussian_noise,5,oracle_ts,oracle (target labels),ece,0.078521,0.021395,0.073589,0.085249,3
+gaussian_noise_5,gaussian_noise,5,oracle_ts,oracle (target labels),ace,0.080873,0.020942,0.076448,0.087778,3
+shot_noise_1,shot_noise,1,uncal,none,accuracy,0.716433,0.005543,0.708795,0.723838,3
+shot_noise_1,shot_noise,1,uncal,none,nll,0.840209,0.037331,0.817970,0.863304,3
+shot_noise_1,shot_noise,1,uncal,none,brier,0.394138,0.013496,0.384416,0.403992,3
+shot_noise_1,shot_noise,1,uncal,none,ece,0.066219,0.006241,0.060812,0.072636,3
+shot_noise_1,shot_noise,1,uncal,none,ace,0.065679,0.006533,0.059872,0.071735,3
+shot_noise_1,shot_noise,1,ts,id-fitted,accuracy,0.716433,0.005543,0.708795,0.723838,3
+shot_noise_1,shot_noise,1,ts,id-fitted,nll,0.825385,0.032435,0.804119,0.847146,3
+shot_noise_1,shot_noise,1,ts,id-fitted,brier,0.390676,0.012607,0.381347,0.400127,3
+shot_noise_1,shot_noise,1,ts,id-fitted,ece,0.049583,0.003456,0.044718,0.056096,3
+shot_noise_1,shot_noise,1,ts,id-fitted,ace,0.049237,0.003809,0.043723,0.055291,3
+shot_noise_1,shot_noise,1,vs,id-fitted,accuracy,0.718633,0.007365,0.710867,0.725900,3
+shot_noise_1,shot_noise,1,vs,id-fitted,nll,0.815829,0.026392,0.795138,0.837588,3
+shot_noise_1,shot_noise,1,vs,id-fitted,brier,0.387387,0.010740,0.378028,0.397061,3
+shot_noise_1,shot_noise,1,vs,id-fitted,ece,0.051262,0.005533,0.045376,0.057528,3
+shot_noise_1,shot_noise,1,vs,id-fitted,ace,0.050913,0.005908,0.045037,0.057112,3
+shot_noise_1,shot_noise,1,hist,id-fitted,accuracy,0.711167,0.009923,0.703166,0.718700,3
+shot_noise_1,shot_noise,1,hist,id-fitted,nll,0.959335,0.081436,0.935213,0.987782,3
+shot_noise_1,shot_noise,1,hist,id-fitted,brier,0.403338,0.014034,0.393500,0.413060,3
+shot_noise_1,shot_noise,1,hist,id-fitted,ece,0.063540,0.006908,0.057650,0.069938,3
+shot_noise_1,shot_noise,1,hist,id-fitted,ace,0.071324,0.008170,0.065806,0.077645,3
+shot_noise_1,shot_noise,1,iso,id-fitted,accuracy,0.713267,0.008381,0.705467,0.720801,3
+shot_noise_1,shot_noise,1,iso,id-fitted,nll,0.951575,0.057505,0.915950,0.990186,3
+shot_noise_1,shot_noise,1,iso,id-fitted,brier,0.393366,0.011419,0.383687,0.402766,3
+shot_noise_1,shot_noise,1,iso,id-fitted,ece,0.061153,0.004298,0.055358,0.067513,3
+shot_noise_1,shot_noise,1,iso,id-fitted,ace,0.060474,0.004759,0.054437,0.066462,3
+shot_noise_1,shot_noise,1,atc_ts,label-free target adaptation,accuracy,0.716433,0.005543,0.708795,0.723838,3
+shot_noise_1,shot_noise,1,atc_ts,label-free target adaptation,nll,0.816400,0.028053,0.796495,0.837255,3
+shot_noise_1,shot_noise,1,atc_ts,label-free target adaptation,brier,0.388414,0.011688,0.379444,0.397603,3
+shot_noise_1,shot_noise,1,atc_ts,label-free target adaptation,ece,0.034697,0.003650,0.030264,0.041025,3
+shot_noise_1,shot_noise,1,atc_ts,label-free target adaptation,ace,0.034036,0.003295,0.029238,0.040260,3
+shot_noise_1,shot_noise,1,oracle_ts,oracle (target labels),accuracy,0.716433,0.005543,0.708795,0.723838,3
+shot_noise_1,shot_noise,1,oracle_ts,oracle (target labels),nll,0.810082,0.027280,0.792115,0.828895,3
+shot_noise_1,shot_noise,1,oracle_ts,oracle (target labels),brier,0.386409,0.011670,0.377928,0.395100,3
+shot_noise_1,shot_noise,1,oracle_ts,oracle (target labels),ece,0.008996,0.003994,0.011270,0.017424,3
+shot_noise_1,shot_noise,1,oracle_ts,oracle (target labels),ace,0.009867,0.001703,0.011743,0.018014,3
+shot_noise_2,shot_noise,2,uncal,none,accuracy,0.630233,0.015232,0.621698,0.638334,3
+shot_noise_2,shot_noise,2,uncal,none,nll,1.171353,0.083545,1.143597,1.202158,3
+shot_noise_2,shot_noise,2,uncal,none,brier,0.517881,0.024217,0.506966,0.528988,3
+shot_noise_2,shot_noise,2,uncal,none,ece,0.124424,0.011959,0.117685,0.131205,3
+shot_noise_2,shot_noise,2,uncal,none,ace,0.124382,0.011899,0.117608,0.130981,3
+shot_noise_2,shot_noise,2,ts,id-fitted,accuracy,0.630233,0.015232,0.621698,0.638334,3
+shot_noise_2,shot_noise,2,ts,id-fitted,nll,1.137936,0.075773,1.111834,1.166784,3
+shot_noise_2,shot_noise,2,ts,id-fitted,brier,0.511143,0.023370,0.500675,0.521815,3
+shot_noise_2,shot_noise,2,ts,id-fitted,ece,0.106546,0.010542,0.099894,0.113185,3
+shot_noise_2,shot_noise,2,ts,id-fitted,ace,0.106462,0.010450,0.099712,0.113004,3
+shot_noise_2,shot_noise,2,vs,id-fitted,accuracy,0.633933,0.012878,0.625764,0.641501,3
+shot_noise_2,shot_noise,2,vs,id-fitted,nll,1.120272,0.064362,1.094276,1.149144,3
+shot_noise_2,shot_noise,2,vs,id-fitted,brier,0.505532,0.019636,0.495221,0.516027,3
+shot_noise_2,shot_noise,2,vs,id-fitted,ece,0.106931,0.010721,0.100358,0.113900,3
+shot_noise_2,shot_noise,2,vs,id-fitted,ace,0.106840,0.010854,0.100181,0.113639,3
+shot_noise_2,shot_noise,2,hist,id-fitted,accuracy,0.626900,0.017703,0.618498,0.634568,3
+shot_noise_2,shot_noise,2,hist,id-fitted,nll,1.294617,0.100928,1.265712,1.326874,3
+shot_noise_2,shot_noise,2,hist,id-fitted,brier,0.526429,0.021953,0.515709,0.537370,3
+shot_noise_2,shot_noise,2,hist,id-fitted,ece,0.124565,0.010145,0.117954,0.131132,3
+shot_noise_2,shot_noise,2,hist,id-fitted,ace,0.124741,0.009195,0.118478,0.131805,3
+shot_noise_2,shot_noise,2,iso,id-fitted,accuracy,0.628967,0.015543,0.620398,0.636468,3
+shot_noise_2,shot_noise,2,iso,id-fitted,nll,1.378209,0.140408,1.328038,1.428787,3
+shot_noise_2,shot_noise,2,iso,id-fitted,brier,0.512676,0.021643,0.502338,0.523160,3
+shot_noise_2,shot_noise,2,iso,id-fitted,ece,0.115975,0.006846,0.109528,0.122874,3
+shot_noise_2,shot_noise,2,iso,id-fitted,ace,0.115947,0.006893,0.109386,0.122791,3
+shot_noise_2,shot_noise,2,atc_ts,label-free target adaptation,accuracy,0.630233,0.015232,0.621698,0.638334,3
+shot_noise_2,shot_noise,2,atc_ts,label-free target adaptation,nll,1.102405,0.065792,1.078280,1.128435,3
+shot_noise_2,shot_noise,2,atc_ts,label-free target adaptation,brier,0.503229,0.021842,0.493205,0.513286,3
+shot_noise_2,shot_noise,2,atc_ts,label-free target adaptation,ece,0.079946,0.006950,0.073441,0.086672,3
+shot_noise_2,shot_noise,2,atc_ts,label-free target adaptation,ace,0.079833,0.006772,0.073234,0.086379,3
+shot_noise_2,shot_noise,2,oracle_ts,oracle (target labels),accuracy,0.630233,0.015232,0.621698,0.638334,3
+shot_noise_2,shot_noise,2,oracle_ts,oracle (target labels),nll,1.065395,0.056006,1.045415,1.087127,3
+shot_noise_2,shot_noise,2,oracle_ts,oracle (target labels),brier,0.493299,0.020806,0.484494,0.502165,3
+shot_noise_2,shot_noise,2,oracle_ts,oracle (target labels),ece,0.010051,0.001957,0.012231,0.019251,3
+shot_noise_2,shot_noise,2,oracle_ts,oracle (target labels),ace,0.012242,0.002982,0.014176,0.021245,3
+shot_noise_3,shot_noise,3,uncal,none,accuracy,0.450533,0.038687,0.442032,0.459137,3
+shot_noise_3,shot_noise,3,uncal,none,nll,2.012086,0.249871,1.973728,2.053329,3
+shot_noise_3,shot_noise,3,uncal,none,brier,0.787116,0.060898,0.775306,0.799046,3
+shot_noise_3,shot_noise,3,uncal,none,ece,0.271388,0.030052,0.263996,0.279220,3
+shot_noise_3,shot_noise,3,uncal,none,ace,0.271346,0.030037,0.263923,0.278983,3
+shot_noise_3,shot_noise,3,ts,id-fitted,accuracy,0.450533,0.038687,0.442032,0.459137,3
+shot_noise_3,shot_noise,3,ts,id-fitted,nll,1.924104,0.231578,1.888231,1.962591,3
+shot_noise_3,shot_noise,3,ts,id-fitted,brier,0.772920,0.060327,0.761266,0.784581,3
+shot_noise_3,shot_noise,3,ts,id-fitted,ece,0.251955,0.031086,0.244677,0.259677,3
+shot_noise_3,shot_noise,3,ts,id-fitted,ace,0.251870,0.031063,0.244531,0.259465,3
+shot_noise_3,shot_noise,3,vs,id-fitted,accuracy,0.458467,0.035129,0.450131,0.467301,3
+shot_noise_3,shot_noise,3,vs,id-fitted,nll,1.889854,0.211194,1.853938,1.927902,3
+shot_noise_3,shot_noise,3,vs,id-fitted,brier,0.763480,0.059612,0.751689,0.775279,3
+shot_noise_3,shot_noise,3,vs,id-fitted,ece,0.247116,0.035444,0.239625,0.254503,3
+shot_noise_3,shot_noise,3,vs,id-fitted,ace,0.247111,0.035437,0.239502,0.254376,3
+shot_noise_3,shot_noise,3,hist,id-fitted,accuracy,0.451467,0.035076,0.443065,0.460668,3
+shot_noise_3,shot_noise,3,hist,id-fitted,nll,2.068782,0.214772,2.033400,2.104583,3
+shot_noise_3,shot_noise,3,hist,id-fitted,brier,0.793261,0.055947,0.780974,0.805717,3
+shot_noise_3,shot_noise,3,hist,id-fitted,ece,0.269689,0.021418,0.262128,0.277257,3
+shot_noise_3,shot_noise,3,hist,id-fitted,ace,0.269513,0.021151,0.261689,0.277151,3
+shot_noise_3,shot_noise,3,iso,id-fitted,accuracy,0.454600,0.034683,0.446165,0.463400,3
+shot_noise_3,shot_noise,3,iso,id-fitted,nll,2.646261,0.529139,2.569919,2.728873,3
+shot_noise_3,shot_noise,3,iso,id-fitted,brier,0.772737,0.058751,0.760925,0.784616,3
+shot_noise_3,shot_noise,3,iso,id-fitted,ece,0.254646,0.024361,0.247130,0.262293,3
+shot_noise_3,shot_noise,3,iso,id-fitted,ace,0.254468,0.024395,0.246915,0.261948,3
+shot_noise_3,shot_noise,3,atc_ts,label-free target adaptation,accuracy,0.450533,0.038687,0.442032,0.459137,3
+shot_noise_3,shot_noise,3,atc_ts,label-free target adaptation,nll,1.792529,0.173225,1.761098,1.826726,3
+shot_noise_3,shot_noise,3,atc_ts,label-free target adaptation,brier,0.748966,0.051905,0.738090,0.760090,3
+shot_noise_3,shot_noise,3,atc_ts,label-free target adaptation,ece,0.215787,0.023239,0.208584,0.223440,3
+shot_noise_3,shot_noise,3,atc_ts,label-free target adaptation,ace,0.215600,0.023308,0.208359,0.223139,3
+shot_noise_3,shot_noise,3,oracle_ts,oracle (target labels),accuracy,0.450533,0.038687,0.442032,0.459137,3
+shot_noise_3,shot_noise,3,oracle_ts,oracle (target labels),nll,1.546079,0.119958,1.528029,1.565952,3
+shot_noise_3,shot_noise,3,oracle_ts,oracle (target labels),brier,0.683707,0.041749,0.676597,0.691251,3
+shot_noise_3,shot_noise,3,oracle_ts,oracle (target labels),ece,0.030338,0.006488,0.027741,0.037534,3
+shot_noise_3,shot_noise,3,oracle_ts,oracle (target labels),ace,0.031524,0.007523,0.029641,0.039307,3
+shot_noise_4,shot_noise,4,uncal,none,accuracy,0.390133,0.046168,0.381966,0.398268,3
+shot_noise_4,shot_noise,4,uncal,none,nll,2.368336,0.312415,2.326799,2.411084,3
+shot_noise_4,shot_noise,4,uncal,none,brier,0.891032,0.075505,0.878957,0.903640,3
+shot_noise_4,shot_noise,4,uncal,none,ece,0.332043,0.041994,0.324411,0.340056,3
+shot_noise_4,shot_noise,4,uncal,none,ace,0.331984,0.042090,0.324253,0.339724,3
+shot_noise_4,shot_noise,4,ts,id-fitted,accuracy,0.390133,0.046168,0.381966,0.398268,3
+shot_noise_4,shot_noise,4,ts,id-fitted,nll,2.254828,0.289501,2.216271,2.294742,3
+shot_noise_4,shot_noise,4,ts,id-fitted,brier,0.874058,0.074732,0.862346,0.886321,3
+shot_noise_4,shot_noise,4,ts,id-fitted,ece,0.312289,0.043265,0.304602,0.320228,3
+shot_noise_4,shot_noise,4,ts,id-fitted,ace,0.312262,0.043307,0.304568,0.320011,3
+shot_noise_4,shot_noise,4,vs,id-fitted,accuracy,0.398100,0.044388,0.389866,0.406235,3
+shot_noise_4,shot_noise,4,vs,id-fitted,nll,2.215187,0.266164,2.176284,2.254553,3
+shot_noise_4,shot_noise,4,vs,id-fitted,brier,0.864571,0.075935,0.852600,0.876780,3
+shot_noise_4,shot_noise,4,vs,id-fitted,ece,0.307024,0.050837,0.299341,0.315056,3
+shot_noise_4,shot_noise,4,vs,id-fitted,ace,0.306884,0.050611,0.299238,0.314947,3
+shot_noise_4,shot_noise,4,hist,id-fitted,accuracy,0.392967,0.042242,0.384363,0.401267,3
+shot_noise_4,shot_noise,4,hist,id-fitted,nll,2.365499,0.250239,2.330153,2.401972,3
+shot_noise_4,shot_noise,4,hist,id-fitted,brier,0.895858,0.069916,0.883599,0.908523,3
+shot_noise_4,shot_noise,4,hist,id-fitted,ece,0.328728,0.031982,0.320938,0.336516,3
+shot_noise_4,shot_noise,4,hist,id-fitted,ace,0.328520,0.031822,0.320587,0.336058,3
+shot_noise_4,shot_noise,4,iso,id-fitted,accuracy,0.394767,0.043383,0.386433,0.402868,3
+shot_noise_4,shot_noise,4,iso,id-fitted,nll,3.247788,0.732794,3.155886,3.339965,3
+shot_noise_4,shot_noise,4,iso,id-fitted,brier,0.873880,0.073267,0.862009,0.886045,3
+shot_noise_4,shot_noise,4,iso,id-fitted,ece,0.313915,0.038449,0.306087,0.321512,3
+shot_noise_4,shot_noise,4,iso,id-fitted,ace,0.313872,0.038380,0.306013,0.321417,3
+shot_noise_4,shot_noise,4,atc_ts,label-free target adaptation,accuracy,0.390133,0.046168,0.381966,0.398268,3
+shot_noise_4,shot_noise,4,atc_ts,label-free target adaptation,nll,2.085694,0.216036,2.051873,2.121032,3
+shot_noise_4,shot_noise,4,atc_ts,label-free target adaptation,brier,0.845205,0.065780,0.834093,0.856738,3
+shot_noise_4,shot_noise,4,atc_ts,label-free target adaptation,ece,0.276267,0.038744,0.268708,0.284222,3
+shot_noise_4,shot_noise,4,atc_ts,label-free target adaptation,ace,0.276267,0.038744,0.268538,0.284034,3
+shot_noise_4,shot_noise,4,oracle_ts,oracle (target labels),accuracy,0.390133,0.046168,0.381966,0.398268,3
+shot_noise_4,shot_noise,4,oracle_ts,oracle (target labels),nll,1.691647,0.124845,1.675433,1.708117,3
+shot_noise_4,shot_noise,4,oracle_ts,oracle (target labels),brier,0.737739,0.042050,0.731395,0.744313,3
+shot_noise_4,shot_noise,4,oracle_ts,oracle (target labels),ece,0.042481,0.009556,0.037320,0.048955,3
+shot_noise_4,shot_noise,4,oracle_ts,oracle (target labels),ace,0.041986,0.009586,0.039831,0.050471,3
+shot_noise_5,shot_noise,5,uncal,none,accuracy,0.301800,0.052117,0.293898,0.309201,3
+shot_noise_5,shot_noise,5,uncal,none,nll,2.913305,0.421104,2.867298,2.960799,3
+shot_noise_5,shot_noise,5,uncal,none,brier,1.047716,0.100272,1.035834,1.059779,3
+shot_noise_5,shot_noise,5,uncal,none,ece,0.434168,0.059313,0.427272,0.442099,3
+shot_noise_5,shot_noise,5,uncal,none,ace,0.434126,0.059248,0.426987,0.441971,3
+shot_noise_5,shot_noise,5,ts,id-fitted,accuracy,0.301800,0.052117,0.293898,0.309201,3
+shot_noise_5,shot_noise,5,ts,id-fitted,nll,2.759315,0.392352,2.716694,2.803216,3
+shot_noise_5,shot_noise,5,ts,id-fitted,brier,1.025964,0.100050,1.014400,1.037914,3
+shot_noise_5,shot_noise,5,ts,id-fitted,ece,0.414166,0.061671,0.407180,0.422061,3
+shot_noise_5,shot_noise,5,ts,id-fitted,ace,0.414009,0.061423,0.406890,0.421734,3
+shot_noise_5,shot_noise,5,vs,id-fitted,accuracy,0.311100,0.049852,0.303267,0.319002,3
+shot_noise_5,shot_noise,5,vs,id-fitted,nll,2.712870,0.371167,2.671292,2.756304,3
+shot_noise_5,shot_noise,5,vs,id-fitted,brier,1.016470,0.105474,1.004624,1.028335,3
+shot_noise_5,shot_noise,5,vs,id-fitted,ece,0.406322,0.069326,0.398687,0.413927,3
+shot_noise_5,shot_noise,5,vs,id-fitted,ace,0.405985,0.069096,0.398382,0.413402,3
+shot_noise_5,shot_noise,5,hist,id-fitted,accuracy,0.305933,0.048985,0.298232,0.313401,3
+shot_noise_5,shot_noise,5,hist,id-fitted,nll,2.815991,0.317710,2.778270,2.852178,3
+shot_noise_5,shot_noise,5,hist,id-fitted,brier,1.051638,0.094350,1.039750,1.063774,3
+shot_noise_5,shot_noise,5,hist,id-fitted,ece,0.428390,0.048505,0.420846,0.435942,3
+shot_noise_5,shot_noise,5,hist,id-fitted,ace,0.428390,0.048505,0.420760,0.435942,3
+shot_noise_5,shot_noise,5,iso,id-fitted,accuracy,0.308400,0.048953,0.300461,0.316106,3
+shot_noise_5,shot_noise,5,iso,id-fitted,nll,4.250442,1.077753,4.150094,4.352775,3
+shot_noise_5,shot_noise,5,iso,id-fitted,brier,1.027473,0.099909,1.015458,1.039474,3
+shot_noise_5,shot_noise,5,iso,id-fitted,ece,0.412932,0.056313,0.405486,0.420770,3
+shot_noise_5,shot_noise,5,iso,id-fitted,ace,0.412923,0.056299,0.405419,0.420748,3
+shot_noise_5,shot_noise,5,atc_ts,label-free target adaptation,accuracy,0.301800,0.052117,0.293898,0.309201,3
+shot_noise_5,shot_noise,5,atc_ts,label-free target adaptation,nll,2.643384,0.374986,2.604103,2.684658,3
+shot_noise_5,shot_noise,5,atc_ts,label-free target adaptation,brier,1.007833,0.103222,0.996553,1.019413,3
+shot_noise_5,shot_noise,5,atc_ts,label-free target adaptation,ece,0.396059,0.069287,0.389049,0.403930,3
+shot_noise_5,shot_noise,5,atc_ts,label-free target adaptation,ace,0.395933,0.069071,0.388876,0.403534,3
+shot_noise_5,shot_noise,5,oracle_ts,oracle (target labels),accuracy,0.301800,0.052117,0.293898,0.309201,3
+shot_noise_5,shot_noise,5,oracle_ts,oracle (target labels),nll,1.866521,0.123880,1.852375,1.881470,3
+shot_noise_5,shot_noise,5,oracle_ts,oracle (target labels),brier,0.796411,0.038271,0.791311,0.801644,3
+shot_noise_5,shot_noise,5,oracle_ts,oracle (target labels),ece,0.068614,0.018155,0.063440,0.075469,3
+shot_noise_5,shot_noise,5,oracle_ts,oracle (target labels),ace,0.068417,0.019226,0.064010,0.075953,3
+gaussian_blur_1,gaussian_blur,1,uncal,none,accuracy,0.808567,0.003235,0.802199,0.815102,3
+gaussian_blur_1,gaussian_blur,1,uncal,none,nll,0.559276,0.011948,0.541955,0.577917,3
+gaussian_blur_1,gaussian_blur,1,uncal,none,brier,0.271860,0.005072,0.263701,0.280308,3
+gaussian_blur_1,gaussian_blur,1,uncal,none,ece,0.014184,0.002885,0.013300,0.020923,3
+gaussian_blur_1,gaussian_blur,1,uncal,none,ace,0.014048,0.001720,0.012660,0.020246,3
+gaussian_blur_1,gaussian_blur,1,ts,id-fitted,accuracy,0.808567,0.003235,0.802199,0.815102,3
+gaussian_blur_1,gaussian_blur,1,ts,id-fitted,nll,0.557450,0.011444,0.541078,0.575395,3
+gaussian_blur_1,gaussian_blur,1,ts,id-fitted,brier,0.271577,0.004944,0.263721,0.279838,3
+gaussian_blur_1,gaussian_blur,1,ts,id-fitted,ece,0.009470,0.000798,0.009860,0.015790,3
+gaussian_blur_1,gaussian_blur,1,ts,id-fitted,ace,0.009452,0.001282,0.010206,0.015942,3
+gaussian_blur_1,gaussian_blur,1,vs,id-fitted,accuracy,0.807333,0.002411,0.800932,0.813868,3
+gaussian_blur_1,gaussian_blur,1,vs,id-fitted,nll,0.558045,0.009922,0.541423,0.575847,3
+gaussian_blur_1,gaussian_blur,1,vs,id-fitted,brier,0.272219,0.004199,0.263982,0.280445,3
+gaussian_blur_1,gaussian_blur,1,vs,id-fitted,ece,0.008415,0.001983,0.009694,0.015667,3
+gaussian_blur_1,gaussian_blur,1,vs,id-fitted,ace,0.007539,0.002144,0.008951,0.014763,3
+gaussian_blur_1,gaussian_blur,1,hist,id-fitted,accuracy,0.805300,0.003724,0.798998,0.812033,3
+gaussian_blur_1,gaussian_blur,1,hist,id-fitted,nll,0.639818,0.030069,0.618981,0.659942,3
+gaussian_blur_1,gaussian_blur,1,hist,id-fitted,brier,0.278454,0.004945,0.270127,0.287019,3
+gaussian_blur_1,gaussian_blur,1,hist,id-fitted,ece,0.024371,0.002089,0.022570,0.030047,3
+gaussian_blur_1,gaussian_blur,1,hist,id-fitted,ace,0.028528,0.002641,0.025925,0.034331,3
+gaussian_blur_1,gaussian_blur,1,iso,id-fitted,accuracy,0.805733,0.003308,0.799529,0.812305,3
+gaussian_blur_1,gaussian_blur,1,iso,id-fitted,nll,0.628200,0.007658,0.600489,0.657646,3
+gaussian_blur_1,gaussian_blur,1,iso,id-fitted,brier,0.274007,0.004949,0.265828,0.282435,3
+gaussian_blur_1,gaussian_blur,1,iso,id-fitted,ece,0.012968,0.002612,0.012331,0.019211,3
+gaussian_blur_1,gaussian_blur,1,iso,id-fitted,ace,0.012685,0.002230,0.011688,0.018658,3
+gaussian_blur_1,gaussian_blur,1,atc_ts,label-free target adaptation,accuracy,0.808567,0.003235,0.802199,0.815102,3
+gaussian_blur_1,gaussian_blur,1,atc_ts,label-free target adaptation,nll,0.557478,0.011374,0.540962,0.575522,3
+gaussian_blur_1,gaussian_blur,1,atc_ts,label-free target adaptation,brier,0.271560,0.004971,0.263676,0.279854,3
+gaussian_blur_1,gaussian_blur,1,atc_ts,label-free target adaptation,ece,0.008712,0.001361,0.009849,0.015541,3
+gaussian_blur_1,gaussian_blur,1,atc_ts,label-free target adaptation,ace,0.009252,0.001495,0.009985,0.016001,3
+gaussian_blur_1,gaussian_blur,1,oracle_ts,oracle (target labels),accuracy,0.808567,0.003235,0.802199,0.815102,3
+gaussian_blur_1,gaussian_blur,1,oracle_ts,oracle (target labels),nll,0.557400,0.011431,0.541051,0.575309,3
+gaussian_blur_1,gaussian_blur,1,oracle_ts,oracle (target labels),brier,0.271572,0.004972,0.263721,0.279830,3
+gaussian_blur_1,gaussian_blur,1,oracle_ts,oracle (target labels),ece,0.009687,0.000433,0.010035,0.015913,3
+gaussian_blur_1,gaussian_blur,1,oracle_ts,oracle (target labels),ace,0.009123,0.001372,0.010058,0.015941,3
+gaussian_blur_2,gaussian_blur,2,uncal,none,accuracy,0.687367,0.019524,0.679260,0.695800,3
+gaussian_blur_2,gaussian_blur,2,uncal,none,nll,0.960014,0.069611,0.934261,0.986403,3
+gaussian_blur_2,gaussian_blur,2,uncal,none,brier,0.427117,0.024148,0.417403,0.437196,3
+gaussian_blur_2,gaussian_blur,2,uncal,none,ece,0.058079,0.010278,0.051709,0.064257,3
+gaussian_blur_2,gaussian_blur,2,uncal,none,ace,0.058245,0.010380,0.052212,0.064491,3
+gaussian_blur_2,gaussian_blur,2,ts,id-fitted,accuracy,0.687367,0.019524,0.679260,0.695800,3
+gaussian_blur_2,gaussian_blur,2,ts,id-fitted,nll,0.942910,0.065706,0.918252,0.967645,3
+gaussian_blur_2,gaussian_blur,2,ts,id-fitted,brier,0.424403,0.023599,0.415062,0.434157,3
+gaussian_blur_2,gaussian_blur,2,ts,id-fitted,ece,0.040184,0.010140,0.035364,0.046735,3
+gaussian_blur_2,gaussian_blur,2,ts,id-fitted,ace,0.041093,0.009962,0.036352,0.047668,3
+gaussian_blur_2,gaussian_blur,2,vs,id-fitted,accuracy,0.682367,0.015877,0.674032,0.690534,3
+gaussian_blur_2,gaussian_blur,2,vs,id-fitted,nll,0.957410,0.048616,0.932266,0.983018,3
+gaussian_blur_2,gaussian_blur,2,vs,id-fitted,brier,0.432660,0.019345,0.422604,0.442822,3
+gaussian_blur_2,gaussian_blur,2,vs,id-fitted,ece,0.053872,0.010412,0.048028,0.060681,3
+gaussian_blur_2,gaussian_blur,2,vs,id-fitted,ace,0.054467,0.010501,0.048414,0.061458,3
+gaussian_blur_2,gaussian_blur,2,hist,id-fitted,accuracy,0.684067,0.019482,0.675565,0.692001,3
+gaussian_blur_2,gaussian_blur,2,hist,id-fitted,nll,1.091431,0.091430,1.062868,1.121186,3
+gaussian_blur_2,gaussian_blur,2,hist,id-fitted,brier,0.439672,0.024555,0.429378,0.450235,3
+gaussian_blur_2,gaussian_blur,2,hist,id-fitted,ece,0.063753,0.005905,0.058640,0.070050,3
+gaussian_blur_2,gaussian_blur,2,hist,id-fitted,ace,0.070127,0.005972,0.064695,0.076576,3
+gaussian_blur_2,gaussian_blur,2,iso,id-fitted,accuracy,0.685067,0.019107,0.676862,0.692904,3
+gaussian_blur_2,gaussian_blur,2,iso,id-fitted,nll,1.249507,0.126491,1.195860,1.306768,3
+gaussian_blur_2,gaussian_blur,2,iso,id-fitted,brier,0.430255,0.023410,0.420258,0.440502,3
+gaussian_blur_2,gaussian_blur,2,iso,id-fitted,ece,0.055644,0.009227,0.049619,0.062207,3
+gaussian_blur_2,gaussian_blur,2,iso,id-fitted,ace,0.055471,0.009152,0.050177,0.062374,3
+gaussian_blur_2,gaussian_blur,2,atc_ts,label-free target adaptation,accuracy,0.687367,0.019524,0.679260,0.695800,3
+gaussian_blur_2,gaussian_blur,2,atc_ts,label-free target adaptation,nll,0.928802,0.058763,0.906029,0.951627,3
+gaussian_blur_2,gaussian_blur,2,atc_ts,label-free target adaptation,brier,0.422544,0.022733,0.413530,0.431863,3
+gaussian_blur_2,gaussian_blur,2,atc_ts,label-free target adaptation,ece,0.028048,0.005703,0.024537,0.034251,3
+gaussian_blur_2,gaussian_blur,2,atc_ts,label-free target adaptation,ace,0.027783,0.005378,0.024801,0.034528,3
+gaussian_blur_2,gaussian_blur,2,oracle_ts,oracle (target labels),accuracy,0.687367,0.019524,0.679260,0.695800,3
+gaussian_blur_2,gaussian_blur,2,oracle_ts,oracle (target labels),nll,0.922393,0.058485,0.901720,0.944025,3
+gaussian_blur_2,gaussian_blur,2,oracle_ts,oracle (target labels),brier,0.422942,0.023012,0.414215,0.431659,3
+gaussian_blur_2,gaussian_blur,2,oracle_ts,oracle (target labels),ece,0.029171,0.005663,0.027154,0.035671,3
+gaussian_blur_2,gaussian_blur,2,oracle_ts,oracle (target labels),ace,0.029514,0.006462,0.027974,0.036332,3
+gaussian_blur_3,gaussian_blur,3,uncal,none,accuracy,0.571333,0.032828,0.562930,0.580167,3
+gaussian_blur_3,gaussian_blur,3,uncal,none,nll,1.437201,0.133746,1.402982,1.471847,3
+gaussian_blur_3,gaussian_blur,3,uncal,none,brier,0.581100,0.041971,0.570367,0.591819,3
+gaussian_blur_3,gaussian_blur,3,uncal,none,ece,0.124414,0.020980,0.117215,0.131336,3
+gaussian_blur_3,gaussian_blur,3,uncal,none,ace,0.124358,0.021078,0.117221,0.131122,3
+gaussian_blur_3,gaussian_blur,3,ts,id-fitted,accuracy,0.571333,0.032828,0.562930,0.580167,3
+gaussian_blur_3,gaussian_blur,3,ts,id-fitted,nll,1.394546,0.123961,1.362375,1.427102,3
+gaussian_blur_3,gaussian_blur,3,ts,id-fitted,brier,0.574821,0.040683,0.564553,0.585145,3
+gaussian_blur_3,gaussian_blur,3,ts,id-fitted,ece,0.104762,0.021003,0.097859,0.111615,3
+gaussian_blur_3,gaussian_blur,3,ts,id-fitted,ace,0.104654,0.020819,0.097611,0.111609,3
+gaussian_blur_3,gaussian_blur,3,vs,id-fitted,accuracy,0.566333,0.026843,0.557632,0.574835,3
+gaussian_blur_3,gaussian_blur,3,vs,id-fitted,nll,1.417278,0.092441,1.383828,1.449994,3
+gaussian_blur_3,gaussian_blur,3,vs,id-fitted,brier,0.588821,0.034415,0.577677,0.599575,3
+gaussian_blur_3,gaussian_blur,3,vs,id-fitted,ece,0.124606,0.019771,0.117676,0.131940,3
+gaussian_blur_3,gaussian_blur,3,vs,id-fitted,ace,0.124557,0.019843,0.117511,0.131795,3
+gaussian_blur_3,gaussian_blur,3,hist,id-fitted,accuracy,0.566233,0.030200,0.557832,0.574834,3
+gaussian_blur_3,gaussian_blur,3,hist,id-fitted,nll,1.569258,0.132441,1.533081,1.603743,3
+gaussian_blur_3,gaussian_blur,3,hist,id-fitted,brier,0.599872,0.039897,0.588769,0.611131,3
+gaussian_blur_3,gaussian_blur,3,hist,id-fitted,ece,0.138870,0.017713,0.131635,0.145916,3
+gaussian_blur_3,gaussian_blur,3,hist,id-fitted,ace,0.141586,0.016532,0.134754,0.148339,3
+gaussian_blur_3,gaussian_blur,3,iso,id-fitted,accuracy,0.568167,0.031643,0.559766,0.576702,3
+gaussian_blur_3,gaussian_blur,3,iso,id-fitted,nll,2.190567,0.390326,2.102339,2.279135,3
+gaussian_blur_3,gaussian_blur,3,iso,id-fitted,brier,0.585355,0.038865,0.574405,0.596052,3
+gaussian_blur_3,gaussian_blur,3,iso,id-fitted,ece,0.125131,0.019803,0.118018,0.132381,3
+gaussian_blur_3,gaussian_blur,3,iso,id-fitted,ace,0.125042,0.019699,0.117482,0.132213,3
+gaussian_blur_3,gaussian_blur,3,atc_ts,label-free target adaptation,accuracy,0.571333,0.032828,0.562930,0.580167,3
+gaussian_blur_3,gaussian_blur,3,atc_ts,label-free target adaptation,nll,1.322063,0.097298,1.294716,1.349556,3
+gaussian_blur_3,gaussian_blur,3,atc_ts,label-free target adaptation,brier,0.564419,0.036722,0.555034,0.574026,3
+gaussian_blur_3,gaussian_blur,3,atc_ts,label-free target adaptation,ece,0.062609,0.010500,0.057035,0.069297,3
+gaussian_blur_3,gaussian_blur,3,atc_ts,label-free target adaptation,ace,0.061592,0.010750,0.056229,0.068430,3
+gaussian_blur_3,gaussian_blur,3,oracle_ts,oracle (target labels),accuracy,0.571333,0.032828,0.562930,0.580167,3
+gaussian_blur_3,gaussian_blur,3,oracle_ts,oracle (target labels),nll,1.281672,0.091344,1.260535,1.303439,3
+gaussian_blur_3,gaussian_blur,3,oracle_ts,oracle (target labels),brier,0.564270,0.036797,0.556092,0.572494,3
+gaussian_blur_3,gaussian_blur,3,oracle_ts,oracle (target labels),ece,0.042924,0.003564,0.040879,0.050185,3
+gaussian_blur_3,gaussian_blur,3,oracle_ts,oracle (target labels),ace,0.045399,0.005332,0.043963,0.052852,3
+gaussian_blur_4,gaussian_blur,4,uncal,none,accuracy,0.466033,0.040592,0.457532,0.474072,3
+gaussian_blur_4,gaussian_blur,4,uncal,none,nll,1.970268,0.192549,1.929025,2.011919,3
+gaussian_blur_4,gaussian_blur,4,uncal,none,brier,0.729937,0.056998,0.719248,0.741078,3
+gaussian_blur_4,gaussian_blur,4,uncal,none,ece,0.196910,0.035125,0.190047,0.204394,3
+gaussian_blur_4,gaussian_blur,4,uncal,none,ace,0.196908,0.035123,0.190029,0.204334,3
+gaussian_blur_4,gaussian_blur,4,ts,id-fitted,accuracy,0.466033,0.040592,0.457532,0.474072,3
+gaussian_blur_4,gaussian_blur,4,ts,id-fitted,nll,1.895421,0.177493,1.857086,1.933926,3
+gaussian_blur_4,gaussian_blur,4,ts,id-fitted,brier,0.719747,0.054940,0.709371,0.730584,3
+gaussian_blur_4,gaussian_blur,4,ts,id-fitted,ece,0.175753,0.035301,0.168978,0.183200,3
+gaussian_blur_4,gaussian_blur,4,ts,id-fitted,ace,0.175709,0.035375,0.168853,0.183141,3
+gaussian_blur_4,gaussian_blur,4,vs,id-fitted,accuracy,0.459367,0.033252,0.450631,0.467901,3
+gaussian_blur_4,gaussian_blur,4,vs,id-fitted,nll,1.924324,0.126780,1.885435,1.963724,3
+gaussian_blur_4,gaussian_blur,4,vs,id-fitted,brier,0.741097,0.048660,0.730521,0.752155,3
+gaussian_blur_4,gaussian_blur,4,vs,id-fitted,ece,0.203524,0.033683,0.196396,0.211167,3
+gaussian_blur_4,gaussian_blur,4,vs,id-fitted,ace,0.203374,0.033932,0.196173,0.210915,3
+gaussian_blur_4,gaussian_blur,4,hist,id-fitted,accuracy,0.460067,0.039441,0.451631,0.468567,3
+gaussian_blur_4,gaussian_blur,4,hist,id-fitted,nll,2.070868,0.175245,2.030835,2.108892,3
+gaussian_blur_4,gaussian_blur,4,hist,id-fitted,brier,0.755291,0.056710,0.744319,0.766445,3
+gaussian_blur_4,gaussian_blur,4,hist,id-fitted,ece,0.220079,0.033830,0.212685,0.227615,3
+gaussian_blur_4,gaussian_blur,4,hist,id-fitted,ace,0.220710,0.032735,0.213485,0.228292,3
+gaussian_blur_4,gaussian_blur,4,iso,id-fitted,accuracy,0.460567,0.038751,0.452297,0.469035,3
+gaussian_blur_4,gaussian_blur,4,iso,id-fitted,nll,3.244639,0.582706,3.131464,3.356878,3
+gaussian_blur_4,gaussian_blur,4,iso,id-fitted,brier,0.735774,0.056358,0.724912,0.746635,3
+gaussian_blur_4,gaussian_blur,4,iso,id-fitted,ece,0.203316,0.034987,0.196253,0.211064,3
+gaussian_blur_4,gaussian_blur,4,iso,id-fitted,ace,0.203249,0.034904,0.195903,0.210675,3
+gaussian_blur_4,gaussian_blur,4,atc_ts,label-free target adaptation,accuracy,0.466033,0.040592,0.457532,0.474072,3
+gaussian_blur_4,gaussian_blur,4,atc_ts,label-free target adaptation,nll,1.734658,0.130400,1.702965,1.766125,3
+gaussian_blur_4,gaussian_blur,4,atc_ts,label-free target adaptation,brier,0.696586,0.046929,0.687363,0.706310,3
+gaussian_blur_4,gaussian_blur,4,atc_ts,label-free target adaptation,ece,0.114047,0.027221,0.108148,0.121619,3
+gaussian_blur_4,gaussian_blur,4,atc_ts,label-free target adaptation,ace,0.114225,0.028043,0.107878,0.121646,3
+gaussian_blur_4,gaussian_blur,4,oracle_ts,oracle (target labels),accuracy,0.466033,0.040592,0.457532,0.474072,3
+gaussian_blur_4,gaussian_blur,4,oracle_ts,oracle (target labels),nll,1.597670,0.097687,1.577944,1.617953,3
+gaussian_blur_4,gaussian_blur,4,oracle_ts,oracle (target labels),brier,0.686234,0.040265,0.679641,0.692971,3
+gaussian_blur_4,gaussian_blur,4,oracle_ts,oracle (target labels),ece,0.044957,0.005788,0.041187,0.052658,3
+gaussian_blur_4,gaussian_blur,4,oracle_ts,oracle (target labels),ace,0.047768,0.005060,0.046078,0.056620,3
+gaussian_blur_5,gaussian_blur,5,uncal,none,accuracy,0.329867,0.035852,0.321632,0.337667,3
+gaussian_blur_5,gaussian_blur,5,uncal,none,nll,2.830278,0.252795,2.782097,2.881474,3
+gaussian_blur_5,gaussian_blur,5,uncal,none,brier,0.934281,0.070958,0.923502,0.945584,3
+gaussian_blur_5,gaussian_blur,5,uncal,none,ece,0.307897,0.055171,0.300247,0.315601,3
+gaussian_blur_5,gaussian_blur,5,uncal,none,ace,0.307867,0.055131,0.300212,0.315501,3
+gaussian_blur_5,gaussian_blur,5,ts,id-fitted,accuracy,0.329867,0.035852,0.321632,0.337667,3
+gaussian_blur_5,gaussian_blur,5,ts,id-fitted,nll,2.699767,0.238866,2.655373,2.747184,3
+gaussian_blur_5,gaussian_blur,5,ts,id-fitted,brier,0.917944,0.068472,0.907620,0.928804,3
+gaussian_blur_5,gaussian_blur,5,ts,id-fitted,ece,0.285309,0.056309,0.277699,0.292983,3
+gaussian_blur_5,gaussian_blur,5,ts,id-fitted,ace,0.285292,0.056285,0.277690,0.292893,3
+gaussian_blur_5,gaussian_blur,5,vs,id-fitted,accuracy,0.322633,0.032864,0.313997,0.330500,3
+gaussian_blur_5,gaussian_blur,5,vs,id-fitted,nll,2.736486,0.170194,2.692211,2.783730,3
+gaussian_blur_5,gaussian_blur,5,vs,id-fitted,brier,0.952459,0.067967,0.941449,0.963603,3
+gaussian_blur_5,gaussian_blur,5,vs,id-fitted,ece,0.324109,0.058860,0.316699,0.332174,3
+gaussian_blur_5,gaussian_blur,5,vs,id-fitted,ace,0.324109,0.058860,0.316643,0.332155,3
+gaussian_blur_5,gaussian_blur,5,hist,id-fitted,accuracy,0.321733,0.035831,0.313431,0.329168,3
+gaussian_blur_5,gaussian_blur,5,hist,id-fitted,nll,2.778527,0.186660,2.736203,2.819636,3
+gaussian_blur_5,gaussian_blur,5,hist,id-fitted,brier,0.970925,0.071367,0.959662,0.982720,3
+gaussian_blur_5,gaussian_blur,5,hist,id-fitted,ece,0.345159,0.054552,0.337820,0.352912,3
+gaussian_blur_5,gaussian_blur,5,hist,id-fitted,ace,0.345038,0.054522,0.337684,0.352732,3
+gaussian_blur_5,gaussian_blur,5,iso,id-fitted,accuracy,0.323000,0.035285,0.314699,0.330501,3
+gaussian_blur_5,gaussian_blur,5,iso,id-fitted,nll,4.952597,0.807024,4.816994,5.100464,3
+gaussian_blur_5,gaussian_blur,5,iso,id-fitted,brier,0.945896,0.072103,0.934680,0.957064,3
+gaussian_blur_5,gaussian_blur,5,iso,id-fitted,ece,0.323135,0.057594,0.315835,0.331022,3
+gaussian_blur_5,gaussian_blur,5,iso,id-fitted,ace,0.323135,0.057594,0.315721,0.330892,3
+gaussian_blur_5,gaussian_blur,5,atc_ts,label-free target adaptation,accuracy,0.329867,0.035852,0.321632,0.337667,3
+gaussian_blur_5,gaussian_blur,5,atc_ts,label-free target adaptation,nll,2.399790,0.253161,2.364912,2.437007,3
+gaussian_blur_5,gaussian_blur,5,atc_ts,label-free target adaptation,brier,0.876616,0.067438,0.867399,0.886191,3
+gaussian_blur_5,gaussian_blur,5,atc_ts,label-free target adaptation,ece,0.216383,0.073712,0.208970,0.224109,3
+gaussian_blur_5,gaussian_blur,5,atc_ts,label-free target adaptation,ace,0.216067,0.073797,0.208498,0.223695,3
+gaussian_blur_5,gaussian_blur,5,oracle_ts,oracle (target labels),accuracy,0.329867,0.035852,0.321632,0.337667,3
+gaussian_blur_5,gaussian_blur,5,oracle_ts,oracle (target labels),nll,1.956050,0.063281,1.941738,1.971537,3
+gaussian_blur_5,gaussian_blur,5,oracle_ts,oracle (target labels),brier,0.811023,0.024035,0.806903,0.815322,3
+gaussian_blur_5,gaussian_blur,5,oracle_ts,oracle (target labels),ece,0.046106,0.012558,0.040422,0.052342,3
+gaussian_blur_5,gaussian_blur,5,oracle_ts,oracle (target labels),ace,0.048763,0.008872,0.045511,0.057208,3
+contrast_1,contrast,1,uncal,none,accuracy,0.793100,0.004371,0.786566,0.799934,3
+contrast_1,contrast,1,uncal,none,nll,0.595101,0.016464,0.577225,0.613422,3
+contrast_1,contrast,1,uncal,none,brier,0.288254,0.007108,0.279849,0.296426,3
+contrast_1,contrast,1,uncal,none,ece,0.015758,0.004122,0.013914,0.022457,3
+contrast_1,contrast,1,uncal,none,ace,0.015276,0.004020,0.012904,0.021278,3
+contrast_1,contrast,1,ts,id-fitted,accuracy,0.793100,0.004371,0.786566,0.799934,3
+contrast_1,contrast,1,ts,id-fitted,nll,0.593402,0.015743,0.576494,0.610952,3
+contrast_1,contrast,1,ts,id-fitted,brier,0.287903,0.006965,0.279855,0.295838,3
+contrast_1,contrast,1,ts,id-fitted,ece,0.008655,0.001684,0.010106,0.015927,3
+contrast_1,contrast,1,ts,id-fitted,ace,0.007002,0.001374,0.008835,0.014589,3
+contrast_1,contrast,1,vs,id-fitted,accuracy,0.793300,0.002706,0.787031,0.799968,3
+contrast_1,contrast,1,vs,id-fitted,nll,0.591235,0.009527,0.573620,0.609133,3
+contrast_1,contrast,1,vs,id-fitted,brier,0.288591,0.004734,0.280128,0.296815,3
+contrast_1,contrast,1,vs,id-fitted,ece,0.008384,0.000990,0.009276,0.015271,3
+contrast_1,contrast,1,vs,id-fitted,ace,0.008974,0.001060,0.009967,0.016041,3
+contrast_1,contrast,1,hist,id-fitted,accuracy,0.789867,0.006507,0.783299,0.796602,3
+contrast_1,contrast,1,hist,id-fitted,nll,0.684548,0.032564,0.662887,0.707838,3
+contrast_1,contrast,1,hist,id-fitted,brier,0.296372,0.006914,0.287624,0.305019,3
+contrast_1,contrast,1,hist,id-fitted,ece,0.026864,0.005939,0.024432,0.032738,3
+contrast_1,contrast,1,hist,id-fitted,ace,0.032438,0.004658,0.028978,0.037636,3
+contrast_1,contrast,1,iso,id-fitted,accuracy,0.790733,0.005179,0.784296,0.797867,3
+contrast_1,contrast,1,iso,id-fitted,nll,0.657196,0.006610,0.629406,0.685142,3
+contrast_1,contrast,1,iso,id-fitted,brier,0.290684,0.005927,0.282297,0.298872,3
+contrast_1,contrast,1,iso,id-fitted,ece,0.013460,0.001597,0.012769,0.020460,3
+contrast_1,contrast,1,iso,id-fitted,ace,0.013777,0.001529,0.012475,0.020559,3
+contrast_1,contrast,1,atc_ts,label-free target adaptation,accuracy,0.793100,0.004371,0.786566,0.799934,3
+contrast_1,contrast,1,atc_ts,label-free target adaptation,nll,0.593392,0.015832,0.576528,0.610887,3
+contrast_1,contrast,1,atc_ts,label-free target adaptation,brier,0.287918,0.007013,0.279888,0.295821,3
+contrast_1,contrast,1,atc_ts,label-free target adaptation,ece,0.008705,0.003078,0.010248,0.016074,3
+contrast_1,contrast,1,atc_ts,label-free target adaptation,ace,0.008165,0.001904,0.009396,0.015092,3
+contrast_1,contrast,1,oracle_ts,oracle (target labels),accuracy,0.793100,0.004371,0.786566,0.799934,3
+contrast_1,contrast,1,oracle_ts,oracle (target labels),nll,0.593319,0.015785,0.576346,0.610885,3
+contrast_1,contrast,1,oracle_ts,oracle (target labels),brier,0.287901,0.006998,0.279819,0.295841,3
+contrast_1,contrast,1,oracle_ts,oracle (target labels),ece,0.007194,0.001970,0.009341,0.014952,3
+contrast_1,contrast,1,oracle_ts,oracle (target labels),ace,0.007428,0.001027,0.009031,0.014776,3
+contrast_2,contrast,2,uncal,none,accuracy,0.694667,0.008939,0.686867,0.702636,3
+contrast_2,contrast,2,uncal,none,nll,0.890407,0.032852,0.867909,0.911857,3
+contrast_2,contrast,2,uncal,none,brier,0.418068,0.013511,0.408181,0.427249,3
+contrast_2,contrast,2,uncal,none,ece,0.048352,0.004747,0.042169,0.054548,3
+contrast_2,contrast,2,uncal,none,ace,0.048318,0.004799,0.042068,0.054378,3
+contrast_2,contrast,2,ts,id-fitted,accuracy,0.694667,0.008939,0.686867,0.702636,3
+contrast_2,contrast,2,ts,id-fitted,nll,0.880822,0.030952,0.859807,0.901417,3
+contrast_2,contrast,2,ts,id-fitted,brier,0.415620,0.013147,0.405974,0.424509,3
+contrast_2,contrast,2,ts,id-fitted,ece,0.029147,0.005741,0.024303,0.035986,3
+contrast_2,contrast,2,ts,id-fitted,ace,0.029211,0.005696,0.025073,0.036387,3
+contrast_2,contrast,2,vs,id-fitted,accuracy,0.692467,0.003850,0.684033,0.701004,3
+contrast_2,contrast,2,vs,id-fitted,nll,0.873609,0.009169,0.852354,0.894689,3
+contrast_2,contrast,2,vs,id-fitted,brier,0.418014,0.005542,0.408243,0.427719,3
+contrast_2,contrast,2,vs,id-fitted,ece,0.040796,0.002305,0.034786,0.047500,3
+contrast_2,contrast,2,vs,id-fitted,ace,0.041156,0.002207,0.035183,0.047864,3
+contrast_2,contrast,2,hist,id-fitted,accuracy,0.686967,0.012171,0.678832,0.695405,3
+contrast_2,contrast,2,hist,id-fitted,nll,1.029172,0.067456,1.001361,1.055553,3
+contrast_2,contrast,2,hist,id-fitted,brier,0.432631,0.010706,0.422087,0.442379,3
+contrast_2,contrast,2,hist,id-fitted,ece,0.060745,0.003960,0.054556,0.067510,3
+contrast_2,contrast,2,hist,id-fitted,ace,0.067341,0.002890,0.061149,0.074076,3
+contrast_2,contrast,2,iso,id-fitted,accuracy,0.688433,0.009950,0.680399,0.696634,3
+contrast_2,contrast,2,iso,id-fitted,nll,0.978532,0.042126,0.944363,1.011941,3
+contrast_2,contrast,2,iso,id-fitted,brier,0.421530,0.008435,0.411794,0.430942,3
+contrast_2,contrast,2,iso,id-fitted,ece,0.050363,0.004269,0.044189,0.056994,3
+contrast_2,contrast,2,iso,id-fitted,ace,0.049785,0.004172,0.043444,0.056336,3
+contrast_2,contrast,2,atc_ts,label-free target adaptation,accuracy,0.694667,0.008939,0.686867,0.702636,3
+contrast_2,contrast,2,atc_ts,label-free target adaptation,nll,0.876047,0.028553,0.856858,0.895878,3
+contrast_2,contrast,2,atc_ts,label-free target adaptation,brier,0.414327,0.012608,0.405133,0.422918,3
+contrast_2,contrast,2,atc_ts,label-free target adaptation,ece,0.012000,0.003718,0.012584,0.019796,3
+contrast_2,contrast,2,atc_ts,label-free target adaptation,ace,0.014677,0.003461,0.015059,0.022398,3
+contrast_2,contrast,2,oracle_ts,oracle (target labels),accuracy,0.694667,0.008939,0.686867,0.702636,3
+contrast_2,contrast,2,oracle_ts,oracle (target labels),nll,0.875780,0.028708,0.856778,0.895420,3
+contrast_2,contrast,2,oracle_ts,oracle (target labels),brier,0.414245,0.012712,0.405180,0.422740,3
+contrast_2,contrast,2,oracle_ts,oracle (target labels),ece,0.010788,0.001684,0.011850,0.018549,3
+contrast_2,contrast,2,oracle_ts,oracle (target labels),ace,0.013478,0.002865,0.014145,0.020986,3
+contrast_3,contrast,3,uncal,none,accuracy,0.593900,0.010137,0.585299,0.602510,3
+contrast_3,contrast,3,uncal,none,nll,1.229638,0.045582,1.204347,1.255700,3
+contrast_3,contrast,3,uncal,none,brier,0.551942,0.017250,0.541369,0.562036,3
+contrast_3,contrast,3,uncal,none,ece,0.098509,0.006794,0.091432,0.106245,3
+contrast_3,contrast,3,uncal,none,ace,0.098221,0.007204,0.090965,0.105825,3
+contrast_3,contrast,3,ts,id-fitted,accuracy,0.593900,0.010137,0.585299,0.602510,3
+contrast_3,contrast,3,ts,id-fitted,nll,1.206165,0.042274,1.182388,1.230446,3
+contrast_3,contrast,3,ts,id-fitted,brier,0.546235,0.016383,0.536203,0.556017,3
+contrast_3,contrast,3,ts,id-fitted,ece,0.076767,0.006153,0.070018,0.084626,3
+contrast_3,contrast,3,ts,id-fitted,ace,0.076642,0.006283,0.069517,0.084334,3
+contrast_3,contrast,3,vs,id-fitted,accuracy,0.589667,0.005200,0.580966,0.598768,3
+contrast_3,contrast,3,vs,id-fitted,nll,1.191430,0.010189,1.166937,1.215123,3
+contrast_3,contrast,3,vs,id-fitted,brier,0.550610,0.006246,0.539861,0.560701,3
+contrast_3,contrast,3,vs,id-fitted,ece,0.093673,0.001666,0.086230,0.101412,3
+contrast_3,contrast,3,vs,id-fitted,ace,0.093523,0.001784,0.086284,0.101259,3
+contrast_3,contrast,3,hist,id-fitted,accuracy,0.586767,0.011927,0.578497,0.595368,3
+contrast_3,contrast,3,hist,id-fitted,nll,1.413703,0.068337,1.382948,1.445362,3
+contrast_3,contrast,3,hist,id-fitted,brier,0.573761,0.011886,0.562627,0.584428,3
+contrast_3,contrast,3,hist,id-fitted,ece,0.120350,0.003199,0.113516,0.127979,3
+contrast_3,contrast,3,hist,id-fitted,ace,0.122727,0.003833,0.115855,0.130171,3
+contrast_3,contrast,3,iso,id-fitted,accuracy,0.586733,0.010865,0.578032,0.595603,3
+contrast_3,contrast,3,iso,id-fitted,nll,1.363392,0.094141,1.325119,1.401889,3
+contrast_3,contrast,3,iso,id-fitted,brier,0.555493,0.009814,0.544709,0.565631,3
+contrast_3,contrast,3,iso,id-fitted,ece,0.100209,0.005631,0.093284,0.107920,3
+contrast_3,contrast,3,iso,id-fitted,ace,0.099966,0.005390,0.092826,0.107485,3
+contrast_3,contrast,3,atc_ts,label-free target adaptation,accuracy,0.593900,0.010137,0.585299,0.602510,3
+contrast_3,contrast,3,atc_ts,label-free target adaptation,nll,1.177159,0.033971,1.156175,1.198736,3
+contrast_3,contrast,3,atc_ts,label-free target adaptation,brier,0.538516,0.014543,0.529153,0.547527,3
+contrast_3,contrast,3,atc_ts,label-free target adaptation,ece,0.029890,0.004398,0.025688,0.038273,3
+contrast_3,contrast,3,atc_ts,label-free target adaptation,ace,0.030301,0.001689,0.027196,0.038566,3
+contrast_3,contrast,3,oracle_ts,oracle (target labels),accuracy,0.593900,0.010137,0.585299,0.602510,3
+contrast_3,contrast,3,oracle_ts,oracle (target labels),nll,1.172695,0.033956,1.152887,1.192492,3
+contrast_3,contrast,3,oracle_ts,oracle (target labels),brier,0.537259,0.014618,0.528425,0.545697,3
+contrast_3,contrast,3,oracle_ts,oracle (target labels),ece,0.016708,0.002616,0.016642,0.024993,3
+contrast_3,contrast,3,oracle_ts,oracle (target labels),ace,0.018862,0.002466,0.018770,0.027130,3
+contrast_4,contrast,4,uncal,none,accuracy,0.444100,0.016318,0.435633,0.452867,3
+contrast_4,contrast,4,uncal,none,nll,1.829286,0.059729,1.795470,1.861267,3
+contrast_4,contrast,4,uncal,none,brier,0.742951,0.020295,0.732373,0.753206,3
+contrast_4,contrast,4,uncal,none,ece,0.183668,0.011122,0.175766,0.191303,3
+contrast_4,contrast,4,uncal,none,ace,0.183639,0.011125,0.175755,0.191231,3
+contrast_4,contrast,4,ts,id-fitted,accuracy,0.444100,0.016318,0.435633,0.452867,3
+contrast_4,contrast,4,ts,id-fitted,nll,1.775607,0.053658,1.744019,1.805415,3
+contrast_4,contrast,4,ts,id-fitted,brier,0.731784,0.017993,0.721574,0.741592,3
+contrast_4,contrast,4,ts,id-fitted,ece,0.160055,0.009233,0.152250,0.167659,3
+contrast_4,contrast,4,ts,id-fitted,ace,0.160051,0.009230,0.152223,0.167630,3
+contrast_4,contrast,4,vs,id-fitted,accuracy,0.438867,0.012235,0.430664,0.447602,3
+contrast_4,contrast,4,vs,id-fitted,nll,1.748819,0.019494,1.718752,1.777829,3
+contrast_4,contrast,4,vs,id-fitted,brier,0.743171,0.011200,0.732822,0.753094,3
+contrast_4,contrast,4,vs,id-fitted,ece,0.183797,0.001261,0.176213,0.191644,3
+contrast_4,contrast,4,vs,id-fitted,ace,0.183668,0.001485,0.176078,0.191544,3
+contrast_4,contrast,4,hist,id-fitted,accuracy,0.435300,0.012663,0.426798,0.444269,3
+contrast_4,contrast,4,hist,id-fitted,nll,2.048177,0.054740,2.010264,2.085351,3
+contrast_4,contrast,4,hist,id-fitted,brier,0.775780,0.011859,0.764357,0.786702,3
+contrast_4,contrast,4,hist,id-fitted,ece,0.221061,0.004634,0.213031,0.229207,3
+contrast_4,contrast,4,hist,id-fitted,ace,0.220859,0.004317,0.212871,0.228784,3
+contrast_4,contrast,4,iso,id-fitted,accuracy,0.437967,0.013050,0.429733,0.446868,3
+contrast_4,contrast,4,iso,id-fitted,nll,2.059147,0.177097,2.009324,2.110443,3
+contrast_4,contrast,4,iso,id-fitted,brier,0.746493,0.010743,0.736257,0.756576,3
+contrast_4,contrast,4,iso,id-fitted,ece,0.187680,0.003383,0.180047,0.195714,3
+contrast_4,contrast,4,iso,id-fitted,ace,0.187571,0.003572,0.179741,0.195445,3
+contrast_4,contrast,4,atc_ts,label-free target adaptation,accuracy,0.444100,0.016318,0.435633,0.452867,3
+contrast_4,contrast,4,atc_ts,label-free target adaptation,nll,1.647785,0.035402,1.623161,1.671127,3
+contrast_4,contrast,4,atc_ts,label-free target adaptation,brier,0.702455,0.013666,0.694033,0.710441,3
+contrast_4,contrast,4,atc_ts,label-free target adaptation,ece,0.065940,0.010970,0.058430,0.073753,3
+contrast_4,contrast,4,atc_ts,label-free target adaptation,ace,0.065933,0.010959,0.058156,0.073531,3
+contrast_4,contrast,4,oracle_ts,oracle (target labels),accuracy,0.444100,0.016318,0.435633,0.452867,3
+contrast_4,contrast,4,oracle_ts,oracle (target labels),nll,1.616986,0.035722,1.597380,1.635825,3
+contrast_4,contrast,4,oracle_ts,oracle (target labels),brier,0.697136,0.014472,0.690349,0.703706,3
+contrast_4,contrast,4,oracle_ts,oracle (target labels),ece,0.028033,0.015387,0.024567,0.036089,3
+contrast_4,contrast,4,oracle_ts,oracle (target labels),ace,0.029715,0.013638,0.026992,0.037673,3
+contrast_5,contrast,5,uncal,none,accuracy,0.249500,0.015573,0.242225,0.256701,3
+contrast_5,contrast,5,uncal,none,nll,2.840765,0.072260,2.802548,2.878597,3
+contrast_5,contrast,5,uncal,none,brier,0.950763,0.012311,0.942825,0.958701,3
+contrast_5,contrast,5,uncal,none,ece,0.248170,0.002306,0.240983,0.255483,3
+contrast_5,contrast,5,uncal,none,ace,0.248167,0.002309,0.240927,0.255483,3
+contrast_5,contrast,5,ts,id-fitted,accuracy,0.249500,0.015573,0.242225,0.256701,3
+contrast_5,contrast,5,ts,id-fitted,nll,2.737723,0.073817,2.701879,2.772879,3
+contrast_5,contrast,5,ts,id-fitted,brier,0.936283,0.009919,0.928765,0.943949,3
+contrast_5,contrast,5,ts,id-fitted,ece,0.224938,0.003101,0.217738,0.232218,3
+contrast_5,contrast,5,ts,id-fitted,ace,0.224938,0.003101,0.217738,0.232218,3
+contrast_5,contrast,5,vs,id-fitted,accuracy,0.249767,0.012955,0.242330,0.257204,3
+contrast_5,contrast,5,vs,id-fitted,nll,2.689544,0.041698,2.654975,2.722622,3
+contrast_5,contrast,5,vs,id-fitted,brier,0.953662,0.003565,0.945615,0.961631,3
+contrast_5,contrast,5,vs,id-fitted,ece,0.249379,0.010993,0.242250,0.257084,3
+contrast_5,contrast,5,vs,id-fitted,ace,0.249298,0.010940,0.242037,0.257042,3
+contrast_5,contrast,5,hist,id-fitted,accuracy,0.246600,0.009478,0.239332,0.253902,3
+contrast_5,contrast,5,hist,id-fitted,nll,2.929600,0.059927,2.892932,2.965472,3
+contrast_5,contrast,5,hist,id-fitted,brier,0.989671,0.013149,0.980874,0.998330,3
+contrast_5,contrast,5,hist,id-fitted,ece,0.293503,0.014512,0.286607,0.301164,3
+contrast_5,contrast,5,hist,id-fitted,ace,0.293503,0.014512,0.286592,0.301164,3
+contrast_5,contrast,5,iso,id-fitted,accuracy,0.247333,0.010775,0.240066,0.254435,3
+contrast_5,contrast,5,iso,id-fitted,nll,3.322008,0.453264,3.254254,3.389371,3
+contrast_5,contrast,5,iso,id-fitted,brier,0.955061,0.007458,0.947067,0.963200,3
+contrast_5,contrast,5,iso,id-fitted,ece,0.253051,0.007387,0.246072,0.260422,3
+contrast_5,contrast,5,iso,id-fitted,ace,0.253051,0.007387,0.246030,0.260402,3
+contrast_5,contrast,5,atc_ts,label-free target adaptation,accuracy,0.249500,0.015573,0.242225,0.256701,3
+contrast_5,contrast,5,atc_ts,label-free target adaptation,nll,2.195577,0.012234,2.180323,2.210476,3
+contrast_5,contrast,5,atc_ts,label-free target adaptation,brier,0.862459,0.007346,0.859051,0.865757,3
+contrast_5,contrast,5,atc_ts,label-free target adaptation,ece,0.033350,0.001750,0.029097,0.038664,3
+contrast_5,contrast,5,atc_ts,label-free target adaptation,ace,0.038493,0.004428,0.035833,0.045072,3
+contrast_5,contrast,5,oracle_ts,oracle (target labels),accuracy,0.249500,0.015573,0.242225,0.256701,3
+contrast_5,contrast,5,oracle_ts,oracle (target labels),nll,2.168825,0.024774,2.157982,2.179475,3
+contrast_5,contrast,5,oracle_ts,oracle (target labels),brier,0.864399,0.006855,0.862017,0.866665,3
+contrast_5,contrast,5,oracle_ts,oracle (target labels),ece,0.050772,0.009197,0.044518,0.058062,3
+contrast_5,contrast,5,oracle_ts,oracle (target labels),ace,0.060778,0.011028,0.056134,0.068588,3
+brightness_1,brightness,1,uncal,none,accuracy,0.808333,0.002491,0.801798,0.814701,3
+brightness_1,brightness,1,uncal,none,nll,0.556226,0.008500,0.539272,0.575448,3
+brightness_1,brightness,1,uncal,none,brier,0.269775,0.003304,0.261621,0.278157,3
+brightness_1,brightness,1,uncal,none,ece,0.019181,0.000908,0.016874,0.025259,3
+brightness_1,brightness,1,uncal,none,ace,0.018234,0.001839,0.015371,0.024048,3
+brightness_1,brightness,1,ts,id-fitted,accuracy,0.808333,0.002491,0.801798,0.814701,3
+brightness_1,brightness,1,ts,id-fitted,nll,0.553636,0.008330,0.537513,0.571598,3
+brightness_1,brightness,1,ts,id-fitted,brier,0.269269,0.003289,0.261472,0.277408,3
+brightness_1,brightness,1,ts,id-fitted,ece,0.009797,0.000773,0.010092,0.016223,3
+brightness_1,brightness,1,ts,id-fitted,ace,0.009061,0.001543,0.009606,0.015531,3
+brightness_1,brightness,1,vs,id-fitted,accuracy,0.809667,0.003412,0.803100,0.816203,3
+brightness_1,brightness,1,vs,id-fitted,nll,0.552456,0.007970,0.535966,0.570936,3
+brightness_1,brightness,1,vs,id-fitted,brier,0.268844,0.003147,0.260664,0.277260,3
+brightness_1,brightness,1,vs,id-fitted,ece,0.010863,0.002726,0.010898,0.017445,3
+brightness_1,brightness,1,vs,id-fitted,ace,0.011092,0.001708,0.010882,0.017527,3
+brightness_1,brightness,1,hist,id-fitted,accuracy,0.807167,0.003156,0.800632,0.813634,3
+brightness_1,brightness,1,hist,id-fitted,nll,0.633241,0.019998,0.612747,0.654561,3
+brightness_1,brightness,1,hist,id-fitted,brier,0.275905,0.002625,0.267641,0.284665,3
+brightness_1,brightness,1,hist,id-fitted,ece,0.024821,0.005179,0.022253,0.030010,3
+brightness_1,brightness,1,hist,id-fitted,ace,0.029046,0.005483,0.025607,0.034046,3
+brightness_1,brightness,1,iso,id-fitted,accuracy,0.808100,0.002524,0.801466,0.815033,3
+brightness_1,brightness,1,iso,id-fitted,nll,0.622409,0.002924,0.594007,0.652755,3
+brightness_1,brightness,1,iso,id-fitted,brier,0.271008,0.003090,0.262941,0.279455,3
+brightness_1,brightness,1,iso,id-fitted,ece,0.015683,0.001062,0.013854,0.021441,3
+brightness_1,brightness,1,iso,id-fitted,ace,0.013605,0.001312,0.012209,0.019626,3
+brightness_1,brightness,1,atc_ts,label-free target adaptation,accuracy,0.808333,0.002491,0.801798,0.814701,3
+brightness_1,brightness,1,atc_ts,label-free target adaptation,nll,0.553792,0.008230,0.537570,0.571974,3
+brightness_1,brightness,1,atc_ts,label-free target adaptation,brier,0.269294,0.003269,0.261434,0.277466,3
+brightness_1,brightness,1,atc_ts,label-free target adaptation,ece,0.011028,0.001463,0.011310,0.017535,3
+brightness_1,brightness,1,atc_ts,label-free target adaptation,ace,0.009591,0.000833,0.009848,0.015999,3
+brightness_1,brightness,1,oracle_ts,oracle (target labels),accuracy,0.808333,0.002491,0.801798,0.814701,3
+brightness_1,brightness,1,oracle_ts,oracle (target labels),nll,0.553515,0.008233,0.537537,0.571219,3
+brightness_1,brightness,1,oracle_ts,oracle (target labels),brier,0.269275,0.003295,0.261540,0.277376,3
+brightness_1,brightness,1,oracle_ts,oracle (target labels),ece,0.009443,0.000750,0.009818,0.015828,3
+brightness_1,brightness,1,oracle_ts,oracle (target labels),ace,0.008249,0.001916,0.008998,0.014920,3
+brightness_2,brightness,2,uncal,none,accuracy,0.805367,0.003202,0.798800,0.811867,3
+brightness_2,brightness,2,uncal,none,nll,0.569939,0.010315,0.552605,0.589037,3
+brightness_2,brightness,2,uncal,none,brier,0.276115,0.003936,0.267929,0.284726,3
+brightness_2,brightness,2,uncal,none,ece,0.019935,0.002286,0.016941,0.025587,3
+brightness_2,brightness,2,uncal,none,ace,0.018516,0.001713,0.015498,0.024403,3
+brightness_2,brightness,2,ts,id-fitted,accuracy,0.805367,0.003202,0.798800,0.811867,3
+brightness_2,brightness,2,ts,id-fitted,nll,0.566997,0.010271,0.550639,0.584930,3
+brightness_2,brightness,2,ts,id-fitted,brier,0.275520,0.004027,0.267562,0.283858,3
+brightness_2,brightness,2,ts,id-fitted,ece,0.009884,0.001764,0.010742,0.017267,3
+brightness_2,brightness,2,ts,id-fitted,ace,0.009180,0.003237,0.010175,0.016163,3
+brightness_2,brightness,2,vs,id-fitted,accuracy,0.806167,0.001872,0.799398,0.813201,3
+brightness_2,brightness,2,vs,id-fitted,nll,0.565731,0.008704,0.549122,0.583729,3
+brightness_2,brightness,2,vs,id-fitted,brier,0.275087,0.003396,0.266946,0.283261,3
+brightness_2,brightness,2,vs,id-fitted,ece,0.011447,0.002508,0.011044,0.018092,3
+brightness_2,brightness,2,vs,id-fitted,ace,0.010239,0.003332,0.010173,0.016769,3
+brightness_2,brightness,2,hist,id-fitted,accuracy,0.800967,0.004300,0.794300,0.807867,3
+brightness_2,brightness,2,hist,id-fitted,nll,0.650593,0.026352,0.629277,0.672441,3
+brightness_2,brightness,2,hist,id-fitted,brier,0.282906,0.003580,0.274393,0.291419,3
+brightness_2,brightness,2,hist,id-fitted,ece,0.026545,0.005803,0.023272,0.031766,3
+brightness_2,brightness,2,hist,id-fitted,ace,0.032343,0.005864,0.028825,0.037409,3
+brightness_2,brightness,2,iso,id-fitted,accuracy,0.803367,0.003980,0.796600,0.810167,3
+brightness_2,brightness,2,iso,id-fitted,nll,0.636595,0.004294,0.607890,0.667976,3
+brightness_2,brightness,2,iso,id-fitted,brier,0.277440,0.003333,0.269182,0.285818,3
+brightness_2,brightness,2,iso,id-fitted,ece,0.016577,0.003178,0.014977,0.022825,3
+brightness_2,brightness,2,iso,id-fitted,ace,0.016080,0.003070,0.014131,0.021889,3
+brightness_2,brightness,2,atc_ts,label-free target adaptation,accuracy,0.805367,0.003202,0.798800,0.811867,3
+brightness_2,brightness,2,atc_ts,label-free target adaptation,nll,0.567214,0.010041,0.550730,0.585287,3
+brightness_2,brightness,2,atc_ts,label-free target adaptation,brier,0.275567,0.003967,0.267601,0.283947,3
+brightness_2,brightness,2,atc_ts,label-free target adaptation,ece,0.011220,0.002950,0.011506,0.018230,3
+brightness_2,brightness,2,atc_ts,label-free target adaptation,ace,0.010093,0.003856,0.010430,0.016903,3
+brightness_2,brightness,2,oracle_ts,oracle (target labels),accuracy,0.805367,0.003202,0.798800,0.811867,3
+brightness_2,brightness,2,oracle_ts,oracle (target labels),nll,0.566792,0.010119,0.550766,0.584288,3
+brightness_2,brightness,2,oracle_ts,oracle (target labels),brier,0.275512,0.004048,0.267644,0.283740,3
+brightness_2,brightness,2,oracle_ts,oracle (target labels),ece,0.010020,0.001542,0.010629,0.016752,3
+brightness_2,brightness,2,oracle_ts,oracle (target labels),ace,0.008509,0.002849,0.009725,0.015587,3
+brightness_3,brightness,3,uncal,none,accuracy,0.797700,0.003219,0.791199,0.804304,3
+brightness_3,brightness,3,uncal,none,nll,0.592751,0.014121,0.574842,0.611738,3
+brightness_3,brightness,3,uncal,none,brier,0.286637,0.005468,0.278363,0.295252,3
+brightness_3,brightness,3,uncal,none,ece,0.021420,0.000963,0.018851,0.028036,3
+brightness_3,brightness,3,uncal,none,ace,0.021348,0.001659,0.017799,0.027349,3
+brightness_3,brightness,3,ts,id-fitted,accuracy,0.797700,0.003219,0.791199,0.804304,3
+brightness_3,brightness,3,ts,id-fitted,nll,0.589222,0.014077,0.572208,0.607191,3
+brightness_3,brightness,3,ts,id-fitted,brier,0.285880,0.005576,0.277958,0.294250,3
+brightness_3,brightness,3,ts,id-fitted,ece,0.009406,0.003099,0.010395,0.016874,3
+brightness_3,brightness,3,ts,id-fitted,ace,0.009668,0.002833,0.010524,0.016955,3
+brightness_3,brightness,3,vs,id-fitted,accuracy,0.797033,0.001801,0.790332,0.803569,3
+brightness_3,brightness,3,vs,id-fitted,nll,0.588100,0.011039,0.571193,0.606201,3
+brightness_3,brightness,3,vs,id-fitted,brier,0.285590,0.004219,0.277417,0.293948,3
+brightness_3,brightness,3,vs,id-fitted,ece,0.013570,0.002355,0.012603,0.020050,3
+brightness_3,brightness,3,vs,id-fitted,ace,0.011016,0.002798,0.011324,0.018220,3
+brightness_3,brightness,3,hist,id-fitted,accuracy,0.793533,0.005255,0.786932,0.800268,3
+brightness_3,brightness,3,hist,id-fitted,nll,0.675870,0.022065,0.654531,0.698324,3
+brightness_3,brightness,3,hist,id-fitted,brier,0.294043,0.004669,0.285364,0.302672,3
+brightness_3,brightness,3,hist,id-fitted,ece,0.027571,0.005775,0.024320,0.033035,3
+brightness_3,brightness,3,hist,id-fitted,ace,0.035412,0.005936,0.032268,0.041193,3
+brightness_3,brightness,3,iso,id-fitted,accuracy,0.794900,0.004133,0.788199,0.801702,3
+brightness_3,brightness,3,iso,id-fitted,nll,0.662062,0.008650,0.632812,0.693250,3
+brightness_3,brightness,3,iso,id-fitted,brier,0.288058,0.004297,0.279791,0.296610,3
+brightness_3,brightness,3,iso,id-fitted,ece,0.018693,0.002189,0.016526,0.025175,3
+brightness_3,brightness,3,iso,id-fitted,ace,0.017516,0.002647,0.015062,0.023511,3
+brightness_3,brightness,3,atc_ts,label-free target adaptation,accuracy,0.797700,0.003219,0.791199,0.804304,3
+brightness_3,brightness,3,atc_ts,label-free target adaptation,nll,0.589430,0.013221,0.572331,0.607575,3
+brightness_3,brightness,3,atc_ts,label-free target adaptation,brier,0.285957,0.005400,0.277967,0.294287,3
+brightness_3,brightness,3,atc_ts,label-free target adaptation,ece,0.010897,0.005496,0.011765,0.018306,3
+brightness_3,brightness,3,atc_ts,label-free target adaptation,ace,0.011600,0.004680,0.011577,0.018247,3
+brightness_3,brightness,3,oracle_ts,oracle (target labels),accuracy,0.797700,0.003219,0.791199,0.804304,3
+brightness_3,brightness,3,oracle_ts,oracle (target labels),nll,0.588796,0.013743,0.572386,0.606494,3
+brightness_3,brightness,3,oracle_ts,oracle (target labels),brier,0.285824,0.005583,0.278019,0.294153,3
+brightness_3,brightness,3,oracle_ts,oracle (target labels),ece,0.008884,0.001375,0.009632,0.015881,3
+brightness_3,brightness,3,oracle_ts,oracle (target labels),ace,0.009567,0.002385,0.010244,0.016226,3
+brightness_4,brightness,4,uncal,none,accuracy,0.786200,0.004652,0.779666,0.792534,3
+brightness_4,brightness,4,uncal,none,nll,0.624314,0.018220,0.605619,0.643861,3
+brightness_4,brightness,4,uncal,none,brier,0.301301,0.006951,0.292849,0.310020,3
+brightness_4,brightness,4,uncal,none,ece,0.025336,0.001152,0.021929,0.031611,3
+brightness_4,brightness,4,uncal,none,ace,0.024589,0.001157,0.020959,0.030534,3
+brightness_4,brightness,4,ts,id-fitted,accuracy,0.786200,0.004652,0.779666,0.792534,3
+brightness_4,brightness,4,ts,id-fitted,nll,0.619967,0.018133,0.602132,0.638653,3
+brightness_4,brightness,4,ts,id-fitted,brier,0.300310,0.007074,0.292105,0.308855,3
+brightness_4,brightness,4,ts,id-fitted,ece,0.013537,0.001890,0.012214,0.020183,3
+brightness_4,brightness,4,ts,id-fitted,ace,0.012860,0.003614,0.012177,0.019502,3
+brightness_4,brightness,4,vs,id-fitted,accuracy,0.785733,0.002250,0.778900,0.792500,3
+brightness_4,brightness,4,vs,id-fitted,nll,0.619025,0.013616,0.601535,0.637724,3
+brightness_4,brightness,4,vs,id-fitted,brier,0.300227,0.004910,0.291857,0.308855,3
+brightness_4,brightness,4,vs,id-fitted,ece,0.015183,0.001148,0.013528,0.022128,3
+brightness_4,brightness,4,vs,id-fitted,ace,0.014139,0.001498,0.012898,0.021008,3
+brightness_4,brightness,4,hist,id-fitted,accuracy,0.782533,0.006160,0.775464,0.789202,3
+brightness_4,brightness,4,hist,id-fitted,nll,0.715483,0.034091,0.692948,0.738802,3
+brightness_4,brightness,4,hist,id-fitted,brier,0.308760,0.005483,0.300056,0.317873,3
+brightness_4,brightness,4,hist,id-fitted,ece,0.027313,0.004647,0.024174,0.032896,3
+brightness_4,brightness,4,hist,id-fitted,ace,0.037640,0.006530,0.033974,0.043114,3
+brightness_4,brightness,4,iso,id-fitted,accuracy,0.783967,0.004359,0.777233,0.790668,3
+brightness_4,brightness,4,iso,id-fitted,nll,0.707471,0.010940,0.676181,0.740967,3
+brightness_4,brightness,4,iso,id-fitted,brier,0.302634,0.005264,0.294352,0.311399,3
+brightness_4,brightness,4,iso,id-fitted,ece,0.022120,0.003768,0.019283,0.028690,3
+brightness_4,brightness,4,iso,id-fitted,ace,0.021973,0.003868,0.019359,0.027822,3
+brightness_4,brightness,4,atc_ts,label-free target adaptation,accuracy,0.786200,0.004652,0.779666,0.792534,3
+brightness_4,brightness,4,atc_ts,label-free target adaptation,nll,0.619747,0.017092,0.602143,0.638340,3
+brightness_4,brightness,4,atc_ts,label-free target adaptation,brier,0.300301,0.006867,0.292135,0.308789,3
+brightness_4,brightness,4,atc_ts,label-free target adaptation,ece,0.011608,0.003950,0.011766,0.018978,3
+brightness_4,brightness,4,atc_ts,label-free target adaptation,ace,0.011949,0.004344,0.011821,0.018782,3
+brightness_4,brightness,4,oracle_ts,oracle (target labels),accuracy,0.786200,0.004652,0.779666,0.792534,3
+brightness_4,brightness,4,oracle_ts,oracle (target labels),nll,0.619133,0.017530,0.602085,0.637366,3
+brightness_4,brightness,4,oracle_ts,oracle (target labels),brier,0.300147,0.007056,0.292115,0.308433,3
+brightness_4,brightness,4,oracle_ts,oracle (target labels),ece,0.008864,0.001587,0.010047,0.016444,3
+brightness_4,brightness,4,oracle_ts,oracle (target labels),ace,0.009287,0.002452,0.010623,0.016721,3
+brightness_5,brightness,5,uncal,none,accuracy,0.752200,0.005761,0.744666,0.759270,3
+brightness_5,brightness,5,uncal,none,nll,0.718740,0.028159,0.698325,0.739852,3
+brightness_5,brightness,5,uncal,none,brier,0.344033,0.010541,0.334812,0.353041,3
+brightness_5,brightness,5,uncal,none,ece,0.039255,0.001064,0.034742,0.045787,3
+brightness_5,brightness,5,uncal,none,ace,0.038186,0.001512,0.033317,0.044406,3
+brightness_5,brightness,5,ts,id-fitted,accuracy,0.752200,0.005761,0.744666,0.759270,3
+brightness_5,brightness,5,ts,id-fitted,nll,0.711570,0.028062,0.692107,0.731453,3
+brightness_5,brightness,5,ts,id-fitted,brier,0.342244,0.010725,0.333384,0.351022,3
+brightness_5,brightness,5,ts,id-fitted,ece,0.023925,0.002279,0.020271,0.030433,3
+brightness_5,brightness,5,ts,id-fitted,ace,0.023308,0.001804,0.019377,0.029620,3
+brightness_5,brightness,5,vs,id-fitted,accuracy,0.752033,0.003900,0.744066,0.759635,3
+brightness_5,brightness,5,vs,id-fitted,nll,0.710944,0.020343,0.691147,0.731238,3
+brightness_5,brightness,5,vs,id-fitted,brier,0.342719,0.007340,0.333932,0.351692,3
+brightness_5,brightness,5,vs,id-fitted,ece,0.026555,0.001137,0.022732,0.033390,3
+brightness_5,brightness,5,vs,id-fitted,ace,0.026434,0.000699,0.022506,0.033168,3
+brightness_5,brightness,5,hist,id-fitted,accuracy,0.747167,0.007259,0.739898,0.754373,3
+brightness_5,brightness,5,hist,id-fitted,nll,0.820953,0.036649,0.796537,0.845985,3
+brightness_5,brightness,5,hist,id-fitted,brier,0.353579,0.009799,0.344059,0.363042,3
+brightness_5,brightness,5,hist,id-fitted,ece,0.037987,0.001918,0.033977,0.043756,3
+brightness_5,brightness,5,hist,id-fitted,ace,0.050058,0.003868,0.045187,0.055951,3
+brightness_5,brightness,5,iso,id-fitted,accuracy,0.749033,0.005297,0.741332,0.756601,3
+brightness_5,brightness,5,iso,id-fitted,nll,0.807574,0.010171,0.774789,0.843343,3
+brightness_5,brightness,5,iso,id-fitted,brier,0.345894,0.008416,0.337044,0.354901,3
+brightness_5,brightness,5,iso,id-fitted,ece,0.034980,0.002159,0.030811,0.041750,3
+brightness_5,brightness,5,iso,id-fitted,ace,0.034693,0.002106,0.029827,0.040855,3
+brightness_5,brightness,5,atc_ts,label-free target adaptation,accuracy,0.752200,0.005761,0.744666,0.759270,3
+brightness_5,brightness,5,atc_ts,label-free target adaptation,nll,0.709844,0.026652,0.690673,0.729418,3
+brightness_5,brightness,5,atc_ts,label-free target adaptation,brier,0.341822,0.010479,0.333088,0.350493,3
+brightness_5,brightness,5,atc_ts,label-free target adaptation,ece,0.017680,0.003494,0.015732,0.024706,3
+brightness_5,brightness,5,atc_ts,label-free target adaptation,ace,0.017579,0.003165,0.015223,0.024248,3
+brightness_5,brightness,5,oracle_ts,oracle (target labels),accuracy,0.752200,0.005761,0.744666,0.759270,3
+brightness_5,brightness,5,oracle_ts,oracle (target labels),nll,0.708508,0.026487,0.690094,0.727290,3
+brightness_5,brightness,5,oracle_ts,oracle (target labels),brier,0.341404,0.010616,0.332824,0.349888,3
+brightness_5,brightness,5,oracle_ts,oracle (target labels),ece,0.008410,0.001695,0.010356,0.016471,3
+brightness_5,brightness,5,oracle_ts,oracle (target labels),ace,0.009160,0.000861,0.010753,0.017467,3
+pixelate_1,pixelate,1,uncal,none,accuracy,0.768300,0.004115,0.761166,0.775033,3
+pixelate_1,pixelate,1,uncal,none,nll,0.681123,0.005489,0.661292,0.701343,3
+pixelate_1,pixelate,1,uncal,none,brier,0.325031,0.004911,0.316610,0.333589,3
+pixelate_1,pixelate,1,uncal,none,ece,0.032097,0.002288,0.028700,0.038744,3
+pixelate_1,pixelate,1,uncal,none,ace,0.031474,0.001470,0.027576,0.037701,3
+pixelate_1,pixelate,1,ts,id-fitted,accuracy,0.768300,0.004115,0.761166,0.775033,3
+pixelate_1,pixelate,1,ts,id-fitted,nll,0.675411,0.006324,0.656737,0.694587,3
+pixelate_1,pixelate,1,ts,id-fitted,brier,0.323708,0.004891,0.315524,0.332015,3
+pixelate_1,pixelate,1,ts,id-fitted,ece,0.018893,0.000769,0.017631,0.026608,3
+pixelate_1,pixelate,1,ts,id-fitted,ace,0.018441,0.001038,0.016596,0.025061,3
+pixelate_1,pixelate,1,vs,id-fitted,accuracy,0.766300,0.005086,0.759600,0.773205,3
+pixelate_1,pixelate,1,vs,id-fitted,nll,0.681939,0.008095,0.663132,0.700957,3
+pixelate_1,pixelate,1,vs,id-fitted,brier,0.325535,0.004754,0.317080,0.333991,3
+pixelate_1,pixelate,1,vs,id-fitted,ece,0.022954,0.001781,0.020704,0.029673,3
+pixelate_1,pixelate,1,vs,id-fitted,ace,0.022041,0.002427,0.019130,0.028246,3
+pixelate_1,pixelate,1,hist,id-fitted,accuracy,0.761567,0.005159,0.754433,0.768768,3
+pixelate_1,pixelate,1,hist,id-fitted,nll,0.773983,0.023798,0.752685,0.797447,3
+pixelate_1,pixelate,1,hist,id-fitted,brier,0.334515,0.002523,0.325632,0.343340,3
+pixelate_1,pixelate,1,hist,id-fitted,ece,0.033894,0.002541,0.029868,0.039261,3
+pixelate_1,pixelate,1,hist,id-fitted,ace,0.044079,0.001821,0.040000,0.049549,3
+pixelate_1,pixelate,1,iso,id-fitted,accuracy,0.764700,0.002800,0.757665,0.771635,3
+pixelate_1,pixelate,1,iso,id-fitted,nll,0.775378,0.033904,0.743711,0.809580,3
+pixelate_1,pixelate,1,iso,id-fitted,brier,0.328264,0.003132,0.319661,0.336960,3
+pixelate_1,pixelate,1,iso,id-fitted,ece,0.027402,0.004436,0.024841,0.034190,3
+pixelate_1,pixelate,1,iso,id-fitted,ace,0.026608,0.005071,0.023317,0.032953,3
+pixelate_1,pixelate,1,atc_ts,label-free target adaptation,accuracy,0.768300,0.004115,0.761166,0.775033,3
+pixelate_1,pixelate,1,atc_ts,label-free target adaptation,nll,0.674272,0.005816,0.656143,0.692938,3
+pixelate_1,pixelate,1,atc_ts,label-free target adaptation,brier,0.323393,0.004672,0.315358,0.331576,3
+pixelate_1,pixelate,1,atc_ts,label-free target adaptation,ece,0.013148,0.004154,0.013263,0.021091,3
+pixelate_1,pixelate,1,atc_ts,label-free target adaptation,ace,0.013179,0.003676,0.013001,0.020346,3
+pixelate_1,pixelate,1,oracle_ts,oracle (target labels),accuracy,0.768300,0.004115,0.761166,0.775033,3
+pixelate_1,pixelate,1,oracle_ts,oracle (target labels),nll,0.673802,0.006024,0.655945,0.692050,3
+pixelate_1,pixelate,1,oracle_ts,oracle (target labels),brier,0.323311,0.004634,0.315394,0.331408,3
+pixelate_1,pixelate,1,oracle_ts,oracle (target labels),ece,0.012085,0.001804,0.011949,0.019306,3
+pixelate_1,pixelate,1,oracle_ts,oracle (target labels),ace,0.012232,0.002981,0.012167,0.019181,3
+pixelate_2,pixelate,2,uncal,none,accuracy,0.669400,0.010759,0.661459,0.677378,3
+pixelate_2,pixelate,2,uncal,none,nll,1.026599,0.036758,0.998186,1.053896,3
+pixelate_2,pixelate,2,uncal,none,brier,0.461478,0.013872,0.450368,0.471924,3
+pixelate_2,pixelate,2,uncal,none,ece,0.096999,0.005898,0.090898,0.103903,3
+pixelate_2,pixelate,2,uncal,none,ace,0.096644,0.006284,0.090264,0.103474,3
+pixelate_2,pixelate,2,ts,id-fitted,accuracy,0.669400,0.010759,0.661459,0.677378,3
+pixelate_2,pixelate,2,ts,id-fitted,nll,1.003111,0.037621,0.976643,1.028981,3
+pixelate_2,pixelate,2,ts,id-fitted,brier,0.456444,0.014361,0.445742,0.466665,3
+pixelate_2,pixelate,2,ts,id-fitted,ece,0.080049,0.009698,0.073904,0.086950,3
+pixelate_2,pixelate,2,ts,id-fitted,ace,0.079217,0.009463,0.072961,0.086058,3
+pixelate_2,pixelate,2,vs,id-fitted,accuracy,0.666367,0.008829,0.658532,0.674767,3
+pixelate_2,pixelate,2,vs,id-fitted,nll,1.024667,0.034869,0.997945,1.050802,3
+pixelate_2,pixelate,2,vs,id-fitted,brier,0.460936,0.012477,0.449899,0.471387,3
+pixelate_2,pixelate,2,vs,id-fitted,ece,0.084795,0.008235,0.078916,0.091705,3
+pixelate_2,pixelate,2,vs,id-fitted,ace,0.084191,0.007478,0.077929,0.090736,3
+pixelate_2,pixelate,2,hist,id-fitted,accuracy,0.660833,0.009869,0.652232,0.668968,3
+pixelate_2,pixelate,2,hist,id-fitted,nll,1.155405,0.024815,1.123893,1.187353,3
+pixelate_2,pixelate,2,hist,id-fitted,brier,0.476799,0.012523,0.465497,0.487892,3
+pixelate_2,pixelate,2,hist,id-fitted,ece,0.103455,0.010072,0.097003,0.110398,3
+pixelate_2,pixelate,2,hist,id-fitted,ace,0.107868,0.009342,0.101525,0.114503,3
+pixelate_2,pixelate,2,iso,id-fitted,accuracy,0.664033,0.009504,0.655632,0.672434,3
+pixelate_2,pixelate,2,iso,id-fitted,nll,1.243669,0.123556,1.193747,1.294436,3
+pixelate_2,pixelate,2,iso,id-fitted,brier,0.464530,0.014477,0.453511,0.474765,3
+pixelate_2,pixelate,2,iso,id-fitted,ece,0.091939,0.011371,0.086233,0.098874,3
+pixelate_2,pixelate,2,iso,id-fitted,ace,0.091160,0.012064,0.085298,0.097992,3
+pixelate_2,pixelate,2,atc_ts,label-free target adaptation,accuracy,0.669400,0.010759,0.661459,0.677378,3
+pixelate_2,pixelate,2,atc_ts,label-free target adaptation,nll,0.981409,0.034607,0.957177,1.005200,3
+pixelate_2,pixelate,2,atc_ts,label-free target adaptation,brier,0.451224,0.013516,0.440898,0.460998,3
+pixelate_2,pixelate,2,atc_ts,label-free target adaptation,ece,0.055688,0.010419,0.050433,0.063137,3
+pixelate_2,pixelate,2,atc_ts,label-free target adaptation,ace,0.055170,0.010540,0.049821,0.062238,3
+pixelate_2,pixelate,2,oracle_ts,oracle (target labels),accuracy,0.669400,0.010759,0.661459,0.677378,3
+pixelate_2,pixelate,2,oracle_ts,oracle (target labels),nll,0.964268,0.027621,0.942979,0.984135,3
+pixelate_2,pixelate,2,oracle_ts,oracle (target labels),brier,0.446413,0.012092,0.436835,0.455220,3
+pixelate_2,pixelate,2,oracle_ts,oracle (target labels),ece,0.016068,0.003675,0.015490,0.024150,3
+pixelate_2,pixelate,2,oracle_ts,oracle (target labels),ace,0.015931,0.003196,0.015975,0.024371,3
+pixelate_3,pixelate,3,uncal,none,accuracy,0.599467,0.019700,0.590597,0.607801,3
+pixelate_3,pixelate,3,uncal,none,nll,1.295074,0.067820,1.262817,1.327001,3
+pixelate_3,pixelate,3,uncal,none,brier,0.560320,0.024998,0.548768,0.572035,3
+pixelate_3,pixelate,3,uncal,none,ece,0.156179,0.013410,0.149419,0.163625,3
+pixelate_3,pixelate,3,uncal,none,ace,0.155953,0.013786,0.149116,0.163330,3
+pixelate_3,pixelate,3,ts,id-fitted,accuracy,0.599467,0.019700,0.590597,0.607801,3
+pixelate_3,pixelate,3,ts,id-fitted,nll,1.254633,0.069636,1.224235,1.284463,3
+pixelate_3,pixelate,3,ts,id-fitted,brier,0.551768,0.025645,0.540445,0.563099,3
+pixelate_3,pixelate,3,ts,id-fitted,ece,0.138338,0.016438,0.131786,0.145790,3
+pixelate_3,pixelate,3,ts,id-fitted,ace,0.137955,0.017072,0.131125,0.145351,3
+pixelate_3,pixelate,3,vs,id-fitted,accuracy,0.595367,0.018318,0.586567,0.603901,3
+pixelate_3,pixelate,3,vs,id-fitted,nll,1.289850,0.075561,1.258512,1.320869,3
+pixelate_3,pixelate,3,vs,id-fitted,brier,0.558885,0.025954,0.547412,0.570576,3
+pixelate_3,pixelate,3,vs,id-fitted,ece,0.144511,0.016378,0.137625,0.151725,3
+pixelate_3,pixelate,3,vs,id-fitted,ace,0.144438,0.016272,0.137570,0.151448,3
+pixelate_3,pixelate,3,hist,id-fitted,accuracy,0.589800,0.020359,0.581262,0.598569,3
+pixelate_3,pixelate,3,hist,id-fitted,nll,1.431525,0.035339,1.397104,1.465011,3
+pixelate_3,pixelate,3,hist,id-fitted,brier,0.580267,0.026312,0.568439,0.592228,3
+pixelate_3,pixelate,3,hist,id-fitted,ece,0.166806,0.020174,0.159433,0.174350,3
+pixelate_3,pixelate,3,hist,id-fitted,ace,0.167295,0.020741,0.160608,0.174862,3
+pixelate_3,pixelate,3,iso,id-fitted,accuracy,0.594000,0.020444,0.584931,0.602334,3
+pixelate_3,pixelate,3,iso,id-fitted,nll,1.637054,0.207869,1.579177,1.696930,3
+pixelate_3,pixelate,3,iso,id-fitted,brier,0.561256,0.026548,0.549927,0.573038,3
+pixelate_3,pixelate,3,iso,id-fitted,ece,0.151402,0.020871,0.144758,0.158659,3
+pixelate_3,pixelate,3,iso,id-fitted,ace,0.150249,0.021913,0.143369,0.157306,3
+pixelate_3,pixelate,3,atc_ts,label-free target adaptation,accuracy,0.599467,0.019700,0.590597,0.607801,3
+pixelate_3,pixelate,3,atc_ts,label-free target adaptation,nll,1.213867,0.069230,1.185371,1.240993,3
+pixelate_3,pixelate,3,atc_ts,label-free target adaptation,brier,0.541738,0.024435,0.530818,0.552524,3
+pixelate_3,pixelate,3,atc_ts,label-free target adaptation,ece,0.113366,0.019375,0.106872,0.120907,3
+pixelate_3,pixelate,3,atc_ts,label-free target adaptation,ace,0.112933,0.019998,0.106277,0.120300,3
+pixelate_3,pixelate,3,oracle_ts,oracle (target labels),accuracy,0.599467,0.019700,0.590597,0.607801,3
+pixelate_3,pixelate,3,oracle_ts,oracle (target labels),nll,1.149579,0.046062,1.127838,1.169977,3
+pixelate_3,pixelate,3,oracle_ts,oracle (target labels),brier,0.521727,0.018877,0.512608,0.530508,3
+pixelate_3,pixelate,3,oracle_ts,oracle (target labels),ece,0.018587,0.006969,0.017567,0.027119,3
+pixelate_3,pixelate,3,oracle_ts,oracle (target labels),ace,0.018704,0.007164,0.018036,0.027728,3
+pixelate_4,pixelate,4,uncal,none,accuracy,0.422100,0.020730,0.413028,0.430903,3
+pixelate_4,pixelate,4,uncal,none,nll,2.275839,0.163602,2.231231,2.319487,3
+pixelate_4,pixelate,4,uncal,none,brier,0.846179,0.036268,0.832924,0.859233,3
+pixelate_4,pixelate,4,uncal,none,ece,0.322249,0.022983,0.314455,0.330451,3
+pixelate_4,pixelate,4,uncal,none,ace,0.322214,0.022978,0.314389,0.330349,3
+pixelate_4,pixelate,4,ts,id-fitted,accuracy,0.422100,0.020730,0.413028,0.430903,3
+pixelate_4,pixelate,4,ts,id-fitted,nll,2.167534,0.159026,2.125962,2.208097,3
+pixelate_4,pixelate,4,ts,id-fitted,brier,0.828915,0.037732,0.815907,0.841509,3
+pixelate_4,pixelate,4,ts,id-fitted,ece,0.302681,0.025197,0.294965,0.310946,3
+pixelate_4,pixelate,4,ts,id-fitted,ace,0.302568,0.025023,0.294768,0.310775,3
+pixelate_4,pixelate,4,vs,id-fitted,accuracy,0.418133,0.021922,0.408763,0.426874,3
+pixelate_4,pixelate,4,vs,id-fitted,nll,2.234098,0.142192,2.191392,2.276435,3
+pixelate_4,pixelate,4,vs,id-fitted,brier,0.837314,0.035963,0.824380,0.849972,3
+pixelate_4,pixelate,4,vs,id-fitted,ece,0.309739,0.021691,0.302014,0.318175,3
+pixelate_4,pixelate,4,vs,id-fitted,ace,0.309739,0.021691,0.302014,0.318132,3
+pixelate_4,pixelate,4,hist,id-fitted,accuracy,0.415067,0.024058,0.405832,0.423634,3
+pixelate_4,pixelate,4,hist,id-fitted,nll,2.324633,0.101408,2.285238,2.365036,3
+pixelate_4,pixelate,4,hist,id-fitted,brier,0.870724,0.041881,0.857122,0.883764,3
+pixelate_4,pixelate,4,hist,id-fitted,ece,0.337312,0.028693,0.329292,0.345927,3
+pixelate_4,pixelate,4,hist,id-fitted,ace,0.337312,0.028693,0.329292,0.345927,3
+pixelate_4,pixelate,4,iso,id-fitted,accuracy,0.417033,0.024773,0.407433,0.426001,3
+pixelate_4,pixelate,4,iso,id-fitted,nll,3.473568,0.746691,3.369916,3.584977,3
+pixelate_4,pixelate,4,iso,id-fitted,brier,0.837441,0.042269,0.824376,0.849743,3
+pixelate_4,pixelate,4,iso,id-fitted,ece,0.314287,0.031586,0.306527,0.322707,3
+pixelate_4,pixelate,4,iso,id-fitted,ace,0.314120,0.031544,0.306210,0.322521,3
+pixelate_4,pixelate,4,atc_ts,label-free target adaptation,accuracy,0.422100,0.020730,0.413028,0.430903,3
+pixelate_4,pixelate,4,atc_ts,label-free target adaptation,nll,2.086103,0.206703,2.047143,2.124624,3
+pixelate_4,pixelate,4,atc_ts,label-free target adaptation,brier,0.813383,0.045537,0.800840,0.825507,3
+pixelate_4,pixelate,4,atc_ts,label-free target adaptation,ece,0.283185,0.038114,0.275497,0.291395,3
+pixelate_4,pixelate,4,atc_ts,label-free target adaptation,ace,0.283033,0.037942,0.275321,0.291196,3
+pixelate_4,pixelate,4,oracle_ts,oracle (target labels),accuracy,0.422100,0.020730,0.413028,0.430903,3
+pixelate_4,pixelate,4,oracle_ts,oracle (target labels),nll,1.652118,0.059149,1.632714,1.671222,3
+pixelate_4,pixelate,4,oracle_ts,oracle (target labels),brier,0.701823,0.020588,0.694172,0.709107,3
+pixelate_4,pixelate,4,oracle_ts,oracle (target labels),ece,0.035125,0.004462,0.030621,0.043297,3
+pixelate_4,pixelate,4,oracle_ts,oracle (target labels),ace,0.034613,0.004184,0.030958,0.043161,3
+pixelate_5,pixelate,5,uncal,none,accuracy,0.309233,0.008113,0.300931,0.317568,3
+pixelate_5,pixelate,5,uncal,none,nll,3.084784,0.320488,3.032643,3.134692,3
+pixelate_5,pixelate,5,uncal,none,brier,1.030976,0.050248,1.018317,1.043612,3
+pixelate_5,pixelate,5,uncal,none,ece,0.411786,0.050347,0.403840,0.419619,3
+pixelate_5,pixelate,5,uncal,none,ace,0.411786,0.050347,0.403840,0.419619,3
+pixelate_5,pixelate,5,ts,id-fitted,accuracy,0.309233,0.008113,0.300931,0.317568,3
+pixelate_5,pixelate,5,ts,id-fitted,nll,2.920460,0.267958,2.872002,2.966661,3
+pixelate_5,pixelate,5,ts,id-fitted,brier,1.009294,0.046078,0.997032,1.021624,3
+pixelate_5,pixelate,5,ts,id-fitted,ece,0.390192,0.048030,0.382228,0.398045,3
+pixelate_5,pixelate,5,ts,id-fitted,ace,0.390192,0.048030,0.382228,0.398045,3
+pixelate_5,pixelate,5,vs,id-fitted,accuracy,0.307333,0.005493,0.299333,0.315500,3
+pixelate_5,pixelate,5,vs,id-fitted,nll,2.997536,0.217465,2.948541,3.045385,3
+pixelate_5,pixelate,5,vs,id-fitted,brier,1.017268,0.033836,1.004986,1.029450,3
+pixelate_5,pixelate,5,vs,id-fitted,ece,0.397741,0.038311,0.389915,0.405294,3
+pixelate_5,pixelate,5,vs,id-fitted,ace,0.397657,0.038231,0.389619,0.405149,3
+pixelate_5,pixelate,5,hist,id-fitted,accuracy,0.304367,0.004524,0.296166,0.312604,3
+pixelate_5,pixelate,5,hist,id-fitted,nll,2.960091,0.106791,2.918849,2.997941,3
+pixelate_5,pixelate,5,hist,id-fitted,brier,1.059107,0.036577,1.046286,1.071728,3
+pixelate_5,pixelate,5,hist,id-fitted,ece,0.436264,0.032257,0.428179,0.444071,3
+pixelate_5,pixelate,5,hist,id-fitted,ace,0.436220,0.032331,0.428127,0.444066,3
+pixelate_5,pixelate,5,iso,id-fitted,accuracy,0.305000,0.005543,0.296833,0.313271,3
+pixelate_5,pixelate,5,iso,id-fitted,nll,5.424426,1.330434,5.281008,5.564164,3
+pixelate_5,pixelate,5,iso,id-fitted,brier,1.016796,0.044452,1.004565,1.029045,3
+pixelate_5,pixelate,5,iso,id-fitted,ece,0.403007,0.041632,0.395077,0.410552,3
+pixelate_5,pixelate,5,iso,id-fitted,ace,0.402977,0.041611,0.394976,0.410544,3
+pixelate_5,pixelate,5,atc_ts,label-free target adaptation,accuracy,0.309233,0.008113,0.300931,0.317568,3
+pixelate_5,pixelate,5,atc_ts,label-free target adaptation,nll,2.809041,0.393816,2.763690,2.851830,3
+pixelate_5,pixelate,5,atc_ts,label-free target adaptation,brier,0.989449,0.071417,0.977557,1.001536,3
+pixelate_5,pixelate,5,atc_ts,label-free target adaptation,ece,0.366100,0.080971,0.358170,0.373798,3
+pixelate_5,pixelate,5,atc_ts,label-free target adaptation,ace,0.366100,0.080971,0.358170,0.373798,3
+pixelate_5,pixelate,5,oracle_ts,oracle (target labels),accuracy,0.309233,0.008113,0.300931,0.317568,3
+pixelate_5,pixelate,5,oracle_ts,oracle (target labels),nll,1.982502,0.024612,1.966007,1.997995,3
+pixelate_5,pixelate,5,oracle_ts,oracle (target labels),brier,0.808532,0.006654,0.803138,0.813666,3
+pixelate_5,pixelate,5,oracle_ts,oracle (target labels),ece,0.024390,0.009931,0.021978,0.030710,3
+pixelate_5,pixelate,5,oracle_ts,oracle (target labels),ace,0.026181,0.009172,0.025670,0.034002,3
