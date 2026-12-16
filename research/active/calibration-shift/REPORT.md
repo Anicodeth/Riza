@@ -3,7 +3,7 @@
 **Status: Preliminary.** One lab, small CPU-trained models, internal checks only. Not replicated and not peer reviewed.
 Open problems: Q-001 and Q-002. Predecessor: EXP-001, which used synthetic logits.
 
-- Pre-registration: [PREREGISTRATION.md](PREREGISTRATION.md), committed before any CIFAR-10 training (originally `7d07592`; the hash changed when the branch was rebased onto `main` twice, and the file content and author date are unchanged; it is the first commit on this branch).
+- Pre-registration: [PREREGISTRATION.md](PREREGISTRATION.md), committed before any CIFAR-10 training (originally `7d07592`; the hash changed when the branch was rebased onto `main`, and the file content and author date are unchanged; it is the first commit on this branch).
 - Run record (write-once, indexed in `experiments/registry.jsonl`): `experiments/runs/2026-12-16/EXP-004-98ac2c40e2756f1e.json`. It was produced at commit `976f08f` with the tree clean. That is the pre-rebase hash of the commit "EXP-004: write the run record through lab.registry"; the commit is still reachable on GitHub through the PR history. and its registry status is `partial` because 2 of the 5 planned seeds were cut.
 - Tables: [results/summary.csv](results/summary.csv) (every set × method × metric, with seed mean, seed sd and 95% CI), [results/per_seed.csv](results/per_seed.csv), [results/atc_estimates.csv](results/atc_estimates.csv), [results/hypotheses.json](results/hypotheses.json).
 - Reproduce (needs `requirements-research.txt`, about 1.5 to 2 CPU-hours):
@@ -141,7 +141,7 @@ ATC accuracy estimates vs truth for all 93 (seed, set) pairs. The mean overestim
 - **Process deviations:**
   - The official toronto.edu host served at about 4 KB/s, so the tarball was fetched from the same URL with parallel HTTP range requests. The MD5 still matched.
   - Between pre-registration and analysis, `main` gained `lab/registry.py`. The run record is written through it (content-addressed file name plus a `registry.jsonl` line) rather than by a custom writer.
-  - The branch was rebased onto the new `main` twice. This changed the commit hashes, including the pre-registration's (originally `7d07592`). The author dates (pre-registration before training) and the contents are unchanged.
+  - The branch was rebased onto the moving `main` several times. This changed the commit hashes, including the pre-registration's (originally `7d07592`). The author dates (pre-registration before training) and the contents are unchanged.
 
 ## Limitations
 
