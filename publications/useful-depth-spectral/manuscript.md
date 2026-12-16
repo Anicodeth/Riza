@@ -103,7 +103,7 @@ The derivative condition and convexity were checked at 60 decimal digits. Becaus
 
 ## 4. Numerical results (EXP-006)
 
-The registered artifact is `experiments/runs/2026-12-16/EXP-006-8b691fd437fcde2b.json`. It was recorded inside the lab registry (status completed, clean tree) and supersedes an earlier artifact that used an iid standard error.
+The registered artifact is `experiments/runs/2026-12-16/EXP-006-98fa1d125915d00a.json`. It was recorded inside the lab registry (status completed, clean tree) and supersedes two earlier artifacts (one used an iid standard error; the other used an incomplete readout search for Theorem 3). Neither change moved any grid-cell prediction.
 
 **CSBM.** The grid is $n\in\{500,2000\}$, $\bar d\in\{6,20\}$, $\gamma=(p-q)/(p+q)\in\{0.3,0.6\}$ and $s\in\{0.5,1,2\}$, giving 24 cells. Each cell has 6 graphs with 6 feature draws per graph, depths $L=0,\dots,32$, and a 1-D logistic readout trained on half the nodes. The one-SE sets use a cluster-by-graph SE.
 
@@ -115,7 +115,7 @@ The registered artifact is `experiments/runs/2026-12-16/EXP-006-8b691fd437fcde2b
 | Spectral gap only | graph, SNR | 7/24 | 3/24 |
 | Closed form (Prop. 4) | $n,\bar d,\gamma,s$ | 2/24 | 2/24 |
 
-Accuracy curves (mean absolute error of the mean curve over $L$; median over cells): 0.010 for node-exact versus 0.027 for the Gaussian proxy $\Phi(\sqrt{J})$. Each MAE has a graph-bootstrap CI. The proxy is pessimistic on sparse, degree-heterogeneous graphs. With $\bar d=6$ and $\gamma=0.6$, the trained readout peaks at $L=6$ to $11$, while $\arg\max J$ is $4$ to $5$. Node values there are heavy-tailed mixtures, and the floor noise has few degrees of freedom.
+Accuracy curves (mean absolute error of the mean curve over $L$; median over cells): 0.011 for node-exact versus 0.027 for the Gaussian proxy $\Phi(\sqrt{J})$. Each MAE has a graph-bootstrap CI. The proxy is pessimistic on sparse, degree-heterogeneous graphs. With $\bar d=6$ and $\gamma=0.6$, the trained readout peaks at $L=6$ to $11$, while $\arg\max J$ is $4$ to $5$. Node values there are heavy-tailed mixtures, and the floor noise has few degrees of freedom.
 
 **Planetoid.** This is linear SGC: multinomial logistic regression on $\hat A^LX$ for $L\in\{0,\dots,6,8,\dots,64\}$, over five random 60/20/20 splits. The theory curves are one-vs-rest along the class-mean-difference direction and use all labels, so they are oracle diagnostics.
 

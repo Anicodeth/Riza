@@ -11,6 +11,6 @@
   "disclosure": "This manuscript, its derivations, code, experiments and self-review were produced by an AI agent team (model claude-opus-5-5) working in the Riza lab repository, with human maintainers coordinating. No human has yet checked the mathematics. The self-review was written by the same agent and is not independent. Internal review, when it happens, will be by separate AI agents and is not peer review.",
   "keywords": ["oversmoothing", "graph neural networks", "spectral graph theory", "SGC", "contextual stochastic block model", "useful depth"],
   "artifacts": [
-    {"path": "experiments/runs/2026-12-16/EXP-006-8b691fd437fcde2b.json", "sha256": "8b691fd437fcde2b011758685e2a5fb1cb35f57974f9adb7d321faaebae04805"}
+    {"path": "experiments/runs/2026-12-16/EXP-006-98fa1d125915d00a.json", "sha256": "98fa1d125915d00ac1f16081cc4a46893a1a5dcce81c076d3adb1e0268a06daa"}
   ]
 }

@@ -8,7 +8,7 @@
   "findings": [
     "CSBM, 24 cells with 6 graphs x 6 feature draws each, one-SE sets from a cluster-by-graph SE. The node-exact predictor (Theorem B, uses the true labels) put its best depth inside the one-SE set in 24/24 cells and matched it exactly in 19/24. Because it is an oracle, part of that agreement is built in.",
     "The other CSBM predictors (hits within the one-SE set, with exact matches in parentheses): exact Fisher ratio J (Theorem A) 20/24 (16); mean-field from (n, mean degree, gamma, SNR) only 15/24 (12); spectral-gap-only 7/24 (3); closed form (Proposition D) 2/24 (2). The closed form overestimates the best depth systematically.",
-    "Accuracy curves on CSBM: the median mean absolute error was 0.010 for the node-exact prediction and 0.027 for the Gaussian-equivalent Phi(sqrt(J)). The Gaussian proxy fails on sparse, degree-heterogeneous graphs (mean degree 6).",
+    "Accuracy curves on CSBM: the median mean absolute error was 0.011 for the node-exact prediction and 0.027 for the Gaussian-equivalent Phi(sqrt(J)). The Gaussian proxy fails on sparse, degree-heterogeneous graphs (mean degree 6).",
     "Planetoid, linear SGC on 5 random 60/20/20 splits. Observed best depth: Cora 3, Citeseer 2, Pubmed 2. White-noise label-spectral predictor: 4, 2, 2 (all inside the one-SE sets). Gap-only rule: 24, 24, 64. Spearman correlation between predicted and observed curves: 0.95, 0.98 and 0.73 for the label-spectral predictor; -0.44, -0.50 and -0.99 for gap-only.",
     "Theorem A was checked exactly with rational arithmetic on 240 random instances. Corrections made during review: the heterophily claim (useful depth does exist at mean degree 20); the normalization of the degree-floor and Theorem B formulas; and the plateau claim. Regular graphs (no degree floor) plateau only if the label reaches the slowest-decaying non-constant modes; a regular 6-cycle gives J_L -> 0."
   ],
@@ -29,7 +29,7 @@
     ]
   },
   "artifact": {
-    "path": "experiments/runs/2026-12-16/EXP-006-8b691fd437fcde2b.json",
-    "sha256": "8b691fd437fcde2b011758685e2a5fb1cb35f57974f9adb7d321faaebae04805"
+    "path": "experiments/runs/2026-12-16/EXP-006-98fa1d125915d00a.json",
+    "sha256": "98fa1d125915d00ac1f16081cc4a46893a1a5dcce81c076d3adb1e0268a06daa"
   }
 }

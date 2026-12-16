@@ -2,8 +2,8 @@
 
 **Caveat up front:** this review was written by the agent that wrote the theory, after switching roles. By the lab's rules it is **not** independent review and does not raise any evidence status.
 
-**Current artifact:** `experiments/runs/2026-12-16/EXP-006-8b691fd437fcde2b.json` (registry record, status `completed`, git commit `babfdad`, `dirty: false`, wall 2943 s on a shared 8-core CPU).
-**Superseded artifact:** `EXP-006-cd8f0766075662a1.json`. It is kept because the registry is append-only. See §D for why it was superseded.
+**Current artifact:** `experiments/runs/2026-12-16/EXP-006-98fa1d125915d00a.json` (registry record, status `completed`, git commit `31affa1`, `dirty: false`, wall 3320 s on a shared 8-core CPU).
+**Superseded artifacts:** `EXP-006-8b691fd437fcde2b.json` and `EXP-006-cd8f0766075662a1.json`. Both are kept because the registry is append-only. See §D for why each was superseded.
 
 ## A. What EXP-006 measured
 
@@ -34,11 +34,11 @@ Accuracy-curve agreement. MAE is the mean over L = 0..32 of |mean-over-graphs ob
 
 | Prediction | median MAE | max MAE |
 |---|---|---|
-| node-exact | 0.010 | 0.023 |
+| node-exact | 0.011 | 0.023 |
 | floor-refined | 0.017 | 0.147 |
 | Gaussian-equivalent Φ(√J) | 0.027 | 0.149 |
 
-Example: cell (500, 6, 0.3, 0.5) has node-exact MAE 0.0138 with CI [0.0099, 0.0185]. The superseded artifact paired the same MAE with an interval for a different estimand, [0.0316, 0.0379]. For 22 of 24 cells the point estimate lies inside its percentile interval. The other 2 reflect the upward bias of bootstrapping an absolute value near 0.
+Example: cell (500, 6, 0.3, 0.5) has node-exact MAE 0.0134 with CI [0.0093, 0.0186]. The superseded artifact paired the same MAE with an interval for a different estimand, [0.0316, 0.0379]. For 22 of 24 cells the point estimate lies inside its percentile interval. The other 2 reflect the upward bias of bootstrapping an absolute value near 0.
 
 Theorem A vs Monte Carlo (ratio of means), on the bounded R² = J/(1+J) scale: median of per-cell max abs difference at L ≤ 8 is 0.013, max 0.070. On the J scale the relative error can look large (up to 0.96) because J = R²/(1−R²) amplifies noise near R² = 1.
 
@@ -70,7 +70,7 @@ Linear SGC: multinomial logistic regression on Â^L X, with depths {0,…,6,8,�
    *What was done:* stated explicitly here and in `PROGRAM.md` (H2 wording). *Remaining:* an a-priori predictor that works on sparse graphs (d̄ = 6) does not exist yet.
 
 3. **The Gaussian-equivalent accuracy is wrong on sparse graphs.** The pooled-variance J undercounts accuracy at depth. At d̄ = 6, γ = 0.6, the trained readout peaks at L★ = 6–11 while argmax J says 4–5. *Cause:* node values are heavy-tailed mixtures (degree heterogeneity), and the floor noise has few degrees of freedom.
-   *Fixed* by Theorem B (node-exact; MAE 0.010 vs 0.027 median). The fix also shows that **Theorem A's J is a lossy summary** for sparse, degree-heterogeneous graphs. It is exact as a Fisher ratio, but the Fisher ratio is not accuracy.
+   *Fixed* by Theorem B (node-exact; MAE 0.011 vs 0.027 median). The fix also shows that **Theorem A's J is a lossy summary** for sparse, degree-heterogeneous graphs. It is exact as a Fisher ratio, but the Fisher ratio is not accuracy.
 
 4. **Prop. D overestimates L★ systematically** (e.g. 27–32 vs 2–11 at d̄ = 6; 5–8 vs 2–6 at d̄ = 20). This was anticipated in THEORY D5: the r^{2L} ansatz with r = R_edge ignores the L^{-3/2} moment decay and the small-L regime. *Remaining:* Prop. D should be read as a **scaling statement** (log n numerator, weak SNR dependence, κ → 0 ⇒ ∞), not as a calibrated predictor. Its consistency with Wu et al.'s rate is not independent evidence, because the rate is built into the ansatz.
 
@@ -131,6 +131,15 @@ Kept, not deleted (the registry is append-only). It was superseded on 2026-12-16
 3. its MAE CIs targeted a different estimand from the reported MAE;
 4. its code hashes were over CRLF bytes (§B.13).
 
-The re-run uses the same master seed. Main-RNG consumption is preserved, so graphs, features, splits and all point estimates are identical. Only the uncertainty quantification and the recording path differ. Every number in THEORY.md, PROGRAM.md and this file now refers to `EXP-006-8b691fd437fcde2b.json`.
+The re-run uses the same master seed. Main-RNG consumption is preserved, so graphs, features, splits and all point estimates are identical. Only the uncertainty quantification and the recording path differ. ### Second supersession: EXP-006-8b691fd437fcde2b.json → EXP-006-98fa1d125915d00a.json
+Superseded on 2026-12-16 after the second Codex review (item 18). Theorem B's best-fixed-readout search in `8b691fd4` used only thresholds at quantiles of the node means and no constant classifiers, so it could underestimate the oracle accuracy. The re-run (commit `31affa1`, same seed and same RNG stream) uses the complete search.
+
+Effect:
+* All 24 grid-cell node-exact predictions are unchanged, as are all one-SE sets and all hit and exact-match counts (24/19, 20/16, 15/12, 7/3, 2/2).
+* Node-exact accuracy curves moved by at most 0.004. The node-exact MAE median went from 0.0104 to 0.0109; the max stayed 0.023.
+* In the two saturated counterexample cells, where accuracy is about 1.0 and the argmax is ill-defined, the node-exact argmax moved: disconnected 8 → 7 and bipartite 6 → 14. Both stay inside their (wide) one-SE sets.
+* Planetoid is unchanged.
+
+Every number in THEORY.md, PROGRAM.md, the summary, the publication and this file now refers to `EXP-006-98fa1d125915d00a.json`.
 
 **Commit provenance after rebase.** The registry record says `git.commit = babfdad8…` with `dirty: false`. That is the branch commit the run started from, *before* the branch was rebased onto a newer `main` for PR #31. After the force-push, `babfdad` is no longer on the branch. Its rebased equivalent is the commit titled "EXP-006: keep main RNG stream identical to the superseded run…". `git diff` between the two shows no change under `mathematical-proofs/useful-depth/` or in `tests/test_useful_depth.py`; only main's own files differ. The record's `config.experiment_code_sha256_lf` and `config.core_code_sha256_lf` equal the sha256 of the committed `exp006.py` and `usefuldepth.py`, which pins code identity independently of the commit SHA.

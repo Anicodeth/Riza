@@ -23,7 +23,8 @@ python -m lab verify
 The experiment runs inside `lab.registry` (AGENTS.md "Recording experiments"). It writes `experiments/runs/<day>/EXP-006-<sha256[:16]>.json` (the hash is of the record's own bytes) and appends a line to `experiments/registry.jsonl`, also when the run fails. The payload is under `result`. For a smoke run, use `--quick --registry-root <staging dir>`; it is not evidence. torch uses 2 threads, and the full run took 36–49 minutes on a shared CPU.
 
 Artifacts:
-* **Current:** `EXP-006-8b691fd437fcde2b.json` (registry record, cluster-by-graph SE, graph-bootstrap MAE CIs).
+* **Current:** `EXP-006-98fa1d125915d00a.json` (registry record, cluster-by-graph SE, graph-bootstrap MAE CIs, complete best-fixed-readout search for Theorem B).
+* **Superseded and kept:** `EXP-006-8b691fd437fcde2b.json` (Theorem B readout search limited to quantiles of the node means, no constant classifiers).
 * **Superseded and kept:** `EXP-006-cd8f0766075662a1.json`. It was written outside the registry, and its code hashes were computed over CRLF working-copy bytes that match the CRLF rendering of the first committed files (ADVERSARIAL_REVIEW §B.13, §D).
 
 Seeds: a master numpy seed of 20261216 drives all CSBM graphs, feature draws and train/test splits. The re-run preserves the superseded run's RNG stream. Bootstrap CIs use a separate per-cell generator. Planetoid random splits use seeds 1000–1004, and torch uses seed 0. Planetoid file hashes are recorded as registry datasets.

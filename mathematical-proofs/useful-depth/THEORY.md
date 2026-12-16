@@ -163,10 +163,10 @@ These are standard results for *dense Wigner-type* matrices, applied heuristical
 8. **Nonlinear GCNs.** Weight matrices and nonlinearities change the effective operator (Oono & Suzuki 2020; Cai & Wang 2020). Nothing here applies directly. That is EXP-005's territory.
 
 ## 7. Numerical status (EXP-006, summarized)
-Artifact `experiments/runs/2026-12-16/EXP-006-8b691fd437fcde2b.json`, a registry record that supersedes `EXP-006-cd8f0766075662a1.json` (kept; see `ADVERSARIAL_REVIEW.md` §D). Full tables and caveats are in `ADVERSARIAL_REVIEW.md`.
+Artifact `experiments/runs/2026-12-16/EXP-006-98fa1d125915d00a.json`, a registry record. It supersedes `EXP-006-8b691fd437fcde2b.json` and `EXP-006-cd8f0766075662a1.json`, both kept; see `ADVERSARIAL_REVIEW.md` §D. Full tables and caveats are in `ADVERSARIAL_REVIEW.md`.
 
 * **CSBM, 24 cells.** Best-depth hit rate within the one-SE set, using a cluster-by-graph SE (exact argmax matches in parentheses): node-exact (Thm B) 24/24 (19), exact J (Thm A) 20/24 (16), mean-field (§5) 15/24 (12), gap-only 7/24 (3), closed form (Prop. D) 2/24 (2). The closed form overestimates systematically (D5).
-* **Accuracy-curve MAE.** Node-exact median 0.010; Gaussian-equivalent median 0.027. Each MAE has a graph-bootstrap CI.
+* **Accuracy-curve MAE.** Node-exact median 0.011; Gaussian-equivalent median 0.027. Each MAE has a graph-bootstrap CI.
 * **Planetoid, oracle diagnostics.** The white label-spectral predictor matched the observed best linear-SGC depth on Cora, Citeseer and Pubmed (3/3). Gap-only missed all three, predicting 24–64. Caveats: there are three variants and only white hits 3/3, the choice was post hoc, and all predictors use oracle labels.
 
 ## 8. Standard vs lab-derived
