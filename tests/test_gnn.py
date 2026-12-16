@@ -135,16 +135,13 @@ class GNNTests(unittest.TestCase):
         r = train_paper_gat(g, 0, GATConfig(max_epochs=5))
         self.assertLessEqual(r["best_epoch"], r["epochs"])
 
-    def test_artifact_never_overwritten(self):
-        import tempfile
-        from pathlib import Path
-        from experiments.gnn.run import write_artifact
-        rec = {"id": "EXP-T", "provenance": {"run_day": "2026-01-01"}, "x": 1}
-        with tempfile.TemporaryDirectory() as tmp:
-            p = write_artifact(Path(tmp), rec)
-            self.assertTrue(p.name.startswith("EXP-T-"))
-            with self.assertRaises(FileExistsError):
-                write_artifact(Path(tmp), rec)
+    def test_registry_payload_is_strict_json(self):
+        import json
+        import numpy as np
+        from experiments.gnn.run import _finite_only
+        out = _finite_only({"a": float("nan"), "b": [np.float32(1.5), np.bool_(True)], "c": np.int64(3)})
+        self.assertEqual(out, {"a": None, "b": [1.5, True], "c": 3})
+        json.dumps(out, allow_nan=False)
 
     def test_plan_priorities(self):
         from experiments.gnn.run import plan_exp003, plan_exp005

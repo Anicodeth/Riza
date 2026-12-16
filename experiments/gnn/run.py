@@ -1,7 +1,8 @@
 """CLI: ``python -m experiments.gnn.run --exp EXP-003|EXP-005 --out <root>``.
 
-Runs a budgeted, priority-ordered job queue on a small process pool and writes one immutable
-artifact ``<root>/experiments/runs/<day>/<EXP>-<sha16>.json``. Jobs that the wall-clock budget
+Runs a budgeted, priority-ordered job queue on a small process pool and records one immutable
+artifact through ``lab.registry`` (``<root>/experiments/runs/<day>/<EXP>-<sha16>.json`` plus a
+line in ``<root>/experiments/registry.jsonl``); the experiment payload is under ``result``. Jobs that the wall-clock budget
 did not reach are listed under ``not_run``; jobs that raised are listed under ``failed_runs``.
 ``--figures <dir>`` additionally renders PNG + CSV summaries from the artifact.
 """
@@ -11,7 +12,6 @@ import argparse
 import concurrent.futures as cf
 import datetime as dt
 import hashlib
-import json
 import os
 import platform
 import subprocess
@@ -167,18 +167,6 @@ def dataset_records(names_splits) -> dict:
                      "edge_homophily": edge_homophily(g), "train": len(g.train), "val": len(g.val),
                      "test": len(g.test), "notes": g.notes, "sha256": g.sha256}
     return out
-
-
-def write_artifact(root: Path, record: dict) -> Path:
-    digest = hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest()
-    path = root / "experiments" / "runs" / record["provenance"]["run_day"] / f"{record['id']}-{digest[:16]}.json"
-    if path.exists():
-        raise FileExistsError(f"refusing to overwrite immutable artifact {path}")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "x", encoding="utf-8") as f:
-        json.dump(record, f, indent=2, sort_keys=True, allow_nan=True)
-        f.write("\n")
-    return path
 
 
 # --------------------------------------------------------------------------- aggregation
@@ -341,30 +329,68 @@ def main(argv: list[str] | None = None) -> Path:
         text, ds = EXP005_TEXT, [("cora", None), ("citeseer", None), ("texas", 0)]
     prov = provenance(argv)
     datasets = dataset_records(ds)
+    from lab.registry import Dataset, Registry
+
     from . import train as T
     configs = {"EXP-003": {"gcn": T.config_dict(T.GCNConfig()), "gat": T.config_dict(T.GATConfig()),
                            "gat_pubmed": T.config_dict(T.GAT_PUBMED)},
                "EXP-005": {"depth": T.config_dict(T.DepthConfig()), "depths": list(DEPTHS),
                            "models": list(KINDS)}}[args.exp]
-    done, failed, not_run, wall = execute(jobs, overrides, args.workers, args.budget_min * 60)
-    record = {"id": args.exp, **text, "provenance": prov, "datasets": datasets, "config": configs,
-              "overrides": overrides, "workers": args.workers, "budget_minutes": args.budget_min,
-              "seeds": sorted({r["job"]["seed"] for r in done}), "wall_seconds": wall,
-              "cpu_seconds_in_jobs": float(sum(r["result"]["seconds"] for r in done)),
-              "runs": [{**r["job"], **r["result"]} for r in done],
-              "failed_runs": [{**r["job"], "error": r["error"], "trace": r["trace"]} for r in failed],
-              "not_run": not_run}
-    if args.exp == "EXP-003":
-        record["aggregates"] = aggregate_exp003(done)
-    else:
-        record["aggregates"] = aggregate_exp005(done)
-        record["hypotheses"] = evaluate_hypotheses(done)
-    path = write_artifact(args.out, record)
-    print(f"artifact: {path}")
+    refs = [Dataset(f"{name}/{fname}", "planetoid@kimiyoung-master" if name != "texas"
+                    else "geom-gcn@graphdml-uiuc-jlu-master", digest)
+            for name, rec in datasets.items() for fname, digest in sorted(rec["sha256"].items())]
+    registry = Registry(args.out)
+    with registry.run(args.exp, hypothesis="R-002", title=text["title"], sources=text["source_ids"],
+                      open_problems=["Q-005", "Q-006", "Q-007", "Q-008"] if args.exp == "EXP-005" else [],
+                      config={**configs, "overrides": overrides, "workers": args.workers,
+                              "budget_minutes": args.budget_min},
+                      datasets=refs, packages=["torch", "numpy", "scipy"]) as run:
+        done, failed, not_run, wall = execute(jobs, overrides, args.workers, args.budget_min * 60)
+        record = {"id": args.exp, **text, "provenance": prov, "datasets": datasets, "config": configs,
+                  "overrides": overrides, "workers": args.workers, "budget_minutes": args.budget_min,
+                  "seeds": sorted({r["job"]["seed"] for r in done}), "wall_seconds": wall,
+                  "cpu_seconds_in_jobs": float(sum(r["result"]["seconds"] for r in done)),
+                  "runs": [{**r["job"], **r["result"]} for r in done],
+                  "failed_runs": [{**r["job"], "error": r["error"], "trace": r["trace"]} for r in failed],
+                  "not_run": not_run}
+        if args.exp == "EXP-003":
+            record["aggregates"] = aggregate_exp003(done)
+            for row in record["aggregates"]:
+                if row.get("n", 0) > 1:
+                    run.set_uncertainty(f"{row['model']}/{row['dataset']}/test_acc_pct", **_finite_only(
+                        {k: row[k] for k in ("n", "mean", "sd", "ci95_low", "ci95_high", "published")},
+                    ), method="percentile bootstrap of the mean over seeds, 10000 resamples")
+        else:
+            record["aggregates"] = aggregate_exp005(done)
+            record["hypotheses"] = evaluate_hypotheses(done)
+        run.seeds = record["seeds"]
+        for r in failed:
+            run.note_failure(f"{r['job']}: {r['error']}", seed=r["job"]["seed"], kind="job")
+        if not_run:
+            run.mark_partial(f"{len(not_run)} of {len(jobs)} planned jobs not started within the "
+                             f"{args.budget_min} min budget (listed in result.not_run)")
+        run.add_limitation(text["limitations"])
+        run.attach_result(_finite_only(record))
+    print(f"artifact: {run.path}")
     if args.figures:
         from .figures import render
-        render(path, args.figures)
-    return path
+        render(run.path, args.figures)
+    return run.path
+
+
+def _finite_only(value):
+    """NaN/inf -> None so the registry's strict JSON accepts the record."""
+    if isinstance(value, float) and not np.isfinite(value):
+        return None
+    if isinstance(value, dict):
+        return {k: _finite_only(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_finite_only(v) for v in value]
+    if isinstance(value, (np.floating, np.integer)):
+        return _finite_only(value.item())
+    if isinstance(value, np.bool_):
+        return bool(value)
+    return value
 
 
 if __name__ == "__main__":
