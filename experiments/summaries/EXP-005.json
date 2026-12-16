@@ -8,12 +8,12 @@
   "findings": [
     "H1 supported: Cora GCN accuracy fell from 81.8% (depth 2) to 17.9% (depth 32); the CI of the drop is [60.7, 67.3] points.",
     "H2 supported: GCNII effective rank at depth 32 was 1.02x (Cora) and 1.29x (Citeseer) its depth-2 value, and 5-8x plain GCN's. Its accuracy at depth 32 was 84.2% on Cora and 71.5% on Citeseer.",
-    "H3 inconclusive: GAT accuracy fell 50-60 points by depth 32, but normalized Dirichlet energy fell only to 0.59-0.66 of its depth-2 value. Post hoc, the energy turns out to be nonzero for constant rows; effective rank (about 2-3) shows that the representations did collapse.",
-    "H4 supported: on Texas the depth-2 MLP (78.9%) beat every message-passing GNN at every depth >= 8 (best 64.9%). Most graph models stayed at the 58.4% majority-class rate.",
+    "H3 inconclusive: GAT accuracy fell 50-55 points by depth 32, but normalized Dirichlet energy fell only to 0.59-0.66 of its depth-2 value. Post hoc, the energy turns out to be nonzero for constant rows; effective rank (about 2-3) shows that the representations did collapse. The GAT arm was re-run after restoring the attention-projection biases; the verdict is unchanged.",
+    "H4 supported, with all 20 required Texas cells at their planned 5 runs: the depth-2 MLP (78.9%) beat every message-passing GNN at every depth >= 8 (best 64.9%). Most graph models stayed at the 58.4% majority-class rate.",
     "Negative result: a 16- or 32-layer MLP without any graph also collapsed to chance accuracy and rank 1 under this protocol, so the deep-GNN accuracy loss mixes trainability failure with oversmoothing.",
     "Negative result: the full-attention transformer with Laplacian positional encodings never left the majority class on Texas at any depth under the untuned shared protocol."
   ],
-  "limitations": "5 seeds or splits, no per-model tuning, and a single public split for Cora/Citeseer. A 50-minute CPU budget left 76 runs unstarted: most depth-64 Planetoid cells and the whole Planetoid transformer arm. Depth is counted differently across model families. Not replicated and not peer reviewed.",
+  "limitations": "5 seeds or splits, no per-model tuning, and a single public split for Cora/Citeseer. A 50-minute CPU budget left 76 runs unstarted: most depth-64 Planetoid cells and the whole Planetoid transformer arm. Depth is counted differently across model families. Not replicated and not peer reviewed. The current artifact combines re-run GAT cells with non-GAT runs copied from the first artifact. Its registry status 'completed' covers only the GAT re-run; the combined grid is partial.",
   "date": "2026-12-16",
   "report": "research/active/gnn-depth/REPORT.md",
   "problems": [
@@ -60,9 +60,9 @@
         "Cora",
         "GAT",
         83.2,
-        24.7,
-        23.0,
-        1.74
+        20.2,
+        27.9,
+        2.66
       ],
       [
         "Cora",
@@ -99,10 +99,10 @@
       [
         "Citeseer",
         "GAT",
-        71.5,
-        18.7,
-        21.1,
-        2.67
+        71.4,
+        18.9,
+        21.8,
+        1.88
       ],
       [
         "Citeseer",
@@ -139,7 +139,7 @@
     ]
   },
   "artifact": {
-    "path": "experiments/runs/2026-12-16/EXP-005-4fbaa6627bea8fe2.json",
-    "sha256": "4fbaa6627bea8fe2ebc796e402b2aa343cd3a66433f1d767fd130ff1dd71d3a7"
+    "path": "experiments/runs/2026-12-16/EXP-005-378ec7d014b4c193.json",
+    "sha256": "378ec7d014b4c1935fddd8ccddb877723b9e399adcc7bb16cbbf62b23df88004"
   }
 }
