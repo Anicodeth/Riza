@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE = os.environ.get("RIZA_SITE_URL", "https://frontier-open-research-lab.vercel.app").rstrip("/")
+SITE = os.environ.get("RIZA_SITE_URL", "https://riza-lab.vercel.app").rstrip("/")
 REPO = "https://github.com/Anicodeth/Riza"
 LAB = "Riza Open Research Lab"
 
