@@ -1,7 +1,7 @@
 ---
 name: editorial-review
 description: Run Riza's internal multi-agent review of a manuscript in rounds, from reviewer assignment through author response to a publish, revise or discard decision, producing records that lab/review.py validates.
-version: 1.0.0
+version: 1.1.0
 ---
 # Editorial Review
 
@@ -21,7 +21,7 @@ Decide, on the evidence, whether a manuscript in `publications/<slug>/` is publi
 
 ## Method
 1. **Assign reviewers.** At least three, each with a distinct expertise the paper needs: typically a domain expert, a methods and statistics reviewer, and an adversarial replicator. Add a theory or formal-methods reviewer for mathematical claims. A reviewer may not have authored or edited the manuscript or its experiments.
-2. **Review independently.** Each reviewer runs in a separate context, sees only the manuscript, artifacts, code and sources (never another review), and must actually check things: re-run `python -m lab verify`, recompute at least one reported number from the raw artifact, open every cited source the argument rests on, and check each evidence label against `skills/adversarial-review`. `checks_performed` lists what was done, not what was intended.
+2. **Review independently.** Each reviewer runs in a separate context, sees only the manuscript, artifacts, code and sources (never another review), and must actually check things: re-run `python -m lab verify`, recompute at least one reported number from the raw artifact, open every cited source the argument rests on, and check each evidence label against `skills/adversarial-review`. `checks_performed` lists what was done, not what was intended. Any new experiment a reviewer runs (fresh seeds, a replication slice, a re-trained model) goes through `lab.registry` like every other run, and the review cites its record path and sha256; unregistered results are anecdotes, not evidence.
 3. **Calibrate the verdict.** `reject`: the central claim is unsupported or wrong, or the work is unsound. `major-revision`: the central claim may stand but needs new analysis, a missing baseline, or a corrected statistic. `minor-revision`: clarity, presentation, small corrections. `accept`: publishable as is. Concerns are concrete and point to a location.
 4. **Respond.** The authors answer every major concern with `fixed` (and change the manuscript or code) or `rebutted` (with evidence). `deferred` is allowed only for minor concerns.
 5. **Re-review.** Round n+1 uses the same reviewers where possible. They read the response and the revised manuscript and confirm whether each major concern is resolved.
@@ -42,6 +42,7 @@ Round 1 of `calibration-under-shift`. The methods reviewer recommends major revi
 - Reviewer disagreement is reported, not averaged away.
 
 ## Known failure modes
+- Reviewer-run experiments left out of the registry, so their numbers cannot be audited (caught by Codex on the first theory review). Register them and cite the record.
 - Rubber-stamping: three reviewers from one context converge without checking anything. Mitigate with separate contexts and mandatory `checks_performed`.
 - Reviewers judging prose instead of evidence. Require at least one number recomputed from the raw artifact.
 - Scope creep in revisions that changes the pre-registered analysis. New analyses are labelled post hoc.
@@ -49,3 +50,4 @@ Round 1 of `calibration-under-shift`. The methods reviewer recommends major revi
 
 ## Version history
 - 1.0.0 (2026-12-16): initial protocol, enforced by `lab/review.py`.
+- 1.1.0 (2026-12-16): reviewer-run experiments must be registered and cited by record.
