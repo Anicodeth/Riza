@@ -1,0 +1,5 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "buildCommand": "if [ -f ../infrastructure/package_source.py ]; then python3 ../infrastructure/package_source.py; fi && next build"
+}

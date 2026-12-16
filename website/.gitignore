@@ -1,0 +1,6 @@
+node_modules/
+.next/
+next-env.d.ts
+public/source.zip
+public/source.zip.sha256
+.vercel/

@@ -1,0 +1,929 @@
+{
+  "config": {
+    "ece_bins": 10,
+    "experiment_code_sha256": "0e8d68256a2a5bf73f8b4ba1e589d3cbb5d1ec958213acef661f4f30efa9473a",
+    "logit_multiplier": 2.5,
+    "shift_factor": 0.45,
+    "shift_n": 2400,
+    "temperature_grid": [
+      0.25,
+      4.0,
+      0.025
+    ],
+    "test_n": 2400,
+    "validation_n": 1200
+  },
+  "datasets": [],
+  "environment": {
+    "implementation": "CPython",
+    "lab_version": "0.1.0",
+    "machine": "AMD64",
+    "packages": {},
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "system": "Windows"
+  },
+  "experiment_id": "EXP-001",
+  "failures": [],
+  "finished_at": "2026-12-16T10:51:26Z",
+  "git": {
+    "commit": "2726c23b04839d81343f0719c83ce5904d588555",
+    "dirty": true
+  },
+  "hypothesis": "R-001",
+  "limitations": [
+    "Synthetic binary data; temperature grid; no trained neural network. This is a mechanism probe, not a reproduction of the paper's datasets or reported benchmark."
+  ],
+  "metrics": [
+    {
+      "name": "nll",
+      "seed": 11,
+      "split": "baseline",
+      "value": 0.6564966996393568
+    },
+    {
+      "name": "brier",
+      "seed": 11,
+      "split": "baseline",
+      "value": 0.19629198127469616
+    },
+    {
+      "name": "accuracy",
+      "seed": 11,
+      "split": "baseline",
+      "value": 0.7316666666666667
+    },
+    {
+      "name": "ece",
+      "seed": 11,
+      "split": "baseline",
+      "value": 0.1327266296216924
+    },
+    {
+      "name": "nll",
+      "seed": 11,
+      "split": "scaled",
+      "value": 0.5227137157876431
+    },
+    {
+      "name": "brier",
+      "seed": 11,
+      "split": "scaled",
+      "value": 0.1752351144859878
+    },
+    {
+      "name": "accuracy",
+      "seed": 11,
+      "split": "scaled",
+      "value": 0.7316666666666667
+    },
+    {
+      "name": "ece",
+      "seed": 11,
+      "split": "scaled",
+      "value": 0.010653935773703414
+    },
+    {
+      "name": "nll",
+      "seed": 11,
+      "split": "shift_baseline",
+      "value": 1.1137016362186944
+    },
+    {
+      "name": "brier",
+      "seed": 11,
+      "split": "shift_baseline",
+      "value": 0.29457018887183756
+    },
+    {
+      "name": "accuracy",
+      "seed": 11,
+      "split": "shift_baseline",
+      "value": 0.6191666666666666
+    },
+    {
+      "name": "ece",
+      "seed": 11,
+      "split": "shift_baseline",
+      "value": 0.24639633048200324
+    },
+    {
+      "name": "nll",
+      "seed": 11,
+      "split": "shift_scaled",
+      "value": 0.6933656630559453
+    },
+    {
+      "name": "brier",
+      "seed": 11,
+      "split": "shift_scaled",
+      "value": 0.24139845762073753
+    },
+    {
+      "name": "accuracy",
+      "seed": 11,
+      "split": "shift_scaled",
+      "value": 0.6191666666666666
+    },
+    {
+      "name": "ece",
+      "seed": 11,
+      "split": "shift_scaled",
+      "value": 0.1071029718053137
+    },
+    {
+      "name": "temperature",
+      "seed": 11,
+      "split": "validation",
+      "value": 2.6750000000000003
+    },
+    {
+      "name": "nll",
+      "seed": 23,
+      "split": "baseline",
+      "value": 0.7003107987704671
+    },
+    {
+      "name": "brier",
+      "seed": 23,
+      "split": "baseline",
+      "value": 0.2050991649298207
+    },
+    {
+      "name": "accuracy",
+      "seed": 23,
+      "split": "baseline",
+      "value": 0.7295833333333334
+    },
+    {
+      "name": "ece",
+      "seed": 23,
+      "split": "baseline",
+      "value": 0.139963000026891
+    },
+    {
+      "name": "nll",
+      "seed": 23,
+      "split": "scaled",
+      "value": 0.5412552147235129
+    },
+    {
+      "name": "brier",
+      "seed": 23,
+      "split": "scaled",
+      "value": 0.18248803826027446
+    },
+    {
+      "name": "accuracy",
+      "seed": 23,
+      "split": "scaled",
+      "value": 0.7295833333333334
+    },
+    {
+      "name": "ece",
+      "seed": 23,
+      "split": "scaled",
+      "value": 0.007868316537359732
+    },
+    {
+      "name": "nll",
+      "seed": 23,
+      "split": "shift_baseline",
+      "value": 1.0259120487269338
+    },
+    {
+      "name": "brier",
+      "seed": 23,
+      "split": "shift_baseline",
+      "value": 0.2745014118044609
+    },
+    {
+      "name": "accuracy",
+      "seed": 23,
+      "split": "shift_baseline",
+      "value": 0.6470833333333333
+    },
+    {
+      "name": "ece",
+      "seed": 23,
+      "split": "shift_baseline",
+      "value": 0.21340692021428417
+    },
+    {
+      "name": "nll",
+      "seed": 23,
+      "split": "shift_scaled",
+      "value": 0.6643368484682781
+    },
+    {
+      "name": "brier",
+      "seed": 23,
+      "split": "shift_scaled",
+      "value": 0.23002959471822218
+    },
+    {
+      "name": "accuracy",
+      "seed": 23,
+      "split": "shift_scaled",
+      "value": 0.6470833333333333
+    },
+    {
+      "name": "ece",
+      "seed": 23,
+      "split": "shift_scaled",
+      "value": 0.07483335044171577
+    },
+    {
+      "name": "temperature",
+      "seed": 23,
+      "split": "validation",
+      "value": 2.6750000000000003
+    },
+    {
+      "name": "nll",
+      "seed": 37,
+      "split": "baseline",
+      "value": 0.6970521696274409
+    },
+    {
+      "name": "brier",
+      "seed": 37,
+      "split": "baseline",
+      "value": 0.2027525323808042
+    },
+    {
+      "name": "accuracy",
+      "seed": 37,
+      "split": "baseline",
+      "value": 0.7225
+    },
+    {
+      "name": "ece",
+      "seed": 37,
+      "split": "baseline",
+      "value": 0.1463485904008379
+    },
+    {
+      "name": "nll",
+      "seed": 37,
+      "split": "scaled",
+      "value": 0.5365811212511098
+    },
+    {
+      "name": "brier",
+      "seed": 37,
+      "split": "scaled",
+      "value": 0.17945068254089377
+    },
+    {
+      "name": "accuracy",
+      "seed": 37,
+      "split": "scaled",
+      "value": 0.7225
+    },
+    {
+      "name": "ece",
+      "seed": 37,
+      "split": "scaled",
+      "value": 0.021733227326843334
+    },
+    {
+      "name": "nll",
+      "seed": 37,
+      "split": "shift_baseline",
+      "value": 1.1143711589915655
+    },
+    {
+      "name": "brier",
+      "seed": 37,
+      "split": "shift_baseline",
+      "value": 0.29477337254773406
+    },
+    {
+      "name": "accuracy",
+      "seed": 37,
+      "split": "shift_baseline",
+      "value": 0.62875
+    },
+    {
+      "name": "ece",
+      "seed": 37,
+      "split": "shift_baseline",
+      "value": 0.23932391910423814
+    },
+    {
+      "name": "nll",
+      "seed": 37,
+      "split": "shift_scaled",
+      "value": 0.7099058377696017
+    },
+    {
+      "name": "brier",
+      "seed": 37,
+      "split": "shift_scaled",
+      "value": 0.2454947538640331
+    },
+    {
+      "name": "accuracy",
+      "seed": 37,
+      "split": "shift_scaled",
+      "value": 0.62875
+    },
+    {
+      "name": "ece",
+      "seed": 37,
+      "split": "shift_scaled",
+      "value": 0.11678653457858802
+    },
+    {
+      "name": "temperature",
+      "seed": 37,
+      "split": "validation",
+      "value": 2.45
+    },
+    {
+      "name": "nll",
+      "seed": 53,
+      "split": "baseline",
+      "value": 0.6658380231163276
+    },
+    {
+      "name": "brier",
+      "seed": 53,
+      "split": "baseline",
+      "value": 0.1977135010214243
+    },
+    {
+      "name": "accuracy",
+      "seed": 53,
+      "split": "baseline",
+      "value": 0.7291666666666666
+    },
+    {
+      "name": "ece",
+      "seed": 53,
+      "split": "baseline",
+      "value": 0.1390813613087225
+    },
+    {
+      "name": "nll",
+      "seed": 53,
+      "split": "scaled",
+      "value": 0.5246108607731818
+    },
+    {
+      "name": "brier",
+      "seed": 53,
+      "split": "scaled",
+      "value": 0.1758919591842518
+    },
+    {
+      "name": "accuracy",
+      "seed": 53,
+      "split": "scaled",
+      "value": 0.7291666666666666
+    },
+    {
+      "name": "ece",
+      "seed": 53,
+      "split": "scaled",
+      "value": 0.022972747093250187
+    },
+    {
+      "name": "nll",
+      "seed": 53,
+      "split": "shift_baseline",
+      "value": 1.1027180933804455
+    },
+    {
+      "name": "brier",
+      "seed": 53,
+      "split": "shift_baseline",
+      "value": 0.29112788281718205
+    },
+    {
+      "name": "accuracy",
+      "seed": 53,
+      "split": "shift_baseline",
+      "value": 0.6225
+    },
+    {
+      "name": "ece",
+      "seed": 53,
+      "split": "shift_baseline",
+      "value": 0.24519351465507208
+    },
+    {
+      "name": "nll",
+      "seed": 53,
+      "split": "shift_scaled",
+      "value": 0.6866394548080786
+    },
+    {
+      "name": "brier",
+      "seed": 53,
+      "split": "shift_scaled",
+      "value": 0.23873748733862077
+    },
+    {
+      "name": "accuracy",
+      "seed": 53,
+      "split": "shift_scaled",
+      "value": 0.6225
+    },
+    {
+      "name": "ece",
+      "seed": 53,
+      "split": "shift_scaled",
+      "value": 0.10373256068912329
+    },
+    {
+      "name": "temperature",
+      "seed": 53,
+      "split": "validation",
+      "value": 2.7
+    },
+    {
+      "name": "nll",
+      "seed": 71,
+      "split": "baseline",
+      "value": 0.6410507324697449
+    },
+    {
+      "name": "brier",
+      "seed": 71,
+      "split": "baseline",
+      "value": 0.18988866365946364
+    },
+    {
+      "name": "accuracy",
+      "seed": 71,
+      "split": "baseline",
+      "value": 0.7358333333333333
+    },
+    {
+      "name": "ece",
+      "seed": 71,
+      "split": "baseline",
+      "value": 0.12602459494574197
+    },
+    {
+      "name": "nll",
+      "seed": 71,
+      "split": "scaled",
+      "value": 0.5174371699486168
+    },
+    {
+      "name": "brier",
+      "seed": 71,
+      "split": "scaled",
+      "value": 0.17267227019023684
+    },
+    {
+      "name": "accuracy",
+      "seed": 71,
+      "split": "scaled",
+      "value": 0.7358333333333333
+    },
+    {
+      "name": "ece",
+      "seed": 71,
+      "split": "scaled",
+      "value": 0.021744303175678895
+    },
+    {
+      "name": "nll",
+      "seed": 71,
+      "split": "shift_baseline",
+      "value": 1.088108948071446
+    },
+    {
+      "name": "brier",
+      "seed": 71,
+      "split": "shift_baseline",
+      "value": 0.2855017025009954
+    },
+    {
+      "name": "accuracy",
+      "seed": 71,
+      "split": "shift_baseline",
+      "value": 0.63125
+    },
+    {
+      "name": "ece",
+      "seed": 71,
+      "split": "shift_baseline",
+      "value": 0.2280976931429958
+    },
+    {
+      "name": "nll",
+      "seed": 71,
+      "split": "shift_scaled",
+      "value": 0.6931580454009935
+    },
+    {
+      "name": "brier",
+      "seed": 71,
+      "split": "shift_scaled",
+      "value": 0.23922211324051484
+    },
+    {
+      "name": "accuracy",
+      "seed": 71,
+      "split": "shift_scaled",
+      "value": 0.63125
+    },
+    {
+      "name": "ece",
+      "seed": 71,
+      "split": "shift_scaled",
+      "value": 0.09351956297814494
+    },
+    {
+      "name": "temperature",
+      "seed": 71,
+      "split": "validation",
+      "value": 2.6
+    }
+  ],
+  "open_problems": [
+    "Q-001",
+    "Q-002",
+    "Q-003",
+    "Q-004"
+  ],
+  "resources": {
+    "peak_memory_bytes": 34594816,
+    "peak_memory_source": "GetProcessMemoryInfo PeakWorkingSetSize; process lifetime peak",
+    "wall_time_s": 7.1473
+  },
+  "result": {
+    "config": {
+      "ece_bins": 10,
+      "logit_multiplier": 2.5,
+      "shift_factor": 0.45,
+      "shift_n": 2400,
+      "temperature_grid": [
+        0.25,
+        4.0,
+        0.025
+      ],
+      "test_n": 2400,
+      "validation_n": 1200
+    },
+    "domain": "AI reliability",
+    "falsification": "Scaling fails to improve held-out mean NLL, or improves IID while harming shifted NLL.",
+    "id": "EXP-001",
+    "limitations": "Synthetic binary data; temperature grid; no trained neural network. This is a mechanism probe, not a reproduction of the paper's datasets or reported benchmark.",
+    "method": "Binary synthetic logits with known overconfidence. Tune temperature on separate validation data by minimum negative log likelihood. Evaluate held-out IID and shifted labels over five seeds.",
+    "metrics": {
+      "baseline": {
+        "accuracy": {
+          "mean": 0.72975,
+          "sd": 0.00483764175789999
+        },
+        "brier": {
+          "mean": 0.1983491686532418,
+          "sd": 0.005940713337836089
+        },
+        "ece": {
+          "mean": 0.13682883526077716,
+          "sd": 0.007731143191580802
+        },
+        "nll": {
+          "mean": 0.6721496847246674,
+          "sd": 0.025812690407658486
+        }
+      },
+      "scaled": {
+        "accuracy": {
+          "mean": 0.72975,
+          "sd": 0.00483764175789999
+        },
+        "brier": {
+          "mean": 0.17714761293232895,
+          "sd": 0.0038434125984198875
+        },
+        "ece": {
+          "mean": 0.016994505981367113,
+          "sd": 0.007145725724081447
+        },
+        "nll": {
+          "mean": 0.5285196164968129,
+          "sd": 0.009987376994747634
+        }
+      },
+      "shift_baseline": {
+        "accuracy": {
+          "mean": 0.62975,
+          "sd": 0.010819702963677987
+        },
+        "brier": {
+          "mean": 0.288094911708442,
+          "sd": 0.008474047747451054
+        },
+        "ece": {
+          "mean": 0.2344836755197187,
+          "sd": 0.013829771741012655
+        },
+        "nll": {
+          "mean": 1.088962377077817,
+          "sd": 0.036820269955560564
+        }
+      },
+      "shift_scaled": {
+        "accuracy": {
+          "mean": 0.62975,
+          "sd": 0.010819702963677987
+        },
+        "brier": {
+          "mean": 0.23897648135642569,
+          "sd": 0.005668290729757358
+        },
+        "ece": {
+          "mean": 0.09919499609857714,
+          "sd": 0.015955313523246643
+        },
+        "nll": {
+          "mean": 0.6894811699005794,
+          "sd": 0.01647792464964364
+        }
+      }
+    },
+    "provenance": {
+      "commit": "2726c23b04839d81343f0719c83ce5904d588555",
+      "experiment_code_sha256": "0e8d68256a2a5bf73f8b4ba1e589d3cbb5d1ec958213acef661f4f30efa9473a",
+      "lab_version": "0.1.0",
+      "platform": "Windows",
+      "python": "3.12.10",
+      "run_day": "2026-12-16"
+    },
+    "runs": [
+      {
+        "baseline": {
+          "accuracy": 0.7316666666666667,
+          "brier": 0.19629198127469616,
+          "ece": 0.1327266296216924,
+          "nll": 0.6564966996393568
+        },
+        "scaled": {
+          "accuracy": 0.7316666666666667,
+          "brier": 0.1752351144859878,
+          "ece": 0.010653935773703414,
+          "nll": 0.5227137157876431
+        },
+        "seed": 11,
+        "shift_baseline": {
+          "accuracy": 0.6191666666666666,
+          "brier": 0.29457018887183756,
+          "ece": 0.24639633048200324,
+          "nll": 1.1137016362186944
+        },
+        "shift_scaled": {
+          "accuracy": 0.6191666666666666,
+          "brier": 0.24139845762073753,
+          "ece": 0.1071029718053137,
+          "nll": 0.6933656630559453
+        },
+        "temperature": 2.6750000000000003
+      },
+      {
+        "baseline": {
+          "accuracy": 0.7295833333333334,
+          "brier": 0.2050991649298207,
+          "ece": 0.139963000026891,
+          "nll": 0.7003107987704671
+        },
+        "scaled": {
+          "accuracy": 0.7295833333333334,
+          "brier": 0.18248803826027446,
+          "ece": 0.007868316537359732,
+          "nll": 0.5412552147235129
+        },
+        "seed": 23,
+        "shift_baseline": {
+          "accuracy": 0.6470833333333333,
+          "brier": 0.2745014118044609,
+          "ece": 0.21340692021428417,
+          "nll": 1.0259120487269338
+        },
+        "shift_scaled": {
+          "accuracy": 0.6470833333333333,
+          "brier": 0.23002959471822218,
+          "ece": 0.07483335044171577,
+          "nll": 0.6643368484682781
+        },
+        "temperature": 2.6750000000000003
+      },
+      {
+        "baseline": {
+          "accuracy": 0.7225,
+          "brier": 0.2027525323808042,
+          "ece": 0.1463485904008379,
+          "nll": 0.6970521696274409
+        },
+        "scaled": {
+          "accuracy": 0.7225,
+          "brier": 0.17945068254089377,
+          "ece": 0.021733227326843334,
+          "nll": 0.5365811212511098
+        },
+        "seed": 37,
+        "shift_baseline": {
+          "accuracy": 0.62875,
+          "brier": 0.29477337254773406,
+          "ece": 0.23932391910423814,
+          "nll": 1.1143711589915655
+        },
+        "shift_scaled": {
+          "accuracy": 0.62875,
+          "brier": 0.2454947538640331,
+          "ece": 0.11678653457858802,
+          "nll": 0.7099058377696017
+        },
+        "temperature": 2.45
+      },
+      {
+        "baseline": {
+          "accuracy": 0.7291666666666666,
+          "brier": 0.1977135010214243,
+          "ece": 0.1390813613087225,
+          "nll": 0.6658380231163276
+        },
+        "scaled": {
+          "accuracy": 0.7291666666666666,
+          "brier": 0.1758919591842518,
+          "ece": 0.022972747093250187,
+          "nll": 0.5246108607731818
+        },
+        "seed": 53,
+        "shift_baseline": {
+          "accuracy": 0.6225,
+          "brier": 0.29112788281718205,
+          "ece": 0.24519351465507208,
+          "nll": 1.1027180933804455
+        },
+        "shift_scaled": {
+          "accuracy": 0.6225,
+          "brier": 0.23873748733862077,
+          "ece": 0.10373256068912329,
+          "nll": 0.6866394548080786
+        },
+        "temperature": 2.7
+      },
+      {
+        "baseline": {
+          "accuracy": 0.7358333333333333,
+          "brier": 0.18988866365946364,
+          "ece": 0.12602459494574197,
+          "nll": 0.6410507324697449
+        },
+        "scaled": {
+          "accuracy": 0.7358333333333333,
+          "brier": 0.17267227019023684,
+          "ece": 0.021744303175678895,
+          "nll": 0.5174371699486168
+        },
+        "seed": 71,
+        "shift_baseline": {
+          "accuracy": 0.63125,
+          "brier": 0.2855017025009954,
+          "ece": 0.2280976931429958,
+          "nll": 1.088108948071446
+        },
+        "shift_scaled": {
+          "accuracy": 0.63125,
+          "brier": 0.23922211324051484,
+          "ece": 0.09351956297814494,
+          "nll": 0.6931580454009935
+        },
+        "temperature": 2.6
+      }
+    ],
+    "seeds": [
+      11,
+      23,
+      37,
+      53,
+      71
+    ],
+    "source_ids": [
+      "guo2017"
+    ],
+    "status": "Preliminary",
+    "title": "Temperature scaling under distribution shift"
+  },
+  "run_uuid": "90dd9e8a85434615b760d36daf3c2d86",
+  "schema": "riza.run/1",
+  "seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "sources": [
+    "guo2017"
+  ],
+  "started_at": "2026-12-16T10:51:17Z",
+  "status": "completed",
+  "title": "Temperature scaling under distribution shift",
+  "uncertainty": {
+    "baseline.accuracy": {
+      "mean": 0.72975,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.00483764175789999
+    },
+    "baseline.brier": {
+      "mean": 0.1983491686532418,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.005940713337836089
+    },
+    "baseline.ece": {
+      "mean": 0.13682883526077716,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.007731143191580802
+    },
+    "baseline.nll": {
+      "mean": 0.6721496847246674,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.025812690407658486
+    },
+    "scaled.accuracy": {
+      "mean": 0.72975,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.00483764175789999
+    },
+    "scaled.brier": {
+      "mean": 0.17714761293232895,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.0038434125984198875
+    },
+    "scaled.ece": {
+      "mean": 0.016994505981367113,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.007145725724081447
+    },
+    "scaled.nll": {
+      "mean": 0.5285196164968129,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.009987376994747634
+    },
+    "shift_baseline.accuracy": {
+      "mean": 0.62975,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.010819702963677987
+    },
+    "shift_baseline.brier": {
+      "mean": 0.288094911708442,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.008474047747451054
+    },
+    "shift_baseline.ece": {
+      "mean": 0.2344836755197187,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.013829771741012655
+    },
+    "shift_baseline.nll": {
+      "mean": 1.088962377077817,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.036820269955560564
+    },
+    "shift_scaled.accuracy": {
+      "mean": 0.62975,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.010819702963677987
+    },
+    "shift_scaled.brier": {
+      "mean": 0.23897648135642569,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.005668290729757358
+    },
+    "shift_scaled.ece": {
+      "mean": 0.09919499609857714,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.015955313523246643
+    },
+    "shift_scaled.nll": {
+      "mean": 0.6894811699005794,
+      "method": "sample sd across seeds",
+      "n": 5,
+      "sd": 0.01647792464964364
+    }
+  }
+}
