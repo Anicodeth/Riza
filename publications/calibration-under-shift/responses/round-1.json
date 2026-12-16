@@ -1,0 +1,148 @@
+{
+  "answers": [
+    {
+      "reviewer": "r1-calibration",
+      "concern": 0,
+      "action": "fixed",
+      "text": "Manuscript section 4.3 (POST HOC) now gives the finite-sample floor of plug-in 15-bin ECE for a perfectly calibrated model. It was simulated from each method's pooled confidence histogram at n = 10,000 per seed: 0.89% (sd 0.20) for the TS histogram and 0.85% (sd 0.19) for the uncalibrated one. The section also reports the pooled signed gap (1.59% -> 0.16%, about a 90% reduction) and a Kumar et al. (2019)-style debiased RMS calibration error (1.76% -> 0). The abstract and the H1 verdict in section 5 now attribute the falsification both to mild overconfidence and to the metric floor. Section 4.3 explains that percentile ECE intervals inherit the plug-in bias (60 of 434 rows exclude their own point estimate). The clean comparisons now rest on seed-level t intervals of paired differences ([0.25, 1.39] points for H1), not on those intervals. Computed in experiments/calibration/posthoc.py and recorded as a separate registry run (analysis = seed-level-posthoc)."
+    },
+    {
+      "reviewer": "r1-calibration",
+      "concern": 1,
+      "action": "fixed",
+      "text": "Section 3 now states two inferential units: example level, as pre-registered and conditional on the 3 networks, and seed level (POST HOC, one-sample t with df = 2). Section 4.2 adds the seed sd to the severity-5 table and a per-seed table of TS minus ATC-TS and of the per-seed winners. Section 5 reports every H2/H4/H5 decision under both units. H5 part 1 now reads 6/6 at example level conditional on the networks, and 1/6 (contrast) at seed level under Bonferroni. The abstract no longer says 'significantly'."
+    },
+    {
+      "reviewer": "r1-calibration",
+      "concern": 2,
+      "action": "fixed",
+      "text": "New section 4.3 'What ECE measures here'. At severity 5, ECE minus |mean confidence - accuracy| is at most 0.05 points for every non-oracle method and corruption except ATC-TS on contrast (1.4). The section states the consequences you list: the cross-method comparison only measures how far each map lowers mean confidence; H3 is close to mechanical because ATC-TS is the only method that can raise T on the target; ATC-TS's ECE is bounded below by its ATC-MC estimation error (15-54 points overshoot under noise, blur and pixelation); adaptive ECE adds no information at severity 5. Introduction question 2 and the H3/H5 text were reframed accordingly."
+    },
+    {
+      "reviewer": "r1-calibration",
+      "concern": 3,
+      "action": "fixed",
+      "text": "Section 5 'Comparison with prior work' now quantifies the difference. We checked Ovadia et al. Table G.1 (CIFAR-10) against the arXiv text: its 75th-percentile ECE is 0.288 vanilla vs 0.180 TS, about 11 points, against our 1.5-2.3 points. It says the weak TS benefit is a property of our near-calibrated regime (T about 1.08), and that the agreement is in direction only."
+    },
+    {
+      "reviewer": "r1-calibration",
+      "concern": 4,
+      "action": "fixed",
+      "text": "Section 3 now describes the oracle as an NLL-optimal target temperature, not a lower bound on ECE, and explains why closure can exceed 100% (contrast 110%). H5 part 2 reports both aggregations: ratio of averages 21.3% and mean of per-corruption ratios 32.5% (median 17.7%), with per-seed values. It also states that the pre-registration's 'averaged' wording was ambiguous between the two."
+    },
+    {
+      "reviewer": "r1-calibration",
+      "concern": 5,
+      "action": "fixed",
+      "text": "Section 2 now cites Tomani et al. 2021, Park et al. 2020, Minderer et al. 2021, Nixon et al. 2019, Kumar et al. 2019 and Roelofs et al. 2022. The new entries (tomani2021, nixon2019, roelofs2022, garg2022, hendrycks2019) were verified against their CVF, PMLR and OpenReview pages and added to knowledge-base/papers.json, graph.json and references.bib. The ATC variant is named ATC-MC throughout, and Garg et al.'s report that ATC-NE often does better is stated. Only seed 11 could be retrained within the CPU budget. Its retrained checkpoint and its validation, clean and severity-5 logits matched the registered sha256s bit for bit, and the re-fitted per-seed ECEs matched exactly (manuscript section 4.4; registry record EXP-004-9046b646d1628151). On that network, ATC-NE and an average-confidence baseline were run as descriptive single-network checks: ATC-NE was 2-6 ECE points better than ATC-MC under noise, blur and pixelation, worse under contrast, and still overestimated accuracy by 13-36 points. Not done: Yu et al. 2022 and Wang et al. 2020 were not added, because we had not yet verified them against canonical pages; running Tomani et al.'s method is listed as a limitation."
+    },
+    {
+      "reviewer": "r1-calibration",
+      "concern": 6,
+      "action": "fixed",
+      "text": "(a) H1 now states that the pre-registered statistic is 1 - mean(TS)/mean(uncal) = 43.5%, and also gives the mean of per-seed reductions (43.2%). (b) Section 4.2 gives the per-seed ATC-TS temperatures on noise and pixelate (1.04-1.29) against target-fitted temperatures of 2.7-4.1. (c) Section 4.2 'Flexible maps' gives the blur result (VS, histogram binning and isotonic all worse than no calibration). (d) garg2022 and hendrycks2019 were added to knowledge-base/papers.json after verification against OpenReview; tests/test_catalog.py passes."
+    },
+    {
+      "reviewer": "r2-statistics",
+      "concern": 0,
+      "action": "fixed",
+      "text": "(a) Added seed-level one-sample t intervals (df = 2, t_crit 4.30; Bonferroni t about 10.9) with an explicit n = 3 caveat in sections 3 and 7, computed by experiments/calibration/posthoc.py from the registered per-seed metrics and recorded as a separate registry run. A hierarchical bootstrap over seeds needs per-example logits for all 3 networks, which were deleted with the original worktree. We re-ran training to recover them; Only seed 11 could be retrained within the CPU budget. Its retrained checkpoint and its validation, clean and severity-5 logits matched the registered sha256s bit for bit, and the re-fitted per-seed ECEs matched exactly (manuscript section 4.4; registry record EXP-004-9046b646d1628151). On that network, ATC-NE and an average-confidence baseline were run as descriptive single-network checks: ATC-NE was 2-6 ECE points better than ATC-MC under noise, blur and pixelation, worse under contrast, and still overestimated accuracy by 13-36 points. (b) Section 5 reports each H2/H4/H5 decision under both units. Your numbers are reproduced exactly: H2 p = 0.006-0.015, H4 p <= 0.014, and H5 part 1 at seed level clears Bonferroni only for contrast (blur p = 0.026; others p = 0.14-0.33). (c) The abstract and section 5 now describe example-level significance as conditional on the three networks. (d) Seed sd was added to the clean and severity-5 tables."
+    },
+    {
+      "reviewer": "r2-statistics",
+      "concern": 1,
+      "action": "fixed",
+      "text": "The abstract and H3 now say that ATC-TS has the lowest seed-mean ECE, and that isotonic is best for seed 37 on Gaussian and shot noise. Kendall's W is reported both with ATC-TS (0.74) and without it (0.54), noting that many adjacent ranks differ by less than the seed sd. The post-hoc 'VS best on the noises' remark is withdrawn as not statistically supported."
+    },
+    {
+      "reviewer": "r2-statistics",
+      "concern": 2,
+      "action": "fixed",
+      "text": "H1 now gives the per-seed reductions (36.6%, 54.2%, 38.7%), a seed-level 95% t interval for the relative reduction [19%, 67%], and the seed-level interval of the difference [0.25, 1.39] points. It states that H1 is falsified by the pre-registered point rule, not shown to be below 50%."
+    },
+    {
+      "reviewer": "r2-statistics",
+      "concern": 3,
+      "action": "fixed",
+      "text": "Section 4.3 reports a debiased estimate (Kumar et al. 2019 style) and the plug-in noise floor, and states that 60 of 434 percentile intervals exclude their own point estimate. The decisions closest to 0 were re-checked under seed-level t intervals, which do not use percentile bootstrap tails. All are unchanged: H1 difference [0.25, 1.39] points; H2-brightness all three seeds positive, p = 0.011; H4-brightness +1.33 [1.06, 1.60]. We did not compute a BCa interval, because it needs per-example data for all three seeds."
+    },
+    {
+      "reviewer": "r2-statistics",
+      "concern": 4,
+      "action": "fixed",
+      "text": "H5 part 2 now reports the ratio of averages (21.3%), the mean of per-corruption ratios (32.5%) and the median (17.7%). It also gives per-seed closure (ratio of averages 22.3%, 22.8%, 19.1%; mean of ratios 31.9%, 31.0%, 35.4%), and explains that closure can exceed 100% because the target temperature is NLL-optimal, not ECE-optimal. The choice of aggregation is stated as an interpretation of an ambiguous pre-registration."
+    },
+    {
+      "reviewer": "r2-statistics",
+      "concern": 5,
+      "action": "deferred",
+      "text": "A B >= 10000 example-level interval needs per-example logits for all three networks; see the reply to concern 0 for what the re-run recovered. Only seed 11 could be retrained within the CPU budget. Its retrained checkpoint and its validation, clean and severity-5 logits matched the registered sha256s bit for bit, and the re-fitted per-seed ECEs matched exactly (manuscript section 4.4; registry record EXP-004-9046b646d1628151). On that network, ATC-NE and an average-confidence baseline were run as descriptive single-network checks: ATC-NE was 2-6 ECE points better than ATC-MC under noise, blur and pixelation, worse under contrast, and still overestimated accuracy by 13-36 points. The revised H5 part-1 conclusion no longer rests on the B = 1000 Bonferroni tails: it is judged at seed level with exact t quantiles, and the example-level count is reported only as conditional on the networks. posthoc.py computes B = 10000 example-level intervals whenever all three seeds' logits verify."
+    },
+    {
+      "reviewer": "r2-statistics",
+      "concern": 6,
+      "action": "fixed",
+      "text": "Section 6.2 now calls the adaptive-ECE intervals conditional on edges estimated from the full sample, and somewhat too narrow, and notes that equal-width ECE membership is exact under resampling."
+    },
+    {
+      "reviewer": "r2-statistics",
+      "concern": 7,
+      "action": "fixed",
+      "text": "New section 6.1 'Provenance of the pre-registration' covers the following. It cites commit 7d07592 (12:15:51 +0300), now kept fetchable as tag provenance/exp004-preregistration. Training started at 12:16:21 +0300 according to the original stage log, now committed as results/original_stage_log.txt; that is before the code commit f6a01c6 (12:25:29). The training code files are byte-identical between f6a01c6 and 976f08f (tag provenance/exp004-run-record-commit). The record's git_commit/clean flag is analysis-time only. Every timestamp is self-asserted, and the first external timestamp (the push at 13:56 +0300) postdates the results. Future studies should push or externally timestamp before training. The same disclosure was added to REPORT.md."
+    },
+    {
+      "reviewer": "r2-statistics",
+      "concern": 8,
+      "action": "fixed",
+      "text": "The H5 section now reports the pre-registered clean-cost check: ATC-TS minus TS clean ECE = +0.08 points (example level [-0.13, 0.29]; seed level [-0.10, 0.27]), not significant."
+    },
+    {
+      "reviewer": "r2-statistics",
+      "concern": 9,
+      "action": "fixed",
+      "text": "Section 3 states that each noise corruption is a single seeded realisation, and sections 3 and 7 list it among the sources of variance the intervals do not cover."
+    },
+    {
+      "reviewer": "r3-replication",
+      "concern": 0,
+      "action": "fixed",
+      "text": "Section 4.2 adds a per-seed table of TS minus ATC-TS at severity 5 and of the per-seed best non-oracle method. It shows ATC-TS worse than TS for seed 37 on Gaussian noise, and isotonic best for seed 37 on both noise corruptions. The abstract, H3 and H5 are qualified: the result holds for seed means, and at seed level only contrast clears Bonferroni. Gap closure per seed (22%, 23%, 19%) and the H2/H4 signs across all seeds are reported as robust."
+    },
+    {
+      "reviewer": "r3-replication",
+      "concern": 1,
+      "action": "fixed",
+      "text": "Sections 6.1 and 6.2 now state the following. The record's git_commit and clean flag were captured at analysis time and do not cover training. Training started at 12:16:21 +0300, 30 s after the pre-registration commit and before the code commit f6a01c6; the original stage log is committed as results/original_stage_log.txt. The training code is unchanged between f6a01c6 and 976f08f. 976f08f and 7d07592 are now fetchable from origin through tags provenance/exp004-run-record-commit and provenance/exp004-preregistration. Only seed 11 could be retrained within the CPU budget. Its retrained checkpoint and its validation, clean and severity-5 logits matched the registered sha256s bit for bit, and the re-fitted per-seed ECEs matched exactly (manuscript section 4.4; registry record EXP-004-9046b646d1628151). On that network, ATC-NE and an average-confidence baseline were run as descriptive single-network checks: ATC-NE was 2-6 ECE points better than ATC-MC under noise, blur and pixelation, worse under contrast, and still overestimated accuracy by 13-36 points."
+    },
+    {
+      "reviewer": "r3-replication",
+      "concern": 2,
+      "action": "fixed",
+      "text": "Section 3 'Uncertainty' now states that the ATC-TS and target-fitted temperatures are fitted once on the full target set and held fixed inside resamples, so their intervals omit temperature-estimation uncertainty. Section 7 repeats this. Re-estimating T inside resamples was not done."
+    },
+    {
+      "reviewer": "r3-replication",
+      "concern": 3,
+      "action": "fixed",
+      "text": "The method is named ATC-MC in sections 2, 3 and 4.3. Section 2 notes that Garg et al. found ATC-NE often stronger. Only seed 11 could be retrained within the CPU budget. Its retrained checkpoint and its validation, clean and severity-5 logits matched the registered sha256s bit for bit, and the re-fitted per-seed ECEs matched exactly (manuscript section 4.4; registry record EXP-004-9046b646d1628151). On that network, ATC-NE and an average-confidence baseline were run as descriptive single-network checks: ATC-NE was 2-6 ECE points better than ATC-MC under noise, blur and pixelation, worse under contrast, and still overestimated accuracy by 13-36 points."
+    },
+    {
+      "reviewer": "r3-replication",
+      "concern": 4,
+      "action": "fixed",
+      "text": "Section 3 now describes isotonic prediction as piecewise-linear between knots and constant beyond them, so inputs below the lowest knot get exactly 0 (clipped to 1e-12), and section 4.2 attributes the NLL blow-up to this. Histogram binning's bin-centre fill for empty bins is disclosed in section 3 and in the HistogramBinning docstring."
+    },
+    {
+      "reviewer": "r3-replication",
+      "concern": 5,
+      "action": "fixed",
+      "text": "(a) Section 8, REPORT.md and the run.py docstring now give the install command with --extra-index-url https://download.pytorch.org/whl/cpu. (b) --report-dir now defaults to <out>/report, so a replication no longer overwrites the committed results. The docs tell replicators to pass --registry-root <scratch>. (c) The --help text uses RawDescriptionHelpFormatter. (d) The REPORT.md sentence fragment is fixed."
+    },
+    {
+      "reviewer": "r3-replication",
+      "concern": 6,
+      "action": "fixed",
+      "text": "(a) The clean-cost check is now in section 5 H5. (b) Section 3 states the 1x1 projection shortcuts and that weight decay excludes BN parameters and biases. (c) test_severity_constants_match_source now checks all six tuples. (d) Section 8 says the code is merged on main (PR #32)."
+    }
+  ]
+}
