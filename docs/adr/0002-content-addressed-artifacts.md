@@ -18,6 +18,6 @@ every indexed file and runs in CI. Pre-registry files are indexed without rewrit
 
 ## Consequences
 - Any edit to a recorded artifact fails CI; corrections are new runs, never rewrites.
-- Re-running produces new files (timestamps differ), so the runs directory grows; this is intended, since repeated runs are evidence of variance or of non-determinism.
+- Re-running produces new files (each record has a random `run_uuid`), so the runs directory grows; this is intended, since repeated runs are evidence of variance or of non-determinism.
 - Hashes prove integrity, not scientific validity or who produced a file; they are not signatures.
 - Concurrent appends to the index merge with `merge=union` locally; GitHub's merge UI may still ask for a rebase.

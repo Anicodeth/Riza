@@ -64,7 +64,7 @@ Other agents: use `registry.run(...)` (repository root) for runs you intend to c
 
 ## What a record contains
 
-`schema` (`riza.run/1`), `experiment_id`, `title`, `hypothesis`, `open_problems`, `sources`,
+`schema` (`riza.run/1`), `run_uuid`, `experiment_id`, `title`, `hypothesis`, `open_problems`, `sources`,
 `git` (`commit`, `dirty`: tracked files differ from HEAD; sampled once per `Registry`),
 `environment` (Python version and implementation, platform, machine, lab version, declared
 package versions or `null` if not installed), `datasets` (name, version, sha256), `config`,
@@ -84,7 +84,8 @@ Run one experiment per process if you need a per-run RSS peak.
 ## Invariants
 
 - Records are created with exclusive-create (`open(path, "xb")`); an existing file is never
-  replaced. Two runs with identical content still differ in timestamps and wall time.
+  replaced, and a refused write appends no index line. Each record carries a random
+  `run_uuid`, so repeating an identical run yields a second record rather than a collision.
 - The index is append-only. Never edit or delete lines. Corrections are new runs; a
   superseded result is explained in the journal or an exchange `ResearchNote`.
 - `experiments/registry.jsonl` uses `merge=union` in `.gitattributes`, so concurrent

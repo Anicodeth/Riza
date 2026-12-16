@@ -4,6 +4,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import uuid
 from pathlib import Path
 
 from lab.io import ROOT
@@ -70,15 +71,18 @@ class RegistryTests(unittest.TestCase):
             run.note_failure("seed 3 diverged", seed=3)
         self.assertEqual(self.reg.entries()[0]["status"], "partial")
 
-    def test_refuses_overwrite(self):
-        run = self.run_ok()
-        with self.assertRaises(FileExistsError):
-            with run.path.open("xb"):
-                pass
-        # Two identical runs differ in timestamps, so both are kept rather than overwritten.
+    def test_repeated_runs_are_both_kept(self):
         self.run_ok()
-        self.assertEqual(len(self.reg.entries()), 2)
+        self.run_ok()  # identical inputs; run_uuid keeps each record distinct
         self.assertEqual(len({e["path"] for e in self.reg.entries()}), 2)
+
+    def test_refuses_overwrite(self):
+        from unittest.mock import patch
+        with patch("lab.registry._now", return_value="2026-12-16T00:00:00Z"),              patch("lab.registry.time.perf_counter", return_value=1.0),              patch("lab.registry.uuid.uuid4", return_value=uuid.UUID(int=7)):
+            self.run_ok(memory="off")
+            with self.assertRaises(FileExistsError):
+                self.run_ok(memory="off")
+        self.assertEqual(len(self.reg.entries()), 1)  # no index line for the refused write
 
     def test_rejects_non_finite_metrics_and_bad_inputs(self):
         with self.reg.run("EXP-903", day="2026-12-16") as run:

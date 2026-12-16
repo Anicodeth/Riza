@@ -35,6 +35,7 @@ import sys
 import time
 import traceback
 import tracemalloc
+import uuid
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterator, Literal, Mapping, Sequence
@@ -324,7 +325,8 @@ class Registry:
                 peak: int | None, peak_source: str) -> None:
         git = self.git()
         record = {
-            "schema": SCHEMA, "experiment_id": run.experiment_id, "title": run.title,
+            "schema": SCHEMA, "run_uuid": uuid.uuid4().hex,
+            "experiment_id": run.experiment_id, "title": run.title,
             "hypothesis": run.hypothesis, "open_problems": run.open_problems, "sources": run.sources,
             "git": {"commit": git.commit, "dirty": git.dirty},
             "environment": environment(run.packages),
