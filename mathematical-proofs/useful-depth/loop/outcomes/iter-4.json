@@ -1,0 +1,136 @@
+{
+ "H2_out_of_sample": {
+  "cells": 6,
+  "gap_only_hit": 3,
+  "mean_field_hit": 2,
+  "node_exact_exact": 1,
+  "node_exact_hit": 3
+ },
+ "apriori_failures": 4,
+ "auto_hypothesis": "UD-AUTO-4",
+ "cells": 6,
+ "evaluation_after": [
+  {
+   "current_status": "Preliminary",
+   "detail": {
+    "baseline": {
+     "hit_rate": 0.3333,
+     "predictor": "gap_only"
+    },
+    "cells": 42,
+    "exact_rate": 0.5952,
+    "hit_rate": 0.9048,
+    "min_rate": 0.8
+   },
+   "id": "H2",
+   "proposed_status": "Preliminary",
+   "verdict": "supported"
+  },
+  {
+   "current_status": "Hypothesis",
+   "detail": {
+    "cells": 42,
+    "exact_rate": 0.381,
+    "hit_rate": 0.5476,
+    "min_rate": 0.8
+   },
+   "id": "H2-apriori",
+   "proposed_status": "Hypothesis (falsified by loop; needs review)",
+   "verdict": "falsified"
+  },
+  {
+   "current_status": "Preliminary",
+   "detail": {
+    "datasets": 3,
+    "hits": {
+     "gap": 0,
+     "white": 3
+    },
+    "note": "post hoc and oracle labels; cannot move status above Preliminary"
+   },
+   "id": "H3",
+   "proposed_status": "Preliminary",
+   "verdict": "supported"
+  }
+ ],
+ "proposal": {
+  "path": "mathematical-proofs/useful-depth/loop/proposals/iter-4.json",
+  "sha256": "0f28ec80601c5b53f12cdf13305601b25b081ccb215a9a5589be0b91d37ff855"
+ },
+ "proposed_status": "Preliminary",
+ "record": {
+  "path": "experiments/runs/2026-12-16/EXP-006.loop4-0e2b916f1e8aceea.json",
+  "sha256": "0e2b916f1e8aceeaa4bdb866353b346ead07d4d735ab7d31328d91371b825cac"
+ },
+ "screen_predicted_vs_realized": [
+  {
+   "design": {
+    "dbar": 10,
+    "feature_snr_s": 0.5,
+    "gamma": 0.9
+   },
+   "realized_Lstar": 10,
+   "realized_apriori": 32,
+   "realized_node_exact": 9
+  },
+  {
+   "design": {
+    "dbar": 8,
+    "feature_snr_s": 0.5,
+    "gamma": 0.9
+   },
+   "realized_Lstar": 13,
+   "realized_apriori": 32,
+   "realized_node_exact": 10
+  },
+  {
+   "design": {
+    "dbar": 5,
+    "feature_snr_s": 0.5,
+    "gamma": 0.7
+   },
+   "realized_Lstar": 14,
+   "realized_apriori": 27,
+   "realized_node_exact": 14
+  },
+  {
+   "design": {
+    "dbar": 4,
+    "feature_snr_s": 1.0,
+    "gamma": 0.9
+   },
+   "realized_Lstar": 13,
+   "realized_apriori": 11,
+   "realized_node_exact": 15
+  },
+  {
+   "design": {
+    "dbar": 5,
+    "feature_snr_s": 0.5,
+    "gamma": 0.5
+   },
+   "realized_Lstar": 10,
+   "realized_apriori": 20,
+   "realized_node_exact": 9
+  },
+  {
+   "design": {
+    "dbar": 5,
+    "feature_snr_s": 1.0,
+    "gamma": 0.9
+   },
+   "realized_Lstar": 12,
+   "realized_apriori": 9,
+   "realized_node_exact": 16
+  }
+ ],
+ "strategy": "screen",
+ "verdict": "supported",
+ "yield": {
+  "apriori_failures": 4,
+  "apriori_predictor": "mean_field",
+  "cells": 6,
+  "theory_failures": 3,
+  "yield": 2.1667
+ }
+}

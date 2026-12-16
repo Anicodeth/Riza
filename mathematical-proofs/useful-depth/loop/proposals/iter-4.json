@@ -1,0 +1,328 @@
+{
+ "also_tests": "H2 out of sample, at designs chosen to be hard",
+ "auto_hypothesis": {
+  "falsification": "It hits the one-SE set in more than half of the screened designs (the screen did not find real failures).",
+  "generated_by": "recursive_loop.py strategy 'screen' (value-of-experiment screening with Theorem B as fast evaluator)",
+  "id": "UD-AUTO-4",
+  "statement": "The a-priori predictor 'mean_field' misses the one-SE set at least half of the 6 designs that the fast evaluator ranked as its worst (out of 99 screened).",
+  "status": "Hypothesis"
+ },
+ "date": "2026-12-16",
+ "design": {
+  "L_grid": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "cells": [
+   {
+    "dbar": 10,
+    "feature_snr_s": 0.5,
+    "gamma": 0.9,
+    "n": 1000
+   },
+   {
+    "dbar": 8,
+    "feature_snr_s": 0.5,
+    "gamma": 0.9,
+    "n": 1000
+   },
+   {
+    "dbar": 5,
+    "feature_snr_s": 0.5,
+    "gamma": 0.7,
+    "n": 1000
+   },
+   {
+    "dbar": 4,
+    "feature_snr_s": 1.0,
+    "gamma": 0.9,
+    "n": 1000
+   },
+   {
+    "dbar": 5,
+    "feature_snr_s": 0.5,
+    "gamma": 0.5,
+    "n": 1000
+   },
+   {
+    "dbar": 5,
+    "feature_snr_s": 1.0,
+    "gamma": 0.9,
+    "n": 1000
+   }
+  ],
+  "feature_draws_per_graph": 6,
+  "graphs_per_cell": 6,
+  "seed": 20265216
+ },
+ "diagnosis": {
+  "predictor": "mean_field",
+  "screening": {
+   "candidates": 99,
+   "n_screen": 600,
+   "picked": [
+    {
+     "dbar": 10,
+     "feature_snr_s": 0.5,
+     "gamma": 0.9,
+     "predicted_dL": 15,
+     "screen_apriori": 24,
+     "screen_node_exact": 9
+    },
+    {
+     "dbar": 8,
+     "feature_snr_s": 0.5,
+     "gamma": 0.9,
+     "predicted_dL": 14,
+     "screen_apriori": 24,
+     "screen_node_exact": 10
+    },
+    {
+     "dbar": 5,
+     "feature_snr_s": 0.5,
+     "gamma": 0.7,
+     "predicted_dL": 12,
+     "screen_apriori": 24,
+     "screen_node_exact": 12
+    },
+    {
+     "dbar": 4,
+     "feature_snr_s": 1.0,
+     "gamma": 0.9,
+     "predicted_dL": 11,
+     "screen_apriori": 11,
+     "screen_node_exact": 22
+    },
+    {
+     "dbar": 5,
+     "feature_snr_s": 0.5,
+     "gamma": 0.5,
+     "predicted_dL": 10,
+     "screen_apriori": 18,
+     "screen_node_exact": 8
+    },
+    {
+     "dbar": 5,
+     "feature_snr_s": 1.0,
+     "gamma": 0.9,
+     "predicted_dL": 10,
+     "screen_apriori": 9,
+     "screen_node_exact": 19
+    }
+   ],
+   "predicted_dL_distribution": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    6,
+    7,
+    8,
+    10,
+    10,
+    10,
+    11,
+    12,
+    14,
+    15
+   ]
+  },
+  "strategy": "screen"
+ },
+ "evaluation_of_registered_hypotheses": [
+  {
+   "current_status": "Preliminary",
+   "detail": {
+    "baseline": {
+     "hit_rate": 0.3056,
+     "predictor": "gap_only"
+    },
+    "cells": 36,
+    "exact_rate": 0.6667,
+    "hit_rate": 0.9722,
+    "min_rate": 0.8
+   },
+   "id": "H2",
+   "proposed_status": "Preliminary",
+   "verdict": "supported"
+  },
+  {
+   "current_status": "Hypothesis",
+   "detail": {
+    "cells": 36,
+    "exact_rate": 0.4444,
+    "hit_rate": 0.5833,
+    "min_rate": 0.8
+   },
+   "id": "H2-apriori",
+   "proposed_status": "Hypothesis (falsified by loop; needs review)",
+   "verdict": "falsified"
+  },
+  {
+   "current_status": "Preliminary",
+   "detail": {
+    "datasets": 3,
+    "hits": {
+     "gap": 0,
+     "white": 3
+    },
+    "note": "post hoc and oracle labels; cannot move status above Preliminary"
+   },
+   "id": "H3",
+   "proposed_status": "Preliminary",
+   "verdict": "supported"
+  }
+ ],
+ "guard_rails": "Statuses are proposed only; PROGRAM.md and summaries are edited by humans after review.",
+ "iteration": 4,
+ "parent": null,
+ "parent_records": [
+  {
+   "path": "experiments/runs/2026-12-16/EXP-006-98fa1d125915d00a.json",
+   "sha256": "98fa1d125915d00ac1f16081cc4a46893a1a5dcce81c076d3adb1e0268a06daa"
+  },
+  {
+   "path": "experiments/runs/2026-12-16/EXP-006.loop2-e054f7f505fd3417.json",
+   "sha256": "e054f7f505fd34176822720ca575ffa27835faa5721950e5c9d7885a3ebee7a2"
+  },
+  {
+   "path": "experiments/runs/2026-12-16/EXP-006.loop3-98fc3c2b08197dde.json",
+   "sha256": "98fc3c2b08197dde22be411b216a9e7bec92f8fdcfc0e59e26a5301a2d12f1d7"
+  }
+ ],
+ "policy": {
+  "n_judged": 2,
+  "ucb": {
+   "screen": Infinity,
+   "sweep": 1.6659
+  },
+  "yields": {
+   "screen": [],
+   "sweep": [
+    1.3333,
+    0.3333
+   ]
+  }
+ },
+ "stop_rules": [
+  "budget exhausted",
+  "max iterations"
+ ],
+ "strategy": "screen"
+}
