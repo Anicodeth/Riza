@@ -175,6 +175,11 @@ def csbm_cell(n, dbar, gamma, s, G, R, Ls, rng, self_loops=True, centered=True, 
     mae_ref = float(np.mean(np.abs(acc_ref.mean(axis=0) - mean_acc)))
     mae_node = float(np.mean(np.abs(acc_node.mean(axis=0) - mean_acc)))
     small = [i for i, L in enumerate(Ls) if L <= 8]
+    # Keep the main RNG stream identical to the superseded EXP-006 run (cd8f0766...), which drew two
+    # 1000 x (G*R) bootstrap index arrays here, so the re-run sees the same graphs and features and
+    # differs only in the SE / CI method. Bootstraps now use the separate `brng` below.
+    for _ in range(2):
+        rng.integers(0, acc_all.shape[0], size=(1000, acc_all.shape[0]))
     R2t = J_thm.mean(axis=0) / (1 + J_thm.mean(axis=0)); R2m = Jrm.mean(axis=0) / (1 + Jrm.mean(axis=0))
     brng = np.random.default_rng([n, dbar, int(1000 * gamma) % 100000, int(100 * s), G, R, 7])
     return {
