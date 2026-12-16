@@ -89,6 +89,8 @@ Linear SGC: multinomial logistic regression on Â^L X, with depths {0,…,6,8,�
 
 12. **Statistical reporting gaps.** The one-SE set uses SE over 36 curves that share 6 graphs, so it is not independent and the SE is optimistic. Bootstrap CIs in the artifact are over curves, not over graphs. The Planetoid one-SE set uses only 5 splits.
 
+13. **Provenance hashes depended on line endings.** EXP-006 ran on Windows from CRLF working-copy files, while the repository stores LF (`.gitattributes: eol=lf`). The artifact's `experiment_code_sha256` and `core_code_sha256` are therefore hashes of the *CRLF rendering* of the committed code. Converting the committed blobs to CRLF reproduces them exactly; this was checked, and the LF blob hashes are recorded in the registry note. The artifact itself is immutable and was not edited. The registry sha256 is over the LF bytes stored in git (`python -m lab verify` passes). *Fixed for future runs:* `exp006.py` now hashes LF-normalized bytes and writes artifacts with LF line endings.
+
 ## C. Net assessment
 * **Theorem A and Theorem B:** correct as identities, by exact checks and by MC with enough draws. Usefulness: B is a sharp *explanatory* tool on CSBM. A's J is a lossy accuracy proxy on sparse graphs.
 * **A-priori depth prediction from (n, d̄, γ, s):** weak. Mean-field gets 14/24 and the closed form is badly calibrated.

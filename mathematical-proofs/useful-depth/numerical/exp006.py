@@ -398,6 +398,11 @@ def run_planetoid(root, rng, quick=False):
 # ---------------------------------------------------------------------------
 
 
+def _lf_sha256(path: Path) -> str:
+    """sha256 of the file with CRLF normalized to LF, so hashes match git blobs on every OS."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="experiments/runs")
@@ -442,8 +447,9 @@ def main():
         "csbm": csbm, "planetoid": plan,
         "provenance": {"commit": commit, "python": platform.python_version(), "platform": platform.system(),
                        "numpy": np.__version__, "scipy": scipy.__version__, "torch": torch.__version__,
-                       "experiment_code_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-                       "core_code_sha256": hashlib.sha256((HERE / "usefuldepth.py").read_bytes()).hexdigest(),
+                       "experiment_code_sha256": _lf_sha256(Path(__file__)),
+                       "core_code_sha256": _lf_sha256(HERE / "usefuldepth.py"),
+                       "code_hash_convention": "sha256 of LF-normalized bytes",
                        "run_day": date.today().isoformat(), "wall_seconds": round(time.time() - t0, 1)},
     }
     blob = json.dumps(result, sort_keys=True, ensure_ascii=False)
@@ -453,7 +459,8 @@ def main():
     path = outdir / f"EXP-006-{digest[:16]}.json"
     if args.quick:
         path = outdir / f"EXP-006-quick-{digest[:16]}.json"
-    path.write_text(json.dumps(result, sort_keys=True, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:   # LF on every OS (see .gitattributes)
+        fh.write(json.dumps(result, sort_keys=True, ensure_ascii=False, indent=1) + "\n")
     print("wrote", path)
 
 

@@ -20,4 +20,6 @@ for d in cora citeseer pubmed; do for s in x y tx ty allx ally graph test.index;
 
 The artifact name is `experiments/runs/<day>/EXP-006-<sha16>.json`, where sha16 = sha256 of the sorted-key JSON (the `lab/pipeline.py` convention). `--quick` writes `EXP-006-quick-*` files, which are smoke tests and not evidence. torch is used with 2 threads. The full run takes about 25 minutes on CPU.
 
+Code hashes in `EXP-006-cd8f0766075662a1.json` were computed over CRLF working-copy bytes. They match the CRLF rendering of the first committed `exp006.py`/`usefuldepth.py` (see ADVERSARIAL_REVIEW §B.13). Later runs hash LF-normalized bytes. `usefuldepth.py` was refactored after the run (the `node_moments` helper was extracted, with no behavioural change; covered by `test_node_moments_match_monte_carlo`).
+
 Seeds: a master numpy seed of 20261216 drives all CSBM graphs, feature draws and train/test splits. Planetoid random splits use seeds 1000–1004, and torch uses seed 0. File hashes of the downloaded Planetoid data are recorded in the artifact.

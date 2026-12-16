@@ -155,6 +155,21 @@ class NumericTests(unittest.TestCase):
             Jmc = cov ** 2 / (var_y * var - cov ** 2)
             self.assertLess(abs(Jmc - J[i]) / J[i], 0.05)
 
+    def test_node_moments_match_monte_carlo(self):
+        """Theorem B ingredients: per-node mean/variance of P Â^L x vs 3000 draws."""
+        np = self.np
+        n = self.Ah.shape[0]
+        lam, U = np.linalg.eigh(self.Ah.toarray())
+        f = 0.7 * self.y.astype(float) + 0.3          # uncentered on purpose
+        L = 3
+        m, v = ud.node_moments(lam, U, f, 1.5, L)
+        X = f[:, None] + math.sqrt(1.5) * self.rng.standard_normal((n, 3000))
+        for _ in range(L):
+            X = self.Ah @ X
+        X = X - X.mean(axis=0)
+        self.assertLess(np.max(np.abs(X.mean(axis=1) - m)), 0.05)
+        self.assertLess(np.max(np.abs(X.var(axis=1) / v - 1)), 0.15)
+
     def test_mean_field_reduces_to_S2_at_L0(self):
         mf = ud.mean_field_J(2000, 20, 0.6, 0.25, [0, 1])
         self.assertAlmostEqual(mf["J"][0], 0.25 / (1 + 1e-12), places=2)

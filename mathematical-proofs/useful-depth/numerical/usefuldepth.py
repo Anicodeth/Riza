@@ -349,6 +349,23 @@ def mean_field_J(n: int, dbar: float, gamma: float, S2: float, Ls):
     return {"J": J, "lam_s": lam_s, "eps": eps, "kappa": kappa, "R_edge": c0 + R0, "c0": c0}
 
 
+def _node_moments(lam, U, U2, c, Utf, sigma2, L):
+    np = _np()
+    n = U.shape[0]
+    lL = lam ** L
+    m = U @ (lL * Utf); m = m - m.mean()
+    # ||row_i(Â^L) - (1/n) 1^T Â^L||^2
+    v = U2 @ (lL * lL) - 2.0 * (U @ (lL * lL * c)) / n + float(np.sum((lL * c) ** 2)) / n ** 2
+    return m, sigma2 * np.maximum(v, 1e-300)
+
+
+def node_moments(lam, U, f, sigma2, L):
+    """Exact per-node mean and variance of P Â^L (f + sigma g) (Theorem B ingredients)."""
+    np = _np()
+    n = U.shape[0]
+    return _node_moments(lam, U, U * U, U.T @ np.ones(n), U.T @ np.asarray(f, dtype=np.float64), sigma2, L)
+
+
 def node_exact_accuracy(lam, U, f, y, sigma2, Ls, n_thresh: int = 401):
     """Theorem B: exact noise-expected accuracy of the best fixed affine 1-D readout on P Â^L x.
 
@@ -366,11 +383,7 @@ def node_exact_accuracy(lam, U, f, y, sigma2, Ls, n_thresh: int = 401):
     Utf = U.T @ np.asarray(f, dtype=np.float64)
     out = []
     for L in Ls:
-        lL = lam ** L
-        m = U @ (lL * Utf); m = m - m.mean()
-        # ||row_i(Â^L) - (1/n) 1^T Â^L||^2
-        v = U2 @ (lL * lL) - 2.0 * (U @ (lL * lL * c)) / n + float(np.sum((lL * c) ** 2)) / n ** 2
-        v = sigma2 * np.maximum(v, 1e-300)
+        m, v = _node_moments(lam, U, U2, c, Utf, sigma2, L)
         sd = np.sqrt(v)
         ts = np.quantile(m, np.linspace(0.0, 1.0, n_thresh))
         Z = (m[:, None] - ts[None, :]) / sd[:, None]
