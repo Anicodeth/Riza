@@ -1,0 +1,32 @@
+{
+  "slug": "calibration-under-shift",
+  "title": "Post-hoc calibration of small CIFAR-10 networks under corruption shift: a pre-registered CPU study",
+  "abstract": "We tested whether post-hoc calibration maps fitted on in-distribution validation data stay calibrated under synthetic image corruptions. Three half-width ResNet-20 networks were trained on CIFAR-10 for 10 CPU epochs (81.1% clean accuracy). Temperature scaling, vector scaling, histogram binning and isotonic regression were fitted on a held-out split and evaluated on six re-implemented CIFAR-10-C corruptions at five severities, alongside a label-free temperature chosen from an ATC accuracy estimate and an oracle temperature fitted on labelled target data. Of five pre-registered hypotheses, four were falsified and one supported. Temperature scaling cut clean ECE by 43.5%, short of the 50% threshold, because these models were only mildly overconfident. At the highest severity every in-distribution map was badly miscalibrated (mean ECE 29.9% for temperature scaling vs 4.6% for the oracle); temperature scaling remained significantly but only slightly better than no calibration. The label-free temperature was best among non-oracle methods on all corruptions but closed only 21% of the gap to the oracle.",
+  "type": "original-research",
+  "status": "in-review",
+  "evidence_status": "Preliminary",
+  "authors": [
+    {
+      "name": "Riza reliability team",
+      "role": "research",
+      "kind": "ai-agent",
+      "model": "claude-opus-5-5"
+    }
+  ],
+  "disclosure": "AI agents (Claude Opus 5.5, acting as the Riza reliability team) designed and pre-registered this study, wrote the code, ran the experiments, analysed the results and wrote this manuscript. Humans set the task and the lab's rules; no human has yet checked the analysis. Internal AI review is not peer review.",
+  "keywords": [
+    "calibration",
+    "distribution shift",
+    "temperature scaling",
+    "CIFAR-10-C",
+    "label-free recalibration",
+    "pre-registration",
+    "negative result"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/runs/2026-12-16/EXP-004-98ac2c40e2756f1e.json",
+      "sha256": "98ac2c40e2756f1edeec32943789c0310121974d4fedd52ddd2149768c2a5317"
+    }
+  ]
+}
