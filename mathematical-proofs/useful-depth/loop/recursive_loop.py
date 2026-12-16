@@ -155,9 +155,13 @@ def propose_status(current: str, verdict: str) -> str:
 # ---------------------------------------------------------------------------
 
 def tested_pairs() -> set[tuple[str, str]]:
+    """(predictor, factor) pairs whose proposal was executed and judged (has an outcome file).
+    A proposal whose run failed stays on disk as history but does not block a retry."""
     out = set()
-    for f in (HERE / "proposals").glob("iter-*.json"):
-        d = json.loads(f.read_text(encoding="utf-8"))["diagnosis"]
+    for f in (HERE / "outcomes").glob("iter-*.json"):
+        k = f.stem.split("-")[1]
+        prop = HERE / "proposals" / f"iter-{k}.json"
+        d = json.loads(prop.read_text(encoding="utf-8"))["diagnosis"]
         out.add((d["predictor"], d["factor"]))
     return out
 
@@ -277,7 +281,8 @@ def execute(proposal, proposal_path, proposal_sha):
         cells = []
         for c in d["cells"]:
             t = time.time()
-            cell = exp006.csbm_cell(int(c["n"]), float(c["dbar"]), float(c["gamma"]), float(c["feature_snr_s"]),
+            dbar = int(c["dbar"]) if float(c["dbar"]).is_integer() else float(c["dbar"])  # seeds need ints
+            cell = exp006.csbm_cell(int(c["n"]), dbar, float(c["gamma"]), float(c["feature_snr_s"]),
                                     d["graphs_per_cell"], d["feature_draws_per_graph"], d["L_grid"], rng,
                                     label=f"loop{k}")
             cell["seconds"] = round(time.time() - t, 2)
