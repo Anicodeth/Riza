@@ -150,7 +150,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--width", type=int, default=8)
     ap.add_argument("--train-budget-min", type=float, default=80.0)
     ap.add_argument("--bootstrap", type=int, default=1000)
-    ap.add_argument("--artifact-dir", type=Path, default=ROOT / "experiments" / "runs")
+    ap.add_argument("--registry-root", type=Path, default=ROOT, help="repo root holding experiments/registry.jsonl and experiments/runs/")
     ap.add_argument("--report-dir", type=Path, default=ROOT / "research" / "active" / "calibration-shift")
     args = ap.parse_args(argv)
     out: Path = args.out.resolve()
@@ -166,7 +166,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.stage in ("all", "analyze"):
         from .analysis import analyze
 
-        path = analyze(out, cfg, args.bootstrap, args.artifact_dir, args.report_dir, git_commit(), git_dirty(), log)
+        path = analyze(out, cfg, args.bootstrap, args.registry_root, args.report_dir, git_commit(), git_dirty(), log)
         log(f"artifact written: {path}")
     log(f"stage {args.stage} finished in {time.time() - t0:.0f}s")
     return 0

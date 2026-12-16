@@ -49,9 +49,6 @@ DEVIATIONS = [
 ]
 
 
-def _date() -> str:
-    return time.strftime("%Y-%m-%d")
-
 
 def kendall_w(ranks: np.ndarray) -> float:
     """Kendall's coefficient of concordance for ranks of shape (m raters, n items), no tie correction."""
@@ -70,7 +67,7 @@ def _versions() -> dict:
             "scipy": scipy.__version__, "matplotlib": matplotlib.__version__, "platform": platform.platform()}
 
 
-def analyze(out: Path, cfg, n_boot: int, artifact_dir: Path, report_dir: Path, commit: str, dirty: bool, log) -> Path:
+def analyze(out: Path, cfg, n_boot: int, registry_root: Path, report_dir: Path, commit: str, dirty: bool, log) -> Path:
     t0 = time.time()
     meta = json.loads((out / "train_meta.json").read_text())
     seeds = sorted(int(s) for s in meta["seeds"])
@@ -280,17 +277,52 @@ def analyze(out: Path, cfg, n_boot: int, artifact_dir: Path, report_dir: Path, c
                               "analysis": time.time() - t0},
         "limitations": "Half-width ResNet-20, 10 CPU epochs, 6 re-implemented corruptions, one dataset; bootstrap CIs cover test-sample noise only, seed spread is reported separately with few seeds.",
     }
-    text = json.dumps(artifact, sort_keys=True, ensure_ascii=False, allow_nan=True, default=float)
-    digest = hashlib.sha256(text.encode()).hexdigest()
-    path = artifact_dir / _date() / f"EXP-004-{digest[:16]}.json"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    if path.exists():
-        log(f"artifact {path} already exists with identical content hash; not overwriting")
-    else:
-        with open(path, "x", encoding="utf-8") as f:
-            f.write(json.dumps(artifact, sort_keys=True, ensure_ascii=False, indent=1, allow_nan=True, default=float) + "\n")
-    (res / "hypotheses.json").write_text(json.dumps(hyp, indent=2, default=float), encoding="utf-8")
-    return path
+    artifact = _finite_json(artifact)
+    (res / "hypotheses.json").write_text(json.dumps(_finite_json(hyp), indent=2), encoding="utf-8")
+    return _write_registry_record(artifact, registry_root, log)
+
+
+def _finite_json(x):
+    """Recursively convert numpy scalars to Python and non-finite floats to None (strict JSON)."""
+    if isinstance(x, dict):
+        return {str(k): _finite_json(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [_finite_json(v) for v in x]
+    if isinstance(x, (np.floating, float)):
+        return float(x) if np.isfinite(x) else None
+    if isinstance(x, (np.integer,)):
+        return int(x)
+    if isinstance(x, np.bool_):
+        return bool(x)
+    return x
+
+
+def _write_registry_record(artifact: dict, registry_root: Path, log) -> Path:
+    """Write the write-once, content-addressed record via the lab registry (lab/registry.py)."""
+    from lab.registry import Dataset, Registry
+
+    reg = Registry(registry_root)
+    ds = artifact["dataset"]
+    with reg.run("EXP-004", title=artifact["title"], hypothesis="; ".join(f"{k}: {v}" for k, v in artifact["hypothesis"].items()),
+                 open_problems=artifact["open_problems"], sources=[s["id"] for s in artifact["sources"]],
+                 config=artifact["config"], seeds=artifact["seeds"],
+                 datasets=[Dataset("cifar-10-python.tar.gz", "md5:" + ds["md5_verified"], ds["sha256"])],
+                 packages=["torch", "numpy", "scipy", "matplotlib"]) as run:
+        for r in artifact["summary"]:
+            if r["metric"] in ("ece", "nll", "accuracy") and (r["set"] == "clean" or r["severity"] == 5):
+                run.log_metric(f"{r['metric']}_seed_mean", r["seed_mean"], split=r["set"], method=r["method"],
+                               ci95=[r["ci95_lo"], r["ci95_hi"]], seed_sd=r["seed_sd"])
+        run.set_uncertainty("all_metrics", method="95% percentile bootstrap over test examples (paired, B in config) of the seed mean; plus sd across trained seeds",
+                            n_seeds=len(artifact["seeds"]))
+        for f in artifact["failures"]:
+            run.note_failure(f)
+        run.add_limitation(artifact["limitations"])
+        for d in artifact["deviations"]:
+            run.add_limitation("deviation: " + d)
+        run.attach_result(artifact)
+    log(f"registry record {run.path} sha256 {run.sha256}")
+    assert run.path is not None
+    return run.path
 
 
 def _figures(get, rel_curves, adapt, res: Path) -> list[str]:
