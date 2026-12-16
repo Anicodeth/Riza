@@ -283,6 +283,20 @@ class NumericTests(unittest.TestCase):
         self.assertAlmostEqual(ud.noise_moment_spectral(lam2, U2, [200], floor=Nf)[0],
                                ud.noise_moment_spectral(lam2, U2, [200])[0], places=12)
 
+    def test_noise_moment_keeps_slowly_mixing_modes(self):
+        """Regression (Codex): a 1,200-node self-looped cycle has decaying modes within 1e-5 of 1."""
+        np = self.np
+        import scipy.sparse as sp
+        n = 1200
+        A = sp.csr_matrix(([1.0] * (2 * n), (list(range(n)) * 2, [(i + 1) % n for i in range(n)] + [(i - 1) % n for i in range(n)])), shape=(n, n))
+        Ah = ud.normalized_adjacency(A)
+        lam, U = np.linalg.eigh(Ah.toarray())
+        self.assertTrue(np.any((lam < 1) & (lam > 1 - 1e-5)))            # the trap exists
+        N = ud.noise_moment_spectral(lam, U, [64], floor=0.0)[0]
+        tr = ud.trace_powers(Ah, [64], mode="eig")                          # large value: no cancellation issue here
+        self.assertAlmostEqual(N, tr["tr2L_over_n"][0] - tr["one_term"][0], places=9)
+        self.assertAlmostEqual(N, 0.04229018, places=6)
+
     def test_mean_field_reduces_to_S2_at_L0(self):
         mf = ud.mean_field_J(2000, 20, 0.6, 0.25, [0, 1])
         self.assertAlmostEqual(mf["J"][0], 0.25 / (1 + 1e-12), places=2)

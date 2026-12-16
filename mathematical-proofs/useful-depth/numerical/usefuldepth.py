@@ -222,7 +222,7 @@ def noise_moment_spectral(lam, U, Ls, floor=None):
     np = _np()
     n = U.shape[0]
     c2 = (U.T @ np.ones(n)) ** 2 / n
-    one = np.isclose(lam, 1.0, atol=1e-9)
+    one = np.isclose(lam, 1.0, rtol=0.0, atol=1e-9)   # rtol=0: slowly mixing modes (1 - 1e-5) are NOT stationary
     w = np.clip(1.0 - c2, 0.0, None)
     const = float(floor) if floor is not None else float(np.sum(w[one])) / n
     dec = ~one
