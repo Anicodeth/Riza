@@ -13,7 +13,8 @@ export default function Method() {
   return (
     <>
       <PageIntro eyebrow="Method" title="How a claim is earned.">
-        The rules below are enforced in the lab&apos;s code and CI, not only written down. Read them in the{" "}
+        These are the checks we keep, however fast the work moves. Each one is enforced in the lab&apos;s code and CI,
+        not only written down. The full rules are in the{" "}
         <a className="link-under text-ink" href={`${REPO_URL}/blob/main/RESEARCH_CHARTER.md`}>research charter</a>.
       </PageIntro>
       <div className="shell">
