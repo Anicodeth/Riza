@@ -54,7 +54,9 @@ python -m experiments.gnn.run --exp EXP-003 --out . --budget-min 35 --gcn-seeds 
 
 Artifact: `experiments/runs/2026-12-16/EXP-003-c40d27b6b3f7f216.json` (registry status
 `partial`: GAT Pubmed and 8 GAT Citeseer seeds were not started within the budget). Code
-commit: `5b2d12f` (clean tree). Wall time: 2,240 s on 3 single-thread workers; CPU time inside
+commit: `5b2d12f` (clean tree). That is the hash before the branch was rebased onto main;
+tag `exp-003-005-provenance` keeps it reachable, and the artifact also records the sha256 of
+every code file. Wall time: 2,240 s on 3 single-thread workers; CPU time inside
 jobs: 6,520 s.
 
 ## Results (test accuracy, %, public split)
