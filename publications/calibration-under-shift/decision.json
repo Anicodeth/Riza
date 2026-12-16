@@ -1,0 +1,11 @@
+{
+  "decision": "publish",
+  "round": 2,
+  "date": "2026-12-16",
+  "editor": {
+    "id": "riza-editor",
+    "kind": "ai-agent",
+    "model": "claude-opus-5-5"
+  },
+  "rationale": "Published after two rounds of internal review by three independent AI reviewers with distinct expertise (calibration, statistics and experimental design, adversarial replication). Round 1 returned two major-revision verdicts that converged on one flaw: significance claims ignored variance across the three trained networks. The authors added seed-level tests, an ECE estimator floor, a debiased estimate, per-seed tables and a provenance disclosure, and retrained one network bit for bit. In round 2 every reviewer recomputed the new numbers from the registered artifacts and found all round-1 major concerns resolved (accept, minor revision, minor revision); the ten remaining minor points were fixed in the camera-ready pass. The contribution is a careful, pre-registered negative result at small scale: post-hoc calibration fitted on clean data degrades sharply under severe corruption, and temperature scaling's advantage over no calibration is real but small. It is not evidence about large, fully trained models, and it is not externally peer reviewed. Its evidence status stays Preliminary."
+}
