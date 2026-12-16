@@ -4,13 +4,11 @@
   "status": "Preliminary",
   "domain": "Graph learning",
   "question": "Does a from-scratch PyTorch implementation using the papers' stated hyperparameters reproduce the published GCN and GAT test accuracies on Cora, Citeseer and Pubmed?",
-  "headline": "Our GCN matched the published Cora, Citeseer and Pubmed numbers within 95% bootstrap CIs over 100 seeds (Pubmed at the CI boundary). Our corrected GAT matched on Citeseer, came out 0.57 points above the published value on Cora, and averaged 1.07 points below it on Pubmed over only 3 seeds.",
+  "headline": "Our GCN matched the published Cora, Citeseer and Pubmed numbers within 95% bootstrap CIs over 100 seeds (Pubmed at the CI boundary), and our reference-faithful GAT matched Cora and Citeseer over 20 seeds. GAT Pubmed was not run.",
   "findings": [
     "GCN: Cora 81.47 [81.33, 81.61] vs 81.5 published; Citeseer 69.97 [68.57, 70.94] vs 70.3; Pubmed 79.07 [79.00, 79.14] vs 79.0. All three published means fall inside our CIs or on their boundary (n = 100 seeds each).",
-    "GAT Citeseer: 72.22 [71.89, 72.58] vs 72.5 published (20 seeds). Agrees.",
-    "GAT Cora: 83.57 [83.34, 83.80] vs 83.0 +/- 0.7. The published mean lies outside our CI, 0.57 points below it, though still inside the published sd (20 seeds).",
-    "GAT Pubmed: 77.93 over 3 seeds vs 79.0 +/- 0.3. Too few seeds to conclude, so this is open: neither reproduced nor refuted.",
-    "A first GAT run omitted the attention-projection biases on the incorrect claim that they cancel; they do not, because they sit before LeakyReLU. That run is superseded. Restoring the biases moved Cora from 83.40 to 83.57, so it did not explain the Cora gap.",
+    "GAT: Cora 83.14 [82.80, 83.47] vs 83.0 +/- 0.7, and Citeseer 72.83 [72.48, 73.17] vs 72.5 +/- 0.7. Both published means lie inside our CIs (20 seeds each). GAT Pubmed was not run.",
+    "Two earlier GAT runs are superseded. They omitted the attention-projection biases, which sit before LeakyReLU and do not cancel, and they shared one input-dropout mask across heads. Their Cora results were +0.4 and +0.57 above the published value; the shared mask, not the missing biases, accounts for that gap.",
     "In 2 of 100 Citeseer GCN seeds the original stopping rule fired at epochs 14 and 16 (22.5% and 28.5% accuracy). Without them the mean is 70.88 [70.75, 71.01] (post-hoc sensitivity check)."
   ],
   "limitations": "One implementation by one lab, on CPU with PyTorch and scipy sparse products rather than the original TensorFlow code. Different random streams. 20 GAT seeds instead of 100. The fixed public split only, so split variance is not covered. Agreement is a preliminary replication by the lab, not independent replication or peer review.",
@@ -66,17 +64,17 @@
         "GAT",
         "Cora",
         83.0,
-        83.57,
-        "[83.34, 83.80]",
+        83.14,
+        "[82.80, 83.47]",
         20,
-        "no (+0.57)"
+        "yes"
       ],
       [
         "GAT",
         "Citeseer",
         72.5,
-        72.22,
-        "[71.89, 72.58]",
+        72.83,
+        "[72.48, 73.17]",
         20,
         "yes"
       ],
@@ -84,15 +82,15 @@
         "GAT",
         "Pubmed",
         79.0,
-        77.93,
-        "[77.40, 78.50] (n = 3, unreliable)",
-        3,
-        "no (-1.07), open"
+        "not run",
+        "",
+        0,
+        "not run"
       ]
     ]
   },
   "artifact": {
-    "path": "experiments/runs/2026-12-16/EXP-003-5bf104ea814b9886.json",
-    "sha256": "5bf104ea814b988689e3c009cf4d5eef75cab101e1787f25566dc05d4e19b273"
+    "path": "experiments/runs/2026-12-16/EXP-003-34e478592cff9c4c.json",
+    "sha256": "34e478592cff9c4c12bd3eb6f0a3e3c67d45088ae3b38a52bab2799aa6a94d52"
   }
 }

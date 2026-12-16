@@ -48,45 +48,57 @@ experiments with its own code. It is not independent replication and has not bee
 Commands (from the worktree root, with the pinned research environment):
 
 ```sh
-# original run (GCN + first GAT run)
+# first run (its GCN runs are current; its GAT runs are superseded)
 python -m experiments.gnn.run --exp EXP-003 --out . --budget-min 35 --gcn-seeds 100 --gat-seeds 20
-# GAT re-run after the attention-bias fix; GCN runs are copied from the first artifact
+# current GAT run (both review fixes applied); the GCN runs are copied from the first artifact
 python -m experiments.gnn.run --exp EXP-003 --out . --models gat \
-    --reuse experiments/runs/2026-12-16/EXP-003-c40d27b6b3f7f216.json --gcn-seeds 100 --gat-seeds 20 --budget-min 24
-python -m experiments.gnn.figures experiments/runs/2026-12-16/EXP-003-5bf104ea814b9886.json papers/reproductions/gcn-gat-planetoid
+    --reuse experiments/runs/2026-12-16/EXP-003-c40d27b6b3f7f216.json --gcn-seeds 100 --gat-seeds 20 --budget-min 22
+python -m experiments.gnn.figures experiments/runs/2026-12-16/EXP-003-34e478592cff9c4c.json papers/reproductions/gcn-gat-planetoid
 ```
 
-## Artifacts, and why the first GAT numbers were superseded
+## Artifacts, and why two GAT runs were superseded
 
-- **Current:** `experiments/runs/2026-12-16/EXP-003-5bf104ea814b9886.json` (registry status
-  `partial`). It holds new GAT runs at code commit `97face0` (a pre-rebase hash; tag `exp-gat-rerun-provenance`), plus the 300 GCN runs copied
-  unchanged from the first artifact (`result.reused_from` records that artifact's path and
-  sha256). GAT wall time was 2,264 s and GAT CPU time 6,310 s, on 3 single-thread workers. The
-  registry marks the tree as dirty, because the generated bundle `website/public/data.json` had
-  been rewritten by a test when the run started. `experiments/gnn/` itself was clean
-  (`result.provenance.git_dirty` is false).
-- **Superseded, kept unchanged (append-only):**
-  `experiments/runs/2026-12-16/EXP-003-c40d27b6b3f7f216.json` (code commit `5b2d12f`; the tag
-  `exp-003-005-provenance` keeps that pre-rebase commit reachable). Its GCN runs remain valid.
-  Its GAT runs are **superseded** because that implementation omitted the trainable biases of
-  the two attention projections. We had claimed those biases cancel in the softmax. They do
-  not. In the reference `utils/layers.py`, `f_1 = conv1d(seq_fts, 1, 1)` and `f_2` carry
-  biases, and the score `f_1 + f_2^T` passes through LeakyReLU *before* the softmax. A shift
-  therefore changes the attention whenever a neighbourhood's scores straddle zero (Codex
-  review, PR #37). The biases have been restored, and `tests/test_gnn.py` now shows the two
-  versions differ across the LeakyReLU kink. The superseded GAT results were Cora 83.40
-  [83.17, 83.62] (20 seeds) and Citeseer 72.46 [72.15, 72.77] (12 seeds).
+All three artifacts are kept unchanged (append-only).
 
-## Results (test accuracy, %, public split)
+| Artifact | Code commit (pre-rebase; tag) | GAT implementation | Status |
+|---|---|---|---|
+| `EXP-003-c40d27b6b3f7f216.json` | `5b2d12f` (`exp-003-005-provenance`) | no attention-logit biases; one input-dropout mask shared by all heads | GCN runs **current** (reused below). GAT runs **superseded** |
+| `EXP-003-5bf104ea814b9886.json` | `97face0` (`exp-gat-rerun-provenance`) | biases restored; mask still shared | GAT runs **superseded** |
+| `EXP-003-34e478592cff9c4c.json` | `1291cc2` (`exp-gat-rerun2-provenance`), clean tree | biases restored; an independent input-dropout mask per head | **current**. Holds the GAT runs plus the 300 GCN runs copied from the first artifact (`result.reused_from` records its sha256). Registry status `partial`. GAT re-run: 1,384 s wall and 4,071 s CPU |
+
+Two review findings (Codex, PR #37) showed that the earlier GAT runs did not match the
+reference `utils/layers.py` / `models/gat.py`:
+
+1. **Attention-logit biases.** `f_1 = conv1d(seq_fts, 1, 1)` and `f_2` carry trainable biases,
+   and the score `f_1 + f_2^T` passes through LeakyReLU *before* the softmax. Our earlier
+   claim that the biases cancel was wrong: they change the attention whenever a
+   neighbourhood's scores straddle zero.
+2. **Input dropout per head.** The reference builds each head with its own `attn_head` call,
+   so each head draws an independent input-dropout mask. Our earlier code dropped the input
+   once and shared that mask across all 8 heads.
+
+Both are fixed and unit-tested in `tests/test_gnn.py`. The GAT numbers in each version:
+
+| GAT | Published | v1: no bias, shared mask | v2: bias, shared mask | **v3 (current): bias, per-head masks** |
+|---|---|---|---|---|
+| Cora | 83.0 ± 0.7 | 83.40 [83.17, 83.62] (20) | 83.57 [83.34, 83.80] (20) | **83.14 [82.80, 83.47] (20)** |
+| Citeseer | 72.5 ± 0.7 | 72.46 [72.15, 72.77] (12) | 72.22 [71.89, 72.58] (20) | **72.83 [72.48, 73.17] (20)** |
+| Pubmed | 79.0 ± 0.3 | not run | 77.93 (3 seeds) | **not run** |
+
+The shared input mask, not the missing biases, accounts for the Cora gap. Restoring the
+biases alone moved Cora further *above* the published value (+0.57). Restoring per-head masks
+brought it to +0.14, inside our CI.
+
+## Results (test accuracy, %, public split; current artifact)
 
 | Model | Dataset | Published | This lab: mean ± sd | 95% bootstrap CI | n seeds | Published inside CI? |
 |---|---|---|---|---|---|---|
 | GCN | Cora | 81.5 | 81.47 ± 0.70 | [81.33, 81.61] | 100 | **yes** |
 | GCN | Citeseer | 70.3 | 69.97 ± 6.43 | [68.57, 70.94] | 100 | **yes** (see note on 2 early-stopped seeds) |
 | GCN | Pubmed | 79.0 | 79.07 ± 0.34 | [79.00, 79.14] | 100 | **no, at the boundary.** The CI's lower edge is 79.003. The published value is rounded to 0.1, so its interval [78.95, 79.05) overlaps our CI |
-| GAT | Cora | 83.0 ± 0.7 | 83.57 ± 0.53 | [83.34, 83.80] | 20 | **no.** We are 0.57 points higher, within the published sd |
-| GAT | Citeseer | 72.5 ± 0.7 | 72.22 ± 0.80 | [71.89, 72.58] | 20 | **yes** |
-| GAT | Pubmed | 79.0 ± 0.3 | 77.93 ± 0.55 | [77.40, 78.50] | 3 of the planned 20 | **no.** We are 1.07 points lower. Only 3 seeds, so this is not a reliable estimate (see verdict) |
+| GAT | Cora | 83.0 ± 0.7 | 83.14 ± 0.78 | [82.80, 83.47] | 20 | **yes** |
+| GAT | Citeseer | 72.5 ± 0.7 | 72.83 ± 0.81 | [72.48, 73.17] | 20 | **yes** |
+| GAT | Pubmed | 79.0 ± 0.3 | not run | | 0 | **blocker**: CPU budget |
 
 ![reproduction vs published](exp003_accuracy_vs_published.png)
 (Data: [exp003_accuracy_vs_published.csv](exp003_accuracy_vs_published.csv), rendered from
@@ -102,11 +114,10 @@ is a post-hoc sensitivity check and is shown only to make the failure mode visib
 implemented is the original code's rule; whether it fired at a similar rate in the authors'
 100 runs is unknown.
 
-**GAT details (current runs).** Runs lasted 531-1,019 epochs on Cora (mean 793), 547-1,081 on
-Citeseer (mean 790) and 479-725 on Pubmed, so the 100,000-epoch cap was never reached. The
-restored checkpoints came from epochs 171-866 (Cora), 78-839 (Citeseer) and 106-177 (Pubmed).
-Test accuracy ranged from 82.3 to 84.6 on Cora, 71.1 to 74.2 on Citeseer and 77.4 to 78.5 on
-Pubmed.
+**GAT details (current runs).** Runs lasted 655-1,176 epochs on Cora and 560-1,092 on
+Citeseer, so the 100,000-epoch cap was never reached. The restored checkpoints came from epochs
+67-797 (Cora) and 54-558 (Citeseer). Test accuracy ranged from 81.5 to 84.8 on Cora and from
+71.2 to 73.9 on Citeseer.
 
 ## Verdict
 
@@ -114,29 +125,23 @@ Pubmed.
 - **GCN, Pubmed:** our mean is 79.07, 0.07 points above the published 79.0. The published value
   sits exactly at our CI's lower edge, and the two agree within the published rounding. We
   count this as agreement and flag it as a boundary case.
-- **GAT, Cora:** our mean is **0.57 points higher** than published, and the published mean
-  falls outside our CI. Restoring the attention biases did not close the gap: it widened from
-  0.4 to 0.57 points. Our interval still lies inside the published ± sd band. Untested
-  candidate explanations are the different random streams (deviation 5), 20 seeds instead of
-  100, and the remaining framework differences. This is a small, favourable discrepancy, and we
-  report it as one.
-- **GAT, Citeseer:** the published mean lies inside our CI (now with all 20 planned seeds).
-- **GAT, Pubmed:** with only 3 seeds our mean is 1.07 points *below* the published 79.0, and
-  the published value lies above our interval. A percentile bootstrap over 3 values is not a
-  meaningful 95% interval, so this is **not reproduced and not refuted**. It is an open
-  discrepancy that needs the full 20 seeds.
+- **GAT, Cora:** with the reference-faithful implementation (v3), the published 83.0 lies
+  inside our CI (83.14 [82.80, 83.47]). **This changes our earlier conclusion.** We previously
+  reported a +0.4 (v1) and then +0.57 (v2) discrepancy. Both came from implementation
+  deviations, mainly the shared input-dropout mask.
+- **GAT, Citeseer:** the published mean lies inside our CI (72.83 [72.48, 73.17], 20 seeds).
+- **GAT, Pubmed:** not reproduced. No v3 seed fit in the budget. The earlier 3-seed v2 estimate
+  (77.93) used the superseded implementation and supports no claim.
 
 Overall status: **Preliminary replication by the lab** for GCN (Cora, Citeseer, Pubmed) and
-GAT Citeseer. GAT Cora sits slightly above the published value. GAT Pubmed is open, with an
-early signal below the published value.
+GAT (Cora, Citeseer). GAT Pubmed is open.
 
 ## Blockers and failures
 
-- GAT Pubmed has only 3 of 20 seeds. The runner stops starting jobs when its budget ends, and
-  every unstarted job is listed in `result.not_run`. This is a compute limit on a CPU shared
-  with other agents, not a method failure. Running the GAT command above with a larger
-  `--budget-min` would close it.
-- No job raised an exception (`failed_runs` is empty) in either artifact.
+- GAT Pubmed has no current-implementation runs. The runner stops starting jobs when its
+  budget ends, and every unstarted job is listed in `result.not_run`. This is a compute limit
+  on a CPU shared with other agents, not a method failure.
+- No job raised an exception in any artifact.
 
 ## Deviations from the original implementations
 
@@ -145,15 +150,15 @@ early signal below the published value.
 | 1 | Framework | TensorFlow 1.x | PyTorch 2.15.0+cpu, float32, CPU | Different kernels and summation order |
 | 2 | Sparse products | `tf.sparse_tensor_dense_matmul` | scipy CSR float32 inside a custom autograd function (backward uses the precomputed transpose). torch's CPU sparse kernels were 5-20x slower on this machine | Numerically equivalent up to float rounding (unit-tested against dense) |
 | 3 | GAT attention | Dense n×n masked softmax (`bias_mat`) | Edge-list softmax with scatter-max subtraction; aggregation via per-head scipy CSR | Same function. Unit-tested against `index_add` |
-| 4 | GAT attention-logit biases | `conv1d` for f₁ and f₂ carries a trainable, zero-initialised bias, added before LeakyReLU | Same: trainable zero-initialised scalar biases per head. The first GAT run omitted them on the wrong claim that they cancel; that run is superseded (see above) | None in the current runs |
+| 4 | GAT attention-logit biases | `conv1d` for f₁ and f₂ carries a trainable, zero-initialised bias, added before LeakyReLU | Same: trainable zero-initialised scalar biases per head. v1 omitted them on the wrong claim that they cancel (superseded, see above) | None in the current runs |
 | 5 | Dropout RNG | TF RNG | numpy PCG64 Bernoulli masks seeded per run (torch's CPU sampler was the bottleneck) | Same distribution, different random stream |
-| 6 | GAT input dropout | Dense dropout on dense features | Dropout on stored nonzeros only | Distributionally identical (zeros stay zero) |
+| 6 | GAT input dropout | Dense dropout on dense features, an independent mask per head (`attn_head` is called once per head) | Dropout on stored nonzeros only, an independent mask per head. v1/v2 shared one mask across heads (superseded) | Distributionally identical in v3 (zeros stay zero) |
 | 7 | Initialisation | Glorot uniform (TF) | Glorot uniform (torch `xavier_uniform_`, per head for GAT) | Same distribution |
 | 8 | Raw self loops | networkx adjacency keeps A_ii = 1 (Citeseer has 124 such nodes, Pubmed 3) before adding I | Same for GCN (`keep_raw_self_loops=True`). GAT only uses the edge pattern | None |
-| 9 | Seeds / runs | GCN paper: mean of 100 random initialisations. GAT paper: 100 runs | GCN 100 seeds; GAT 20 (Cora), 20 (Citeseer), 3 (Pubmed) | Wider CIs for GAT; the Pubmed GAT estimate is unreliable |
+| 9 | Seeds / runs | GCN paper: mean of 100 random initialisations. GAT paper: 100 runs | GCN 100 seeds; GAT 20 (Cora), 20 (Citeseer), 0 (Pubmed) | Wider CIs for GAT; GAT Pubmed untested |
 | 10 | GAT max epochs | 100,000 (never reached) | 100,000 (never reached) | None |
 | 11 | Parallelism | n/a | 3 worker processes with 1 torch thread each (machine shared with other agents) | None on results |
-| 12 | Wall-clock budget | n/a | The runner stops starting new seeds when its budget ends (35 min for the first run, 24 min for the GAT re-run). Unstarted jobs are listed in `not_run` | Fewer seeds for configurations late in the queue |
+| 12 | Wall-clock budget | n/a | The runner stops starting new seeds when its budget ends (35 min for the first run, 24 and 22 min for the GAT re-runs). Unstarted jobs are listed in `not_run` | Fewer seeds for configurations late in the queue |
 
 ## Limitations
 
