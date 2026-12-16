@@ -1,0 +1,90 @@
+{
+  "reviewer": {
+    "id": "r2-statistics",
+    "expertise": "Statistics and experimental design (methods)",
+    "kind": "ai-agent",
+    "model": "claude-opus-5-5"
+  },
+  "round": 1,
+  "recommendation": "major-revision",
+  "confidence": 4,
+  "summary": "A carefully executed, honestly reported pre-registered study. The hypothesis tests in code match PREREGISTRATION.md, and every reported number I re-derived from the artifact matches. The main statistical problem is the inference unit. All 'significant' verdicts come from a percentile bootstrap over the 10k test examples, with the three trained networks held fixed. Seed-to-seed variation is an order of magnitude larger than that interval: at severity 5 the across-seed sd of TS ECE is 4.8-7.4 points on the noise, blur and pixelate corruptions, against bootstrap half-widths of about 0.75. Under a seed-level paired analysis the H2 and H4 verdicts survive (all three seeds agree; one-sample t, df=2, p<=0.015). Two claims do not survive. First, H5's '6 of 6 significant (Bonferroni)': at seed level only contrast clears alpha=0.05/6, blur reaches p=0.026, and the noise, shot, pixelate and brightness corruptions have p=0.14-0.33, with ATC-TS worse than TS for one seed on Gaussian noise. Second, 'ATC-TS best non-oracle method on all six corruptions': isotonic wins Gaussian and shot noise for seed 37. The H5 verdict itself stays falsified, because gap closure is 19-23% in every seed. The H1 falsification follows the pre-registered point-estimate rule, but the per-seed reductions (37-54%) do not exclude 50%. The pre-registration is plausibly prior to the results: the pre-rebase commit 7d07592 still exists, has identical content and is dated before the code and the results. Its timestamps are self-asserted, though, and the branch was first pushed after the results commit. The central negative findings (in-distribution maps fail badly at severity 5; the label-free temperature closes only a minority of the gap) probably stand. The significance language and the inference unit need a corrected analysis before publication.",
+  "strengths": [
+    "Hypotheses, falsification rules, seeds, bootstrap design and the Bonferroni level for H5 were written down in advance. The code in experiments/calibration/analysis.py implements exactly those rules, with no hidden deviation: H1 three-way rule, H2 count >= 4, H3 winner identity, H4 >= 5 / <= 3, H5 both parts with 99.17% intervals.",
+    "Negative results are reported plainly: four of five hypotheses falsified, with per-seed values for H1 and per-corruption gap closures for H5, rather than a single headline number.",
+    "Paired design: the same bootstrap indices are used across seeds, methods and sets, and clean vs corrupted sets share the same 10k images, so the H2, H4 and H5 differences are genuinely paired.",
+    "H2's choice of no multiplicity correction is justified correctly in the pre-registration. Leaving it uncorrected makes the falsifying outcome ('TS significantly better') easier to reach, so it is conservative toward the hypothesis. Bonferroni is applied where the pre-registration requires it (H5).",
+    "The limitations section already admits that the intervals cover test-sample noise only, that binned ECE is biased, and that the post-hoc in-distribution ranking is post hoc. Deviations (3 of 5 seeds, re-implemented corruptions, fixed equal-mass edges, the wall-time recording error) are disclosed.",
+    "The artifact is complete enough for an independent re-analysis at seed level: per-seed metrics for all 651 seed x method x set cells, fitted temperatures, ATC estimates and oracle temperatures."
+  ],
+  "concerns": [
+    {
+      "severity": "major",
+      "location": "Section 3 'Uncertainty'; Section 4.2 ('paired 95% intervals are about +/-0.8 points'); Section 5 H2, H4, H5; Abstract; analysis.py diff()/percentile_ci",
+      "text": "The confidence intervals and every 'significant' verdict condition on the three trained networks. They resample test examples only, then average the draws over seeds with shared indices, so seed (training) variance contributes nothing to their width. This is pseudo-replication with respect to the claim, which concerns the method applied to this training procedure, not these three checkpoints. The variance missed is large. At severity 5 the across-seed sd of TS ECE is 7.4 (Gaussian noise), 6.2 (shot), 5.6 (blur), 4.8 (pixelate) and 0.3 (contrast) points, against bootstrap half-widths of 0.72-0.79. Seed-level paired re-analysis of per_seed.csv (one-sample t on the 3 per-seed differences, df=2): H2 holds, with all three seeds positive in every corruption and p=0.006-0.015. H4 holds, with p<=0.014. H5 part 1 does not hold. TS minus ATC-TS per seed is [1.63, 3.26, -0.53] points for Gaussian noise (p=0.32), [1.08, 3.94, 0.41] for shot (p=0.24), [0.34, 0.68, 6.21] for pixelate (p=0.33), [0.38, 0.33, 1.16] for brightness (p=0.14), [8.1, 7.9, 4.7] for blur (p=0.026) and [19.0, 19.1, 19.3] for contrast (p<1e-4). So 1 of 6 corruptions clears Bonferroni at seed level, not 6 of 6. Please (a) add a seed-level interval (a hierarchical bootstrap that resamples seeds and then examples, plus t-intervals, with an explicit n=3 caveat: at df=2 the critical t is 4.30), (b) report each H2/H4/H5 decision under both units, (c) restate 'significant' in the abstract and Section 5 as conditional on these three networks wherever only the example-level test passes, and (d) add the seed sd to the severity-5 tables, which Section 3 promises ('mean +/- sd across seeds') but Section 4.2 omits. The pre-registered verdicts do not change: H5 is falsified through its closure part anyway. But the sentence 'The first part held: 6 of 6 significant' and the abstract's 'significantly' are not supported as statements about the method."
+    },
+    {
+      "severity": "minor",
+      "location": "Section 5 H3 and Abstract ('best non-oracle method on all six corruptions'); H3 Kendall's W; post-hoc VS/TS ranking",
+      "text": "Three problems with the H3 reporting. First, 'ATC-TS was the best non-oracle method on all six corruptions' holds for seed means only. Per seed, isotonic regression has the lowest ECE for seed 37 on Gaussian noise (53.45 vs ATC-TS 54.38) and on shot noise (47.48 vs 47.51). The H3 verdict follows the pre-registered seed-mean rule, but the abstract sentence should be qualified. Second, I reproduced Kendall's W = 0.7397, with m = 6 corruptions as raters, n = 6 methods and no ties (chi-square 22.2, df 5). But W is inflated by ATC-TS holding rank 1 everywhere: dropping ATC-TS gives W = 0.54. W also ignores that many adjacent ranks are separated by far less than the seed sd. Third, the post-hoc statement 'vector scaling was best under the two noise corruptions and temperature scaling under the other four' rests on differences of 0.6-0.8 points against seed sds of about 6-7 points. In seed 37 the order reverses on both noises. It is correctly labelled post hoc, but it should also be labelled not statistically supported, or dropped."
+    },
+    {
+      "severity": "minor",
+      "location": "Section 5 H1; Abstract ('reduced ECE by 43.5%, below the pre-registered 50% threshold')",
+      "text": "The pre-registered falsification rule for H1 uses the seed-mean point estimate (<= 0.5), so the 'falsified' label follows protocol. But no uncertainty is given for the relative reduction itself. Per-seed reductions are 36.6%, 54.2% and 38.7%, and a t-interval on these three values is roughly 19%-67%, so the data do not exclude a reduction above 50%. The reported difference interval [0.28, 1.07] points is also strongly asymmetric around 0.82, which fits the ECE bias in the next concern. A seed-level t-interval on the difference is [0.25, 1.39]. Please report an interval for the relative reduction and say that H1 is falsified by the pre-registered point rule, not shown to be below 50%."
+    },
+    {
+      "severity": "minor",
+      "location": "Section 7 'Estimator'; summary.csv ci95 columns; metrics.py percentile_ci",
+      "text": "Binned ECE is biased upward, and the bootstrap inherits and adds to that bias: each resample adds within-bin noise to |acc - conf|. In summary.csv, 60 of 434 ECE/ACE rows have the seed-mean point estimate outside its own 95% percentile interval. Clean TS ECE, for example, is 1.060% against CI [1.071, 1.699]. A percentile interval that excludes its own point estimate is mis-centred. For differences between well-calibrated maps the biases do not cancel, which is where H1 and the clean comparisons sit. Use a debiased ECE estimator, or a bias-corrected (BCa) interval as the lab's own statistical-analysis skill recommends for skewed statistics. Show that the H1, H2-brightness and H4-brightness decisions, the ones closest to 0, are unchanged."
+    },
+    {
+      "severity": "minor",
+      "location": "Section 5 H5 ('closed only 21% of the gap'); Abstract; analysis.py H5 closure",
+      "text": "I reproduced the 21.3% closure as a ratio of averages: (mean TS - mean ATC) / (mean TS - mean oracle) over the six corruptions. The pre-registration's wording ('closes >= 50% of the gap averaged over the 6 corruptions') is equally consistent with the mean of the per-corruption ratios, which is 32.5% (median 17.7%). The ratio of averages weights the high-ECE noise corruptions most. Both readings are below 50%, so the verdict is robust, but the choice should be stated as an interpretation. Two more points. Closure of 110% on contrast shows that the denominator is not a gap to an optimum: oracle TS minimises NLL, not ECE, so 'gap to oracle' is not bounded by 100%. And the statistic carries no uncertainty. Per seed it is 22.3%, 22.8% and 19.1%, which is reassuringly stable and worth reporting."
+    },
+    {
+      "severity": "minor",
+      "location": "Section 3 'Uncertainty' (B = 1000) and H5 Bonferroni intervals",
+      "text": "With B = 1000, the 99.17% percentile interval used for H5 puts about 4 draws in each tail, so its endpoints are Monte Carlo-unstable. Use B >= 10000 for the Bonferroni-level intervals; the lab skill also asks for B >= 10000, and the matrix-product bootstrap in metrics.py makes this cheap. Alternatively, report the Monte Carlo error of the endpoints."
+    },
+    {
+      "severity": "minor",
+      "location": "Section 6 'Equal-mass bin edges are fixed from the full sample inside the bootstrap'; metrics.py stat_matrix",
+      "text": "Fixing equal-mass edges conditions on data-dependent bin boundaries. Inside a resample the bins are no longer equal-mass, and the variability of the edge estimate is left out, so adaptive-ECE intervals are somewhat too narrow. This does not affect any verdict: equal-width ECE membership depends only on each example's own confidence, so it is exact under resampling, and adaptive ECE is secondary with no hypothesis attached. It should be described as a conditional interval, not just as a design choice."
+    },
+    {
+      "severity": "minor",
+      "location": "Section 1 ('committed before any network was trained'); Section 8 pre-registration pointer; REPORT.md rebase note",
+      "text": "Pre-registration credibility. The current hash ee41f2b has committer date 14:26:53, after the results. The pre-rebase commit 7d07592 still exists in the local object store. Its author and committer dates are both 2026-12-16 12:15:51 +0300, it predates the code commit (12:25:29) and the results commit (13:55:58), and its PREREGISTRATION.md is byte-identical to main's. The run record's per-stage wall times (68 + 19 + 4 min ending at 13:49 +0300) put the start of training at about 12:18 or later, which is consistent. The analysis logic was not changed between the code commit and the analysis-time commit 976f08f: only registry I/O changed. However, every one of these timestamps is self-asserted git metadata. The remote reflog shows the branch was first pushed at 13:56:05, and PR #32 was created at 10:56:32Z (13:56 +0300), both after the results commit. No third-party timestamp predates the results. I see no evidence of tampering, and the mostly unfavourable verdicts make HARKing unlikely. Still, the manuscript should cite 7d07592 by hash, state that priority rests on local commit dates, and say that the first external timestamp postdates the results. For future studies, push the pre-registration, or timestamp it externally, before training. Also note that the training-time code commit is not recorded in the run record (git_commit 976f08f is the analysis-time commit)."
+    },
+    {
+      "severity": "minor",
+      "location": "Section 5 H5; PREREGISTRATION.md H5 ('ATC-TS must also not significantly worsen clean ECE ... reported')",
+      "text": "The pre-registered clean-cost check for ATC-TS is computed in hypotheses.json: +0.084 points, 95% CI [-0.127, 0.287], so not significant. It is not reported in the manuscript. Please add it."
+    },
+    {
+      "severity": "minor",
+      "location": "Section 3 'Shift'; Section 7 'Interval coverage'",
+      "text": "Other unmodelled sources of variance. Each noise corruption is a single seeded realisation (seed 1903), and the 10k test images are fixed. Inference is therefore also conditional on one draw of the corruption noise. This is probably small next to seed variance, but it should be listed among what the intervals do not cover."
+    }
+  ],
+  "checks_performed": [
+    "Ran `python -m lab verify`: 7 registry entries, 0 problems. The artifact's sha256 (98ac2c40...5317) matches meta.json.",
+    "Confirmed that the artifact's result.hypotheses equals results/hypotheses.json exactly, and that the artifact's metrics_raw_per_seed equals per_seed.csv to within 5e-7 over all 651 seed x method x set cells.",
+    "Re-derived the H1 relative reduction from per_seed.csv: 0.43505, against the reported 0.435043, a difference that is CSV rounding. Per-seed values 0.3658, 0.5421 and 0.3869 match the reported 37%, 54% and 39%. Seed-level t-interval on the difference: [0.25, 1.39] points, against the example bootstrap's [0.28, 1.07].",
+    "Re-derived the H5 gap closure: ratio of averages 0.21288, matching the reported 0.212879. Per-corruption values 3.8, 5.2, 28.8, 110.0, 40.3 and 6.6% match. Mean of ratios is 32.5%, median 17.7%, per-seed closure 22.3%, 22.8% and 19.1%.",
+    "Re-derived Kendall's W = 0.73968, matching the reported 0.7397 (chi-square 22.2, df 5, p = 0.0005). Without ATC-TS, W = 0.544.",
+    "Re-derived the H2 effect sizes from per-seed data: 2.01, 2.00, 2.26, 2.32, 1.53 and 2.16 points, matching the manuscript's '1.5-2.3 points'.",
+    "Ran seed-level paired one-sample t-tests (df = 2) on the per-seed differences for H2, H4 and H5. H2: 6/6 with p <= 0.015. H4: 6/6 with p <= 0.014. H5 part 1: 1/6 at Bonferroni alpha = 0.0083, and 2/6 at alpha = 0.05.",
+    "Compared the across-seed sd with the bootstrap half-widths at severity 5 from summary.csv: sd 4.8-8.8 points on the noise, blur and pixelate corruptions, against half-widths of about 0.75.",
+    "Counted ECE/ACE rows in summary.csv whose point estimate lies outside its own percentile CI: 60 of 434.",
+    "Checked per-seed winners at severity 5: isotonic beats ATC-TS for seed 37 on Gaussian and shot noise. Checked the per-seed VS vs TS order on the noises: it reverses in seed 37.",
+    "Read the PREREGISTRATION.md hypotheses line by line against analysis.py (H1-H5 decision code, the Bonferroni level 1 - 0.05/6, the closure formula). The tests match the pre-registration. The only interpretive choice is ratio of averages vs mean of ratios for the closure.",
+    "Git provenance. `git log --follow` on main shows only the squash commit 9a642bc. On origin/research/calibration-shift the pre-registration is ee41f2b, with author date 12:15:51 and committer date 14:26:53. The pre-rebase commit 7d07592 exists locally with author = committer = 12:15:51, and its file content is identical to main's (git diff empty). The intermediate rebase 0d8a937 is an ancestor of the run-record commit 976f08f. The remote reflog shows the first push at 13:56:05 +0300, and `gh pr view 32` shows the PR created at 10:56:32Z, both after the results commit.",
+    "Diffed experiments/calibration/analysis.py and run.py between the code commit f6a01c6 and the analysis-time commit 976f08f: only registry-record I/O changed, and the hypothesis logic is unchanged.",
+    "Checked the ATC estimates in the artifact's target_adaptation against the manuscript's 'overestimated by 15-54 points' claim: Gaussian noise seed 37 is 76.3% estimated vs 21.9% true (54 points), and blur is 15-29 points. Consistent.",
+    "Did not re-run training or the bootstrap: the CIFAR-10 data, checkpoints and logits are not available locally, and pytest is not installed in the research venv, so tests/test_calibration_trained.py was not executed."
+  ],
+  "date": "2026-12-16"
+}
