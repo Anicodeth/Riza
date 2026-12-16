@@ -57,6 +57,10 @@ class ReviewTests(unittest.TestCase):
             load_publication(self.pub, self.root)
         self.write("responses/round-1.json", {"answers": [{"reviewer": "a", "concern": 0, "action": "fixed",
                                                             "text": "Added matched baseline (Table 2)."}]})
+        (self.root / "run.json").write_text("{}")
+        from lab.io import sha256
+        self.meta["artifacts"] = [{"path": "run.json", "sha256": sha256(self.root / "run.json")}]
+        self.write("meta.json", self.meta)
         self.assertEqual(load_publication(self.pub, self.root)["status"], "published")
         self.assertEqual(len(public_publications(self.root)), 1)
 
@@ -71,6 +75,22 @@ class ReviewTests(unittest.TestCase):
         self.meta["evidence_status"] = "Peer-reviewed"
         self.write("meta.json", self.meta)
         with self.assertRaises(ReviewError):
+            load_publication(self.pub, self.root)
+
+    def test_promoted_status_needs_its_evidence(self):
+        for rid, ex in (("a", "ml"), ("b", "statistics"), ("c", "replication")):
+            self.write(f"reviews/round-1/{rid}.json", review(rid, ex))
+        self.meta["evidence_status"] = "Replicated"
+        self.publish()
+        with self.assertRaises(ReviewError):
+            load_publication(self.pub, self.root)
+        self.meta["evidence_status"] = "Formally verified"
+        self.write("meta.json", self.meta)
+        with self.assertRaises(ReviewError):
+            load_publication(self.pub, self.root)
+        self.meta["evidence_status"] = "Preliminary"
+        self.write("meta.json", self.meta)
+        with self.assertRaises(ReviewError):  # Preliminary still needs a registered artifact
             load_publication(self.pub, self.root)
 
     def test_discard_needs_decision(self):

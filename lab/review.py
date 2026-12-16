@@ -24,8 +24,20 @@ MIN_REVIEWERS = 3
 MAX_ROUNDS = 3
 
 
+EVIDENCE = ("Speculative", "Hypothesis", "Preliminary", "Experimentally supported", "Replicated",
+            "Formally verified", "Peer-reviewed")
+
+
 class ReviewError(ValueError):
     pass
+
+
+def _record_exists(root: Path, record: dict | None) -> bool:
+    """A supporting record must point at a file in the repository and match its sha256."""
+    if not record or not record.get("path") or not record.get("sha256"):
+        return False
+    path = root / record["path"]
+    return path.is_file() and sha256(path) == record["sha256"]
 
 
 def _load(path: Path) -> dict:
@@ -61,7 +73,10 @@ def load_publication(folder: Path, root: Path) -> dict:
         raise ReviewError(f"{slug}: invalid status or type")
     if not meta.get("disclosure"):
         raise ReviewError(f"{slug}: AI involvement must be disclosed")
-    if meta.get("evidence_status") == "Peer-reviewed":
+    status = meta.get("evidence_status")
+    if status not in EVIDENCE:
+        raise ReviewError(f"{slug}: unknown evidence status {status!r}")
+    if status == "Peer-reviewed":
         raise ReviewError(f"{slug}: internal review cannot confer Peer-reviewed status")
     for art in meta.get("artifacts", []):
         if sha256(root / art["path"]) != art["sha256"]:
@@ -94,6 +109,13 @@ def load_publication(folder: Path, root: Path) -> dict:
 
     if meta["status"] == "published":
         _check_publishable(slug, rounds, decision)
+        # A published status needs the same independent evidence lab.models.Claim demands.
+        if status == "Replicated" and not _record_exists(root, meta.get("replication")):
+            raise ReviewError(f"{slug}: Replicated needs an independent replication record (meta.replication)")
+        if status == "Formally verified" and not _record_exists(root, meta.get("formal_certificate")):
+            raise ReviewError(f"{slug}: Formally verified needs a checked proof certificate (meta.formal_certificate)")
+        if status not in ("Speculative", "Hypothesis") and not meta.get("artifacts"):
+            raise ReviewError(f"{slug}: {status} needs at least one registered artifact")
     if meta["status"] == "discarded" and (not decision or decision["decision"] != "discard"):
         raise ReviewError(f"{slug}: a discarded publication needs a discard decision")
 
