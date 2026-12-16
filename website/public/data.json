@@ -910,13 +910,13 @@
       "domain": "AI reliability",
       "findings": [
         "H1 falsified by the pre-registered point rule: temperature scaling cut clean ECE by 43.5% (per network 37-54%), short of 50%. The residual 1.06% ECE is at the estimator's finite-sample floor (about 0.9%), and the signed overconfidence gap fell by about 90% (post hoc).",
-        "H2 falsified: at severity 5 temperature scaling lowered ECE relative to no calibration in all 18 network-corruption cells, but only by 1.5-2.3 points.",
+        "H2 falsified: at severity 5 temperature scaling lowered ECE relative to no calibration in all 18 network-corruption cells, but only by 1.5-2.3 points on average (1.25-2.78 per cell).",
         "H4 supported: ECE after in-distribution temperature scaling rose from clean to severity 5 on every corruption in every network (to 45.8% under Gaussian noise).",
-        "At severity 5 ECE equals the mean overconfidence gap (post hoc), so method rankings there only measure how far each map lowers confidence; flexible maps (vector scaling, histogram binning, isotonic) were worse than no calibration under Gaussian blur.",
+        "At severity 5 the ECE of every non-oracle map equals its mean overconfidence gap (post hoc; ATC-TS on contrast excepted), so method rankings there only measure how far each map lowers confidence; flexible maps (vector scaling, histogram binning, isotonic) were worse than no calibration under Gaussian blur.",
         "H3 and H5 falsified: a label-free ATC-MC-based temperature had the lowest seed-mean ECE on all six corruptions but not in every network, beat temperature scaling at network level (Bonferroni) only under contrast, and closed only 21-33% of the gap to the target-fitted temperature because ATC overestimated accuracy under noise and pixelation.",
         "Post hoc reproduction: retraining one network from the committed code reproduced its registered checkpoint and logits bit for bit."
       ],
-      "headline": "On three small CPU-trained CIFAR-10 ResNets, every calibration map fitted on clean validation data became badly miscalibrated under severe corruption (about 30% ECE vs 4.6% for a target-fitted temperature); temperature scaling helped by only 1.5-2.3 points, consistently across the three networks.",
+      "headline": "On three small CPU-trained CIFAR-10 ResNets, every calibration map fitted on clean validation data became badly miscalibrated under severe corruption (about 30% ECE vs 4.6% for a target-fitted temperature); temperature scaling helped by only 1.5-2.3 points on average (1.25-2.78 per network), in every network.",
       "id": "EXP-004",
       "limitations": "Half-width ResNet-20 trained for 10 CPU epochs (81% clean accuracy) and nearly calibrated in distribution; 3 of 5 planned networks (compute budget; the run is partial), so network-level tests have df = 2; 6 re-implemented CIFAR-10-C corruptions, one dataset and architecture; example-level intervals are conditional on the three networks. Pre-registration priority rests on local commit dates. Not independently replicated and not peer reviewed.",
       "problems": [

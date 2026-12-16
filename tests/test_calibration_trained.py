@@ -333,5 +333,29 @@ class RecordRerunTests(unittest.TestCase):
             self.assertEqual(Registry(reg).verify(), [])
 
 
+@unittest.skipUnless(HAS_DEPS, "torch/numpy/scipy not installed (research extras)")
+class DebiasedMembershipTests(unittest.TestCase):
+    def test_zero_gap_example_still_counts_in_its_bin(self):
+        import numpy as np
+        from experiments.calibration.posthoc import N_BINS, _debiased
+
+        # Two examples in bin 14: conf 1.0 correct (gap exactly 0) and conf 0.95 wrong.
+        # Bin: n_b = 2, mean gap 0.475, acc 0.5 -> sq = (2/2) * (0.475^2 - 0.5 * 0.5 / 1) = -0.024375.
+        S = np.zeros((2, 3 + 2 * N_BINS))
+        S[:, 0] = [1.0, 0.0]
+        S[1, 3 + 14] = 0.95
+        out: dict = {}
+        keep = {(11, m, name): S for m in ("uncal", "ts", "atc_ts", "oracle_ts") for name in ["clean"]}
+        bins = {k: np.array([14, 14]) for k in keep}
+        import experiments.calibration.posthoc as ph
+        old = ph.SEV5
+        try:
+            ph.SEV5 = []
+            _debiased(out, keep, bins, [11], 2)
+        finally:
+            ph.SEV5 = old
+        self.assertAlmostEqual(out["debiased_per_seed"]["11|ts|clean"]["debiased_sq"], -0.024375)
+
+
 if __name__ == "__main__":
     unittest.main()

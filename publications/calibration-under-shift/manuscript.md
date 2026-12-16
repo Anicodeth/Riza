@@ -10,7 +10,7 @@ We tested whether post-hoc calibration maps fitted on in-distribution validation
 
 **Results.** Of five pre-registered hypotheses, four were falsified and one was supported.
 - **Clean data.** Temperature scaling cut plug-in ECE by 43.5%, below the 50% threshold. Two things explain this: the models were only mildly overconfident, and the remaining ECE (1.06%) is indistinguishable from the estimator's finite-sample floor for a perfectly calibrated model (about 0.9%). The signed overconfidence gap fell by about 90%.
-- **Severity 5.** Every in-distribution map was badly miscalibrated: mean ECE was 29.9% for temperature scaling against 4.6% for the target-fitted temperature. Here ECE equals the mean overconfidence gap. Temperature scaling lowered ECE by 1.5–2.3 points in every seed and corruption, which is consistent across three networks but small.
+- **Severity 5.** Every in-distribution map was badly miscalibrated: mean ECE was 29.9% for temperature scaling against 4.6% for the target-fitted temperature. For the in-distribution maps (and ATC-TS except on contrast), ECE here equals the mean overconfidence gap; this does not hold for the target-fitted temperature. Temperature scaling lowered ECE by 1.5–2.3 points on seed means (1.25–2.78 across individual seeds), positive in every seed and corruption: consistent across three networks, but small.
 - **Label-free temperature.** It had the lowest seed-mean ECE among non-oracle methods on all six corruptions, but not in every seed. Against temperature scaling, its advantage survived a seed-level Bonferroni test on one corruption only. It closed 21–33% of the gap to the target-fitted temperature, because ATC-MC overestimated accuracy under noise, blur and pixelation.
 
 ## 1. Introduction
@@ -159,12 +159,12 @@ Adaptive ECE adds no information at this severity: it equals ECE to within 0.1 p
 
 Two other measures show the change more clearly:
 
-| method | ECE floor | pooled signed gap | debiased RMS calibration error |
+| method | ECE floor (L1, per 10k) | pooled signed gap | debiased RMS calibration error (L2, pooled 30k) |
 |---|---|---|---|
 | uncalibrated | 0.85% | 1.59% | 1.76% |
 | temperature scaling | 0.89% | 0.16% | 0 (negative squared estimate, truncated) |
 
-The signed gap fell by about 90%. The debiased estimate (Kumar et al. 2019 style, on pooled bins) went to zero.
+The signed gap fell by about 90%. The debiased estimate (Kumar et al. 2019 style, on pooled bins) went to zero. That estimate is the root of a debiased mean squared bin gap, an L2 quantity computed on the pooled 30k examples. It is not on the ECE (L1) scale, nor on the per-10k sample size of the floor, so the columns of this table should not be compared directly.
 
 Percentile intervals inherit the upward bias of plug-in ECE. In 60 of 434 ECE or adaptive-ECE rows of `summary.csv`, the point estimate lies outside its own example-level interval; clean TS, for example, is 1.06 against [1.07, 1.70]. We therefore base the revised clean-data conclusions on seed-level $t$ intervals of paired differences, the noise floor and the debiased estimate, not on those intervals.
 
@@ -178,13 +178,13 @@ This shows that the committed code, run on the verified CIFAR-10 tarball, determ
 
 **Seed 11 only (POST HOC; one network, descriptive, no inference).**
 
-*Debiased RMS calibration error, clean data:* 1.25% uncalibrated, 0.39% after TS. Signed gap: 1.45% and 0.06%.
+*Debiased RMS calibration error (an L2 quantity, not on the ECE scale), clean data:* 1.25% uncalibrated, 0.39% after TS. The registered values took bin membership from a nonzero gap rather than the bin index. They are unaffected: probabilities are clipped and renormalised, so top-label confidence is strictly below 1 and above 0, and no example has a gap of exactly zero. The code now uses the bin index. Signed gap: 1.45% and 0.06%.
 
 *Alternative label-free estimators at severity 5.* Accuracy is shown as true / ATC-MC / ATC-NE / average-confidence estimate. The last two columns give ECE (%) for TS, ATC-MC-TS and ATC-NE-TS.
 
 | corruption | accuracy: true / ATC-MC / ATC-NE / avg. conf. | ECE TS | ECE ATC-MC-TS | ECE ATC-NE-TS |
 |---|---|---|---|---|
-| Gaussian noise | 0.33 / 0.70 / 0.68 / 0.72 | 39.4 | 37.7 | 35.1 |
+| Gaussian noise | 0.32 / 0.70 / 0.68 / 0.72 | 39.4 | 37.7 | 35.1 |
 | shot noise | 0.36 / 0.71 / 0.68 / 0.72 | 35.7 | 34.6 | 32.2 |
 | Gaussian blur | 0.37 / 0.52 / 0.50 / 0.60 | 22.7 | 14.6 | 12.5 |
 | contrast | 0.26 / 0.27 / 0.16 / 0.48 | 22.3 | 3.3 | 9.8 |
@@ -192,7 +192,7 @@ This shows that the committed code, run on the verified CIFAR-10 tarball, determ
 | pixelate | 0.30 / 0.72 / 0.66 / 0.72 | 42.0 | 41.7 | 36.0 |
 
 For this network:
-- ATC-NE was somewhat better than ATC-MC under noise, blur and pixelation (by 2–6 ECE points), but still overestimated accuracy by 13–36 points.
+- ATC-NE was somewhat better than ATC-MC under noise, blur and pixelation (by 2–6 ECE points), but still overestimated accuracy by 12–36 points.
 - ATC-NE was worse under contrast, where it underestimated accuracy.
 - The trivial average-confidence estimator was close to ATC-MC under noise and pixelation, so ATC adds little there. It was much worse under contrast and blur.
 
@@ -223,7 +223,7 @@ Each verdict follows the pre-registered rule, which uses seed means and example-
 - Seed level: all three seeds increase on every corruption, with $p \le 0.014$. The smallest increase is brightness, +1.33 points [1.06, 1.60].
 
 **H5. ATC-TS beats TS at severity 5 for at least 4 of 6 corruptions (Bonferroni) and closes at least 50% of the TS-to-oracle gap.** *Falsified* (part 2 fails under every aggregation).
-- **Part 1, example level:** 6 of 6 significant, conditional on the three networks.
+- **Part 1, example level:** 6 of 6 significant, conditional on the three networks. These 99.17% percentile intervals come from $B = 1000$ resamples, about 4 draws per tail, so their endpoints carry Monte Carlo error; the conclusion about part 1 rests on the seed-level test below.
 - **Part 1, seed level:** only contrast clears the Bonferroni level ($p < 10^{-4}$). Blur reaches $p = 0.026$, and the noise, shot, pixelate and brightness corruptions have $p = 0.14$–$0.33$. ATC-TS is worse than TS for seed 37 under Gaussian noise. Read at seed level, part 1 would also fail.
 - **Part 2:** the pre-registration says "averaged over the 6 corruptions" without fixing the aggregation, so we report both. The ratio of averages, used at the time of the original analysis, gives 21.3%. The mean of the per-corruption ratios gives 32.5% (median 17.7%). Per seed, the ratio of averages is 22.3%, 22.8% and 19.1%, and the mean of ratios is 31.9%, 31.0% and 35.4%. Per corruption: Gaussian noise 4%, shot 5%, pixelate 7%, blur 29%, brightness 40%, contrast 110%. Contrast exceeds 100% because the target-fitted temperature minimises NLL, not ECE.
 - **Clean-data cost (pre-registered check):** ATC-TS changes clean ECE by +0.08 points (example level [−0.13, 0.29]; seed level [−0.10, 0.27]). The change is not significant.
@@ -236,10 +236,12 @@ Each verdict follows the pre-registered rule, which uses seed means and example-
 
 **Timeline from local git and the stage log:**
 - The pre-registration was committed as `7d07592` at 12:15:51 +0300 on 2026-12-16. That commit is kept fetchable as tag `provenance/exp004-preregistration`.
-- Training started at 12:16:21 +0300, 30 seconds later, according to the original stage log (`research/active/calibration-shift/results/original_stage_log.txt`). The reviewers' estimate from wall times was about 12:18.
+- Training started at 12:16:21 +0300, 30 seconds later, according to the original stage log (`research/active/calibration-shift/results/original_stage_log.txt`). That file is a console transcript of the background job that ran the train and logits stages: it is the printed copy of `run.log` for those two stages, and it ends with the shell's exit line at 13:45:01. It does not cover the analyze stage, which ran as a separate command and finished at 13:49:12 according to the run record. The reviewers' estimate from wall times was about 12:18.
 - Training therefore started *before* the experiment code was committed (`f6a01c6`, 12:25:29 +0300). It ran from the uncommitted working tree.
 - `train.py`, `models.py`, `data.py` and `corruptions.py` are byte-identical between that commit and the analysis-time commit `976f08f` (tag `provenance/exp004-run-record-commit`).
-- `run.py` gained one timing field before the corruption-scoring stage started.
+- `run.py` changed in two ways that git can only partly show.
+  - Between training start (12:16:21) and the code commit (12:25:29), we added a timing field (`score_seconds`) to the corruption-scoring stage of the uncommitted working tree. The running training process had already loaded the file without it; the later scoring stage used it. Because the change predates the first commit, git cannot show it.
+  - Between `f6a01c6` and `976f08f`, `run.py` differs only in replacing `--artifact-dir` with `--registry-root` and in the `analyze()` call that uses it, and `analysis.py` differs only in the registry writer and `_finite_json`. These are analysis-stage I/O changes; the hypothesis logic is unchanged.
 
 **What this does and does not establish:**
 - The `git_commit` and clean-tree flag in the run record were captured at analysis time, so they do not certify the training stage.
@@ -279,10 +281,11 @@ Each verdict follows the pre-registered rule, which uses seed means and example-
 - **Code:** `experiments/calibration/`, merged to `main` in PR #32. The training code is unchanged since the original run.
 - **Tests:** `tests/test_calibration_trained.py`. They skip when torch is absent and include hand-computed metric values.
 - **Install:** `pip install -r requirements-research.txt --extra-index-url https://download.pytorch.org/whl/cpu` (torch 2.15.0+cpu is not on PyPI).
-- **Run:** `python -m experiments.calibration.run --out <scratch dir> --registry-root <scratch dir>`. CSVs and figures go to `<out>/report` by default. Leaving out `--registry-root` appends a run record to the lab registry.
+- **Run:** `python -m experiments.calibration.run --out <scratch dir> --registry-root <scratch dir>`. Warning: without `--registry-root`, every invocation appends a run record to this repository's lab registry. CSVs and figures go to `<out>/report` by default. Leaving out `--registry-root` appends a run record to the lab registry.
 - **Original run record:** `experiments/runs/2026-12-16/EXP-004-98ac2c40e2756f1e.json` (sha256 `98ac2c40…5317`). It holds per-seed raw metrics, example-level intervals, fitted parameters, checkpoint and logit sha256s, and the corruption parameters.
-- **Seed-11 retraining (POST HOC):** recorded after the fact by `python -m experiments.calibration.record_rerun` as `experiments/runs/2026-12-16/EXP-004-91e47ddc02435b59.json` (status `partial`).
-- **POST HOC analysis:** `python -m experiments.calibration.posthoc --out <dir> [--logits <re-run dir>]`. It reads the registered record (sha256-checked against the registry) and is recorded as `experiments/runs/2026-12-16/EXP-004-9046b646d1628151.json` (registry status `partial`, because seeds 23 and 37 had no re-created logits). Outputs: `research/active/calibration-shift/results/posthoc/`.
+- **Seed-11 retraining (POST HOC):** recorded after the fact by `python -m experiments.calibration.record_rerun` as `experiments/runs/2026-12-16/EXP-004-91e47ddc02435b59.json` (status `partial`; commit `9143d71`, kept fetchable as tag `provenance/exp004-seed11-retrain`). That record holds hashes for `val.npy` and `clean.npy` only, because the training stage writes only those files.
+- **POST HOC analysis:** `python -m experiments.calibration.posthoc --out <dir> [--logits <re-run dir>]`. It reads the registered record (sha256-checked against the registry) and is recorded as `experiments/runs/2026-12-16/EXP-004-9046b646d1628151.json` (registry status `partial`, because seeds 23 and 37 had no re-created logits; commit `1ca0dc8`, kept fetchable as tag `provenance/exp004-posthoc-run`).
+- **Limitation of that record:** it stores the logit check as a per-seed verdict (`identical`), not the recomputed per-file sha256s, so the severity-5 logit match rests on the code at `1ca0dc8`. From this revision on, `posthoc.py` also stores every recomputed per-file hash (`rerun_logits_recomputed_sha256`). Registered records are append-only and were not rewritten. The `posthoc.py` at the current head differs from `1ca0dc8` in the hierarchical bootstrap (shared example draws), the debiased-error bin membership and the stored hashes. No registered result has been produced with that version; the bootstrap branch was skipped in the registered run, and the membership change cannot alter the registered values (Section 4.3). Outputs: `research/active/calibration-shift/results/posthoc/`.
 - **Pre-registration:** `research/active/calibration-shift/PREREGISTRATION.md`, first committed as `7d07592`.
 
 ## References
