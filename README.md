@@ -3,7 +3,7 @@
 A reproducible open-source AI laboratory for ambitious, evidence-led investigations. Riza is the laboratory name. Scientific publication claims remain subject to maintainer review.
 
 ## Shared repository
-Public repository: https://github.com/Anicodeth/Riza. Existing public platform: https://frontier-open-research-lab.vercel.app/
+Public repository: https://github.com/Anicodeth/Riza. Public platform: https://riza-lab.vercel.app/
 
 ## Start
 Python 3.11+ and Git. No dependencies or API key are required for the offline mechanism probes.
