@@ -1,0 +1,35 @@
+{
+  "id": "EXP-006",
+  "title": "Useful depth of linear SGC propagation: an exact fixed-graph spectral formula, tested on CSBM and Planetoid",
+  "status": "Preliminary",
+  "domain": "Graph learning",
+  "question": "Given a graph, its labels and its feature noise, how many rounds of linear SGC propagation help before they hurt? Is that set by where the label signal sits in the spectrum, rather than by the spectral gap alone?",
+  "headline": "The CSBM optimal-depth question is already answered by Wu et al. (ICLR 2023). What is new here is an exact fixed-graph formula for the Fisher ratio of SGC propagation, written in terms of the label spectral measure and a degree-heterogeneity floor, together with a post-hoc, oracle-label test on three real graphs. On those graphs the label-spectral predictor matched the best linear SGC depth 3 times out of 3, while a spectral-gap-only rule missed all three (it predicted 24 to 64 layers).",
+  "findings": [
+    "CSBM, 24 cells with 6 graphs x 6 feature draws each, one-SE sets from a cluster-by-graph SE. The node-exact predictor (Theorem B, uses the true labels) put its best depth inside the one-SE set in 24/24 cells and matched it exactly in 19/24. Because it is an oracle, part of that agreement is built in.",
+    "The other CSBM predictors (hits within the one-SE set, with exact matches in parentheses): exact Fisher ratio J (Theorem A) 20/24 (16); mean-field from (n, mean degree, gamma, SNR) only 15/24 (12); spectral-gap-only 7/24 (3); closed form (Proposition D) 2/24 (2). The closed form overestimates the best depth systematically.",
+    "Accuracy curves on CSBM: the median mean absolute error was 0.010 for the node-exact prediction and 0.027 for the Gaussian-equivalent Phi(sqrt(J)). The Gaussian proxy fails on sparse, degree-heterogeneous graphs (mean degree 6).",
+    "Planetoid, linear SGC on 5 random 60/20/20 splits. Observed best depth: Cora 3, Citeseer 2, Pubmed 2. White-noise label-spectral predictor: 4, 2, 2 (all inside the one-SE sets). Gap-only rule: 24, 24, 64. Spearman correlation between predicted and observed curves: 0.95, 0.98 and 0.73 for the label-spectral predictor; -0.44, -0.50 and -0.99 for gap-only.",
+    "Theorem A was checked exactly with rational arithmetic on 240 random instances. Corrections made during review: the heterophily claim (useful depth does exist at mean degree 20), and the normalization of the degree-floor and Theorem B formulas."
+  ],
+  "limitations": "The theory covers linear propagation only. Its scalar oracle projection ignores estimating the readout direction from finite data. All Planetoid predictors use all labels (oracle diagnostics, not deployable predictors). Only 3 real datasets were tested, and of the three label-spectral variants only the white-noise one hit 3/3; that choice was made post hoc, so there is a forking-paths risk. The spectral-gap-only baseline is the lab's own construction, not a published method. The CSBM grid is small (6 graphs per cell), and its counterexample cells saturate. The review was internal and by an AI agent; there has been no independent review and no formal verification.",
+  "date": "2026-12-16",
+  "report": "mathematical-proofs/useful-depth/THEORY.md",
+  "problems": ["Q-005", "Q-006"],
+  "source_ids": ["oono2020", "kipf2017", "wu2019", "rusch2023"],
+  "table": {
+    "caption": "CSBM best-depth predictors over 24 cells (one-SE sets use a cluster-by-graph SE)",
+    "columns": ["Predictor", "Inputs", "Hit within one-SE set", "Exact match"],
+    "rows": [
+      ["Node-exact (Theorem B)", "graph, true labels, true SNR", "24/24", "19/24"],
+      ["Exact J (Theorem A)", "graph, true labels, true SNR", "20/24", "16/24"],
+      ["Mean-field", "n, mean degree, gamma, SNR", "15/24", "12/24"],
+      ["Spectral gap only", "graph, true SNR", "7/24", "3/24"],
+      ["Closed form (Proposition D)", "n, mean degree, gamma, SNR", "2/24", "2/24"]
+    ]
+  },
+  "artifact": {
+    "path": "experiments/runs/2026-12-16/EXP-006-8b691fd437fcde2b.json",
+    "sha256": "8b691fd437fcde2b011758685e2a5fb1cb35f57974f9adb7d321faaebae04805"
+  }
+}
