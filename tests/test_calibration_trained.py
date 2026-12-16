@@ -117,9 +117,15 @@ class CorruptionAndDataTests(unittest.TestCase):
     def test_severity_constants_match_source(self):
         from experiments.calibration.corruptions import SEVERITY_PARAMS
 
-        self.assertEqual(SEVERITY_PARAMS["gaussian_noise"], (0.04, 0.06, 0.08, 0.09, 0.10))
-        self.assertEqual(SEVERITY_PARAMS["pixelate"], (0.95, 0.9, 0.85, 0.75, 0.65))
-        self.assertEqual(SEVERITY_PARAMS["contrast"], (0.75, 0.5, 0.4, 0.3, 0.15))
+        # Verbatim from make_cifar_c.py (hendrycks/robustness @ ca360085d578), all six corruptions used.
+        self.assertEqual(SEVERITY_PARAMS, {
+            "gaussian_noise": (0.04, 0.06, 0.08, 0.09, 0.10),
+            "shot_noise": (500, 250, 100, 75, 50),
+            "gaussian_blur": (0.4, 0.6, 0.7, 0.8, 1.0),
+            "contrast": (0.75, 0.5, 0.4, 0.3, 0.15),
+            "brightness": (0.05, 0.1, 0.15, 0.2, 0.3),
+            "pixelate": (0.95, 0.9, 0.85, 0.75, 0.65),
+        })
 
     def test_contrast_and_brightness_hand_values(self):
         import colorsys
@@ -272,6 +278,31 @@ class RunReuseTests(unittest.TestCase):
             record = json.loads((reg / entries[0]["path"]).read_text(encoding="utf-8"))
             self.assertEqual(record["failures"][0]["kind"], "exception")
             self.assertEqual(Registry(reg).verify(), [])
+
+
+
+@unittest.skipUnless(HAS_DEPS, "torch/numpy/scipy not installed (research extras)")
+class PosthocTests(unittest.TestCase):
+    def test_t_interval_hand_values(self):
+        from experiments.calibration.posthoc import t_interval
+
+        r = t_interval([1.0, 2.0, 3.0])  # mean 2, sd 1, se 1/sqrt(3), t(0.975, 2) = 4.3027
+        self.assertAlmostEqual(r["mean"], 2.0)
+        self.assertAlmostEqual(r["sd"], 1.0)
+        self.assertAlmostEqual(r["t_crit"], 4.302652729749462)
+        self.assertAlmostEqual(r["lo"], 2.0 - 4.302652729749462 / 3 ** 0.5)
+        self.assertTrue(r["all_same_sign"])
+        self.assertFalse(t_interval([1.0, -1.0, 2.0])["all_same_sign"])
+
+    def test_seed_level_on_registered_record(self):
+        from experiments.calibration.posthoc import ROOT, load_record, seed_level
+
+        record, _ = load_record(ROOT)
+        sl = seed_level(record)
+        self.assertAlmostEqual(sl["H1"]["relative_reduction_ratio_of_means"], 0.435043, places=5)
+        self.assertEqual(sl["H3"]["per_seed_winners"]["gaussian_noise"]["37"], "iso")
+        self.assertLess(sl["H5_part1"]["gaussian_noise"]["values"][2], 0)  # ATC-TS worse than TS, seed 37
+        self.assertTrue(all(r["all_same_sign"] for r in sl["H2"].values()))
 
 
 if __name__ == "__main__":

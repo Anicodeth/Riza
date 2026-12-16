@@ -83,7 +83,11 @@ def _renormalise(q: np.ndarray) -> np.ndarray:
 
 
 class HistogramBinning:
-    """One-vs-rest histogram binning (Zadrozny & Elkan 2001) with equal-width bins on p_k."""
+    """One-vs-rest histogram binning (Zadrozny & Elkan 2001) with equal-width bins on p_k.
+
+    Implementation choice (disclosed in the manuscript): a bin with no validation examples is
+    assigned its bin centre as the calibrated value.
+    """
 
     name = "hist"
 
@@ -115,7 +119,11 @@ class HistogramBinning:
 
 
 class Isotonic:
-    """One-vs-rest isotonic regression of 1[y=k] on p_k, linear interpolation, clipped ends."""
+    """One-vs-rest isotonic regression of 1[y=k] on p_k.
+
+    Prediction interpolates linearly between the fitted knots (piecewise-linear) and is constant
+    beyond the end knots; inputs below the lowest knot can therefore map to exactly 0.
+    """
 
     name = "iso"
 

@@ -1273,6 +1273,46 @@
       "id": "b-cifar",
       "type": "benchmark",
       "label": "CIFAR-10/100"
+    },
+    {
+      "id": "garg2022",
+      "type": "paper",
+      "label": "Leveraging Unlabeled Data to Predict Out-of-Distribution Performance",
+      "domain": "AI reliability",
+      "year": 2022,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "hendrycks2019",
+      "type": "paper",
+      "label": "Benchmarking Neural Network Robustness to Common Corruptions and Perturbations",
+      "domain": "AI reliability",
+      "year": 2019,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "tomani2021",
+      "type": "paper",
+      "label": "Post-Hoc Uncertainty Calibration for Domain Drift Scenarios",
+      "domain": "AI reliability",
+      "year": 2021,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "nixon2019",
+      "type": "paper",
+      "label": "Measuring Calibration in Deep Learning",
+      "domain": "AI reliability",
+      "year": 2019,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "roelofs2022",
+      "type": "paper",
+      "label": "Mitigating Bias in Calibration Error Estimation",
+      "domain": "AI reliability",
+      "year": 2022,
+      "status": "Peer-reviewed"
     }
   ],
   "edges": [
@@ -3237,6 +3277,72 @@
       "target": "R-005",
       "type": "addresses-problem",
       "evidence": "shumailov2025 is the seed source for this problem or project in the backlog."
+    },
+    {
+      "source": "garg2022",
+      "target": "Q-002",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-002 (Calibration without target labels): Average Thresholded Confidence (ATC): learn a confidence threshold on labeled source data and predict target accuracy as the fraction of unl..."
+    },
+    {
+      "source": "garg2022",
+      "target": "Q-001",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-001 (Shift-aware calibration): Average Thresholded Confidence (ATC): learn a confidence threshold on labeled source data and predict target accuracy as the fraction of unl..."
+    },
+    {
+      "source": "garg2022",
+      "target": "guo2017",
+      "type": "evaluates-on",
+      "evidence": "Uses (temperature-scaled) softmax confidence as the score whose threshold predicts target accuracy."
+    },
+    {
+      "source": "hendrycks2019",
+      "target": "Q-001",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-001 (Shift-aware calibration): Introduces ImageNet-C (15 common corruptions at 5 severities) and ImageNet-P as robustness benchmarks; the accompanying code also generates ..."
+    },
+    {
+      "source": "tomani2021",
+      "target": "Q-001",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-001 (Shift-aware calibration): Shows that standard post-hoc calibrators fitted on in-domain validation data become overconfident under domain drift, and proposes fitting t..."
+    },
+    {
+      "source": "tomani2021",
+      "target": "guo2017",
+      "type": "limitation-of",
+      "evidence": "Temperature scaling fitted in domain does not stay calibrated under domain drift."
+    },
+    {
+      "source": "tomani2021",
+      "target": "guo2017",
+      "type": "extends",
+      "evidence": "Fits post-hoc calibrators on perturbed validation data."
+    },
+    {
+      "source": "nixon2019",
+      "target": "Q-001",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-001 (Shift-aware calibration): Analyses weaknesses of ECE (top-label only, fixed equal-width bins, bias) and proposes alternatives including adaptive (equal-mass) binning ..."
+    },
+    {
+      "source": "nixon2019",
+      "target": "naeini2015",
+      "type": "limitation-of",
+      "evidence": "Equal-width binned ECE is sensitive to binning and biased."
+    },
+    {
+      "source": "roelofs2022",
+      "target": "Q-001",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-001 (Shift-aware calibration): Quantifies the statistical bias of binned calibration-error estimators with simulations from realistic calibration curves and proposes a mon..."
+    },
+    {
+      "source": "roelofs2022",
+      "target": "kumar2019",
+      "type": "extends",
+      "evidence": "Further characterises and reduces the bias of binned calibration-error estimates."
     }
   ]
 }

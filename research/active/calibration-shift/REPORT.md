@@ -4,7 +4,7 @@
 Open problems: Q-001 and Q-002. Predecessor: EXP-001, which used synthetic logits.
 
 - Pre-registration: [PREREGISTRATION.md](PREREGISTRATION.md), committed before any CIFAR-10 training (originally `7d07592`; the hash changed when the branch was rebased onto `main`, and the file content and author date are unchanged; it is the first commit on this branch).
-- Run record (write-once, indexed in `experiments/registry.jsonl`): `experiments/runs/2026-12-16/EXP-004-98ac2c40e2756f1e.json`. It was produced at commit `976f08f` with the tree clean. That is the pre-rebase hash of the commit "EXP-004: write the run record through lab.registry"; the commit is still reachable on GitHub through the PR history. and its registry status is `partial` because 2 of the 5 planned seeds were cut.
+- Run record (write-once, indexed in `experiments/registry.jsonl`): `experiments/runs/2026-12-16/EXP-004-98ac2c40e2756f1e.json`. It was produced at commit `976f08f` with the tree clean. That is the pre-rebase hash of the commit "EXP-004: write the run record through lab.registry"; the commit is still reachable on GitHub through the PR history. Its registry status is `partial` because 2 of the 5 planned seeds were cut.
 - Tables: [results/summary.csv](results/summary.csv) (every set × method × metric, with seed mean, seed sd and 95% CI), [results/per_seed.csv](results/per_seed.csv), [results/atc_estimates.csv](results/atc_estimates.csv), [results/hypotheses.json](results/hypotheses.json).
 - Reproduce (needs `requirements-research.txt`, about 1.5 to 2 CPU-hours):
   `python -m experiments.calibration.run --out data-cache/exp004-run`
