@@ -170,7 +170,7 @@ Percentile intervals inherit the upward bias of plug-in ECE. In 60 of 434 ECE or
 
 ### 4.4 Re-run reproduction (POST HOC)
 
-The original per-example logits and checkpoints were deleted with the working directory after the first analysis, so we retrained from the committed code. Because of CPU contention and the review's 2-hour budget, only seed 11 was retrained; the run was then stopped, so no registry record exists for it.
+The original per-example logits and checkpoints were deleted with the working directory after the first analysis, so we retrained from the committed code. Because of CPU contention and the review's 2-hour budget, only seed 11 was retrained. The invocation was then stopped (`taskkill /F`), which prevented it from writing its own registry record. That record was created afterwards from the invocation's stage log and outputs, with status `partial`: `experiments/runs/2026-12-16/EXP-004-91e47ddc02435b59.json`. Its stage log holds the per-epoch timings (seed 11 took 2903 s under contention); its own `wall_time_s` measures record creation only.
 
 **Bit-identical reproduction.** The retrained seed-11 checkpoint has the sha256 registered in the original run record (`dc9586b0…`). So do the re-created validation, clean and severity-5 logits. Its training loss and accuracy matched the original stage log at every epoch. The calibrators re-fitted on these logits reproduce every registered seed-11 ECE exactly (maximum absolute difference 0.0).
 
@@ -281,6 +281,7 @@ Each verdict follows the pre-registered rule, which uses seed means and example-
 - **Install:** `pip install -r requirements-research.txt --extra-index-url https://download.pytorch.org/whl/cpu` (torch 2.15.0+cpu is not on PyPI).
 - **Run:** `python -m experiments.calibration.run --out <scratch dir> --registry-root <scratch dir>`. CSVs and figures go to `<out>/report` by default. Leaving out `--registry-root` appends a run record to the lab registry.
 - **Original run record:** `experiments/runs/2026-12-16/EXP-004-98ac2c40e2756f1e.json` (sha256 `98ac2c40…5317`). It holds per-seed raw metrics, example-level intervals, fitted parameters, checkpoint and logit sha256s, and the corruption parameters.
+- **Seed-11 retraining (POST HOC):** recorded after the fact by `python -m experiments.calibration.record_rerun` as `experiments/runs/2026-12-16/EXP-004-91e47ddc02435b59.json` (status `partial`).
 - **POST HOC analysis:** `python -m experiments.calibration.posthoc --out <dir> [--logits <re-run dir>]`. It reads the registered record (sha256-checked against the registry) and is recorded as `experiments/runs/2026-12-16/EXP-004-9046b646d1628151.json` (registry status `partial`, because seeds 23 and 37 had no re-created logits). Outputs: `research/active/calibration-shift/results/posthoc/`.
 - **Pre-registration:** `research/active/calibration-shift/PREREGISTRATION.md`, first committed as `7d07592`.
 

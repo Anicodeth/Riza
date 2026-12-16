@@ -192,7 +192,7 @@ None of the pre-registered verdicts changes. The claims "ATC-TS significantly be
 - On clean data, the plug-in 15-bin ECE of a perfectly calibrated model with the same confidence histogram is about 0.89% ± 0.20% at n = 10k. TS's 1.06% is at that floor.
 - The pooled signed gap fell from 1.59% to 0.16% (about 90%), and a Kumar et al.-style debiased RMS calibration error fell from 1.76% to 0.
 
-**Reproduction.** The cached logits and checkpoints had been deleted with the original worktree, so we retrained seed 11 from the committed code. The retrained checkpoint and its validation, clean and severity-5 logits match the registered sha256s bit for bit, and the re-fitted per-seed ECEs match exactly. Seeds 23 and 37 were not retrained (CPU budget), and the retraining invocation was stopped after seed 11, so it has no registry record of its own.
+**Reproduction.** The cached logits and checkpoints had been deleted with the original worktree, so we retrained seed 11 from the committed code. The retrained checkpoint and its validation, clean and severity-5 logits match the registered sha256s bit for bit, and the re-fitted per-seed ECEs match exactly. Seeds 23 and 37 were not retrained (CPU budget). The retraining invocation was stopped after seed 11, before it could write a registry record. The record was created afterwards from its log and outputs by `experiments/calibration/record_rerun.py`: `experiments/runs/2026-12-16/EXP-004-91e47ddc02435b59.json`, status `partial`.
 
 **Seed 11, descriptive.** ATC-NE was 2–6 ECE points better than ATC-MC under noise, blur and pixelation, but still overestimated accuracy by 13–36 points. It was worse under contrast. The trivial average-confidence estimator was close to ATC-MC under noise and pixelation.
 

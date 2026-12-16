@@ -320,8 +320,7 @@ class RecordRerunTests(unittest.TestCase):
             (out / "logits" / "seed11").mkdir(parents=True)
             (out / "ckpt" / "seed11.pt").write_bytes(b"not the registered checkpoint")
             (out / "logits" / "seed11" / "val.npy").write_bytes(b"x")
-            (out / "run.log").write_text("[00:00:00] seed 11: training
-", encoding="utf-8")
+            (out / "run.log").write_text("[00:00:00] seed 11: training", encoding="utf-8")
             (out / "train_meta.json").write_text(json.dumps({
                 "seeds": {"11": {}}, "seeds_requested": [11, 23], "config": {"epochs": 10},
                 "dataset_md5": "c" * 32, "dataset_sha256": hashlib.sha256(b"d").hexdigest()}), encoding="utf-8")

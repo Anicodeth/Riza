@@ -1,0 +1,228 @@
+{
+  "config": {
+    "analysis": "training-rerun-record",
+    "corruption_seed": 1903,
+    "seeds_requested": [
+      11,
+      23,
+      37
+    ],
+    "split_seed": 2026,
+    "train": {
+      "batch_size": 128,
+      "crop_padding": 4,
+      "depth": 20,
+      "epochs": 10,
+      "lr": 0.1,
+      "momentum": 0.9,
+      "nesterov": true,
+      "threads": 3,
+      "warmup_frac": 0.15,
+      "weight_decay": 0.0005,
+      "width": 8
+    }
+  },
+  "datasets": [
+    {
+      "name": "cifar-10-python.tar.gz",
+      "sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+      "version": "md5:c58f30108f718f92721af3b95e74349a"
+    }
+  ],
+  "environment": {
+    "implementation": "CPython",
+    "lab_version": "0.1.0",
+    "machine": "AMD64",
+    "packages": {
+      "numpy": "2.5.5",
+      "torch": "2.15.0+cpu"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "system": "Windows"
+  },
+  "experiment_id": "EXP-004",
+  "failures": [
+    {
+      "kind": "partial",
+      "message": "training invocation stopped before completion: operator terminated the process (taskkill /F) after seed 11 completed, to stay within the 2-hour CPU budget of the round-1 revision; seeds 23 and 37 were not trained"
+    },
+    {
+      "kind": "note",
+      "message": "seed 23 not trained in this invocation",
+      "seed": 23
+    },
+    {
+      "kind": "note",
+      "message": "seed 37 not trained in this invocation",
+      "seed": 37
+    }
+  ],
+  "finished_at": "2026-12-16T12:50:48Z",
+  "git": {
+    "commit": "9143d71befb073f6a1c51aa4a60120ae6a646498",
+    "dirty": false
+  },
+  "hypothesis": "Reproduction check: the committed code re-creates the registered networks bit for bit",
+  "limitations": [
+    "Record created after the fact from the invocation's log and outputs; not written by the running process."
+  ],
+  "metrics": [],
+  "open_problems": [
+    "Q-001",
+    "Q-002"
+  ],
+  "resources": {
+    "peak_memory_bytes": 27119616,
+    "peak_memory_source": "GetProcessMemoryInfo PeakWorkingSetSize; process lifetime peak",
+    "wall_time_s": 1.5e-05
+  },
+  "result": {
+    "checkpoint_matches_registered": {
+      "11": true
+    },
+    "checkpoint_sha256": {
+      "11": "dc9586b01daa55c236aedd4b4bd9410aad4921db237cba1e8656aa2960590ae6"
+    },
+    "compared_with": "experiments/runs/2026-12-16/EXP-004-98ac2c40e2756f1e.json",
+    "created_after_the_fact": true,
+    "kind": "re-run of EXP-004 training (reproduction check)",
+    "logits_match_registered": {
+      "seed11/clean.npy": true,
+      "seed11/val.npy": true
+    },
+    "logits_sha256": {
+      "seed11/clean.npy": "7912c9d085fe70fdd27e84dbc40bf5cb0ecb37b68438f3ecb0e52f3d760562ee",
+      "seed11/val.npy": "a8f85d355409f0856bf900f50844b3c4cce7b8b1750b4d41aceb0b719e96afbf"
+    },
+    "note": "resources.wall_time_s of this record measures record creation only; per-epoch and per-seed durations are in stage_log.",
+    "stage_log": [
+      "[14:52:29] EXP-004 start stage=train python=3.12.10 argv=['--out', 'data-cache/exp004-repro', '--stage', 'train', '--seeds', '11', '23', '37', '--report-dir', 'data-cache/exp004-repro/report']",
+      "[14:52:40] seed 11: training {'depth': 20, 'width': 8, 'epochs': 10, 'batch_size': 128, 'lr': 0.1, 'momentum': 0.9, 'weight_decay': 0.0005, 'nesterov': True, 'warmup_frac': 0.15, 'crop_padding': 4, 'threads': 3}",
+      "[14:56:18]   seed 11 epoch 1/10 loss 1.7831 acc 0.3226 t=212s",
+      "[15:02:55]   seed 11 epoch 2/10 loss 1.2575 acc 0.5430 t=609s",
+      "[15:11:23]   seed 11 epoch 3/10 loss 1.0208 acc 0.6347 t=1117s",
+      "[15:19:27]   seed 11 epoch 4/10 loss 0.8965 acc 0.6844 t=1600s",
+      "[15:23:13]   seed 11 epoch 5/10 loss 0.8003 acc 0.7184 t=1826s",
+      "[15:30:51]   seed 11 epoch 6/10 loss 0.7258 acc 0.7476 t=2284s",
+      "[15:33:33]   seed 11 epoch 7/10 loss 0.6619 acc 0.7682 t=2447s",
+      "[15:35:53]   seed 11 epoch 8/10 loss 0.5998 acc 0.7908 t=2586s",
+      "[15:38:29]   seed 11 epoch 9/10 loss 0.5461 acc 0.8108 t=2743s",
+      "[15:41:09]   seed 11 epoch 10/10 loss 0.5183 acc 0.8194 t=2903s",
+      "[15:41:20] seed 11: val acc 0.8210 test acc 0.8139 (2903s)",
+      "[15:41:21] seed 23: training {'depth': 20, 'width': 8, 'epochs': 10, 'batch_size': 128, 'lr': 0.1, 'momentum': 0.9, 'weight_decay': 0.0005, 'nesterov': True, 'warmup_frac': 0.15, 'crop_padding': 4, 'threads': 3}"
+    ],
+    "stop_reason": "operator terminated the process (taskkill /F) after seed 11 completed, to stay within the 2-hour CPU budget of the round-1 revision; seeds 23 and 37 were not trained",
+    "train_meta": {
+      "config": {
+        "batch_size": 128,
+        "crop_padding": 4,
+        "depth": 20,
+        "epochs": 10,
+        "lr": 0.1,
+        "momentum": 0.9,
+        "nesterov": true,
+        "threads": 3,
+        "warmup_frac": 0.15,
+        "weight_decay": 0.0005,
+        "width": 8
+      },
+      "corruption_seed": 1903,
+      "dataset_md5": "c58f30108f718f92721af3b95e74349a",
+      "dataset_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+      "n_train": 45000,
+      "n_val": 5000,
+      "seeds": {
+        "11": {
+          "checkpoint_sha256": "dc9586b01daa55c236aedd4b4bd9410aad4921db237cba1e8656aa2960590ae6",
+          "history": [
+            {
+              "elapsed_s": 211.63775897026062,
+              "epoch": 1,
+              "train_acc": 0.3226273148148148,
+              "train_loss": 1.783104851035311
+            },
+            {
+              "elapsed_s": 608.5880649089813,
+              "epoch": 2,
+              "train_acc": 0.5429798789173789,
+              "train_loss": 1.257487953558267
+            },
+            {
+              "elapsed_s": 1116.594392299652,
+              "epoch": 3,
+              "train_acc": 0.634704415954416,
+              "train_loss": 1.0207540805523212
+            },
+            {
+              "elapsed_s": 1600.2881546020508,
+              "epoch": 4,
+              "train_acc": 0.6843839031339032,
+              "train_loss": 0.8965342358985857
+            },
+            {
+              "elapsed_s": 1826.3972651958466,
+              "epoch": 5,
+              "train_acc": 0.7183938746438746,
+              "train_loss": 0.8002736492034717
+            },
+            {
+              "elapsed_s": 2284.086050748825,
+              "epoch": 6,
+              "train_acc": 0.747573896011396,
+              "train_loss": 0.7258097661866082
+            },
+            {
+              "elapsed_s": 2446.726915359497,
+              "epoch": 7,
+              "train_acc": 0.7681623931623932,
+              "train_loss": 0.6619121716742502
+            },
+            {
+              "elapsed_s": 2585.846362352371,
+              "epoch": 8,
+              "train_acc": 0.7908208689458689,
+              "train_loss": 0.5997851158988442
+            },
+            {
+              "elapsed_s": 2742.7289056777954,
+              "epoch": 9,
+              "train_acc": 0.8107861467236467,
+              "train_loss": 0.5460688641607931
+            },
+            {
+              "elapsed_s": 2902.672134876251,
+              "epoch": 10,
+              "train_acc": 0.8194444444444444,
+              "train_loss": 0.5182994548072163
+            }
+          ],
+          "steps": 3510,
+          "test_acc": 0.8139,
+          "train_seconds": 2902.673135280609,
+          "val_acc": 0.821
+        }
+      },
+      "seeds_requested": [
+        11,
+        23,
+        37
+      ],
+      "skipped_seeds": [],
+      "split_seed": 2026,
+      "val_idx_sha256": "c09a98b780e1d8ba4a09b8ebfff733f8596395979536c6af1f406ea7aa392588"
+    }
+  },
+  "run_uuid": "814f03d860e549adbc3a6ac55aaf4281",
+  "schema": "riza.run/1",
+  "seeds": [
+    11
+  ],
+  "sources": [
+    "guo2017"
+  ],
+  "started_at": "2026-12-16T12:50:48Z",
+  "status": "partial",
+  "title": "EXP-004 training re-run (record created after the process was stopped)",
+  "uncertainty": {}
+}

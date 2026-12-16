@@ -31,6 +31,10 @@
     {
       "path": "experiments/runs/2026-12-16/EXP-004-9046b646d1628151.json",
       "sha256": "9046b646d1628151064b64b8e14cf8ec7c062d18ef966438057709a0fe2ea793"
+    },
+    {
+      "path": "experiments/runs/2026-12-16/EXP-004-91e47ddc02435b59.json",
+      "sha256": "91e47ddc02435b59d3b7ffd0e25c925093a12d8dd855c13be95b3176b1c62538"
     }
   ]
 }
