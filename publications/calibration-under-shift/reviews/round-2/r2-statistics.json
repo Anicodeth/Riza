@@ -1,0 +1,49 @@
+{
+  "reviewer": {
+    "id": "r2-statistics",
+    "expertise": "Statistics and experimental design (methods)",
+    "kind": "ai-agent",
+    "model": "claude-opus-5-5"
+  },
+  "round": 2,
+  "recommendation": "minor-revision",
+  "confidence": 4,
+  "summary": "Round 2. My round-1 major concern (concern 0, seed-level inference) is resolved, and so are minors 1-4 and 6-9. I checked each change against the registered artifacts, not against the response text. Every seed-level number I re-derived from metrics_raw_per_seed in EXP-004-98ac2c40e2756f1e.json matches the manuscript and results/posthoc/seed_level_tests.csv. That covers the H2, H4 and H5 t intervals and p-values, the critical values (4.303 and 10.886 for Bonferroni), the H1 relative-reduction interval [19%, 67%], the difference interval [0.25, 1.39], the clean-cost interval [-0.10, 0.27], and the per-seed closures (ratio of averages 22.3/22.8/19.1%, mean of ratios 31.9/31.0/35.4%). All revision analyses are labelled POST HOC in the text, recorded as a separate registry run whose hypothesis field says 'POST HOC, not pre-registered', and kept apart from the pre-registered verdicts, which are unchanged and correctly stated as following the pre-registered rules. The provenance section is accurate against git on every checkable point: 7d07592 at 12:15:51, the tags, training start at 12:16:21 per the committed stage log, the 12:25:29 code commit, and byte-identical train/models/data/corruptions files. One sentence about run.py does not match the diff. The deferral of B >= 10000 (concern 5) is acceptable: no verdict or conclusion now rests on the B = 1000 Bonferroni tails. What remains is three small wording fixes, listed below. None needs new analysis.",
+  "strengths": [
+    "Seed-level analysis is done correctly: paired per-network differences, exact t quantiles at df = 2, an explicit low-power caveat, and both inferential units reported beside every pre-registered verdict without changing the verdicts.",
+    "The H5 part-1 seed-level failure is stated plainly ('Read at seed level, part 1 would also fail'), and the abstract now says the advantage survived a seed-level Bonferroni test on one corruption only.",
+    "Section 4.3 is a substantive improvement. It shows that at severity 5 ECE equals |mean confidence - accuracy|; I verified from the post hoc record that ECE minus |signed gap| is at most 0.054 points for every non-oracle method and corruption except ATC-TS on contrast (1.42). It also explains why H3 is close to mechanical, and puts the H1 shortfall in context with a simulated estimator floor (0.89%, sd 0.20).",
+    "The bit-identical seed-11 reproduction is genuinely informative. The checkpoint sha256 dc9586b0... matches, val/clean/severity-5 logits match, and the maximum absolute ECE difference is 0.0 in the post hoc record. The manuscript does not overclaim it: it states that this is not an independent replication and does not date the original training.",
+    "The provenance disclosure (Section 6.1) is candid that every timestamp is self-asserted, that training ran from an uncommitted tree, and that the first third-party timestamp postdates the results."
+  ],
+  "concerns": [
+    {
+      "severity": "minor",
+      "location": "Abstract ('Temperature scaling lowered ECE by 1.5-2.3 points in every seed and corruption'); meta.json abstract ('helped by 1.5-2.3 points in every network')",
+      "text": "The range 1.5-2.3 is the range of the seed means across corruptions. The per-seed, per-corruption differences range from 1.25 to 2.78 points (Section 5 H2 states this correctly). Either say '1.5-2.3 points on average (1.25-2.78 across seeds), positive in every seed and corruption', or drop 'in every seed' from the sentence carrying the 1.5-2.3 range."
+    },
+    {
+      "severity": "minor",
+      "location": "Section 6.1 ('run.py gained one timing field before the corruption-scoring stage started')",
+      "text": "Against git this sentence is not accurate as written. Between f6a01c6 and 976f08f, run.py differs only by the --artifact-dir to --registry-root argument and the analyze() call that uses it, which is analysis-stage I/O. The timing field (sets[key]['score_seconds']) is already present in f6a01c6 at line 137. If the timing field was added to the uncommitted working tree between the 12:16:21 training start and the 12:25:29 commit, say so explicitly and note that git cannot show it. Otherwise, describe the actual f6a01c6 to 976f08f run.py diff. analysis.py also differs between those commits (registry writer and _finite_json only; I confirmed in round 1 that the hypothesis logic is unchanged), and that is worth one clause."
+    },
+    {
+      "severity": "minor",
+      "location": "Section 5 H5 'Part 1, example level: 6 of 6 significant, conditional on the three networks'; Section 3 'Uncertainty'",
+      "text": "Deferral of round-1 concern 5 (B >= 10000) is accepted. The verdicts and the conclusion about H5 part 1 now rest on exact seed-level t tests, and the B = 10000 path is implemented in posthoc.py for when all three seeds' logits verify. Because the example-level 99.17% intervals are still reported, add one clause saying they come from B = 1000 resamples, about 4 draws per tail, and that their endpoints carry Monte Carlo error. This is a disclosure only."
+    }
+  ],
+  "checks_performed": [
+    "Ran `git pull --ff-only` (already up to date at 63d29b8 on main) and `python -m lab verify`: 9 registry entries, 0 problems. The sha256 of EXP-004-9046b646d1628151.json and EXP-004-91e47ddc02435b59.json match meta.json.",
+    "Re-derived all seed-level tests from metrics_raw_per_seed in the original registered record (one-sample t, df = 2). H2: means 2.01, 2.00, 2.26, 2.32, 1.53, 2.16; p 0.0154, 0.0150, 0.0149, 0.0108, 0.0109, 0.0061; all seeds positive; per-seed range 1.25-2.78. H4: p <= 0.0138; brightness +1.33 [1.06, 1.60]. H5 part 1: p 0.316, 0.236, 0.026, <1e-4, 0.144, 0.333, so only contrast is below 0.05/6. All match the manuscript and seed_level_tests.csv exactly, including the 99.17% t bounds.",
+    "Verified the critical values t_{0.975,2} = 4.303 and t_{1-0.05/12,2} = 10.886, matching the manuscript's 4.30 and about 10.9.",
+    "Re-derived H1: mean of per-seed relative reductions 43.2%, t interval [19.2%, 67.1%]; difference 0.82 points, t interval [0.25, 1.39]. Re-derived the clean cost of ATC-TS: +0.08 points, seed-level [-0.10, 0.27]. All match.",
+    "Re-derived the H5 closures per seed: ratio of averages 22.30/22.75/19.06%, mean of ratios 31.95/31.04/35.36%. These match Section 5. Checked the ATC-TS temperatures on noise, shot and pixelate at severity 5: 1.04-1.29, matching Section 4.2.",
+    "Read the post hoc record EXP-004-9046b646d1628151. Status is partial; the hypothesis field reads 'POST HOC, not pre-registered'; it carries an input_record sha256 check. Reliability: uncal clean floor 0.855% (sd 0.192), TS 0.886% (sd 0.196); signed gaps 1.59% and 0.16%; debiased squared CE for TS is negative and truncated to 0; max severity-5 ECE minus |gap| is 0.054 points, with ATC-TS contrast at 1.42. All match Section 4.3.",
+    "Checked the reproduction claims: rerun_checkpoints_vs_registered = {11: checkpoint-identical, 23/37: missing}; rerun_logits_vs_registered seed 11 = identical (val, clean and all six severity-5 files, per verify_logits in posthoc.py); max_abs_diff_vs_registered_ece = 0.0; example_level_H5_B10000 skipped ('needs all 3 seeds').",
+    "Read experiments/calibration/posthoc.py: it sha256-checks the input record against the registry, uses exact t quantiles, and only runs the B = 10000 / hierarchical path when all three seeds' logits verify. Every POST HOC section of the manuscript (3, 4.2 per-seed table, 4.3, 4.4, seed-level lines in 5) is labelled.",
+    "Provenance against git. Tags provenance/exp004-preregistration -> 7d07592 and provenance/exp004-run-record-commit -> 976f08f exist. 7d07592 has author = committer = 2026-12-16 12:15:51 +0300; f6a01c6 has author date 12:25:29. The committed original_stage_log.txt starts at [12:16:21] stage=train, and its epoch times (132, 267, 405 ... 1408 s for seed 11) match the registered training history. train.py, models.py, data.py and corruptions.py are byte-identical between f6a01c6 and 976f08f. run.py differs only by the registry-root argument, and score_seconds is already present in f6a01c6 (minor concern 1). The stage log itself was first committed in 63d29b8 (16:07), so it is also self-asserted, as Section 6.1 says.",
+    "Confirmed that the abstract, Section 5 and meta.json abstract now qualify example-level significance as conditional on the three networks, and report that ATC-TS is not best in every seed (isotonic for seed 37 on the noises), Kendall's W with and without ATC-TS (0.74 / 0.54), and the withdrawn VS remark."
+  ],
+  "date": "2026-12-16"
+}
