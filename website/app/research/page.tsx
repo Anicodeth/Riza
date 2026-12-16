@@ -34,6 +34,11 @@ export default function Research() {
                 <h2 id={`${p.slug}-h`} className="headline mt-3 text-[clamp(36px,4.5vw,72px)]">{p.domain}</h2>
                 <p className="mt-4 max-w-[56ch] text-[19px] leading-snug text-ink-2">{p.line}</p>
                 <p className="eyebrow mt-4 text-mute">{papers.filter((x) => x.domain === p.domain).length} papers in the catalog</p>
+                {p.slug === "graphs" && (
+                  <Link href="/research/useful-depth" className="mt-6 inline-flex items-center gap-3 rounded-full bg-ink px-5 py-2.5 text-[14px] font-medium text-paper hover:bg-signal hover:text-white">
+                    Theory, Q-005, discovery loop and film →
+                  </Link>
+                )}
                 <h3 className="eyebrow mt-10 text-mute">Active investigations</h3>
                 <ul className="mt-3 border-t border-rule">
                   {active.map((x) => (

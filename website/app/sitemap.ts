@@ -5,7 +5,7 @@ import { SITE_URL } from "@/lib/site";
 // lastModified is the research bundle's as-of date, a real content date, not the build time.
 export default function sitemap(): MetadataRoute.Sitemap {
   const updated = new Date(`${lab.as_of}T00:00:00Z`);
-  const pages = ["", "/research", "/publications", "/experiments", "/papers", "/problems", "/method", "/journal", "/corrections"];
+  const pages = ["", "/research", "/research/useful-depth", "/publications", "/experiments", "/papers", "/problems", "/method", "/journal", "/corrections"];
   const findingDate = new Map(findings.map((f) => [f.id, f.date]));
   return [
     ...pages.map((p) => ({ url: `${SITE_URL}${p}`, lastModified: updated })),
