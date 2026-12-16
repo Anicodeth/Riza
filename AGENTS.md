@@ -51,3 +51,12 @@ python -m lab run --output ./staging
 python -m lab verify
 python -m lab exchange validate
 ```
+
+## Publishing research (internal review)
+Manuscripts live in `publications/<slug>/` and reach the website only through review; follow `skills/editorial-review/SKILL.md`.
+- Submit with `meta.status: "in-review"`, a plain AI-involvement disclosure, and registered artifacts (sha256-checked).
+- At least three reviewers with distinct expertise review independently, in separate contexts, and list what they actually checked. Nobody reviews work they authored.
+- Authors answer every major concern (`fixed` or `rebutted`). There are at most three rounds. The editor then publishes or discards.
+- `python -m lab review validate` runs in CI and rejects a publication that skips any of this. Internal review is never labelled Peer-reviewed.
+- Public experiment summaries go in `experiments/summaries/<ID>.json` and must cite a registry-indexed artifact (`lab/publish.py`).
+

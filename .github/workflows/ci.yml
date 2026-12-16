@@ -20,6 +20,8 @@ jobs:
         run: python -m lab verify
       - name: Validate research exchange records
         run: python -m lab exchange validate
+      - name: Validate publication review records
+        run: python -m lab review validate
       - name: Check JSON files parse (knowledge-base, research, experiments)
         run: |
           python - <<'PY'
