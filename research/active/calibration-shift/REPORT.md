@@ -4,10 +4,13 @@
 Open problems: Q-001 and Q-002. Predecessor: EXP-001, which used synthetic logits.
 
 - Pre-registration: [PREREGISTRATION.md](PREREGISTRATION.md), committed before any CIFAR-10 training (originally `7d07592`; the hash changed when the branch was rebased onto `main`, and the file content and author date are unchanged; it is the first commit on this branch).
-- Run record (write-once, indexed in `experiments/registry.jsonl`): `experiments/runs/2026-12-16/EXP-004-98ac2c40e2756f1e.json`. It was produced at commit `976f08f` with the tree clean. That is the pre-rebase hash of the commit "EXP-004: write the run record through lab.registry"; the commit is still reachable on GitHub through the PR history. and its registry status is `partial` because 2 of the 5 planned seeds were cut.
+- Run record (write-once, indexed in `experiments/registry.jsonl`): `experiments/runs/2026-12-16/EXP-004-98ac2c40e2756f1e.json`. It was produced at commit `976f08f` with the tree clean. That is the pre-rebase hash of the commit "EXP-004: write the run record through lab.registry"; the commit is still reachable on GitHub through the PR history. Its registry status is `partial` because 2 of the 5 planned seeds were cut.
 - Tables: [results/summary.csv](results/summary.csv) (every set × method × metric, with seed mean, seed sd and 95% CI), [results/per_seed.csv](results/per_seed.csv), [results/atc_estimates.csv](results/atc_estimates.csv), [results/hypotheses.json](results/hypotheses.json).
-- Reproduce (needs `requirements-research.txt`, about 1.5 to 2 CPU-hours):
-  `python -m experiments.calibration.run --out data-cache/exp004-run`
+- Reproduce (about 1.5 to 2 CPU-hours):
+  `pip install -r requirements-research.txt --extra-index-url https://download.pytorch.org/whl/cpu`
+  `python -m experiments.calibration.run --out <scratch dir> --registry-root <scratch dir>`
+  CSVs and figures go to `<out>/report` by default. The committed results used `--report-dir research/active/calibration-shift`.
+- Round-1 review revision: see "Round-1 review: POST HOC re-analysis and provenance" below.
   The stages (`--stage train|logits|analyze`) resume from cached checkpoints and logits.
 
 ## Summary
@@ -163,6 +166,41 @@ ATC accuracy estimates vs truth for all 93 (seed, set) pairs. The mean overestim
 - **Full-width ResNet-20 or ResNet-110, 200 epochs, 5 seeds:** about 12 CPU-hours per seed at the measured ~210 s per full-width epoch here, versus well under 1 GPU-hour per seed.
 - **All 19 corruptions × 5 severities using the released CIFAR-10-C (2.9 GB):** inference only, but needs the download and storage.
 - **Deep ensembles and MC dropout baselines**, to compare with Ovadia et al.'s main finding: 5–10× training cost.
+
+## Round-1 review: POST HOC re-analysis and provenance
+
+Everything in this section was requested by internal reviewers after the results were known. It is POST HOC, not pre-registered.
+- Analysis: `python -m experiments.calibration.posthoc --out research/active/calibration-shift/results/posthoc --checkpoints <retrained ckpt dir>`.
+- Registry record: `experiments/runs/2026-12-16/EXP-004-9046b646d1628151.json` (status `partial`: re-created logits exist for seed 11 only).
+- Outputs: `results/posthoc/`.
+
+**Seed-level inference.** The pre-registered example-level intervals hold the three trained networks fixed. At severity 5 the across-network sd of TS ECE is 4.8–7.4 points on the noise, blur and pixelate corruptions, an order of magnitude more than those intervals. We therefore re-ran the paired tests per network (one-sample t, n = 3, df = 2, t₀.₉₇₅ = 4.30):
+
+| test | network level | example level (pre-registered) |
+|---|---|---|
+| H1 relative reduction | 43.2%, t interval [19%, 67%]; does not exclude >50% | 43.5% (point rule, falsified) |
+| H2 uncal − TS, sev 5 | 18/18 cells positive, p = 0.006–0.015 | 6/6 significant |
+| H4 TS sev 5 − clean | 18/18 positive, p ≤ 0.014 | 6/6 significant |
+| H5 part 1 TS − ATC-TS (Bonferroni) | contrast only (p < 1e-4); blur p = 0.026; others p = 0.14–0.33 | 6/6 significant |
+| H3 winners per network | isotonic best for seed 37 on Gaussian and shot noise | ATC-TS best on seed means, 6/6 |
+| H5 part 2 closure | per network 22.3%, 22.8%, 19.1% (ratio of averages) | 21.3% (ratio of averages); mean of per-corruption ratios 32.5% |
+
+None of the pre-registered verdicts changes. The claims "ATC-TS significantly better than TS on 6 of 6" and "best on all six" hold only conditional on these three networks, or for seed means.
+
+**What ECE measures.**
+- At severity 5, ECE equals the mean overconfidence gap: ECE − |mean confidence − accuracy| ≤ 0.05 points for every non-oracle method except ATC-TS on contrast. Method rankings there only reflect how far each map lowers confidence. ATC-TS's ECE is bounded below by its ATC-MC accuracy error.
+- On clean data, the plug-in 15-bin ECE of a perfectly calibrated model with the same confidence histogram is about 0.89% ± 0.20% at n = 10k. TS's 1.06% is at that floor.
+- The pooled signed gap fell from 1.59% to 0.16% (about 90%), and a Kumar et al.-style debiased RMS calibration error fell from 1.76% to 0.
+
+**Reproduction.** The cached logits and checkpoints had been deleted with the original worktree, so we retrained seed 11 from the committed code. The retrained checkpoint and its validation, clean and severity-5 logits match the registered sha256s bit for bit, and the re-fitted per-seed ECEs match exactly. Seeds 23 and 37 were not retrained (CPU budget). The retraining invocation was stopped after seed 11, before it could write a registry record. The record was created afterwards from its log and outputs by `experiments/calibration/record_rerun.py`: `experiments/runs/2026-12-16/EXP-004-91e47ddc02435b59.json`, status `partial`.
+
+**Seed 11, descriptive.** ATC-NE was 2–6 ECE points better than ATC-MC under noise, blur and pixelation, but still overestimated accuracy by 13–36 points. It was worse under contrast. The trivial average-confidence estimator was close to ATC-MC under noise and pixelation.
+
+**Provenance (disclosed).**
+- The pre-registration was committed as `7d07592` at 12:15:51 +0300 (tag `provenance/exp004-preregistration`).
+- Training started at 12:16:21 +0300 according to the original stage log (`results/original_stage_log.txt`). That is 30 s later, and before the experiment code was committed (`f6a01c6`, 12:25:29 +0300).
+- The training code files are byte-identical between `f6a01c6` and the analysis-time commit `976f08f` (tag `provenance/exp004-run-record-commit`). The run record's commit and clean-tree flag were captured at analysis time only.
+- All of these timestamps are self-asserted local git metadata. The first external timestamp, the branch push at 13:56 +0300, postdates the results. Future studies should push or externally timestamp a pre-registration before training.
 
 ## Errata on the run record (review of PR #32)
 

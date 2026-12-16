@@ -11,12 +11,12 @@
   ],
   "corrections": [],
   "counts": {
-    "curated_papers": 63,
+    "curated_papers": 68,
     "experiments": 3,
     "independent_replications": 0,
     "investigations": 5,
     "open_problems": 20,
-    "papers": 71
+    "papers": 76
   },
   "experiments": [
     {
@@ -909,15 +909,16 @@
       "date": "2026-12-16",
       "domain": "AI reliability",
       "findings": [
-        "H1 falsified: temperature scaling cut clean ECE by 43.5% (1.88% to 1.06%), short of the pre-registered 50% bar, because the 10-epoch models were only mildly overconfident (fitted T about 1.08).",
-        "H2 falsified: at severity 5 temperature scaling stayed significantly better than uncalibrated on 6 of 6 corruptions, but only by 1.5 to 2.3 ECE points out of 25 to 48.",
-        "H4 supported: ECE after in-distribution temperature scaling rose significantly from clean to severity 5 on 6 of 6 corruptions (to 45.8% under Gaussian noise), consistent with Ovadia et al. (2019).",
-        "More flexible maps (vector scaling, histogram binning, isotonic) were worse than no calibration under Gaussian blur.",
-        "H3 and H5 falsified: a label-free ATC-based temperature ranked first on all 6 corruptions but closed only 21% of the gap to an oracle temperature, because ATC overestimated accuracy by about 40 points under noise and pixelation."
+        "H1 falsified by the pre-registered point rule: temperature scaling cut clean ECE by 43.5% (per network 37-54%), short of 50%. The residual 1.06% ECE is at the estimator's finite-sample floor (about 0.9%), and the signed overconfidence gap fell by about 90% (post hoc).",
+        "H2 falsified: at severity 5 temperature scaling lowered ECE relative to no calibration in all 18 network-corruption cells, but only by 1.5-2.3 points.",
+        "H4 supported: ECE after in-distribution temperature scaling rose from clean to severity 5 on every corruption in every network (to 45.8% under Gaussian noise).",
+        "At severity 5 ECE equals the mean overconfidence gap (post hoc), so method rankings there only measure how far each map lowers confidence; flexible maps (vector scaling, histogram binning, isotonic) were worse than no calibration under Gaussian blur.",
+        "H3 and H5 falsified: a label-free ATC-MC-based temperature had the lowest seed-mean ECE on all six corruptions but not in every network, beat temperature scaling at network level (Bonferroni) only under contrast, and closed only 21-33% of the gap to the target-fitted temperature because ATC overestimated accuracy under noise and pixelation.",
+        "Post hoc reproduction: retraining one network from the committed code reproduced its registered checkpoint and logits bit for bit."
       ],
-      "headline": "On three small CPU-trained CIFAR-10 ResNets, every calibration map fitted on clean validation data became badly miscalibrated under severe corruption (about 30% ECE vs 4.6% for an oracle temperature), and temperature scaling's significant but small advantage over no calibration did not close that gap.",
+      "headline": "On three small CPU-trained CIFAR-10 ResNets, every calibration map fitted on clean validation data became badly miscalibrated under severe corruption (about 30% ECE vs 4.6% for a target-fitted temperature); temperature scaling helped by only 1.5-2.3 points, consistently across the three networks.",
       "id": "EXP-004",
-      "limitations": "Half-width ResNet-20 trained for 10 CPU epochs (81% clean accuracy), 3 of 5 planned seeds (compute budget; the run is partial), 6 re-implemented CIFAR-10-C corruptions, one dataset and architecture; bootstrap intervals cover test-sample noise only. Not replicated and not peer reviewed.",
+      "limitations": "Half-width ResNet-20 trained for 10 CPU epochs (81% clean accuracy) and nearly calibrated in distribution; 3 of 5 planned networks (compute budget; the run is partial), so network-level tests have df = 2; 6 re-implemented CIFAR-10-C corruptions, one dataset and architecture; example-level intervals are conditional on the three networks. Pre-registration priority rests on local commit dates. Not independently replicated and not peer reviewed.",
       "problems": [
         "Q-001",
         "Q-002"
@@ -926,11 +927,14 @@
       "report": "research/active/calibration-shift/REPORT.md",
       "source_ids": [
         "guo2017",
-        "ovadia2019"
+        "ovadia2019",
+        "hendrycks2019",
+        "garg2022",
+        "kumar2019"
       ],
       "status": "Preliminary",
       "table": {
-        "caption": "Severity-5 ECE (%), mean over 3 seeds; 15 equal-width bins. Oracle TS uses target labels.",
+        "caption": "Severity-5 ECE (%), mean over 3 networks (network sd 0.1-8.8 points; see report); 15 equal-width bins. Target-fitted TS uses target labels.",
         "columns": [
           "Method",
           "Gaussian noise",
@@ -996,7 +1000,7 @@
             36.6
           ],
           [
-            "Oracle TS (target labels)",
+            "Target-fitted TS (target labels)",
             7.9,
             6.9,
             4.6,
@@ -1980,6 +1984,71 @@
       "venue": "COLM",
       "verified_on": "2026-12-16",
       "year": 2024
+    },
+    {
+      "authors": "Saurabh Garg, Sivaraman Balakrishnan, Zachary C. Lipton, Behnam Neyshabur, Hanie Sedghi",
+      "contribution": "Average Thresholded Confidence (ATC): learn a confidence threshold on labeled source data and predict target accuracy as the fraction of unlabeled target examples whose confidence exceeds it; reported 2-4x more accurate than prior estimators across synthetic corruptions, dataset reproductions and subpopulation shifts.",
+      "domain": "AI reliability",
+      "id": "garg2022",
+      "limitation": "The authors prove that target accuracy is in general as hard to identify as the optimal predictor, so ATC's efficacy rests on (often unstated) assumptions about the shift.",
+      "status": "Peer-reviewed",
+      "title": "Leveraging Unlabeled Data to Predict Out-of-Distribution Performance",
+      "url": "https://openreview.net/forum?id=o_HsiMPYh_x",
+      "venue": "ICLR",
+      "verified_on": "2026-12-16",
+      "year": 2022
+    },
+    {
+      "authors": "Dan Hendrycks, Thomas Dietterich",
+      "contribution": "Introduces ImageNet-C (15 common corruptions at 5 severities) and ImageNet-P as robustness benchmarks; the accompanying code also generates CIFAR-10-C. Finds relative corruption robustness changed little from AlexNet to ResNet classifiers.",
+      "domain": "AI reliability",
+      "id": "hendrycks2019",
+      "limitation": "Corruptions are synthetic and hand-designed; robustness to them need not transfer to natural distribution shift.",
+      "status": "Peer-reviewed",
+      "title": "Benchmarking Neural Network Robustness to Common Corruptions and Perturbations",
+      "url": "https://openreview.net/forum?id=HJz6tiCqYm",
+      "venue": "ICLR",
+      "verified_on": "2026-12-16",
+      "year": 2019
+    },
+    {
+      "authors": "Christian Tomani, Sebastian Gruber, Muhammed Ebrar Erdem, Daniel Cremers, Florian Buettner",
+      "contribution": "Shows that standard post-hoc calibrators fitted on in-domain validation data become overconfident under domain drift, and proposes fitting them on perturbed validation samples so that calibration holds across drift scenarios.",
+      "domain": "AI reliability",
+      "id": "tomani2021",
+      "limitation": "The perturbations used to build the calibration set must resemble the drift met at test time; evaluation centres on image corruptions.",
+      "status": "Peer-reviewed",
+      "title": "Post-Hoc Uncertainty Calibration for Domain Drift Scenarios",
+      "url": "https://openaccess.thecvf.com/content/CVPR2021/html/Tomani_Post-Hoc_Uncertainty_Calibration_for_Domain_Drift_Scenarios_CVPR_2021_paper.html",
+      "venue": "CVPR",
+      "verified_on": "2026-12-16",
+      "year": 2021
+    },
+    {
+      "authors": "Jeremy Nixon, Michael W. Dusenberry, Linchuan Zhang, Ghassen Jerfel, Dustin Tran",
+      "contribution": "Analyses weaknesses of ECE (top-label only, fixed equal-width bins, bias) and proposes alternatives including adaptive (equal-mass) binning and class-wise calibration error.",
+      "domain": "AI reliability",
+      "id": "nixon2019",
+      "limitation": "Workshop paper; the proposed metrics are themselves binned estimators with their own bias and binning choices.",
+      "status": "Peer-reviewed",
+      "title": "Measuring Calibration in Deep Learning",
+      "url": "https://openaccess.thecvf.com/content_CVPRW_2019/html/Uncertainty_and_Robustness_in_Deep_Visual_Learning/Nixon_Measuring_Calibration_in_Deep_Learning_CVPRW_2019_paper.html",
+      "venue": "CVPR Workshops",
+      "verified_on": "2026-12-16",
+      "year": 2019
+    },
+    {
+      "authors": "Rebecca Roelofs, Nicholas Cain, Jonathon Shlens, Michael C. Mozer",
+      "contribution": "Quantifies the statistical bias of binned calibration-error estimators with simulations from realistic calibration curves and proposes a monotonic-binning estimator (ECE_sweep) with lower bias.",
+      "domain": "AI reliability",
+      "id": "roelofs2022",
+      "limitation": "Bias analysis depends on assumed parametric calibration curves; the estimator still targets top-label binned calibration error.",
+      "status": "Peer-reviewed",
+      "title": "Mitigating Bias in Calibration Error Estimation",
+      "url": "https://proceedings.mlr.press/v151/roelofs22a.html",
+      "venue": "AISTATS / PMLR",
+      "verified_on": "2026-12-16",
+      "year": 2022
     }
   ],
   "problems": [
