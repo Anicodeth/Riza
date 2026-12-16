@@ -1,0 +1,508 @@
+{
+  "config": {
+    "blas_threads": 2,
+    "cells": [
+      [
+        500,
+        6,
+        0.3,
+        0.5
+      ],
+      [
+        500,
+        6,
+        0.3,
+        1.0
+      ],
+      [
+        500,
+        6,
+        0.3,
+        2.0
+      ],
+      [
+        500,
+        6,
+        0.6,
+        0.5
+      ],
+      [
+        500,
+        6,
+        0.6,
+        1.0
+      ],
+      [
+        500,
+        6,
+        0.6,
+        2.0
+      ]
+    ],
+    "code_sha256_lf": {
+      "exp006.py": "a38cf2f8f990a90d97a6b29c35db18388f462a775b5e167a7908aa28711d04f5",
+      "t3_gap_lcc_check.py": "79a22ff618f8a67d6d820671dee7c65f8c783c8a7ab54d62aa69a165afb61be5",
+      "usefuldepth.py": "e6af84e1bf84b0b3ce99d5dba661e16fd4b3e68238bbf48cc65a02bc73f86dfe"
+    },
+    "feature_draws": 6,
+    "graphs_per_cell": 6,
+    "reference_record": "experiments/runs/2026-12-16/EXP-006-98fa1d125915d00a.json",
+    "reference_record_sha256": "98fa1d125915d00ac1f16081cc4a46893a1a5dcce81c076d3adb1e0268a06daa",
+    "replay_master_seed": 20261216
+  },
+  "datasets": [],
+  "environment": {
+    "implementation": "CPython",
+    "lab_version": "0.1.0",
+    "machine": "AMD64",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "system": "Windows"
+  },
+  "experiment_id": "EXP-006-replication-t3-gaplcc",
+  "failures": [],
+  "finished_at": "2026-12-16T14:12:19Z",
+  "git": {
+    "commit": "fa91d91823833360023d78a238245109810fb02e",
+    "dirty": false
+  },
+  "hypothesis": "EXP-006 gap-only baseline: whole-graph vs LCC lambda_2 (review round 1, t3)",
+  "limitations": [
+    "Only the 6 n=500, dbar=6 cells; the n=2000 dbar=6 cells were not replayed."
+  ],
+  "metrics": [
+    {
+      "cell": "n500_d6_g0.3_s0.5",
+      "name": "gap_lcc_Lstar",
+      "value": 12
+    },
+    {
+      "cell": "n500_d6_g0.3_s0.5",
+      "name": "gap_lcc_hit",
+      "value": 0
+    },
+    {
+      "cell": "n500_d6_g0.3_s1.0",
+      "name": "gap_lcc_Lstar",
+      "value": 6
+    },
+    {
+      "cell": "n500_d6_g0.3_s1.0",
+      "name": "gap_lcc_hit",
+      "value": 0
+    },
+    {
+      "cell": "n500_d6_g0.3_s2.0",
+      "name": "gap_lcc_Lstar",
+      "value": 8
+    },
+    {
+      "cell": "n500_d6_g0.3_s2.0",
+      "name": "gap_lcc_hit",
+      "value": 0
+    },
+    {
+      "cell": "n500_d6_g0.6_s0.5",
+      "name": "gap_lcc_Lstar",
+      "value": 10
+    },
+    {
+      "cell": "n500_d6_g0.6_s0.5",
+      "name": "gap_lcc_hit",
+      "value": 1
+    },
+    {
+      "cell": "n500_d6_g0.6_s1.0",
+      "name": "gap_lcc_Lstar",
+      "value": 6
+    },
+    {
+      "cell": "n500_d6_g0.6_s1.0",
+      "name": "gap_lcc_hit",
+      "value": 1
+    },
+    {
+      "cell": "n500_d6_g0.6_s2.0",
+      "name": "gap_lcc_Lstar",
+      "value": 7
+    },
+    {
+      "cell": "n500_d6_g0.6_s2.0",
+      "name": "gap_lcc_hit",
+      "value": 0
+    }
+  ],
+  "open_problems": [],
+  "resources": {
+    "peak_memory_bytes": 109584384,
+    "peak_memory_source": "GetProcessMemoryInfo PeakWorkingSetSize; process lifetime peak",
+    "wall_time_s": 54.73687
+  },
+  "result": {
+    "cells": [
+      {
+        "Lstar_empirical": 2,
+        "cell": [
+          500,
+          6,
+          0.3,
+          0.5
+        ],
+        "gap_connected_only": 12,
+        "gap_connected_only_hit": false,
+        "gap_lcc": 12,
+        "gap_lcc_hit": false,
+        "gap_whole_recomputed": 13,
+        "gap_whole_recorded": 13,
+        "graphs": [
+          {
+            "components": 3,
+            "lambda2_lcc": 0.7948034827896987,
+            "lambda2_whole": 0.9999999999999991,
+            "lcc_size": 498
+          },
+          {
+            "components": 2,
+            "lambda2_lcc": 0.8057299742481342,
+            "lambda2_whole": 0.9999999999999984,
+            "lcc_size": 499
+          },
+          {
+            "components": 2,
+            "lambda2_lcc": 0.813063480928349,
+            "lambda2_whole": 1.0,
+            "lcc_size": 499
+          },
+          {
+            "components": 1,
+            "lambda2_lcc": 0.8095102483146552,
+            "lambda2_whole": 0.8095102483146552,
+            "lcc_size": 500
+          },
+          {
+            "components": 1,
+            "lambda2_lcc": 0.9054948798137635,
+            "lambda2_whole": 0.9054948798137635,
+            "lcc_size": 500
+          },
+          {
+            "components": 3,
+            "lambda2_lcc": 0.7780189373251664,
+            "lambda2_whole": 0.9999999999999996,
+            "lcc_size": 498
+          }
+        ],
+        "one_se_set": [
+          2,
+          5
+        ]
+      },
+      {
+        "Lstar_empirical": 2,
+        "cell": [
+          500,
+          6,
+          0.3,
+          1.0
+        ],
+        "gap_connected_only": 9,
+        "gap_connected_only_hit": false,
+        "gap_lcc": 6,
+        "gap_lcc_hit": false,
+        "gap_whole_recomputed": 13,
+        "gap_whole_recorded": 13,
+        "graphs": [
+          {
+            "components": 1,
+            "lambda2_lcc": 0.7873640947913154,
+            "lambda2_whole": 0.7873640947913154,
+            "lcc_size": 500
+          },
+          {
+            "components": 1,
+            "lambda2_lcc": 0.7827412786577311,
+            "lambda2_whole": 0.7827412786577311,
+            "lcc_size": 500
+          },
+          {
+            "components": 2,
+            "lambda2_lcc": 0.7880961028561648,
+            "lambda2_whole": 0.9999999999999994,
+            "lcc_size": 499
+          },
+          {
+            "components": 2,
+            "lambda2_lcc": 0.8036797177607223,
+            "lambda2_whole": 0.999999999999998,
+            "lcc_size": 499
+          },
+          {
+            "components": 2,
+            "lambda2_lcc": 0.7813786588194488,
+            "lambda2_whole": 0.999999999999999,
+            "lcc_size": 499
+          },
+          {
+            "components": 4,
+            "lambda2_lcc": 0.7979973261825172,
+            "lambda2_whole": 1.0000000000000004,
+            "lcc_size": 497
+          }
+        ],
+        "one_se_set": [
+          2
+        ]
+      },
+      {
+        "Lstar_empirical": 0,
+        "cell": [
+          500,
+          6,
+          0.3,
+          2.0
+        ],
+        "gap_connected_only": 10,
+        "gap_connected_only_hit": false,
+        "gap_lcc": 8,
+        "gap_lcc_hit": false,
+        "gap_whole_recomputed": 12,
+        "gap_whole_recorded": 12,
+        "graphs": [
+          {
+            "components": 1,
+            "lambda2_lcc": 0.8061516858190045,
+            "lambda2_whole": 0.8061516858190045,
+            "lcc_size": 500
+          },
+          {
+            "components": 1,
+            "lambda2_lcc": 0.8015802380339047,
+            "lambda2_whole": 0.8015802380339047,
+            "lcc_size": 500
+          },
+          {
+            "components": 1,
+            "lambda2_lcc": 0.791600488048341,
+            "lambda2_whole": 0.791600488048341,
+            "lcc_size": 500
+          },
+          {
+            "components": 2,
+            "lambda2_lcc": 0.8516079855281419,
+            "lambda2_whole": 1.0,
+            "lcc_size": 499
+          },
+          {
+            "components": 3,
+            "lambda2_lcc": 0.8299766172098576,
+            "lambda2_whole": 0.9999999999999998,
+            "lcc_size": 498
+          },
+          {
+            "components": 2,
+            "lambda2_lcc": 0.7789944882631303,
+            "lambda2_whole": 0.9999999999999976,
+            "lcc_size": 499
+          }
+        ],
+        "one_se_set": [
+          0
+        ]
+      },
+      {
+        "Lstar_empirical": 9,
+        "cell": [
+          500,
+          6,
+          0.6,
+          0.5
+        ],
+        "gap_connected_only": 11,
+        "gap_connected_only_hit": false,
+        "gap_lcc": 10,
+        "gap_lcc_hit": true,
+        "gap_whole_recomputed": 11,
+        "gap_whole_recorded": 11,
+        "graphs": [
+          {
+            "components": 3,
+            "lambda2_lcc": 0.7996191738759568,
+            "lambda2_whole": 1.0,
+            "lcc_size": 498
+          },
+          {
+            "components": 2,
+            "lambda2_lcc": 0.8089937447892174,
+            "lambda2_whole": 1.0000000000000004,
+            "lcc_size": 499
+          },
+          {
+            "components": 1,
+            "lambda2_lcc": 0.810254518530992,
+            "lambda2_whole": 0.810254518530992,
+            "lcc_size": 500
+          },
+          {
+            "components": 1,
+            "lambda2_lcc": 0.8183944626579607,
+            "lambda2_whole": 0.8183944626579607,
+            "lcc_size": 500
+          },
+          {
+            "components": 1,
+            "lambda2_lcc": 0.854518193097439,
+            "lambda2_whole": 0.854518193097439,
+            "lcc_size": 500
+          },
+          {
+            "components": 4,
+            "lambda2_lcc": 0.8040947296155361,
+            "lambda2_whole": 1.0,
+            "lcc_size": 497
+          }
+        ],
+        "one_se_set": [
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "Lstar_empirical": 10,
+        "cell": [
+          500,
+          6,
+          0.6,
+          1.0
+        ],
+        "gap_connected_only": 10,
+        "gap_connected_only_hit": true,
+        "gap_lcc": 6,
+        "gap_lcc_hit": true,
+        "gap_whole_recomputed": 14,
+        "gap_whole_recorded": 14,
+        "graphs": [
+          {
+            "components": 2,
+            "lambda2_lcc": 0.8038730625030649,
+            "lambda2_whole": 1.0,
+            "lcc_size": 499
+          },
+          {
+            "components": 2,
+            "lambda2_lcc": 0.8109818383226306,
+            "lambda2_whole": 0.9999999999999999,
+            "lcc_size": 499
+          },
+          {
+            "components": 5,
+            "lambda2_lcc": 0.8330699486385583,
+            "lambda2_whole": 1.0000000000000004,
+            "lcc_size": 496
+          },
+          {
+            "components": 1,
+            "lambda2_lcc": 0.8155017151143997,
+            "lambda2_whole": 0.8155017151143997,
+            "lcc_size": 500
+          },
+          {
+            "components": 4,
+            "lambda2_lcc": 0.8082292010839821,
+            "lambda2_whole": 0.999999999999999,
+            "lcc_size": 497
+          },
+          {
+            "components": 2,
+            "lambda2_lcc": 0.8092868749872155,
+            "lambda2_whole": 0.999999999999999,
+            "lcc_size": 499
+          }
+        ],
+        "one_se_set": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "Lstar_empirical": 2,
+        "cell": [
+          500,
+          6,
+          0.6,
+          2.0
+        ],
+        "gap_connected_only": 10,
+        "gap_connected_only_hit": false,
+        "gap_lcc": 7,
+        "gap_lcc_hit": false,
+        "gap_whole_recomputed": 32,
+        "gap_whole_recorded": 32,
+        "graphs": [
+          {
+            "components": 3,
+            "lambda2_lcc": 0.8175299449009279,
+            "lambda2_whole": 0.9999999999999998,
+            "lcc_size": 498
+          },
+          {
+            "components": 1,
+            "lambda2_lcc": 0.8024750677343921,
+            "lambda2_whole": 0.8024750677343921,
+            "lcc_size": 500
+          },
+          {
+            "components": 2,
+            "lambda2_lcc": 0.8835572560513745,
+            "lambda2_whole": 0.9999999999999999,
+            "lcc_size": 499
+          },
+          {
+            "components": 4,
+            "lambda2_lcc": 0.8044774146224865,
+            "lambda2_whole": 0.9999999999999994,
+            "lcc_size": 497
+          },
+          {
+            "components": 2,
+            "lambda2_lcc": 0.8740683571778853,
+            "lambda2_whole": 0.999999999999998,
+            "lcc_size": 498
+          },
+          {
+            "components": 2,
+            "lambda2_lcc": 0.8274054812717382,
+            "lambda2_whole": 0.9999999999999978,
+            "lcc_size": 499
+          }
+        ],
+        "one_se_set": [
+          2
+        ]
+      }
+    ],
+    "cells_n": 6,
+    "gap_lcc_hits": 2
+  },
+  "run_uuid": "5b6babe72d2c4183b7482a4b4064cf1c",
+  "schema": "riza.run/1",
+  "seeds": [
+    20261216
+  ],
+  "sources": [],
+  "started_at": "2026-12-16T14:11:24Z",
+  "status": "completed",
+  "title": "Reviewer t3: LCC-based gap-only rule on the n=500, dbar=6 EXP-006 cells",
+  "uncertainty": {}
+}
