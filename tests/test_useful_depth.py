@@ -1,0 +1,165 @@
+"""Tests for mathematical-proofs/useful-depth (stdlib parts always run; numpy parts skip if absent)."""
+import io
+import math
+import pickle
+import random
+import sys
+import unittest
+from fractions import Fraction
+from pathlib import Path
+
+NUM = Path(__file__).resolve().parents[1] / "mathematical-proofs" / "useful-depth" / "numerical"
+sys.path.insert(0, str(NUM))
+import usefuldepth as ud  # noqa: E402
+import verify_identities as vi  # noqa: E402
+import planetoid_loader as pl  # noqa: E402
+
+try:
+    import numpy as np  # noqa: F401
+    import scipy  # noqa: F401
+    HAVE_NUMPY = True
+except Exception:  # pragma: no cover
+    HAVE_NUMPY = False
+
+
+class ExactIdentityTests(unittest.TestCase):
+    def test_lemma1_between_within(self):
+        self.assertTrue(vi.check_lemma1(40, random.Random(1)))
+
+    def test_theorem_A_matches_definition_exactly(self):
+        self.assertGreater(vi.check_theorem_A(12, random.Random(2)), 0)
+
+    def test_structural_dispersion_nonnegative(self):
+        self.assertTrue(vi.check_dispersion_nonneg(12, random.Random(3)))
+
+    def test_J0_is_raw_fisher_ratio(self):
+        self.assertTrue(vi.check_L0(12, random.Random(4)))
+
+    def test_prop_D_stationary_and_convex(self):
+        worst = vi.check_prop_D([(2000, 0.0125, 0.7, 0.45, 0.1, 1.0), (500, 0.04, 0.6, 0.5, 0.3, 4.0)])
+        self.assertLess(float(worst), 1e-45)
+
+    def test_eigenvector_label_on_regular_cycle(self):
+        # n-cycle with self-loops: B=(A+I)/3; y=[1,0,1,0,...] is the lambda=-1/3 eigvec after centering
+        n = 6
+        B = vi.regular_cycle_with_loops(n)
+        y = [1, 0] * (n // 2)
+        for L in range(4):
+            M, M2, Gsq, N, pi = ud.master_terms_exact(B, y, L)
+            self.assertEqual(M, Fraction(-1, 3) ** L)
+            self.assertEqual(M2 - M * M - Gsq, 0)       # no structural dispersion
+
+
+class ClosedFormTests(unittest.TestCase):
+    def test_conventions(self):
+        self.assertEqual(ud.closed_form_Lstar(1000, 0.01, 0.4, 0.5, 0.1, 1.0), 0.0)     # lam_s <= r
+        self.assertTrue(math.isinf(ud.closed_form_Lstar(1000, 0.0, 0.7, 0.5, 0.1, 1.0)))  # regular: no floor
+        self.assertTrue(math.isinf(ud.closed_form_Lstar(1000, 0.01, 1.0, 0.5, 0.1, 1.0)))
+        with self.assertRaises(ValueError):
+            ud.closed_form_Lstar(1000, 0.01, 0.7, 1.0, 0.1, 1.0)
+
+    def test_log_n_scaling(self):
+        a = ud.closed_form_Lstar(10 ** 3, 0.01, 0.7, 0.4, 0.1, 1.0)
+        b = ud.closed_form_Lstar(10 ** 6, 0.01, 0.7, 0.4, 0.1, 1.0)
+        self.assertAlmostEqual(b - a, math.log(10 ** 3) / (2 * math.log(1 / 0.4)), places=9)
+
+    def test_minimises_reduced_h(self):
+        n, kappa, lam, r, eps, S2 = 2000, 0.0125, 0.7, 0.45, 0.1, 1.0
+        L = ud.closed_form_Lstar(n, kappa, lam, r, eps, S2)
+        alpha, beta = 1 / S2 + eps, kappa / (n * S2)
+        h = lambda t: ud.reduced_h(t, alpha, beta, lam, r)  # noqa: E731
+        self.assertLess(h(L), h(L - 0.25)); self.assertLess(h(L), h(L + 0.25))
+
+    def test_master_J_noise_free_L0_infinite(self):
+        self.assertTrue(math.isinf(ud.master_J(1.0, 1.0, 0.0, 1.0, float("inf"))))
+
+
+class RestrictedUnpicklerTests(unittest.TestCase):
+    def test_blocks_arbitrary_globals(self):
+        class Evil:
+            def __reduce__(self):
+                return (print, ("pwned",))
+        blob = pickle.dumps(Evil())
+        with self.assertRaises(pickle.UnpicklingError):
+            pl.RestrictedUnpickler(io.BytesIO(blob), encoding="latin1").load()
+
+    def test_allows_defaultdict(self):
+        from collections import defaultdict
+        d = defaultdict(list); d[1].append(2)
+        out = pl.RestrictedUnpickler(io.BytesIO(pickle.dumps(d, protocol=2)), encoding="latin1").load()
+        self.assertEqual(out[1], [2])
+
+
+@unittest.skipUnless(HAVE_NUMPY, "numpy/scipy not installed")
+class NumericTests(unittest.TestCase):
+    def setUp(self):
+        import numpy as np
+        self.np = np
+        self.rng = np.random.default_rng(0)
+        A, y, p, q = ud.sample_csbm(120, 8, 0.5, self.rng)
+        self.A, self.y = A, y
+        self.Ah = ud.normalized_adjacency(A)
+
+    def test_spectrum_in_range(self):
+        lam = self.np.linalg.eigvalsh(self.Ah.toarray())
+        self.assertLessEqual(lam.max(), 1 + 1e-10)
+        self.assertGreater(lam.min(), -1)
+
+    def test_spectral_form_equals_matrix_form(self):
+        np = self.np
+        n = self.Ah.shape[0]
+        lam, U = np.linalg.eigh(self.Ah.toarray())
+        yc = self.y - self.y.mean()
+        psi = U.T @ yc; c = U.T @ np.ones(n) / math.sqrt(n)
+        rho = psi ** 2 / (yc @ yc)
+        Ls = [0, 1, 2, 5, 9]
+        M, M2, G = ud.label_moments(self.Ah, self.y, Ls)
+        tr = ud.trace_powers(self.Ah, Ls, mode="eig")
+        for i, L in enumerate(Ls):
+            self.assertAlmostEqual(M[i], float(np.sum(rho * lam ** L)), places=10)
+            self.assertAlmostEqual(M2[i], float(np.sum(rho * lam ** (2 * L))), places=10)
+            self.assertAlmostEqual(G[i], float(np.sum(lam ** L * c * psi)) / math.sqrt(yc @ yc), places=10)
+            N = tr["tr2L_over_n"][i] - tr["one_term"][i]
+            self.assertAlmostEqual(N, float(np.sum(lam ** (2 * L) * (1 - c ** 2))) / n, places=10)
+
+    def test_master_equals_general_form(self):
+        np = self.np
+        Ls = [0, 1, 3, 6]
+        s, S2 = 1.3, 0.25 * 1.3 ** 2  # balanced classes
+        a = ud.exact_J_curve(self.Ah, self.y, S2, Ls)["J"]
+        b = ud.general_J_curve(self.Ah, self.y, s * (self.y - self.y.mean()), 1.0, Ls)["J"]
+        self.assertTrue(np.allclose(a, b, rtol=1e-9))
+
+    def test_hutchinson_close_to_exact(self):
+        np = self.np
+        Ls = [1, 3]
+        ex = ud.trace_powers(self.Ah, Ls, mode="eig")["tr2L_over_n"]
+        hu = ud.trace_powers(self.Ah, Ls, mode="hutch", probes=400, seed=3)["tr2L_over_n"]
+        self.assertTrue(np.allclose(ex, hu, rtol=0.15))
+
+    def test_monte_carlo_ratio_of_means_small(self):
+        """Theorem A vs a small Monte Carlo (ratio of means), L in {0,1,2}."""
+        np = self.np
+        n = self.Ah.shape[0]
+        s = 1.0; S2 = 0.25
+        Ls = [0, 1, 2]
+        J = ud.exact_J_curve(self.Ah, self.y, S2, Ls)["J"]
+        yc = self.y - self.y.mean(); var_y = yc @ yc / n
+        X = s * yc[:, None] + self.rng.standard_normal((n, 4000))
+        for i, L in enumerate(Ls):
+            Z = X
+            for _ in range(L):
+                Z = self.Ah @ Z
+            Zc = Z - Z.mean(axis=0)
+            cov = (yc @ Zc / n).mean(); var = (np.sum(Zc * Zc, axis=0) / n).mean()
+            Jmc = cov ** 2 / (var_y * var - cov ** 2)
+            self.assertLess(abs(Jmc - J[i]) / J[i], 0.05)
+
+    def test_mean_field_reduces_to_S2_at_L0(self):
+        mf = ud.mean_field_J(2000, 20, 0.6, 0.25, [0, 1])
+        self.assertAlmostEqual(mf["J"][0], 0.25 / (1 + 1e-12), places=2)
+        self.assertGreater(mf["J"][1], mf["J"][0])
+
+
+if __name__ == "__main__":
+    unittest.main()
