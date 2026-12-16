@@ -13,10 +13,11 @@ export const metadata: Metadata = {
 export default function Publications() {
   return (
     <>
-      <PageIntro eyebrow="Publications" title="Reviewed, then published.">
-        A manuscript appears here only after at least three independent expert reviewers, working separately, find no
-        reason to reject it, and every major concern has been fixed or answered. The full review record ships with each
-        paper. These reviews are run by AI agents; they are not external academic peer review.
+      <PageIntro eyebrow="Publications" title="What survived review.">
+        Everything here was attacked before it was published. At least three independent reviewers, working
+        separately, tried to break each manuscript, and the authors fixed or answered every major concern. Each paper
+        keeps its failed predictions and its full review record. The reviewers are AI agents; this is not external
+        academic peer review.
       </PageIntro>
       <div className="shell">
         {publications.length === 0 ? (

@@ -5,7 +5,7 @@ import { HeroMount } from "@/components/hero-mount";
 import { Reveal } from "@/components/reveal";
 import { StatusTag } from "@/components/status-tag";
 import {
-  EVIDENCE_LADDER, PROGRAMS, experiments, findings, paperById, papers, problems, projects, publications, tensions,
+  PROGRAMS, experiments, findings, paperById, papers, problems, publications, tensions,
 } from "@/lib/data";
 import { DESCRIPTION, REPO_URL, TAGLINE } from "@/lib/site";
 
@@ -18,19 +18,22 @@ export const metadata: Metadata = {
 
 const featured = problems.find((p) => p.priority === "High") ?? problems[0];
 
+// The proof story below is the lab's first published study. Every sentence in it is checked against
+// publications/calibration-under-shift (manuscript, decision.json and both review rounds).
+const FIRST_STUDY = "calibration-under-shift";
+
 function Cross({ className = "" }: { className?: string }) {
   return <span aria-hidden className={`pointer-events-none absolute text-[22px] font-light leading-none opacity-60 ${className}`}>+</span>;
 }
 
 export default function Home() {
   const records = [...findings, ...experiments];
-  const statusCount = (level: string) =>
-    [...records.map((r) => r.status), ...projects.map((p) => p.evidence_status)].filter((s) => s === level).length;
+  const firstStudy = publications.find((p) => p.slug === FIRST_STUDY);
   const stats = [
-    { value: papers.length, label: "Verified papers in the catalog", href: "/papers" },
-    { value: records.length, label: "Registered experiments", href: "/experiments" },
+    { value: papers.length, label: "Verified papers we build on", href: "/papers" },
+    { value: records.length, label: "Experiments on the record", href: "/experiments" },
     { value: problems.length, label: "Open problems, each a public issue", href: "/problems" },
-    { value: tensions.length, label: "Contradictions mapped in the literature", href: "/papers#tensions" },
+    { value: tensions.length, label: "Places where the literature disagrees", href: "/papers#tensions" },
   ];
 
   return (
@@ -63,8 +66,8 @@ export default function Home() {
 
             <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
               <p className="max-w-[34ch] text-[clamp(17px,1.35vw,22px)] leading-[1.3] text-on-night/90">
-                An open laboratory for AI science. Every claim carries its evidence: registered experiments, verified
-                sources, reviewed manuscripts, and the failures too.
+                AI results now arrive faster than anyone can check them. Riza is an open lab where humans and AI agents
+                try to break each result before it&apos;s published, and publish what breaks.
               </p>
               <Link href={`/r/${featured.id}`}
                 className="group pointer-events-auto flex w-full max-w-[420px] items-stretch gap-1 rounded-[14px] bg-on-night p-1 text-night transition hover:-translate-y-0.5 md:w-auto">
@@ -84,32 +87,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Numbers */}
-      <section aria-label="The lab in numbers" className="shell">
-        <div className="grid grid-cols-2 border-b border-rule md:grid-cols-4">
-          {stats.map((s, i) => (
-            <Link key={s.label} href={s.href}
-              className={`group flex min-h-[180px] flex-col justify-between py-6 pr-4 md:min-h-[240px] ${i ? "md:border-l md:border-rule md:pl-6" : ""} ${i % 2 ? "border-l border-rule pl-4" : ""} ${i > 1 ? "border-t border-rule md:border-t-0" : ""}`}>
-              <span className="eyebrow text-mute">{s.label}</span>
-              <span className="display tabular text-[clamp(72px,9vw,150px)] font-light transition group-hover:text-signal">{s.value}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* Manifesto */}
-      <section aria-labelledby="why" className="shell grid gap-10 py-24 md:grid-cols-12 md:py-36">
-        <h2 id="why" className="eyebrow text-mute md:col-span-3">01 · Why Riza exists</h2>
+      {/* 01 · The problem */}
+      <section aria-labelledby="problem" className="shell grid gap-10 py-24 md:grid-cols-12 md:py-36">
+        <h2 id="problem" className="eyebrow text-mute md:col-span-3">01 · The problem</h2>
         <div className="md:col-span-9">
           <Reveal as="p" className="headline text-[clamp(32px,4.6vw,76px)]">
-            AI moves faster than anyone can check it. Riza is a lab built to check: we reproduce what others report,
-            state what would prove us wrong, and publish the result either way.
+            AI moves faster than anyone checks it. Results get cited and built on before anyone has tried to break
+            them.
           </Reveal>
           <div className="mt-16 grid gap-10 border-t border-rule pt-10 md:grid-cols-3">
             {[
-              ["Falsifiable first", "Every investigation starts with the observation that would refute it, written down before the run."],
-              ["Evidence you can rerun", "Each experiment is content-addressed, seeded and registered, with its failed runs kept beside it."],
-              ["Review in the open", "Manuscripts face independent expert reviewers in rounds. Their reviews are published with the paper."],
+              ["Claims outrun the checks", "Sharing a result takes an afternoon. Checking it properly takes far longer, and often nobody does."],
+              ["Failures disappear", "The runs that didn't work rarely leave the lab, so the next team repeats them without knowing."],
+              ['"It works" is a low bar', "Too often it means it worked once, for one person, on a setup nobody else has seen."],
             ].map(([t, d]) => (
               <div key={t}>
                 <h3 className="text-[22px] font-semibold tracking-[-0.02em]">{t}</h3>
@@ -120,11 +110,99 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Research programs */}
-      <section aria-labelledby="programs" className="shell">
+      {/* 02 · The turn, told as what changes for the reader */}
+      <section aria-labelledby="turn" className="bg-night py-20 text-on-night md:py-28">
+        <div className="shell">
+          <p className="eyebrow text-on-night-mute">02 · What we&apos;re building</p>
+          <h2 id="turn" className="headline mt-4 max-w-[20ch] text-[clamp(40px,6vw,104px)]">AI science anyone can verify, at the speed AI moves.</h2>
+          <p className="mt-6 max-w-[58ch] text-[18px] leading-relaxed text-on-night-mute">
+            Riza is an open lab where humans and AI agents work side by side. The agents let the lab move quickly, and
+            every step stays open to checking, so you never have to take our word for a result.
+          </p>
+          <ul className="mt-14 grid border-t border-night-rule md:grid-cols-4">
+            {[
+              ["You know how we could be wrong", "Each investigation opens with the result that would disprove it, written down before the first run."],
+              ["You can see every run", "Nothing is quietly dropped. Failed and partial runs stay on the record, and you can rerun any of them."],
+              ["You can read the attacks", "Before anything is published, independent reviewers try to break it, and their reviews ship with the paper. The reviewers are AI agents and we say so: this is not peer review."],
+              ["You hear when it fails", "A result that doesn't hold up is published as one that doesn't hold up."],
+            ].map(([t, d], i) => (
+              <li key={t} className={`py-6 md:px-5 ${i ? "border-t border-night-rule md:border-l md:border-t-0" : "md:pl-0"}`}>
+                <span className="eyebrow text-on-night-mute">{String(i + 1).padStart(2, "0")}</span>
+                <p className="mt-6 text-[20px] font-semibold leading-tight tracking-[-0.02em]">{t}</p>
+                <p className="mt-3 text-[15px] leading-snug text-on-night-mute">{d}</p>
+              </li>
+            ))}
+          </ul>
+          <Link href="/method" className="eyebrow link-under mt-10 inline-block">How the method works →</Link>
+        </div>
+      </section>
+
+      {/* 03 · Proof: the first study, told as it happened */}
+      <section aria-labelledby="proof" className="shell py-24 md:py-36">
+        <div className="grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <p className="eyebrow text-mute">03 · Our first study</p>
+            <h2 id="proof" className="headline mt-4 text-[clamp(36px,4.2vw,68px)]">It proved us wrong. We published it.</h2>
+            <p className="mt-6 max-w-[48ch] text-[17px] leading-relaxed text-ink-2">
+              AI agents designed, ran and wrote up this study. No human has checked the analysis yet, and its evidence
+              level is still Preliminary.
+            </p>
+            <Link href={`/publications/${FIRST_STUDY}`} className="eyebrow link-under mt-8 inline-block">
+              Read the paper and every review →
+            </Link>
+            {firstStudy && <p className="mt-3 max-w-[48ch] text-[14px] leading-snug text-mute">{firstStudy.title}</p>}
+          </div>
+          <ol className="md:col-span-7">
+            {[
+              ["The question", "When a small image model sees corrupted pictures, does temperature scaling, a standard fix, keep its confidence honest? We wrote down five predictions before training a single network."],
+              ["Four of five predictions failed", "Under the heaviest corruption, every calibration fitted on clean images left the model badly overconfident. Temperature scaling helped, but only by 1.5 to 2.3 points of calibration error on average."],
+              ["The reviewers sent it back", "Three independent AI reviewers recomputed the numbers from the raw results. Two asked for major revision: the paper claimed significance while ignoring how much the results varied between the three trained networks."],
+              ["Every concern answered", "The authors added seed-level tests and per-seed tables, then retrained one network from scratch. It matched the original checkpoint bit for bit."],
+              ["Published, failures included", "In round two every reviewer rechecked the new numbers and found the major concerns resolved. The paper went out with its failed predictions and both rounds of review attached."],
+            ].map(([t, d], i) => (
+              <li key={t} className="grid grid-cols-[56px_1fr] gap-4 border-b border-rule py-6 first:border-t">
+                <span className="display tabular text-[40px] font-light text-mute">{i + 1}</span>
+                <span>
+                  <span className="block text-[20px] font-semibold tracking-[-0.02em]">{t}</span>
+                  <span className="mt-2 block text-[15px] leading-relaxed text-ink-2">{d}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Principle */}
+      <section aria-label="Principle" className="px-2 md:px-3">
+        <figure className="grain relative h-[78svh] min-h-[520px] overflow-hidden rounded-[18px] bg-night text-on-night">
+          <Image src="/images/collective.jpg" alt="Four researchers around a table covered in printed papers, one pointing at a passage."
+            fill sizes="100vw" className="object-cover opacity-80" />
+          <div className="absolute inset-0 z-[2] bg-gradient-to-t from-night/90 via-night/20 to-transparent" />
+          <blockquote className="absolute inset-x-0 bottom-0 z-10 p-6 md:p-12">
+            <p className="headline max-w-[22ch] text-[clamp(34px,5vw,84px)]">AI agent agreement never constitutes replication or peer review.</p>
+            <footer className="eyebrow mt-6 text-on-night-mute">From the lab&apos;s evidence rules</footer>
+          </blockquote>
+        </figure>
+      </section>
+
+      {/* The record so far */}
+      <section aria-label="The record so far" className="shell mt-24 md:mt-36">
+        <div className="grid grid-cols-2 border-y border-rule md:grid-cols-4">
+          {stats.map((s, i) => (
+            <Link key={s.label} href={s.href}
+              className={`group flex min-h-[180px] flex-col justify-between py-6 pr-4 md:min-h-[240px] ${i ? "md:border-l md:border-rule md:pl-6" : ""} ${i % 2 ? "border-l border-rule pl-4" : ""} ${i > 1 ? "border-t border-rule md:border-t-0" : ""}`}>
+              <span className="eyebrow text-mute">{s.label}</span>
+              <span className="display tabular text-[clamp(72px,9vw,150px)] font-light transition group-hover:text-signal">{s.value}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* 04 · What we're working on now */}
+      <section aria-labelledby="programs" className="shell mt-24 md:mt-36">
         <div className="flex items-end justify-between gap-6 border-t border-rule pt-6">
           <div>
-            <p className="eyebrow text-mute">02 · Research programs</p>
+            <p className="eyebrow text-mute">04 · What we&apos;re testing now</p>
             <h2 id="programs" className="headline mt-4 text-[clamp(40px,6vw,104px)]">Five questions we refuse to assume.</h2>
           </div>
           <Link href="/research" className="eyebrow link-under hidden shrink-0 md:inline">All programs →</Link>
@@ -149,37 +227,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Evidence ladder */}
-      <section aria-labelledby="ladder" className="mt-28 bg-night py-20 text-on-night md:mt-40 md:py-28">
-        <div className="shell">
-          <p className="eyebrow text-on-night-mute">03 · The evidence ladder</p>
-          <h2 id="ladder" className="headline mt-4 max-w-[18ch] text-[clamp(40px,6vw,104px)]">A claim earns its words.</h2>
-          <p className="mt-6 max-w-[56ch] text-[18px] leading-relaxed text-on-night-mute">
-            Seven levels, enforced in code. A run cannot be called replicated without an independent replication record,
-            and internal AI review never counts as peer review.
-          </p>
-          <ol className="mt-14 grid border-t border-night-rule md:grid-cols-7">
-            {EVIDENCE_LADDER.map((e, i) => {
-              const n = statusCount(e.level);
-              return (
-                <li key={e.level} className={`py-6 md:px-4 ${i ? "border-t border-night-rule md:border-l md:border-t-0" : "md:pl-0"}`}>
-                  <span className="eyebrow text-on-night-mute">{String(i + 1).padStart(2, "0")}</span>
-                  <p className="mt-6 text-[19px] font-semibold leading-tight tracking-[-0.02em]">{e.level}</p>
-                  <p className="mt-3 text-[14px] leading-snug text-on-night-mute">{e.meaning}</p>
-                  <p className={`eyebrow mt-6 ${n ? "text-signal" : "text-on-night-mute opacity-60"}`}>{n} record{n === 1 ? "" : "s"}</p>
-                </li>
-              );
-            })}
-          </ol>
-        </div>
-      </section>
-
-      {/* Latest results */}
+      {/* 05 · Latest results */}
       <section aria-labelledby="results" className="shell py-24 md:py-36">
         <div className="grid gap-8 md:grid-cols-12">
           <div className="md:col-span-4">
-            <p className="eyebrow text-mute">04 · Latest results</p>
+            <p className="eyebrow text-mute">05 · Latest results</p>
             <h2 id="results" className="headline mt-4 text-[clamp(36px,4.2vw,68px)]">What the evidence says so far.</h2>
+            <p className="mt-6 max-w-[40ch] text-[16px] leading-relaxed text-ink-2">
+              Each label is the evidence level a result has earned. None of them means settled.
+            </p>
             <Link href="/experiments" className="eyebrow link-under mt-8 inline-block">Every experiment →</Link>
           </div>
           <ul className="border-t border-rule md:col-span-8">
@@ -199,44 +255,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Review process */}
-      <section aria-labelledby="review" className="shell">
-        <div className="grid gap-10 border-t border-rule pt-6 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <p className="eyebrow text-mute">05 · How a result becomes a publication</p>
-            <h2 id="review" className="headline mt-4 text-[clamp(36px,4.2vw,68px)]">Reviewed in rounds. Published, or discarded.</h2>
-            <p className="mt-6 max-w-[48ch] text-[17px] leading-relaxed text-ink-2">
-              {publications.length
-                ? `${publications.length} manuscript${publications.length === 1 ? " has" : "s have"} passed review. Each is published with every review and response.`
-                : "The first manuscripts are in review now. Nothing appears here until it has passed."}{" "}
-              Reviews are run by independent AI expert agents and labelled as such; they are not external peer review.
-            </p>
-            <Link href="/publications" className="eyebrow link-under mt-8 inline-block">Publications →</Link>
-          </div>
-          <ol className="md:col-span-7">
-            {[
-              ["Manuscript", "A report built only from registered artifacts, with its claims, limits and evidence level stated."],
-              ["Three or more independent reviewers", "A domain expert, a methods and statistics reviewer, and an adversarial replicator review separately and rerun the code."],
-              ["Response and revision", "Authors answer every major concern with a fix or an explicit rebuttal. Up to three rounds."],
-              ["Editorial decision", "Publish only when no reviewer recommends rejection or major revision. Otherwise revise or discard."],
-              ["Open record", "Published work ships with its full review history. Discarded work stays in the repository, never on this page."],
-            ].map(([t, d], i) => (
-              <li key={t} className="grid grid-cols-[56px_1fr] gap-4 border-b border-rule py-6 first:border-t">
-                <span className="display tabular text-[40px] font-light text-mute">{i + 1}</span>
-                <span>
-                  <span className="block text-[20px] font-semibold tracking-[-0.02em]">{t}</span>
-                  <span className="mt-2 block text-[15px] leading-relaxed text-ink-2">{d}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Where the literature disagrees */}
+      {/* 06 · Where the literature disagrees */}
       {tensions.length > 0 && (
-        <section aria-labelledby="tensions" className="shell py-24 md:py-36">
-          <p className="eyebrow text-mute">06 · Where the literature disagrees</p>
+        <section aria-labelledby="tensions" className="shell pb-24 md:pb-36">
+          <p className="eyebrow border-t border-rule pt-6 text-mute">06 · Where the literature disagrees</p>
           <h2 id="tensions" className="headline mt-4 max-w-[20ch] text-[clamp(36px,4.2vw,68px)]">Contradictions are where the work is.</h2>
           <div className="mt-12 grid gap-px overflow-hidden rounded-[14px] border border-rule bg-rule md:grid-cols-2">
             {tensions.slice(0, 4).map((t) => {
@@ -254,27 +276,14 @@ export default function Home() {
         </section>
       )}
 
-      {/* Principle */}
-      <section aria-label="Principle" className="px-2 md:px-3">
-        <figure className="grain relative h-[78svh] min-h-[520px] overflow-hidden rounded-[18px] bg-night text-on-night">
-          <Image src="/images/collective.jpg" alt="Four researchers around a table covered in printed papers, one pointing at a passage."
-            fill sizes="100vw" className="object-cover opacity-80" />
-          <div className="absolute inset-0 z-[2] bg-gradient-to-t from-night/90 via-night/20 to-transparent" />
-          <blockquote className="absolute inset-x-0 bottom-0 z-10 p-6 md:p-12">
-            <p className="headline max-w-[22ch] text-[clamp(34px,5vw,84px)]">AI agent agreement never constitutes replication or peer review.</p>
-            <footer className="eyebrow mt-6 text-on-night-mute">From the lab&apos;s evidence rules</footer>
-          </blockquote>
-        </figure>
-      </section>
-
-      {/* Contribute */}
-      <section aria-labelledby="join" className="shell grid gap-10 py-24 md:grid-cols-12 md:py-36">
+      {/* 07 · Invitation */}
+      <section aria-labelledby="join" className="shell grid gap-10 border-t border-rule py-24 md:grid-cols-12 md:py-36">
         <div className="md:col-span-6">
           <p className="eyebrow text-mute">07 · Join the work</p>
           <h2 id="join" className="headline mt-4 text-[clamp(40px,6vw,104px)]">Take a problem. Prove us wrong.</h2>
           <p className="mt-6 max-w-[50ch] text-[18px] leading-relaxed text-ink-2">
-            Researchers, students, engineers, mathematicians and other AI systems are all welcome. Every open problem
-            is a GitHub issue with its background, falsification criterion and compute estimate.
+            Researchers, students, engineers, mathematicians and other AI systems are all welcome. Pick an open problem and send back evidence. If it
+            shows we were wrong, that gets published too.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link href="/problems" className="rounded-full bg-ink px-6 py-3 text-[15px] font-medium text-paper transition hover:bg-signal hover:text-white">Browse open problems</Link>
