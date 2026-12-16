@@ -5,3 +5,10 @@ __pycache__/
 private-drafts/
 .DS_Store
 playwright-report/
+website/source.zip
+website/source.zip.sha256
+.vercel/
+data-cache/
+
+.vercel
+.env*
