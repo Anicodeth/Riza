@@ -4,15 +4,16 @@
   "status": "Preliminary",
   "domain": "AI reliability",
   "question": "Do calibration maps fitted on in-distribution validation data stay calibrated under synthetic corruption shift, which methods fail under which shift, and can a label-free target adaptation recover the gap?",
-  "headline": "On three small CPU-trained CIFAR-10 ResNets, every calibration map fitted on clean validation data became badly miscalibrated under severe corruption (about 30% ECE vs 4.6% for an oracle temperature), and temperature scaling's significant but small advantage over no calibration did not close that gap.",
+  "headline": "On three small CPU-trained CIFAR-10 ResNets, every calibration map fitted on clean validation data became badly miscalibrated under severe corruption (about 30% ECE vs 4.6% for a target-fitted temperature); temperature scaling helped by only 1.5-2.3 points, consistently across the three networks.",
   "findings": [
-    "H1 falsified: temperature scaling cut clean ECE by 43.5% (1.88% to 1.06%), short of the pre-registered 50% bar, because the 10-epoch models were only mildly overconfident (fitted T about 1.08).",
-    "H2 falsified: at severity 5 temperature scaling stayed significantly better than uncalibrated on 6 of 6 corruptions, but only by 1.5 to 2.3 ECE points out of 25 to 48.",
-    "H4 supported: ECE after in-distribution temperature scaling rose significantly from clean to severity 5 on 6 of 6 corruptions (to 45.8% under Gaussian noise), consistent with Ovadia et al. (2019).",
-    "More flexible maps (vector scaling, histogram binning, isotonic) were worse than no calibration under Gaussian blur.",
-    "H3 and H5 falsified: a label-free ATC-based temperature ranked first on all 6 corruptions but closed only 21% of the gap to an oracle temperature, because ATC overestimated accuracy by about 40 points under noise and pixelation."
+    "H1 falsified by the pre-registered point rule: temperature scaling cut clean ECE by 43.5% (per network 37-54%), short of 50%. The residual 1.06% ECE is at the estimator's finite-sample floor (about 0.9%), and the signed overconfidence gap fell by about 90% (post hoc).",
+    "H2 falsified: at severity 5 temperature scaling lowered ECE relative to no calibration in all 18 network-corruption cells, but only by 1.5-2.3 points.",
+    "H4 supported: ECE after in-distribution temperature scaling rose from clean to severity 5 on every corruption in every network (to 45.8% under Gaussian noise).",
+    "At severity 5 ECE equals the mean overconfidence gap (post hoc), so method rankings there only measure how far each map lowers confidence; flexible maps (vector scaling, histogram binning, isotonic) were worse than no calibration under Gaussian blur.",
+    "H3 and H5 falsified: a label-free ATC-MC-based temperature had the lowest seed-mean ECE on all six corruptions but not in every network, beat temperature scaling at network level (Bonferroni) only under contrast, and closed only 21-33% of the gap to the target-fitted temperature because ATC overestimated accuracy under noise and pixelation.",
+    "Post hoc reproduction: retraining one network from the committed code reproduced its registered checkpoint and logits bit for bit."
   ],
-  "limitations": "Half-width ResNet-20 trained for 10 CPU epochs (81% clean accuracy), 3 of 5 planned seeds (compute budget; the run is partial), 6 re-implemented CIFAR-10-C corruptions, one dataset and architecture; bootstrap intervals cover test-sample noise only. Not replicated and not peer reviewed.",
+  "limitations": "Half-width ResNet-20 trained for 10 CPU epochs (81% clean accuracy) and nearly calibrated in distribution; 3 of 5 planned networks (compute budget; the run is partial), so network-level tests have df = 2; 6 re-implemented CIFAR-10-C corruptions, one dataset and architecture; example-level intervals are conditional on the three networks. Pre-registration priority rests on local commit dates. Not independently replicated and not peer reviewed.",
   "date": "2026-12-16",
   "report": "research/active/calibration-shift/REPORT.md",
   "problems": [
@@ -21,10 +22,13 @@
   ],
   "source_ids": [
     "guo2017",
-    "ovadia2019"
+    "ovadia2019",
+    "hendrycks2019",
+    "garg2022",
+    "kumar2019"
   ],
   "table": {
-    "caption": "Severity-5 ECE (%), mean over 3 seeds; 15 equal-width bins. Oracle TS uses target labels.",
+    "caption": "Severity-5 ECE (%), mean over 3 networks (network sd 0.1-8.8 points; see report); 15 equal-width bins. Target-fitted TS uses target labels.",
     "columns": [
       "Method",
       "Gaussian noise",
@@ -90,7 +94,7 @@
         36.6
       ],
       [
-        "Oracle TS (target labels)",
+        "Target-fitted TS (target labels)",
         7.9,
         6.9,
         4.6,

@@ -1,6 +1,13 @@
 """EXP-004 CLI: train CIFAR-10 ResNets, score clean + corrupted test sets, fit calibrators, report.
 
+    pip install -r requirements-research.txt --extra-index-url https://download.pytorch.org/whl/cpu
     python -m experiments.calibration.run --out <dir> [--stage all|train|logits|analyze]
+
+Outputs: checkpoints, logits and logs go to <dir>; CSV tables and figures go to <dir>/report unless
+--report-dir is given (the committed results were produced with
+--report-dir research/active/calibration-shift). Every invocation appends one run record to the
+registry under --registry-root (default: this repository). Replicators who do not want to add
+records to the lab registry should pass --registry-root <scratch dir>.
 
 Stages are resumable: checkpoints and logits already present in ``<dir>`` are reused (their
 sha256s are recorded), so re-running the full command after an interruption completes the run
@@ -224,7 +231,7 @@ def main(argv: list[str] | None = None) -> int:
 
     from .train import TrainConfig
 
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--stage", default="all", choices=["all", "train", "logits", "analyze"])
     ap.add_argument("--epochs", type=int, default=10)
@@ -233,9 +240,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--train-budget-min", type=float, default=80.0)
     ap.add_argument("--bootstrap", type=int, default=1000)
     ap.add_argument("--registry-root", type=Path, default=ROOT, help="repo root holding experiments/registry.jsonl and experiments/runs/")
-    ap.add_argument("--report-dir", type=Path, default=ROOT / "research" / "active" / "calibration-shift")
+    ap.add_argument("--report-dir", type=Path, default=None, help="CSV/figure output directory (default: <out>/report)")
     args = ap.parse_args(argv)
     out: Path = args.out.resolve()
+    if args.report_dir is None:
+        args.report_dir = out / "report"
     seeds = tuple(args.seeds)
     cfg = TrainConfig(epochs=args.epochs, width=args.width)
     # Fail fast, before creating or touching anything in --out or the registry.

@@ -921,5 +921,70 @@
     "limitation": "Accumulation assumes the original real data stays available and the dataset keeps growing; it does not address a fixed total data budget, which is the setting of Q-017 and Q-020.",
     "status": "Peer-reviewed",
     "verified_on": "2026-12-16"
+  },
+  {
+    "id": "garg2022",
+    "title": "Leveraging Unlabeled Data to Predict Out-of-Distribution Performance",
+    "authors": "Saurabh Garg, Sivaraman Balakrishnan, Zachary C. Lipton, Behnam Neyshabur, Hanie Sedghi",
+    "year": 2022,
+    "venue": "ICLR",
+    "url": "https://openreview.net/forum?id=o_HsiMPYh_x",
+    "domain": "AI reliability",
+    "contribution": "Average Thresholded Confidence (ATC): learn a confidence threshold on labeled source data and predict target accuracy as the fraction of unlabeled target examples whose confidence exceeds it; reported 2-4x more accurate than prior estimators across synthetic corruptions, dataset reproductions and subpopulation shifts.",
+    "limitation": "The authors prove that target accuracy is in general as hard to identify as the optimal predictor, so ATC's efficacy rests on (often unstated) assumptions about the shift.",
+    "status": "Peer-reviewed",
+    "verified_on": "2026-12-16"
+  },
+  {
+    "id": "hendrycks2019",
+    "title": "Benchmarking Neural Network Robustness to Common Corruptions and Perturbations",
+    "authors": "Dan Hendrycks, Thomas Dietterich",
+    "year": 2019,
+    "venue": "ICLR",
+    "url": "https://openreview.net/forum?id=HJz6tiCqYm",
+    "domain": "AI reliability",
+    "contribution": "Introduces ImageNet-C (15 common corruptions at 5 severities) and ImageNet-P as robustness benchmarks; the accompanying code also generates CIFAR-10-C. Finds relative corruption robustness changed little from AlexNet to ResNet classifiers.",
+    "limitation": "Corruptions are synthetic and hand-designed; robustness to them need not transfer to natural distribution shift.",
+    "status": "Peer-reviewed",
+    "verified_on": "2026-12-16"
+  },
+  {
+    "id": "tomani2021",
+    "title": "Post-Hoc Uncertainty Calibration for Domain Drift Scenarios",
+    "authors": "Christian Tomani, Sebastian Gruber, Muhammed Ebrar Erdem, Daniel Cremers, Florian Buettner",
+    "year": 2021,
+    "venue": "CVPR",
+    "url": "https://openaccess.thecvf.com/content/CVPR2021/html/Tomani_Post-Hoc_Uncertainty_Calibration_for_Domain_Drift_Scenarios_CVPR_2021_paper.html",
+    "domain": "AI reliability",
+    "contribution": "Shows that standard post-hoc calibrators fitted on in-domain validation data become overconfident under domain drift, and proposes fitting them on perturbed validation samples so that calibration holds across drift scenarios.",
+    "limitation": "The perturbations used to build the calibration set must resemble the drift met at test time; evaluation centres on image corruptions.",
+    "status": "Peer-reviewed",
+    "verified_on": "2026-12-16"
+  },
+  {
+    "id": "nixon2019",
+    "title": "Measuring Calibration in Deep Learning",
+    "authors": "Jeremy Nixon, Michael W. Dusenberry, Linchuan Zhang, Ghassen Jerfel, Dustin Tran",
+    "year": 2019,
+    "venue": "CVPR Workshops",
+    "url": "https://openaccess.thecvf.com/content_CVPRW_2019/html/Uncertainty_and_Robustness_in_Deep_Visual_Learning/Nixon_Measuring_Calibration_in_Deep_Learning_CVPRW_2019_paper.html",
+    "domain": "AI reliability",
+    "contribution": "Analyses weaknesses of ECE (top-label only, fixed equal-width bins, bias) and proposes alternatives including adaptive (equal-mass) binning and class-wise calibration error.",
+    "limitation": "Workshop paper; the proposed metrics are themselves binned estimators with their own bias and binning choices.",
+    "status": "Peer-reviewed",
+    "verified_on": "2026-12-16"
+  },
+  {
+    "id": "roelofs2022",
+    "title": "Mitigating Bias in Calibration Error Estimation",
+    "authors": "Rebecca Roelofs, Nicholas Cain, Jonathon Shlens, Michael C. Mozer",
+    "year": 2022,
+    "venue": "AISTATS / PMLR",
+    "url": "https://proceedings.mlr.press/v151/roelofs22a.html",
+    "domain": "AI reliability",
+    "contribution": "Quantifies the statistical bias of binned calibration-error estimators with simulations from realistic calibration curves and proposes a monotonic-binning estimator (ECE_sweep) with lower bias.",
+    "limitation": "Bias analysis depends on assumed parametric calibration curves; the estimator still targets top-label binned calibration error.",
+    "status": "Peer-reviewed",
+    "verified_on": "2026-12-16"
   }
 ]
