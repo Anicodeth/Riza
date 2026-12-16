@@ -211,18 +211,22 @@ def trace_powers(Ahat, Ls, mode: str = "auto", probes: int = 64, seed: int = 0):
     return {"tr2L_over_n": out_tr, "one_term": one_term, "mode": mode, "probes": probes if mode == "hutch" else 0}
 
 
-def noise_moment_spectral(lam, U, Ls):
-    """N_2L = (1/n) sum_k lambda_k^{2L} (1 - c_k^2) summed term by term (all terms >= 0).
+def noise_moment_spectral(lam, U, Ls, floor=None):
+    """N_2L = (1/n) sum_k lambda_k^{2L} (1 - c_k^2), evaluated without cancellation.
 
-    Numerically stable replacement for tr(Â^{2L})/n - ||Â^L 1||^2/n^2, which cancels catastrophically
-    when N_2L is far below the lambda = 1 contribution (e.g. regular graphs at large L).
+    Decaying modes (|lambda| < 1) are summed term by term (all terms >= 0). The lambda = 1 eigenspace
+    contributes a constant that is computed ANALYTICALLY when `floor` is given (ud.degree_floor: exactly
+    0 on regular graphs). Otherwise it is computed from the eigenvectors, which leaves a ~1e-16/n rounding
+    floor. The old tr(Â^{2L})/n - ||Â^L 1||^2/n^2 cancels catastrophically when N_2L is far below 1/n.
     """
     np = _np()
     n = U.shape[0]
     c2 = (U.T @ np.ones(n)) ** 2 / n
+    one = np.isclose(lam, 1.0, atol=1e-9)
     w = np.clip(1.0 - c2, 0.0, None)
-    w[np.isclose(lam, 1.0, atol=1e-10)] = np.clip(1.0 - c2[np.isclose(lam, 1.0, atol=1e-10)], 0.0, None)
-    return np.array([float(np.sum(np.abs(lam) ** (2 * L) * w)) / n for L in Ls])
+    const = float(floor) if floor is not None else float(np.sum(w[one])) / n
+    dec = ~one
+    return np.array([const + float(np.sum(np.abs(lam[dec]) ** (2 * L) * w[dec])) / n for L in Ls])
 
 
 def label_moments(Ahat, y, Ls):

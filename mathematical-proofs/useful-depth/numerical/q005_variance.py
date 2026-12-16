@@ -63,11 +63,12 @@ def analyse(name, seed, G, rng):
     lam, U = np.linalg.eigh(Ah.toarray())
     nontriv = np.sort(np.abs(lam))[::-1][1:]          # connected (LCC): exactly one lambda = 1
     lam_star = float(nontriv[0])
-    N2L = ud.noise_moment_spectral(lam, U, LS)        # stable term-by-term sum (no cancellation)
-    V_exact = N2L * n / (n - 1)
     floor, ncomp = ud.degree_floor(A)
-    if floor < 1e-12:                                  # regular graph: floor is exactly 0 up to rounding
+    deg0 = np.asarray(A.sum(axis=1)).ravel()
+    if np.ptp(deg0) == 0:                              # regular graph: the floor is exactly 0
         floor = 0.0
+    N2L = ud.noise_moment_spectral(lam, U, LS, floor=floor)   # stable; lambda=1 part analytic
+    V_exact = N2L * n / (n - 1)
     deg = np.asarray(A.sum(axis=1)).ravel() + 1
     kappa = 1 - np.mean(np.sqrt(deg)) ** 2 / np.mean(deg)
     # Monte Carlo

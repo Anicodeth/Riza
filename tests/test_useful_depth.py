@@ -274,10 +274,14 @@ class NumericTests(unittest.TestCase):
         n = 12   # regular cycle: N_2L at L=60 is ~ (2/3)^120 / n >= 0, far below rounding of the old formula
         A = sp.csr_matrix(([1.0] * (2 * n), (list(range(n)) * 2, [(i + 1) % n for i in range(n)] + [(i - 1) % n for i in range(n)])), shape=(n, n))
         lam, U = np.linalg.eigh(ud.normalized_adjacency(A).toarray())
-        N = ud.noise_moment_spectral(lam, U, [60])[0]
+        N = ud.noise_moment_spectral(lam, U, [60], floor=0.0)[0]
         lam_nt = np.sort(np.abs(lam))[::-1][1]
         self.assertGreater(N, 0)
         self.assertLess(N, 2 * lam_nt ** 120)
+        Nf, _ = ud.degree_floor(self.A)                  # irregular graph: analytic floor == eigenvector floor
+        lam2, U2 = np.linalg.eigh(self.Ah.toarray())
+        self.assertAlmostEqual(ud.noise_moment_spectral(lam2, U2, [200], floor=Nf)[0],
+                               ud.noise_moment_spectral(lam2, U2, [200])[0], places=12)
 
     def test_mean_field_reduces_to_S2_at_L0(self):
         mf = ud.mean_field_J(2000, 20, 0.6, 0.25, [0, 1])
