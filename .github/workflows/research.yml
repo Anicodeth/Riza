@@ -1,0 +1,57 @@
+name: Daily research
+on:
+  schedule:
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+concurrency:
+  group: daily-research
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - name: Discover and run bounded experiments
+        run: python -m lab run --live --output ./run-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-evidence
+          path: run-output/
+          retention-days: 30
+  propose-update:
+    if: vars.LAB_OPEN_REVIEW_PR == 'true'
+    needs: research
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: research-evidence
+          path: review-output
+      - name: Open review PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp -r review-output/experiments/. experiments/
+          cp -r review-output/research-journal/. research-journal/
+          cp -r review-output/website/. website/
+          git config user.name "research-ci[bot]"
+          git config user.email "research-ci[bot]@users.noreply.github.com"
+          git checkout -b "research/daily-${GITHUB_RUN_ID}"
+          git add experiments research-journal website
+          if ! git diff --cached --quiet; then
+            git commit -m "Draft daily research evidence"
+            git push origin HEAD
+            gh pr create --title "Research evidence review: $(date -u +%F)" --body "Automated metadata discovery and registered experiment artifacts. Review provenance, limitations and source status before merge."
+          fi

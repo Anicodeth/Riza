@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Riza Open Research Lab: open, reproducible AI research, evidence, experiments and investigations.">
+<meta name="theme-color" content="#11282c">
+<title>Riza · Open Research Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%2311282c'/%3E%3Cpath d='M10 31V9h12a7 7 0 0 1 0 14H10M19 23l12 8' stroke='%23e6cd83' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to research content</a>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#overview"><span class="mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M10 33V7h12a8 8 0 0 1 0 16H10 M20 23l13 10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span>RIZA<span class="brand-sub">OPEN RESEARCH LAB</span></span></a>
+    <div class="sidebar-section">LABORATORY</div>
+    <nav aria-label="Laboratory navigation">
+      <a data-route="overview" href="#overview"><span class="nav-icon">◈</span> Overview</a>
+      <a data-route="research" href="#research"><span class="nav-icon">⌘</span> Investigations</a>
+      <a data-route="library" href="#library"><span class="nav-icon">▤</span> Literature</a>
+      <a data-route="experiments" href="#experiments"><span class="nav-icon">⌁</span> Experiments</a>
+      <a data-route="problems" href="#problems"><span class="nav-icon">◎</span> Open problems</a>
+      <a data-route="journal" href="#journal"><span class="nav-icon">▧</span> Research journal</a>
+    </nav>
+    <div class="sidebar-section">INSTITUTION</div>
+    <nav aria-label="Institution navigation">
+      <a data-route="methodology" href="#methodology"><span class="nav-icon">≡</span> Methodology</a>
+      <a data-route="contribute" href="#contribute"><span class="nav-icon">↗</span> Contribute</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="open-dot"></span> <span>Open science · v0.1</span><p>Evidence before assertions.</p></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><button id="menu-toggle" aria-label="Toggle navigation" class="menu-toggle" aria-expanded="false">☰</button><div id="breadcrumb">Laboratory <span> / </span> Overview</div><div class="header-actions"><span id="as-of" class="as-of">Loading catalog…</span><button id="global-search" class="search-button" aria-label="Search laboratory"><span>⌕</span> Search <kbd>/</kbd></button></div></header>
+    <main id="main" tabindex="-1"><div id="app" aria-live="polite"><div class="loading">Loading laboratory records…</div></div></main>
+    <footer>RIZA / OPEN RESEARCH LAB <span>Independent research infrastructure. Evidence status is not a publication claim.</span></footer>
+  </div>
+</div>
+<dialog id="detail"><form method="dialog"><button class="close" aria-label="Close details">×</button></form><div id="detail-body"></div></dialog>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ResearchOrganization","name":"Riza Open Research Lab","description":"Open research and reproducible AI experimentation"}</script>
+</body>
+</html>

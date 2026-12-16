@@ -1,0 +1,80 @@
+[
+  {
+    "id": "guo2017",
+    "title": "On Calibration of Modern Neural Networks",
+    "authors": "Chuan Guo, Geoff Pleiss, Yu Sun, Kilian Q. Weinberger",
+    "year": 2017,
+    "venue": "ICML / PMLR",
+    "url": "https://proceedings.mlr.press/v70/guo17a.html",
+    "domain": "AI reliability",
+    "contribution": "Evaluates calibration and a single-parameter post-hoc scaling method.",
+    "limitation": "Study does not establish that calibration transfers across arbitrary distribution shifts.",
+    "status": "Peer-reviewed",
+    "verified_on": "2026-12-16"
+  },
+  {
+    "id": "vaswani2017",
+    "title": "Attention Is All You Need",
+    "authors": "Ashish Vaswani et al.",
+    "year": 2017,
+    "venue": "NeurIPS",
+    "url": "https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html",
+    "domain": "AI architectures",
+    "contribution": "Introduces the Transformer for sequence modeling using attention.",
+    "limitation": "Original translation experiments do not establish the best architecture across long-context or low-resource regimes.",
+    "status": "Peer-reviewed",
+    "verified_on": "2026-12-16"
+  },
+  {
+    "id": "oono2020",
+    "title": "Graph Neural Networks Exponentially Lose Expressive Power for Node Classification",
+    "authors": "Kenta Oono, Taiji Suzuki",
+    "year": 2020,
+    "venue": "ICLR",
+    "url": "https://openreview.net/pdf?id=S1ldO2EFPr",
+    "domain": "Graph learning",
+    "contribution": "Analyzes asymptotic expressive limitations using graph spectral properties.",
+    "limitation": "Theoretical assumptions matter; do not generalize the result to every GNN or attention model.",
+    "status": "Peer-reviewed",
+    "verified_on": "2026-12-16"
+  },
+  {
+    "id": "lake2018",
+    "title": "Generalization without Systematicity: On the Compositional Skills of Sequence-to-Sequence Recurrent Networks",
+    "authors": "Brenden Lake, Marco Baroni",
+    "year": 2018,
+    "venue": "ICML / PMLR",
+    "url": "https://proceedings.mlr.press/v80/lake18a.html",
+    "domain": "Reasoning",
+    "contribution": "Introduces SCAN and evaluates failures of systematic compositional generalization in recurrent models.",
+    "limitation": "Synthetic navigation tasks and RNN baselines cannot settle broader reasoning ability.",
+    "status": "Peer-reviewed",
+    "verified_on": "2026-12-16"
+  },
+  {
+    "id": "shumailov2024",
+    "title": "AI models collapse when trained on recursively generated data",
+    "authors": "Ilia Shumailov et al.",
+    "year": 2024,
+    "venue": "Nature",
+    "url": "https://www.nature.com/articles/s41586-024-07566-y",
+    "domain": "Synthetic data",
+    "contribution": "Investigates degradation under repeated learning from generated datasets.",
+    "limitation": "The outcome depends on data replacement, models and sampling; mixing real and generated data warrants separate tests.",
+    "status": "Peer-reviewed",
+    "verified_on": "2026-12-16"
+  },
+  {
+    "id": "shumailov2025",
+    "title": "Author Correction: AI models collapse when trained on recursively generated data",
+    "authors": "Ilia Shumailov et al.",
+    "year": 2025,
+    "venue": "Nature",
+    "url": "https://www.nature.com/articles/s41586-025-08905-3",
+    "domain": "Synthetic data",
+    "contribution": "Publisher correction associated with the 2024 model-collapse paper.",
+    "limitation": "Consult correction alongside the original paper before quantitative reproduction.",
+    "status": "Publisher correction",
+    "verified_on": "2026-12-16"
+  }
+]

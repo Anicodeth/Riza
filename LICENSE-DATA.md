@@ -1,0 +1,1 @@
+Original lab-authored research notes and generated synthetic research results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Third-party publication titles, metadata and links do not grant rights to underlying papers, datasets, model weights or other materials. Review original license before redistribution.

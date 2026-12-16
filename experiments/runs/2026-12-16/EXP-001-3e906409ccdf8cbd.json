@@ -1,0 +1,256 @@
+{
+  "config": {
+    "ece_bins": 10,
+    "logit_multiplier": 2.5,
+    "shift_factor": 0.45,
+    "shift_n": 2400,
+    "temperature_grid": [
+      0.25,
+      4.0,
+      0.025
+    ],
+    "test_n": 2400,
+    "validation_n": 1200
+  },
+  "domain": "AI reliability",
+  "falsification": "Scaling fails to improve held-out mean NLL, or improves IID while harming shifted NLL.",
+  "id": "EXP-001",
+  "limitations": "Synthetic binary data; temperature grid; no trained neural network. This is a mechanism probe, not a reproduction of the paper's datasets or reported benchmark.",
+  "method": "Binary synthetic logits with known overconfidence. Tune temperature on separate validation data by minimum negative log likelihood. Evaluate held-out IID and shifted labels over five seeds.",
+  "metrics": {
+    "baseline": {
+      "accuracy": {
+        "mean": 0.72975,
+        "sd": 0.00483764175789999
+      },
+      "brier": {
+        "mean": 0.1983491686532418,
+        "sd": 0.005940713337836089
+      },
+      "ece": {
+        "mean": 0.13682883526077716,
+        "sd": 0.007731143191580802
+      },
+      "nll": {
+        "mean": 0.6721496847246674,
+        "sd": 0.025812690407658486
+      }
+    },
+    "scaled": {
+      "accuracy": {
+        "mean": 0.72975,
+        "sd": 0.00483764175789999
+      },
+      "brier": {
+        "mean": 0.17714761293232895,
+        "sd": 0.0038434125984198875
+      },
+      "ece": {
+        "mean": 0.016994505981367113,
+        "sd": 0.007145725724081447
+      },
+      "nll": {
+        "mean": 0.5285196164968129,
+        "sd": 0.009987376994747634
+      }
+    },
+    "shift_baseline": {
+      "accuracy": {
+        "mean": 0.62975,
+        "sd": 0.010819702963677987
+      },
+      "brier": {
+        "mean": 0.288094911708442,
+        "sd": 0.008474047747451054
+      },
+      "ece": {
+        "mean": 0.2344836755197187,
+        "sd": 0.013829771741012655
+      },
+      "nll": {
+        "mean": 1.088962377077817,
+        "sd": 0.036820269955560564
+      }
+    },
+    "shift_scaled": {
+      "accuracy": {
+        "mean": 0.62975,
+        "sd": 0.010819702963677987
+      },
+      "brier": {
+        "mean": 0.23897648135642569,
+        "sd": 0.005668290729757358
+      },
+      "ece": {
+        "mean": 0.09919499609857715,
+        "sd": 0.015955313523246632
+      },
+      "nll": {
+        "mean": 0.6894811699005794,
+        "sd": 0.01647792464964364
+      }
+    }
+  },
+  "provenance": {
+    "commit": "uncommitted",
+    "experiment_code_sha256": "0e8d68256a2a5bf73f8b4ba1e589d3cbb5d1ec958213acef661f4f30efa9473a",
+    "lab_version": "0.1.0",
+    "platform": "Linux",
+    "python": "3.12.16",
+    "run_day": "2026-12-16"
+  },
+  "runs": [
+    {
+      "baseline": {
+        "accuracy": 0.7316666666666667,
+        "brier": 0.19629198127469616,
+        "ece": 0.1327266296216924,
+        "nll": 0.6564966996393568
+      },
+      "scaled": {
+        "accuracy": 0.7316666666666667,
+        "brier": 0.1752351144859878,
+        "ece": 0.010653935773703414,
+        "nll": 0.5227137157876431
+      },
+      "seed": 11,
+      "shift_baseline": {
+        "accuracy": 0.6191666666666666,
+        "brier": 0.29457018887183756,
+        "ece": 0.24639633048200324,
+        "nll": 1.1137016362186944
+      },
+      "shift_scaled": {
+        "accuracy": 0.6191666666666666,
+        "brier": 0.24139845762073753,
+        "ece": 0.1071029718053137,
+        "nll": 0.6933656630559453
+      },
+      "temperature": 2.6750000000000003
+    },
+    {
+      "baseline": {
+        "accuracy": 0.7295833333333334,
+        "brier": 0.2050991649298207,
+        "ece": 0.139963000026891,
+        "nll": 0.7003107987704671
+      },
+      "scaled": {
+        "accuracy": 0.7295833333333334,
+        "brier": 0.18248803826027446,
+        "ece": 0.007868316537359732,
+        "nll": 0.5412552147235129
+      },
+      "seed": 23,
+      "shift_baseline": {
+        "accuracy": 0.6470833333333333,
+        "brier": 0.2745014118044609,
+        "ece": 0.21340692021428417,
+        "nll": 1.0259120487269338
+      },
+      "shift_scaled": {
+        "accuracy": 0.6470833333333333,
+        "brier": 0.23002959471822218,
+        "ece": 0.0748333504417158,
+        "nll": 0.6643368484682781
+      },
+      "temperature": 2.6750000000000003
+    },
+    {
+      "baseline": {
+        "accuracy": 0.7225,
+        "brier": 0.2027525323808042,
+        "ece": 0.1463485904008379,
+        "nll": 0.6970521696274409
+      },
+      "scaled": {
+        "accuracy": 0.7225,
+        "brier": 0.17945068254089377,
+        "ece": 0.021733227326843334,
+        "nll": 0.5365811212511098
+      },
+      "seed": 37,
+      "shift_baseline": {
+        "accuracy": 0.62875,
+        "brier": 0.29477337254773406,
+        "ece": 0.23932391910423814,
+        "nll": 1.1143711589915655
+      },
+      "shift_scaled": {
+        "accuracy": 0.62875,
+        "brier": 0.2454947538640331,
+        "ece": 0.11678653457858802,
+        "nll": 0.7099058377696017
+      },
+      "temperature": 2.45
+    },
+    {
+      "baseline": {
+        "accuracy": 0.7291666666666666,
+        "brier": 0.1977135010214243,
+        "ece": 0.1390813613087225,
+        "nll": 0.6658380231163276
+      },
+      "scaled": {
+        "accuracy": 0.7291666666666666,
+        "brier": 0.1758919591842518,
+        "ece": 0.022972747093250187,
+        "nll": 0.5246108607731818
+      },
+      "seed": 53,
+      "shift_baseline": {
+        "accuracy": 0.6225,
+        "brier": 0.29112788281718205,
+        "ece": 0.24519351465507208,
+        "nll": 1.1027180933804455
+      },
+      "shift_scaled": {
+        "accuracy": 0.6225,
+        "brier": 0.23873748733862077,
+        "ece": 0.10373256068912329,
+        "nll": 0.6866394548080786
+      },
+      "temperature": 2.7
+    },
+    {
+      "baseline": {
+        "accuracy": 0.7358333333333333,
+        "brier": 0.18988866365946364,
+        "ece": 0.12602459494574197,
+        "nll": 0.6410507324697449
+      },
+      "scaled": {
+        "accuracy": 0.7358333333333333,
+        "brier": 0.17267227019023684,
+        "ece": 0.021744303175678895,
+        "nll": 0.5174371699486168
+      },
+      "seed": 71,
+      "shift_baseline": {
+        "accuracy": 0.63125,
+        "brier": 0.2855017025009954,
+        "ece": 0.2280976931429958,
+        "nll": 1.088108948071446
+      },
+      "shift_scaled": {
+        "accuracy": 0.63125,
+        "brier": 0.23922211324051484,
+        "ece": 0.09351956297814494,
+        "nll": 0.6931580454009935
+      },
+      "temperature": 2.6
+    }
+  ],
+  "seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "source_ids": [
+    "guo2017"
+  ],
+  "status": "Preliminary",
+  "title": "Temperature scaling under distribution shift"
+}

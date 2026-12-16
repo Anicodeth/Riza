@@ -1,0 +1,31 @@
+{
+  "artifacts": [
+    {
+      "path": "experiments/runs/2026-12-16/EXP-001-c29ef035c89fb69d.json",
+      "sha256": "6646151074e300feb335f88f34357139529b8227f0280d9a26d0a821c8142085"
+    },
+    {
+      "path": "experiments/runs/2026-12-16/EXP-002-86388e284eab4d24.json",
+      "sha256": "28c1f410f7b853924b57db1e495e7e93eff28be9721ec43e1f0a9e252b2147a0"
+    }
+  ],
+  "date": "2026-12-16",
+  "focus_problem": "Q-007",
+  "focus_question": "Does attention avoid collapse independently of residuals and normalization?",
+  "limitations": "No independent replication or peer review performed. Discovery status is recorded separately.",
+  "next_steps": [
+    "Ablate attention, residual, normalization under matched parameters.",
+    "Repeat calibration on a trained model with locked validation/test split.",
+    "Test graph diffusion on irregular graphs and trained GNN baselines.",
+    "Verify full-text metadata before promoting new source candidates."
+  ],
+  "retrospective": "Separate method probes from dataset-level replications; retain raw runs and uncertainty; explicitly record unsuccessful source and agent calls.",
+  "status": {
+    "agent_mode": "disabled",
+    "discovery": "curated sources only",
+    "focus_problem": "Q-007",
+    "mode": "offline"
+  },
+  "summary": "Executed two CPU mechanism probes with five seeds each. IID NLL: 0.6721 → 0.5285.",
+  "title": "Mechanism probes and evidence audit"
+}

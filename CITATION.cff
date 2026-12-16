@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite the specific archived report, experiment artifact and version used. This repository is an initial infrastructure release."
+title: Riza Open Research Lab
+version: 0.1.0
+date-released: 2026-12-16
+authors:
+  - name: Riza Open Research Lab contributors
+license: MIT
+type: software

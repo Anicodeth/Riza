@@ -1,0 +1,1330 @@
+{
+  "artifact_manifest": [
+    {
+      "path": "experiments/runs/2026-12-16/EXP-001-c29ef035c89fb69d.json",
+      "sha256": "6646151074e300feb335f88f34357139529b8227f0280d9a26d0a821c8142085"
+    },
+    {
+      "path": "experiments/runs/2026-12-16/EXP-002-86388e284eab4d24.json",
+      "sha256": "28c1f410f7b853924b57db1e495e7e93eff28be9721ec43e1f0a9e252b2147a0"
+    }
+  ],
+  "counts": {
+    "curated_papers": 5,
+    "experiments": 2,
+    "independent_replications": 0,
+    "investigations": 5,
+    "open_problems": 20,
+    "papers": 6
+  },
+  "experiments": [
+    {
+      "config": {
+        "ece_bins": 10,
+        "logit_multiplier": 2.5,
+        "shift_factor": 0.45,
+        "shift_n": 2400,
+        "temperature_grid": [
+          0.25,
+          4.0,
+          0.025
+        ],
+        "test_n": 2400,
+        "validation_n": 1200
+      },
+      "domain": "AI reliability",
+      "falsification": "Scaling fails to improve held-out mean NLL, or improves IID while harming shifted NLL.",
+      "id": "EXP-001",
+      "limitations": "Synthetic binary data; temperature grid; no trained neural network. This is a mechanism probe, not a reproduction of the paper's datasets or reported benchmark.",
+      "method": "Binary synthetic logits with known overconfidence. Tune temperature on separate validation data by minimum negative log likelihood. Evaluate held-out IID and shifted labels over five seeds.",
+      "metrics": {
+        "baseline": {
+          "accuracy": {
+            "mean": 0.72975,
+            "sd": 0.00483764175789999
+          },
+          "brier": {
+            "mean": 0.1983491686532418,
+            "sd": 0.005940713337836089
+          },
+          "ece": {
+            "mean": 0.13682883526077716,
+            "sd": 0.007731143191580802
+          },
+          "nll": {
+            "mean": 0.6721496847246674,
+            "sd": 0.025812690407658486
+          }
+        },
+        "scaled": {
+          "accuracy": {
+            "mean": 0.72975,
+            "sd": 0.00483764175789999
+          },
+          "brier": {
+            "mean": 0.17714761293232895,
+            "sd": 0.0038434125984198875
+          },
+          "ece": {
+            "mean": 0.016994505981367113,
+            "sd": 0.007145725724081447
+          },
+          "nll": {
+            "mean": 0.5285196164968129,
+            "sd": 0.009987376994747634
+          }
+        },
+        "shift_baseline": {
+          "accuracy": {
+            "mean": 0.62975,
+            "sd": 0.010819702963677987
+          },
+          "brier": {
+            "mean": 0.288094911708442,
+            "sd": 0.008474047747451054
+          },
+          "ece": {
+            "mean": 0.2344836755197187,
+            "sd": 0.013829771741012655
+          },
+          "nll": {
+            "mean": 1.088962377077817,
+            "sd": 0.036820269955560564
+          }
+        },
+        "shift_scaled": {
+          "accuracy": {
+            "mean": 0.62975,
+            "sd": 0.010819702963677987
+          },
+          "brier": {
+            "mean": 0.23897648135642569,
+            "sd": 0.005668290729757358
+          },
+          "ece": {
+            "mean": 0.09919499609857715,
+            "sd": 0.015955313523246632
+          },
+          "nll": {
+            "mean": 0.6894811699005794,
+            "sd": 0.01647792464964364
+          }
+        }
+      },
+      "provenance": {
+        "commit": "56db544cf807fe6e9bf77e0b7e8d9622e38c9399",
+        "experiment_code_sha256": "0e8d68256a2a5bf73f8b4ba1e589d3cbb5d1ec958213acef661f4f30efa9473a",
+        "lab_version": "0.1.0",
+        "platform": "Linux",
+        "python": "3.12.16",
+        "run_day": "2026-12-16"
+      },
+      "runs": [
+        {
+          "baseline": {
+            "accuracy": 0.7316666666666667,
+            "brier": 0.19629198127469616,
+            "ece": 0.1327266296216924,
+            "nll": 0.6564966996393568
+          },
+          "scaled": {
+            "accuracy": 0.7316666666666667,
+            "brier": 0.1752351144859878,
+            "ece": 0.010653935773703414,
+            "nll": 0.5227137157876431
+          },
+          "seed": 11,
+          "shift_baseline": {
+            "accuracy": 0.6191666666666666,
+            "brier": 0.29457018887183756,
+            "ece": 0.24639633048200324,
+            "nll": 1.1137016362186944
+          },
+          "shift_scaled": {
+            "accuracy": 0.6191666666666666,
+            "brier": 0.24139845762073753,
+            "ece": 0.1071029718053137,
+            "nll": 0.6933656630559453
+          },
+          "temperature": 2.6750000000000003
+        },
+        {
+          "baseline": {
+            "accuracy": 0.7295833333333334,
+            "brier": 0.2050991649298207,
+            "ece": 0.139963000026891,
+            "nll": 0.7003107987704671
+          },
+          "scaled": {
+            "accuracy": 0.7295833333333334,
+            "brier": 0.18248803826027446,
+            "ece": 0.007868316537359732,
+            "nll": 0.5412552147235129
+          },
+          "seed": 23,
+          "shift_baseline": {
+            "accuracy": 0.6470833333333333,
+            "brier": 0.2745014118044609,
+            "ece": 0.21340692021428417,
+            "nll": 1.0259120487269338
+          },
+          "shift_scaled": {
+            "accuracy": 0.6470833333333333,
+            "brier": 0.23002959471822218,
+            "ece": 0.0748333504417158,
+            "nll": 0.6643368484682781
+          },
+          "temperature": 2.6750000000000003
+        },
+        {
+          "baseline": {
+            "accuracy": 0.7225,
+            "brier": 0.2027525323808042,
+            "ece": 0.1463485904008379,
+            "nll": 0.6970521696274409
+          },
+          "scaled": {
+            "accuracy": 0.7225,
+            "brier": 0.17945068254089377,
+            "ece": 0.021733227326843334,
+            "nll": 0.5365811212511098
+          },
+          "seed": 37,
+          "shift_baseline": {
+            "accuracy": 0.62875,
+            "brier": 0.29477337254773406,
+            "ece": 0.23932391910423814,
+            "nll": 1.1143711589915655
+          },
+          "shift_scaled": {
+            "accuracy": 0.62875,
+            "brier": 0.2454947538640331,
+            "ece": 0.11678653457858802,
+            "nll": 0.7099058377696017
+          },
+          "temperature": 2.45
+        },
+        {
+          "baseline": {
+            "accuracy": 0.7291666666666666,
+            "brier": 0.1977135010214243,
+            "ece": 0.1390813613087225,
+            "nll": 0.6658380231163276
+          },
+          "scaled": {
+            "accuracy": 0.7291666666666666,
+            "brier": 0.1758919591842518,
+            "ece": 0.022972747093250187,
+            "nll": 0.5246108607731818
+          },
+          "seed": 53,
+          "shift_baseline": {
+            "accuracy": 0.6225,
+            "brier": 0.29112788281718205,
+            "ece": 0.24519351465507208,
+            "nll": 1.1027180933804455
+          },
+          "shift_scaled": {
+            "accuracy": 0.6225,
+            "brier": 0.23873748733862077,
+            "ece": 0.10373256068912329,
+            "nll": 0.6866394548080786
+          },
+          "temperature": 2.7
+        },
+        {
+          "baseline": {
+            "accuracy": 0.7358333333333333,
+            "brier": 0.18988866365946364,
+            "ece": 0.12602459494574197,
+            "nll": 0.6410507324697449
+          },
+          "scaled": {
+            "accuracy": 0.7358333333333333,
+            "brier": 0.17267227019023684,
+            "ece": 0.021744303175678895,
+            "nll": 0.5174371699486168
+          },
+          "seed": 71,
+          "shift_baseline": {
+            "accuracy": 0.63125,
+            "brier": 0.2855017025009954,
+            "ece": 0.2280976931429958,
+            "nll": 1.088108948071446
+          },
+          "shift_scaled": {
+            "accuracy": 0.63125,
+            "brier": 0.23922211324051484,
+            "ece": 0.09351956297814494,
+            "nll": 0.6931580454009935
+          },
+          "temperature": 2.6
+        }
+      ],
+      "seeds": [
+        11,
+        23,
+        37,
+        53,
+        71
+      ],
+      "source_ids": [
+        "guo2017"
+      ],
+      "status": "Preliminary",
+      "title": "Temperature scaling under distribution shift"
+    },
+    {
+      "config": {
+        "depths": [
+          0,
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "nodes": 40,
+        "skip_values": [
+          0,
+          0.15
+        ]
+      },
+      "domain": "Graph learning",
+      "falsification": "Feature variance does not decay with plain diffusion, or residual fails to retain more variance at depth 64.",
+      "id": "EXP-002",
+      "limitations": "Linear scalar diffusion, synthetic regular graph, no learning or attention; not a full GNN or original benchmark replication.",
+      "method": "Repeated normalized averaging on a 40-node cycle with self loops; compare plain propagation to 0.15 initial-feature residual. Five independent random initial signals.",
+      "provenance": {
+        "commit": "56db544cf807fe6e9bf77e0b7e8d9622e38c9399",
+        "experiment_code_sha256": "0e8d68256a2a5bf73f8b4ba1e589d3cbb5d1ec958213acef661f4f30efa9473a",
+        "lab_version": "0.1.0",
+        "platform": "Linux",
+        "python": "3.12.16",
+        "run_day": "2026-12-16"
+      },
+      "runs": [
+        {
+          "depth": 0,
+          "method": "Plain diffusion",
+          "seed": 11,
+          "variance_ratio": 1.0
+        },
+        {
+          "depth": 1,
+          "method": "Plain diffusion",
+          "seed": 11,
+          "variance_ratio": 0.3269542667884261
+        },
+        {
+          "depth": 2,
+          "method": "Plain diffusion",
+          "seed": 11,
+          "variance_ratio": 0.19983043251095722
+        },
+        {
+          "depth": 4,
+          "method": "Plain diffusion",
+          "seed": 11,
+          "variance_ratio": 0.11945175425360822
+        },
+        {
+          "depth": 8,
+          "method": "Plain diffusion",
+          "seed": 11,
+          "variance_ratio": 0.06333663714661704
+        },
+        {
+          "depth": 16,
+          "method": "Plain diffusion",
+          "seed": 11,
+          "variance_ratio": 0.027338327135764753
+        },
+        {
+          "depth": 32,
+          "method": "Plain diffusion",
+          "seed": 11,
+          "variance_ratio": 0.011712836233196638
+        },
+        {
+          "depth": 64,
+          "method": "Plain diffusion",
+          "seed": 11,
+          "variance_ratio": 0.005350157373411356
+        },
+        {
+          "depth": 0,
+          "method": "Initial residual",
+          "seed": 11,
+          "variance_ratio": 1.0
+        },
+        {
+          "depth": 1,
+          "method": "Initial residual",
+          "seed": 11,
+          "variance_ratio": 0.35066694676907667
+        },
+        {
+          "depth": 2,
+          "method": "Initial residual",
+          "seed": 11,
+          "variance_ratio": 0.2602024609090805
+        },
+        {
+          "depth": 4,
+          "method": "Initial residual",
+          "seed": 11,
+          "variance_ratio": 0.19280439086112783
+        },
+        {
+          "depth": 8,
+          "method": "Initial residual",
+          "seed": 11,
+          "variance_ratio": 0.1600598145562971
+        },
+        {
+          "depth": 16,
+          "method": "Initial residual",
+          "seed": 11,
+          "variance_ratio": 0.1488713548474716
+        },
+        {
+          "depth": 32,
+          "method": "Initial residual",
+          "seed": 11,
+          "variance_ratio": 0.1473328028230941
+        },
+        {
+          "depth": 64,
+          "method": "Initial residual",
+          "seed": 11,
+          "variance_ratio": 0.1472960069446583
+        },
+        {
+          "depth": 0,
+          "method": "Plain diffusion",
+          "seed": 23,
+          "variance_ratio": 1.0
+        },
+        {
+          "depth": 1,
+          "method": "Plain diffusion",
+          "seed": 23,
+          "variance_ratio": 0.44054083273182476
+        },
+        {
+          "depth": 2,
+          "method": "Plain diffusion",
+          "seed": 23,
+          "variance_ratio": 0.315398169549168
+        },
+        {
+          "depth": 4,
+          "method": "Plain diffusion",
+          "seed": 23,
+          "variance_ratio": 0.20945468314483756
+        },
+        {
+          "depth": 8,
+          "method": "Plain diffusion",
+          "seed": 23,
+          "variance_ratio": 0.12817403145011239
+        },
+        {
+          "depth": 16,
+          "method": "Plain diffusion",
+          "seed": 23,
+          "variance_ratio": 0.07840654251087455
+        },
+        {
+          "depth": 32,
+          "method": "Plain diffusion",
+          "seed": 23,
+          "variance_ratio": 0.05176538150777761
+        },
+        {
+          "depth": 64,
+          "method": "Plain diffusion",
+          "seed": 23,
+          "variance_ratio": 0.02998821059028173
+        },
+        {
+          "depth": 0,
+          "method": "Initial residual",
+          "seed": 23,
+          "variance_ratio": 1.0
+        },
+        {
+          "depth": 1,
+          "method": "Initial residual",
+          "seed": 23,
+          "variance_ratio": 0.4522660632855538
+        },
+        {
+          "depth": 2,
+          "method": "Initial residual",
+          "seed": 23,
+          "variance_ratio": 0.37158015337318046
+        },
+        {
+          "depth": 4,
+          "method": "Initial residual",
+          "seed": 23,
+          "variance_ratio": 0.2928720786800567
+        },
+        {
+          "depth": 8,
+          "method": "Initial residual",
+          "seed": 23,
+          "variance_ratio": 0.24695664168208578
+        },
+        {
+          "depth": 16,
+          "method": "Initial residual",
+          "seed": 23,
+          "variance_ratio": 0.2310177259795532
+        },
+        {
+          "depth": 32,
+          "method": "Initial residual",
+          "seed": 23,
+          "variance_ratio": 0.22887898963396458
+        },
+        {
+          "depth": 64,
+          "method": "Initial residual",
+          "seed": 23,
+          "variance_ratio": 0.2288194738406309
+        },
+        {
+          "depth": 0,
+          "method": "Plain diffusion",
+          "seed": 37,
+          "variance_ratio": 1.0
+        },
+        {
+          "depth": 1,
+          "method": "Plain diffusion",
+          "seed": 37,
+          "variance_ratio": 0.323254780691331
+        },
+        {
+          "depth": 2,
+          "method": "Plain diffusion",
+          "seed": 37,
+          "variance_ratio": 0.24310794509465153
+        },
+        {
+          "depth": 4,
+          "method": "Plain diffusion",
+          "seed": 37,
+          "variance_ratio": 0.19451993309803345
+        },
+        {
+          "depth": 8,
+          "method": "Plain diffusion",
+          "seed": 37,
+          "variance_ratio": 0.1513653518455825
+        },
+        {
+          "depth": 16,
+          "method": "Plain diffusion",
+          "seed": 37,
+          "variance_ratio": 0.11030980890512206
+        },
+        {
+          "depth": 32,
+          "method": "Plain diffusion",
+          "seed": 37,
+          "variance_ratio": 0.07050642308139066
+        },
+        {
+          "depth": 64,
+          "method": "Plain diffusion",
+          "seed": 37,
+          "variance_ratio": 0.03672113597159708
+        },
+        {
+          "depth": 0,
+          "method": "Initial residual",
+          "seed": 37,
+          "variance_ratio": 1.0
+        },
+        {
+          "depth": 1,
+          "method": "Initial residual",
+          "seed": 37,
+          "variance_ratio": 0.33787743090942607
+        },
+        {
+          "depth": 2,
+          "method": "Initial residual",
+          "seed": 37,
+          "variance_ratio": 0.28485106117922465
+        },
+        {
+          "depth": 4,
+          "method": "Initial residual",
+          "seed": 37,
+          "variance_ratio": 0.2445318490174626
+        },
+        {
+          "depth": 8,
+          "method": "Initial residual",
+          "seed": 37,
+          "variance_ratio": 0.2224291951075239
+        },
+        {
+          "depth": 16,
+          "method": "Initial residual",
+          "seed": 37,
+          "variance_ratio": 0.21301800930829304
+        },
+        {
+          "depth": 32,
+          "method": "Initial residual",
+          "seed": 37,
+          "variance_ratio": 0.21116097253935504
+        },
+        {
+          "depth": 64,
+          "method": "Initial residual",
+          "seed": 37,
+          "variance_ratio": 0.2110756963994478
+        },
+        {
+          "depth": 0,
+          "method": "Plain diffusion",
+          "seed": 53,
+          "variance_ratio": 1.0
+        },
+        {
+          "depth": 1,
+          "method": "Plain diffusion",
+          "seed": 53,
+          "variance_ratio": 0.41959869949975465
+        },
+        {
+          "depth": 2,
+          "method": "Plain diffusion",
+          "seed": 53,
+          "variance_ratio": 0.26288855679352946
+        },
+        {
+          "depth": 4,
+          "method": "Plain diffusion",
+          "seed": 53,
+          "variance_ratio": 0.14189878502072606
+        },
+        {
+          "depth": 8,
+          "method": "Plain diffusion",
+          "seed": 53,
+          "variance_ratio": 0.07637074795098077
+        },
+        {
+          "depth": 16,
+          "method": "Plain diffusion",
+          "seed": 53,
+          "variance_ratio": 0.04434806766985113
+        },
+        {
+          "depth": 32,
+          "method": "Plain diffusion",
+          "seed": 53,
+          "variance_ratio": 0.026273693515205105
+        },
+        {
+          "depth": 64,
+          "method": "Plain diffusion",
+          "seed": 53,
+          "variance_ratio": 0.01436814801868551
+        },
+        {
+          "depth": 0,
+          "method": "Initial residual",
+          "seed": 53,
+          "variance_ratio": 1.0
+        },
+        {
+          "depth": 1,
+          "method": "Initial residual",
+          "seed": 53,
+          "variance_ratio": 0.4539772983398864
+        },
+        {
+          "depth": 2,
+          "method": "Initial residual",
+          "seed": 53,
+          "variance_ratio": 0.3354521606701116
+        },
+        {
+          "depth": 4,
+          "method": "Initial residual",
+          "seed": 53,
+          "variance_ratio": 0.24036876114619282
+        },
+        {
+          "depth": 8,
+          "method": "Initial residual",
+          "seed": 53,
+          "variance_ratio": 0.19482340959372213
+        },
+        {
+          "depth": 16,
+          "method": "Initial residual",
+          "seed": 53,
+          "variance_ratio": 0.1830068426569414
+        },
+        {
+          "depth": 32,
+          "method": "Initial residual",
+          "seed": 53,
+          "variance_ratio": 0.18162632212154317
+        },
+        {
+          "depth": 64,
+          "method": "Initial residual",
+          "seed": 53,
+          "variance_ratio": 0.18158542443456607
+        },
+        {
+          "depth": 0,
+          "method": "Plain diffusion",
+          "seed": 71,
+          "variance_ratio": 1.0
+        },
+        {
+          "depth": 1,
+          "method": "Plain diffusion",
+          "seed": 71,
+          "variance_ratio": 0.24561869653911725
+        },
+        {
+          "depth": 2,
+          "method": "Plain diffusion",
+          "seed": 71,
+          "variance_ratio": 0.14016820865712462
+        },
+        {
+          "depth": 4,
+          "method": "Plain diffusion",
+          "seed": 71,
+          "variance_ratio": 0.07708934791541582
+        },
+        {
+          "depth": 8,
+          "method": "Plain diffusion",
+          "seed": 71,
+          "variance_ratio": 0.042998297684273136
+        },
+        {
+          "depth": 16,
+          "method": "Plain diffusion",
+          "seed": 71,
+          "variance_ratio": 0.02416199841169575
+        },
+        {
+          "depth": 32,
+          "method": "Plain diffusion",
+          "seed": 71,
+          "variance_ratio": 0.010922236186968559
+        },
+        {
+          "depth": 64,
+          "method": "Plain diffusion",
+          "seed": 71,
+          "variance_ratio": 0.003723142935190062
+        },
+        {
+          "depth": 0,
+          "method": "Initial residual",
+          "seed": 71,
+          "variance_ratio": 1.0
+        },
+        {
+          "depth": 1,
+          "method": "Initial residual",
+          "seed": 71,
+          "variance_ratio": 0.25432229895879244
+        },
+        {
+          "depth": 2,
+          "method": "Initial residual",
+          "seed": 71,
+          "variance_ratio": 0.19101918951258345
+        },
+        {
+          "depth": 4,
+          "method": "Initial residual",
+          "seed": 71,
+          "variance_ratio": 0.13748366805237952
+        },
+        {
+          "depth": 8,
+          "method": "Initial residual",
+          "seed": 71,
+          "variance_ratio": 0.11413577256366132
+        },
+        {
+          "depth": 16,
+          "method": "Initial residual",
+          "seed": 71,
+          "variance_ratio": 0.10781583371895964
+        },
+        {
+          "depth": 32,
+          "method": "Initial residual",
+          "seed": 71,
+          "variance_ratio": 0.10699116984654598
+        },
+        {
+          "depth": 64,
+          "method": "Initial residual",
+          "seed": 71,
+          "variance_ratio": 0.10696180967142245
+        }
+      ],
+      "seeds": [
+        11,
+        23,
+        37,
+        53,
+        71
+      ],
+      "series": [
+        {
+          "depth": 0,
+          "mean": 1.0,
+          "method": "Plain diffusion",
+          "sd": 0.0
+        },
+        {
+          "depth": 0,
+          "mean": 1.0,
+          "method": "Initial residual",
+          "sd": 0.0
+        },
+        {
+          "depth": 1,
+          "mean": 0.35119345525009077,
+          "method": "Plain diffusion",
+          "sd": 0.07933531492024895
+        },
+        {
+          "depth": 1,
+          "mean": 0.3698220076525471,
+          "method": "Initial residual",
+          "sd": 0.08456756220469182
+        },
+        {
+          "depth": 2,
+          "mean": 0.23227866252108617,
+          "method": "Plain diffusion",
+          "sd": 0.06614437765002186
+        },
+        {
+          "depth": 2,
+          "mean": 0.28862100512883615,
+          "method": "Initial residual",
+          "sd": 0.06968378210046552
+        },
+        {
+          "depth": 4,
+          "mean": 0.14848290068652423,
+          "method": "Plain diffusion",
+          "sd": 0.05436028888120743
+        },
+        {
+          "depth": 4,
+          "mean": 0.2216121495514439,
+          "method": "Initial residual",
+          "sd": 0.058869748091956595
+        },
+        {
+          "depth": 8,
+          "mean": 0.09244901321551316,
+          "method": "Plain diffusion",
+          "sd": 0.04554894676685888
+        },
+        {
+          "depth": 8,
+          "mean": 0.18768096670065804,
+          "method": "Initial residual",
+          "sd": 0.052306508053087265
+        },
+        {
+          "depth": 16,
+          "mean": 0.05691294892666165,
+          "method": "Plain diffusion",
+          "sd": 0.036804749949662444
+        },
+        {
+          "depth": 16,
+          "mean": 0.17674595330224377,
+          "method": "Initial residual",
+          "sd": 0.04956975064678036
+        },
+        {
+          "depth": 32,
+          "mean": 0.03423611410490771,
+          "method": "Plain diffusion",
+          "sd": 0.026158390719982456
+        },
+        {
+          "depth": 32,
+          "mean": 0.17519805139290057,
+          "method": "Initial residual",
+          "sd": 0.04910434873950397
+        },
+        {
+          "depth": 64,
+          "mean": 0.01803015897783315,
+          "method": "Plain diffusion",
+          "sd": 0.014758311999894332
+        },
+        {
+          "depth": 64,
+          "mean": 0.1751476822581451,
+          "method": "Initial residual",
+          "sd": 0.049086548499365314
+        }
+      ],
+      "source_ids": [
+        "oono2020"
+      ],
+      "status": "Preliminary",
+      "title": "Depth and representation collapse in graph diffusion"
+    }
+  ],
+  "journal": [
+    {
+      "artifacts": [
+        {
+          "path": "experiments/runs/2026-12-16/EXP-001-c29ef035c89fb69d.json",
+          "sha256": "6646151074e300feb335f88f34357139529b8227f0280d9a26d0a821c8142085"
+        },
+        {
+          "path": "experiments/runs/2026-12-16/EXP-002-86388e284eab4d24.json",
+          "sha256": "28c1f410f7b853924b57db1e495e7e93eff28be9721ec43e1f0a9e252b2147a0"
+        }
+      ],
+      "date": "2026-12-16",
+      "focus_problem": "Q-007",
+      "focus_question": "Does attention avoid collapse independently of residuals and normalization?",
+      "limitations": "No independent replication or peer review performed. Discovery status is recorded separately.",
+      "next_steps": [
+        "Ablate attention, residual, normalization under matched parameters.",
+        "Repeat calibration on a trained model with locked validation/test split.",
+        "Test graph diffusion on irregular graphs and trained GNN baselines.",
+        "Verify full-text metadata before promoting new source candidates."
+      ],
+      "retrospective": "Separate method probes from dataset-level replications; retain raw runs and uncertainty; explicitly record unsuccessful source and agent calls.",
+      "status": {
+        "agent_mode": "disabled",
+        "discovery": "curated sources only",
+        "focus_problem": "Q-007",
+        "mode": "offline"
+      },
+      "summary": "Executed two CPU mechanism probes with five seeds each. IID NLL: 0.6721 → 0.5285.",
+      "title": "Mechanism probes and evidence audit"
+    }
+  ],
+  "lab": {
+    "as_of": "2026-12-16",
+    "description": "An open research institution for reproducible AI science.",
+    "name": "Riza Open Research Lab",
+    "version": "0.1.0"
+  },
+  "papers": [
+    {
+      "authors": "Chuan Guo, Geoff Pleiss, Yu Sun, Kilian Q. Weinberger",
+      "contribution": "Evaluates calibration and a single-parameter post-hoc scaling method.",
+      "domain": "AI reliability",
+      "id": "guo2017",
+      "limitation": "Study does not establish that calibration transfers across arbitrary distribution shifts.",
+      "status": "Peer-reviewed",
+      "title": "On Calibration of Modern Neural Networks",
+      "url": "https://proceedings.mlr.press/v70/guo17a.html",
+      "venue": "ICML / PMLR",
+      "verified_on": "2026-12-16",
+      "year": 2017
+    },
+    {
+      "authors": "Ashish Vaswani et al.",
+      "contribution": "Introduces the Transformer for sequence modeling using attention.",
+      "domain": "AI architectures",
+      "id": "vaswani2017",
+      "limitation": "Original translation experiments do not establish the best architecture across long-context or low-resource regimes.",
+      "status": "Peer-reviewed",
+      "title": "Attention Is All You Need",
+      "url": "https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html",
+      "venue": "NeurIPS",
+      "verified_on": "2026-12-16",
+      "year": 2017
+    },
+    {
+      "authors": "Kenta Oono, Taiji Suzuki",
+      "contribution": "Analyzes asymptotic expressive limitations using graph spectral properties.",
+      "domain": "Graph learning",
+      "id": "oono2020",
+      "limitation": "Theoretical assumptions matter; do not generalize the result to every GNN or attention model.",
+      "status": "Peer-reviewed",
+      "title": "Graph Neural Networks Exponentially Lose Expressive Power for Node Classification",
+      "url": "https://openreview.net/pdf?id=S1ldO2EFPr",
+      "venue": "ICLR",
+      "verified_on": "2026-12-16",
+      "year": 2020
+    },
+    {
+      "authors": "Brenden Lake, Marco Baroni",
+      "contribution": "Introduces SCAN and evaluates failures of systematic compositional generalization in recurrent models.",
+      "domain": "Reasoning",
+      "id": "lake2018",
+      "limitation": "Synthetic navigation tasks and RNN baselines cannot settle broader reasoning ability.",
+      "status": "Peer-reviewed",
+      "title": "Generalization without Systematicity: On the Compositional Skills of Sequence-to-Sequence Recurrent Networks",
+      "url": "https://proceedings.mlr.press/v80/lake18a.html",
+      "venue": "ICML / PMLR",
+      "verified_on": "2026-12-16",
+      "year": 2018
+    },
+    {
+      "authors": "Ilia Shumailov et al.",
+      "contribution": "Investigates degradation under repeated learning from generated datasets.",
+      "domain": "Synthetic data",
+      "id": "shumailov2024",
+      "limitation": "The outcome depends on data replacement, models and sampling; mixing real and generated data warrants separate tests.",
+      "status": "Peer-reviewed",
+      "title": "AI models collapse when trained on recursively generated data",
+      "url": "https://www.nature.com/articles/s41586-024-07566-y",
+      "venue": "Nature",
+      "verified_on": "2026-12-16",
+      "year": 2024
+    },
+    {
+      "authors": "Ilia Shumailov et al.",
+      "contribution": "Publisher correction associated with the 2024 model-collapse paper.",
+      "domain": "Synthetic data",
+      "id": "shumailov2025",
+      "limitation": "Consult correction alongside the original paper before quantitative reproduction.",
+      "status": "Publisher correction",
+      "title": "Author Correction: AI models collapse when trained on recursively generated data",
+      "url": "https://www.nature.com/articles/s41586-025-08905-3",
+      "venue": "Nature",
+      "verified_on": "2026-12-16",
+      "year": 2025
+    }
+  ],
+  "problems": [
+    {
+      "domain": "AI reliability",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if improvement is not robust across seeds and splits.",
+      "id": "Q-001",
+      "method": "Compare NLL across controlled shift severities and held-out domains.",
+      "priority": "High",
+      "question": "When does temperature scaling break as the target distribution changes?",
+      "source_id": "guo2017",
+      "status": "Open",
+      "title": "Shift-aware calibration"
+    },
+    {
+      "domain": "AI reliability",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if oracle gap is not improved beyond trivial baselines.",
+      "id": "Q-002",
+      "method": "Compare unsupervised and supervised oracle recalibration under label and covariate shift.",
+      "priority": "Normal",
+      "question": "Can unlabeled target features identify a useful recalibration strategy?",
+      "source_id": "guo2017",
+      "status": "Open",
+      "title": "Calibration without target labels"
+    },
+    {
+      "domain": "AI reliability",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if area under risk-coverage is not improved.",
+      "id": "Q-003",
+      "method": "Plot risk-coverage curves against entropy and confidence baselines.",
+      "priority": "Normal",
+      "question": "Does calibrated uncertainty improve abstention at matched task difficulty?",
+      "source_id": "guo2017",
+      "status": "Open",
+      "title": "Selective prediction"
+    },
+    {
+      "domain": "AI reliability",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if improvements vanish at equal compute.",
+      "id": "Q-004",
+      "method": "Different seeds, separate validation and test sets, paired uncertainty intervals.",
+      "priority": "Normal",
+      "question": "Can ensemble disagreement distinguish errors from ambiguity at matched compute?",
+      "source_id": "guo2017",
+      "status": "Open",
+      "title": "Confidence versus correctness"
+    },
+    {
+      "domain": "Graph learning",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if proposed relation fails under controlled graph families.",
+      "id": "Q-005",
+      "method": "Vary cycle, grid, expander and irregular graphs, hold propagation fixed.",
+      "priority": "High",
+      "question": "How does spectral gap predict feature variance loss?",
+      "source_id": "oono2020",
+      "status": "Open",
+      "title": "Spectral conditions for collapse"
+    },
+    {
+      "domain": "Graph learning",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if preserved variance does not correlate with useful signal.",
+      "id": "Q-006",
+      "method": "Train matched GCN variants and measure classification and variance.",
+      "priority": "Normal",
+      "question": "Can initial residual preserve class-relevant rather than arbitrary features?",
+      "source_id": "oono2020",
+      "status": "Open",
+      "title": "Useful depth beyond smoothing"
+    },
+    {
+      "domain": "Graph learning",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if improvements are explained by residuals alone.",
+      "id": "Q-007",
+      "method": "Ablate attention, residual, normalization under matched parameters.",
+      "priority": "Normal",
+      "question": "Does attention avoid collapse independently of residuals and normalization?",
+      "source_id": "oono2020",
+      "status": "Open",
+      "title": "Attention and oversmoothing"
+    },
+    {
+      "domain": "Graph learning",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if performance advantage reverses across held-out graph families.",
+      "id": "Q-008",
+      "method": "Generate controlled class homophily and topology; compare graph baselines.",
+      "priority": "Normal",
+      "question": "When do deeper propagation layers help disassortative graphs?",
+      "source_id": "oono2020",
+      "status": "Open",
+      "title": "Heterophily-aware depth"
+    },
+    {
+      "domain": "Reasoning",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if gains disappear under token relabeling.",
+      "id": "Q-009",
+      "method": "Use SCAN compositional and length splits; match model budget.",
+      "priority": "High",
+      "question": "Can reusable operators improve systematically held-out compositions?",
+      "source_id": "lake2018",
+      "status": "Open",
+      "title": "Compositional generalization"
+    },
+    {
+      "domain": "Reasoning",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if errors do not correspond to the predicted compositional distinctions.",
+      "id": "Q-010",
+      "method": "Generate paired commands differing in one operator; categorize errors.",
+      "priority": "Normal",
+      "question": "Can minimal contrast pairs expose systematic operator confusion?",
+      "source_id": "lake2018",
+      "status": "Open",
+      "title": "Distribution of reasoning errors"
+    },
+    {
+      "domain": "Reasoning",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if chance or retrieval baselines match performance.",
+      "id": "Q-011",
+      "method": "Train on one lexicon; evaluate randomized lexicons without leakage.",
+      "priority": "Normal",
+      "question": "Can learned operation representations transfer to a novel vocabulary?",
+      "source_id": "lake2018",
+      "status": "Open",
+      "title": "Abstraction transfer"
+    },
+    {
+      "domain": "Reasoning",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if gain occurs only when extra inference budget is allowed.",
+      "id": "Q-012",
+      "method": "Compare verified selection with matched sampling and oracle verifier.",
+      "priority": "Normal",
+      "question": "Does a deterministic symbolic verifier improve generalization at equal inference cost?",
+      "source_id": "lake2018",
+      "status": "Open",
+      "title": "Verifier-assisted generation"
+    },
+    {
+      "domain": "AI architectures",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if memory savings sacrifice retrieval outside tolerance.",
+      "id": "Q-013",
+      "method": "Synthetic associative retrieval; benchmark exact attention and bounded memory.",
+      "priority": "High",
+      "question": "What memory-size and sequence-length tradeoffs preserve retrieval?",
+      "source_id": "vaswani2017",
+      "status": "Open",
+      "title": "Bounded sequence memory"
+    },
+    {
+      "domain": "AI architectures",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if no quality-cost crossover is observed.",
+      "id": "Q-014",
+      "method": "Profile wall time, memory and model accuracy across length buckets.",
+      "priority": "Normal",
+      "question": "Where does recurrence become more compute efficient at comparable accuracy?",
+      "source_id": "vaswani2017",
+      "status": "Open",
+      "title": "Recurrent versus attention"
+    },
+    {
+      "domain": "AI architectures",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if gains fail across two task families.",
+      "id": "Q-015",
+      "method": "Compare positional methods on held-out longer sequence lengths.",
+      "priority": "Normal",
+      "question": "Which position representation is best under extrapolation?",
+      "source_id": "vaswani2017",
+      "status": "Open",
+      "title": "Attention mechanism ablation"
+    },
+    {
+      "domain": "AI architectures",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if cost-matched quality does not exceed fixed computation.",
+      "id": "Q-016",
+      "method": "Control FLOPs and compare static and adaptive compute schedules.",
+      "priority": "Normal",
+      "question": "Can per-token compute budgets improve quality-cost tradeoffs?",
+      "source_id": "vaswani2017",
+      "status": "Open",
+      "title": "Adaptive computation"
+    },
+    {
+      "domain": "Synthetic data",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if rare-mode decay persists under tested mixing schedules.",
+      "id": "Q-017",
+      "method": "Controlled mixtures and repeated generation; estimate component mass.",
+      "priority": "High",
+      "question": "How much real data is needed to preserve tail modes in recursive generation?",
+      "source_id": "shumailov2024",
+      "status": "Open",
+      "title": "Rare-mode retention"
+    },
+    {
+      "domain": "Synthetic data",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if predicted compounding differs from simulated behavior.",
+      "id": "Q-018",
+      "method": "Simulate perturbed sampling distributions and track KL divergence.",
+      "priority": "Normal",
+      "question": "How do small generation biases compound across generations?",
+      "source_id": "shumailov2024",
+      "status": "Open",
+      "title": "Error accumulation"
+    },
+    {
+      "domain": "Synthetic data",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if no metric predicts held-out generation degradation.",
+      "id": "Q-019",
+      "method": "Compare coverage, distance and downstream accuracy at fixed sample count.",
+      "priority": "Normal",
+      "question": "Which diversity metric predicts downstream performance loss?",
+      "source_id": "shumailov2024",
+      "status": "Open",
+      "title": "Diversity metrics"
+    },
+    {
+      "domain": "Synthetic data",
+      "estimate": "CPU pilot first; accelerator only after baseline",
+      "falsification": "Reject if gains disappear under equal sample budgets.",
+      "id": "Q-020",
+      "method": "Compare random, confidence-only and diversity-aware selection.",
+      "priority": "Normal",
+      "question": "Does rare-mode-aware filtering prevent recursive collapse at fixed real-data budget?",
+      "source_id": "shumailov2024",
+      "status": "Open",
+      "title": "Selective synthetic filtering"
+    }
+  ],
+  "projects": [
+    {
+      "domain": "AI reliability",
+      "evidence_status": "Preliminary",
+      "experiment_id": "EXP-001",
+      "falsification": "If scaling worsens held-out NLL under shift, reject general transfer.",
+      "id": "R-001",
+      "method": "Measure held-out NLL, Brier score, ECE, accuracy across shifts; compare global and group calibration.",
+      "next_step": "Extend from synthetic logits to trained classifiers; compare adaptive methods on held-out domains.",
+      "question": "Does validation-fitted temperature scaling remain effective as conditional label probabilities change?",
+      "source_id": "guo2017",
+      "stage": "Active",
+      "title": "Reliable confidence under shift"
+    },
+    {
+      "domain": "Graph learning",
+      "evidence_status": "Preliminary",
+      "experiment_id": "EXP-002",
+      "falsification": "If residual/attention does not consistently preserve useful signal, reject general depth claim.",
+      "id": "R-002",
+      "method": "Use matched parameter budgets and examine variance, Dirichlet energy and classification accuracy.",
+      "next_step": "Repeat with irregular graph topologies; train GCN, GAT and initial-residual baselines.",
+      "question": "Which graph spectra and residual mechanisms preserve discriminative features as depth increases?",
+      "source_id": "oono2020",
+      "stage": "Active",
+      "title": "Depth without representation collapse"
+    },
+    {
+      "domain": "Reasoning",
+      "evidence_status": "Preliminary",
+      "experiment_id": "",
+      "falsification": "No improvement across held-out split families or gains vanish under vocabulary relabeling.",
+      "id": "R-003",
+      "method": "Use SCAN held-out compositional and length splits; compare parameter-matched baselines.",
+      "next_step": "Implement reproducible SCAN dataset and tests for split leakage.",
+      "question": "Can explicit operation composition improve systematic generalization without task-specific shortcuts?",
+      "source_id": "lake2018",
+      "stage": "Planned",
+      "title": "Systematic compositional generalization"
+    },
+    {
+      "domain": "AI architectures",
+      "evidence_status": "Preliminary",
+      "experiment_id": "",
+      "falsification": "No statistically meaningful cost-quality improvement at matched budgets.",
+      "id": "R-004",
+      "method": "Compare exact attention with sliding and recurrent memory on controlled synthetic sequences.",
+      "next_step": "Define FLOP/memory accounting and generate controlled sequence tasks.",
+      "question": "Can bounded-memory mechanisms preserve long-context retrieval at fixed compute budgets?",
+      "source_id": "vaswani2017",
+      "stage": "Planned",
+      "title": "Efficient sequence memory"
+    },
+    {
+      "domain": "Synthetic data",
+      "evidence_status": "Preliminary",
+      "experiment_id": "",
+      "falsification": "Rare-mode loss persists or does not depend on real-data mixture under matched conditions.",
+      "id": "R-005",
+      "method": "Study repeated density estimation with fixed total sample budgets and varied real-data mixture.",
+      "next_step": "Implement mixture-of-Gaussians simulation, then review the author correction.",
+      "question": "What real-data mixing fraction prevents loss of rare modes over iterative training?",
+      "source_id": "shumailov2024",
+      "stage": "Planned",
+      "title": "Synthetic distribution retention"
+    }
+  ]
+}

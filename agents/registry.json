@@ -1,0 +1,37 @@
+{
+  "policy": "Independent consultations; draft outputs only; no execution; model configuration optional.",
+  "roles": {
+    "ml_scientist": "Propose a precise novel hypothesis and competitive baselines.",
+    "neuroscientist": "Suggest mechanisms from neuroscience as testable analogies, not asserted equivalences.",
+    "replication_scientist": "Design an independent reproduction and acceptance criteria.",
+    "research_engineer": "Propose a minimal executable experiment plan and resource estimate.",
+    "research_librarian": "Identify missing source metadata; only refer to provided source IDs.",
+    "scientific_editor": "Separate claims from speculation and improve scientific clarity.",
+    "skeptical_reviewer": "Independently identify unsupported assumptions and strong alternative explanations.",
+    "statistician": "Identify confounders, split leakage, uncertainty and falsification criteria.",
+    "systems_engineer": "Analyze complexity, resource costs and reproducibility.",
+    "theoretical_mathematician": "Examine the formal problem, assumptions and counterexamples. Do not claim proofs without a certificate."
+  },
+  "swarms": {
+    "discovery": [
+      "research_librarian"
+    ],
+    "engineering": [
+      "research_engineer",
+      "systems_engineer"
+    ],
+    "publication": [
+      "scientific_editor"
+    ],
+    "research": [
+      "theoretical_mathematician",
+      "ml_scientist",
+      "neuroscientist"
+    ],
+    "verification": [
+      "statistician",
+      "skeptical_reviewer",
+      "replication_scientist"
+    ]
+  }
+}

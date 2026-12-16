@@ -1,0 +1,29 @@
+name: Research investigation
+description: Propose a reproducible investigation of an open problem
+title: "[Research] "
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question and original sources
+      description: Link the original research and identify the limitation.
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Hypothesis, method, baselines and dataset splits
+    validations:
+      required: true
+  - type: textarea
+    id: falsification
+    attributes:
+      label: Falsification criteria, uncertainty and deliverables
+    validations:
+      required: true
+  - type: textarea
+    id: resources
+    attributes:
+      label: Compute budget and dependencies
+    validations:
+      required: true

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "R-001",
+    "title": "Reliable confidence under shift",
+    "domain": "AI reliability",
+    "stage": "Active",
+    "source_id": "guo2017",
+    "question": "Does validation-fitted temperature scaling remain effective as conditional label probabilities change?",
+    "method": "Measure held-out NLL, Brier score, ECE, accuracy across shifts; compare global and group calibration.",
+    "falsification": "If scaling worsens held-out NLL under shift, reject general transfer.",
+    "experiment_id": "EXP-001",
+    "next_step": "Extend from synthetic logits to trained classifiers; compare adaptive methods on held-out domains.",
+    "evidence_status": "Preliminary"
+  },
+  {
+    "id": "R-002",
+    "title": "Depth without representation collapse",
+    "domain": "Graph learning",
+    "stage": "Active",
+    "source_id": "oono2020",
+    "question": "Which graph spectra and residual mechanisms preserve discriminative features as depth increases?",
+    "method": "Use matched parameter budgets and examine variance, Dirichlet energy and classification accuracy.",
+    "falsification": "If residual/attention does not consistently preserve useful signal, reject general depth claim.",
+    "experiment_id": "EXP-002",
+    "next_step": "Repeat with irregular graph topologies; train GCN, GAT and initial-residual baselines.",
+    "evidence_status": "Preliminary"
+  },
+  {
+    "id": "R-003",
+    "title": "Systematic compositional generalization",
+    "domain": "Reasoning",
+    "stage": "Planned",
+    "source_id": "lake2018",
+    "question": "Can explicit operation composition improve systematic generalization without task-specific shortcuts?",
+    "method": "Use SCAN held-out compositional and length splits; compare parameter-matched baselines.",
+    "falsification": "No improvement across held-out split families or gains vanish under vocabulary relabeling.",
+    "experiment_id": "",
+    "next_step": "Implement reproducible SCAN dataset and tests for split leakage.",
+    "evidence_status": "Preliminary"
+  },
+  {
+    "id": "R-004",
+    "title": "Efficient sequence memory",
+    "domain": "AI architectures",
+    "stage": "Planned",
+    "source_id": "vaswani2017",
+    "question": "Can bounded-memory mechanisms preserve long-context retrieval at fixed compute budgets?",
+    "method": "Compare exact attention with sliding and recurrent memory on controlled synthetic sequences.",
+    "falsification": "No statistically meaningful cost-quality improvement at matched budgets.",
+    "experiment_id": "",
+    "next_step": "Define FLOP/memory accounting and generate controlled sequence tasks.",
+    "evidence_status": "Preliminary"
+  },
+  {
+    "id": "R-005",
+    "title": "Synthetic distribution retention",
+    "domain": "Synthetic data",
+    "stage": "Planned",
+    "source_id": "shumailov2024",
+    "question": "What real-data mixing fraction prevents loss of rare modes over iterative training?",
+    "method": "Study repeated density estimation with fixed total sample budgets and varied real-data mixture.",
+    "falsification": "Rare-mode loss persists or does not depend on real-data mixture under matched conditions.",
+    "experiment_id": "",
+    "next_step": "Implement mixture-of-Gaussians simulation, then review the author correction.",
+    "evidence_status": "Preliminary"
+  }
+]
