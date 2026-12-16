@@ -368,7 +368,7 @@ def main(argv: list[str] | None = None) -> Path:
     rerun = set(args.models.split(",")) if args.models else None
     if rerun:
         jobs = [j for j in jobs if j["model"] in rerun]
-    reused, reused_from = [], None
+    reused, reused_from, inherited_not_run = [], None, []
     if args.reuse:
         if not rerun:
             ap.error("--reuse needs --models")
@@ -382,6 +382,9 @@ def main(argv: list[str] | None = None) -> Path:
                        "models_copied": sorted({r["model"] for r in old["result"]["runs"]} - rerun)}
         reused = [{"job": {**r, "reused": True}, "result": r, "ok": True}
                   for r in old["result"]["runs"] if r["model"] not in rerun]
+        # cells the earlier run never reached stay missing in the combined record
+        inherited_not_run = [{**j, "inherited_from_reuse": True}
+                             for j in old["result"].get("not_run", []) if j["model"] not in rerun]
     prov = provenance(argv)
     datasets = dataset_records(ds)
     from lab.registry import Dataset, Registry
@@ -401,6 +404,7 @@ def main(argv: list[str] | None = None) -> Path:
                               "budget_minutes": args.budget_min},
                       datasets=refs, packages=["torch", "numpy", "scipy"]) as run:
         fresh, failed, not_run, wall = execute(jobs, overrides, args.workers, args.budget_min * 60)
+        not_run = not_run + inherited_not_run
         done = reused + fresh
         record = {"id": args.exp, **text, "provenance": prov, "datasets": datasets, "config": configs,
                   "overrides": overrides, "workers": args.workers, "budget_minutes": args.budget_min,
@@ -424,8 +428,8 @@ def main(argv: list[str] | None = None) -> Path:
         for r in failed:
             run.note_failure(f"{r['job']}: {r['error']}", seed=r["job"]["seed"], kind="job")
         if not_run:
-            run.mark_partial(f"{len(not_run)} of {len(jobs)} planned jobs not started within the "
-                             f"{args.budget_min} min budget (listed in result.not_run)")
+            run.mark_partial(f"{len(not_run)} planned jobs not started (this run's budget, or inherited "
+                             f"from --reuse; listed in result.not_run)")
         run.add_limitation(text["limitations"])
         run.attach_result(_finite_only(record))
     print(f"artifact: {run.path}")
