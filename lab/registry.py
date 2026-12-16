@@ -103,7 +103,9 @@ def git_state(cwd: Path = ROOT) -> GitState:
                               text=True, timeout=10)
         if head.returncode != 0:
             return GitState("unknown", None)
-        status = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"],
+        # The registry's own outputs are excluded, so a run does not mark later runs dirty.
+        status = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no", "--", ":(top)",
+                                 f":(top,exclude){INDEX.as_posix()}", f":(top,exclude){RUNS.as_posix()}"],
                                 cwd=cwd, capture_output=True, text=True, timeout=10)
         dirty = bool(status.stdout.strip()) if status.returncode == 0 else None
         return GitState(head.stdout.strip(), dirty)
@@ -207,6 +209,42 @@ class _MemoryProbe:
         return None
 
 
+def _check_summary(value: Any, what: str) -> None:
+    """Uncertainty summaries: finite reals, ints, strings, None, and lists/dicts of those."""
+    if value is None or isinstance(value, str):
+        return
+    if isinstance(value, bool):
+        raise ValueError(f"{what} must not be a boolean")
+    if isinstance(value, (int, float)):
+        if isinstance(value, float) and not math.isfinite(value):
+            raise ValueError(f"{what} must be finite")
+        return
+    if isinstance(value, (list, tuple)):
+        for i, v in enumerate(value):
+            _check_summary(v, f"{what}[{i}]")
+        return
+    if isinstance(value, dict):
+        for k, v in value.items():
+            if not isinstance(k, str):
+                raise ValueError(f"{what}: keys must be strings")
+            _check_summary(v, f"{what}.{k}")
+        return
+    raise ValueError(f"{what} has unsupported type {type(value).__name__}")
+
+
+def _jsonable(value: Any) -> Any:
+    """Last-resort conversion used only when a record would otherwise fail to serialize."""
+    if isinstance(value, float) and not math.isfinite(value):
+        return repr(value)
+    if value is None or isinstance(value, (str, int, float, bool)):
+        return value
+    if isinstance(value, dict):
+        return {str(k): _jsonable(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple, set, frozenset)):
+        return [_jsonable(v) for v in value]
+    return repr(value)
+
+
 def _finite(value: Any, what: str) -> float | int:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise TypeError(f"{what} must be a real number")
@@ -253,7 +291,13 @@ class Run:
         self.metrics.append(entry)
 
     def set_uncertainty(self, name: str, **summary: Any) -> None:
-        """E.g. ``set_uncertainty("nll", mean=.., sd=.., n=5, method="sd across seeds")``."""
+        """E.g. ``set_uncertainty("nll", mean=.., sd=.., n=5, method="sd across seeds")``.
+
+        Values must be finite reals, ints, strings or None (or lists/dicts of those); anything
+        else raises ValueError immediately, inside the ``with`` block, so the run is recorded
+        as failed rather than breaking serialization at exit.
+        """
+        _check_summary(summary, f"uncertainty {name!r}")
         self.uncertainty[name] = summary
 
     def note_failure(self, message: str, *, seed: int | None = None, kind: str = "note") -> None:
@@ -281,17 +325,14 @@ class Registry:
     def __init__(self, root: Path = ROOT, *, code_root: Path = ROOT) -> None:
         self.root = Path(root).resolve()
         self.code_root = code_root
-        self._git: GitState | None = None
 
     @property
     def index_path(self) -> Path:
         return self.root / INDEX
 
     def git(self) -> GitState:
-        # Sampled once per registry so a pipeline's later runs see the same tree state.
-        if self._git is None:
-            self._git = git_state(self.code_root)
-        return self._git
+        """Current commit and dirty flag; sampled fresh on every call (no caching)."""
+        return git_state(self.code_root)
 
     @contextmanager
     def run(self, experiment_id: str, *, hypothesis: str | None = None,
@@ -304,6 +345,7 @@ class Registry:
         day = day or dt.date.today().isoformat()
         dt.date.fromisoformat(day)
         started = _now()
+        git = self.git()  # sampled at entry: the state the run's code was loaded from
         probe = _MemoryProbe(memory)
         probe.start()
         t0 = time.perf_counter()
@@ -315,15 +357,17 @@ class Registry:
             wall = time.perf_counter() - t0
             run.failures.append({"kind": "exception", "type": type(exc).__name__, "message": str(exc),
                                  "traceback": traceback.format_exc(limit=20)})
-            self._commit(run, "failed", day, started, wall, probe.stop(), probe.source)
+            try:
+                self._commit(run, "failed", git, day, started, wall, probe.stop(), probe.source)
+            except Exception as commit_exc:  # never mask the experiment's own exception
+                exc.add_note(f"lab.registry: {commit_exc}")
             raise
         wall = time.perf_counter() - t0
         status: Status = run.forced_status or ("partial" if run.failures else "completed")
-        self._commit(run, status, day, started, wall, probe.stop(), probe.source)
+        self._commit(run, status, git, day, started, wall, probe.stop(), probe.source)
 
-    def _commit(self, run: Run, status: Status, day: str, started: str, wall: float,
+    def _commit(self, run: Run, status: Status, git: GitState, day: str, started: str, wall: float,
                 peak: int | None, peak_source: str) -> None:
-        git = self.git()
         record = {
             "schema": SCHEMA, "run_uuid": uuid.uuid4().hex,
             "experiment_id": run.experiment_id, "title": run.title,
@@ -338,7 +382,17 @@ class Registry:
             "status": status, "failures": run.failures, "limitations": run.limitations,
             "started_at": started, "finished_at": _now(), "result": run.result,
         }
-        data = canonical_bytes(record)
+        serialization_error: ValueError | TypeError | None = None
+        try:
+            data = canonical_bytes(record)
+        except (ValueError, TypeError) as e:
+            # E.g. NaN in config or a non-JSON object in the result: keep the evidence, mark it failed.
+            serialization_error = e
+            record["status"] = status = "failed"
+            record["failures"] = list(record["failures"]) + [
+                {"kind": "serialization", "type": type(e).__name__, "message": str(e)}]
+            record = _jsonable(record)
+            data = canonical_bytes(record)
         digest = hashlib.sha256(data).hexdigest()
         rel = RUNS / day / f"{run.experiment_id}-{digest[:16]}.json"
         path = self.root / rel
@@ -351,6 +405,9 @@ class Registry:
         self._append({"id": run.experiment_id, "path": rel.as_posix(), "sha256": digest,
                       "status": status, "commit": git.commit, "created_at": record["finished_at"]})
         run.record, run.path, run.sha256 = record, path, digest
+        if serialization_error is not None:
+            raise ValueError("run recorded as failed: record was not JSON-serializable "
+                             f"({serialization_error})") from serialization_error
 
     def _append(self, entry: Mapping[str, Any]) -> None:
         self.index_path.parent.mkdir(parents=True, exist_ok=True)

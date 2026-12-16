@@ -96,6 +96,82 @@ class RegistryTests(unittest.TestCase):
             with self.reg.run("../escape"):
                 pass
 
+    def test_non_finite_uncertainty_fails_inside_block_and_is_recorded(self):
+        with self.assertRaises(ValueError):
+            with self.reg.run("EXP-904", day="2026-12-16") as run:
+                run.set_uncertainty("nll", mean=0.5, sd=float("nan"), n=5)
+        [line] = self.reg.entries()
+        self.assertEqual(line["status"], "failed")
+        rec = json.loads((self.root / line["path"]).read_text(encoding="utf-8"))
+        self.assertEqual(rec["uncertainty"], {})
+        self.assertIn("finite", rec["failures"][-1]["message"])
+        self.assertEqual(self.reg.verify(), [])
+        with self.reg.run("EXP-905", day="2026-12-16") as run:
+            run.set_uncertainty("nll", mean=0.5, ci95=[0.4, 0.6], n=5, method="BCa", extra=None)
+            for bad in ({"sd": float("inf")}, {"ci95": [0.1, float("nan")]}, {"flag": True}, {"obj": object()}):
+                with self.assertRaises(ValueError):
+                    run.set_uncertainty("x", **bad)
+        self.assertEqual(self.reg.entries()[-1]["status"], "completed")
+
+    def test_original_exception_preserved_when_record_unserializable(self):
+        # NaN in config bypasses call-time checks; the run must still be recorded and the
+        # experiment's own exception must reach the caller unmasked.
+        with self.assertRaises(KeyError) as ctx:
+            with self.reg.run("EXP-906", day="2026-12-16", config={"lr": float("nan")}) as run:
+                run.attach_result({"obj": object()})
+                raise KeyError("boom")
+        self.assertEqual(ctx.exception.args, ("boom",))
+        self.assertTrue(any("lab.registry" in n for n in getattr(ctx.exception, "__notes__", [])))
+        [line] = self.reg.entries()
+        self.assertEqual(line["status"], "failed")
+        rec = json.loads((self.root / line["path"]).read_text(encoding="utf-8"))
+        self.assertEqual([f["type"] for f in rec["failures"]], ["KeyError", "ValueError"])
+        self.assertEqual(rec["config"]["lr"], "nan")
+        self.assertEqual(self.reg.verify(), [])
+
+    def test_unserializable_completed_run_is_recorded_as_failed(self):
+        with self.assertRaises(ValueError):
+            with self.reg.run("EXP-907", day="2026-12-16") as run:
+                run.attach_result({"value": float("inf")})
+        self.assertEqual(self.reg.entries()[0]["status"], "failed")
+
+    def test_git_state_sampled_per_run(self):
+        repo = self.root / "code"
+        repo.mkdir()
+        def git(*args):
+            subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.org", *args],
+                           cwd=repo, check=True, capture_output=True)
+        git("init", "-q")
+        (repo / "model.py").write_text("x = 1\n", encoding="utf-8")
+        git("add", "model.py")
+        git("commit", "-q", "-m", "one")
+        reg = Registry(self.root / "out", code_root=repo)  # one long-lived registry
+        def record():
+            with reg.run("EXP-908", day="2026-12-16", memory="off") as run:
+                pass
+            return run.record["git"]
+        first = record()
+        self.assertFalse(first["dirty"])
+        (repo / "model.py").write_text("x = 2\n", encoding="utf-8")
+        second = record()
+        self.assertTrue(second["dirty"])
+        self.assertEqual(second["commit"], first["commit"])
+        git("commit", "-q", "-am", "two")
+        third = record()
+        self.assertFalse(third["dirty"])
+        self.assertNotEqual(third["commit"], first["commit"])
+        # Registry outputs inside the code tree never make the tree dirty.
+        reg_in_tree = Registry(repo, code_root=repo)
+        (repo / "experiments").mkdir()
+        (repo / "experiments/registry.jsonl").write_text("", encoding="utf-8")
+        git("add", "experiments/registry.jsonl")
+        git("commit", "-q", "-m", "index")
+        with reg_in_tree.run("EXP-909", day="2026-12-16", memory="off"):
+            pass
+        with reg_in_tree.run("EXP-909", day="2026-12-16", memory="off") as run:
+            pass
+        self.assertFalse(run.record["git"]["dirty"])
+
     def test_verify_detects_tampering_and_missing(self):
         run = self.run_ok()
         self.assertEqual(self.reg.verify(), [])

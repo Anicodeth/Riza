@@ -42,6 +42,7 @@ On exit the record is written and indexed. Rules:
 | Block finishes, no failures noted | `completed` | record + index line |
 | Block finishes after `run.note_failure(...)` or `run.mark_partial(...)` | `partial` | record + index line |
 | Exception escapes the block | `failed` | record (with exception type, message, traceback) + index line, then the exception is re-raised |
+| Record is not JSON-serializable (e.g. NaN in `config`, an object in `result`) | `failed` | record written with offending values converted to strings, plus a `serialization` failure entry. Without an in-block exception a `ValueError` is raised after recording; with one, the original exception is re-raised unchanged, with a note |
 
 Other agents: use `registry.run(...)` (repository root) for runs you intend to commit, or
 `Registry(Path("./staging")).run(...)` to stage elsewhere and review before copying.
@@ -53,7 +54,7 @@ Other agents: use `registry.run(...)` (repository root) for runs you intend to c
 | `registry.run(id, *, hypothesis, open_problems, sources, config, seeds, datasets, packages, title, day, memory)` | context manager yielding a `Run` |
 | `Registry(root).run(...)` | same, rooted at another directory (staging, tests) |
 | `run.log_metric(name, value, *, seed=None, split=None, step=None, **labels)` | raw observation; value must be a finite real |
-| `run.set_uncertainty(name, **summary)` | interval or dispersion summary, with its method |
+| `run.set_uncertainty(name, **summary)` | interval or dispersion summary, with its method; values must be finite reals, ints, strings or None (or lists/dicts of those), else `ValueError` is raised inside the block and the run is recorded as `failed` |
 | `run.note_failure(message, *, seed=None, kind="note")` | non-fatal failure; run becomes `partial` |
 | `run.mark_partial(reason)` | explicit partial status |
 | `run.add_limitation(text)` | limitation stored in the record |
@@ -65,7 +66,7 @@ Other agents: use `registry.run(...)` (repository root) for runs you intend to c
 ## What a record contains
 
 `schema` (`riza.run/1`), `run_uuid`, `experiment_id`, `title`, `hypothesis`, `open_problems`, `sources`,
-`git` (`commit`, `dirty`: tracked files differ from HEAD; sampled once per `Registry`),
+`git` (`commit`, `dirty`: tracked files differ from HEAD, ignoring the registry's own index and run files; sampled at entry to every `run()`),
 `environment` (Python version and implementation, platform, machine, lab version, declared
 package versions or `null` if not installed), `datasets` (name, version, sha256), `config`,
 `seeds`, `metrics` (raw observations), `uncertainty`, `resources`, `status`, `failures`,
