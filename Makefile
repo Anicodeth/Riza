@@ -6,4 +6,4 @@ run:
 live:
 	python -m lab run --live
 serve:
-	python -m http.server 8080 --directory website
+	cd website && npm install && npm run dev

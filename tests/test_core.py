@@ -93,7 +93,7 @@ class IntegrationTests(unittest.TestCase):
             bundle=run(day="2026-12-16",output=root)
             self.assertEqual(bundle["counts"]["open_problems"],20)
             self.assertEqual(bundle["counts"]["independent_replications"],0)
-            self.assertTrue((root/"website/data.json").exists())
+            self.assertTrue((root/"website/public/data.json").exists())
             for artifact in bundle["artifact_manifest"]:
                 self.assertEqual(sha256(root/artifact["path"]),artifact["sha256"])
             self.assertFalse((root/"private-drafts").exists())
