@@ -24,6 +24,7 @@ def render(artifact: Path, out: Path) -> list[Path]:
     import matplotlib.pyplot as plt
 
     rec = json.loads(Path(artifact).read_text(encoding="utf-8"))
+    rec = rec.get("result", rec)  # lab.registry record -> experiment payload
     out.mkdir(parents=True, exist_ok=True)
     src = f"source artifact: {Path(artifact).name}"
     written = []
