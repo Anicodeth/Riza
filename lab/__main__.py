@@ -7,6 +7,7 @@ from .pipeline import run
 from .io import ROOT
 from . import artifacts
 from .registry import Registry
+from . import review as reviewing
 
 def verify(root: Path) -> int:
     reg=Registry(root)
@@ -44,6 +45,27 @@ def exchange(args: argparse.Namespace) -> int:
     print(json.dumps(rows,indent=2,ensure_ascii=False))
     return 0
 
+def review(args: argparse.Namespace) -> int:
+    """Validate every publication record, or list each one with its review state."""
+    base=args.root/"publications"
+    rows,problems=[],[]
+    for folder in sorted(base.iterdir()) if base.exists() else []:
+        if not (folder/"meta.json").exists():
+            continue
+        try:
+            pub=reviewing.load_publication(folder,args.root)
+        except (reviewing.ReviewError,OSError,ValueError,KeyError) as e:
+            problems.append(f"{folder.name}: {e}")
+            continue
+        last=pub["rounds"][-1]["reviews"] if pub["rounds"] else []
+        rows.append({"slug":pub["slug"],"status":pub["status"],"rounds":len(pub["rounds"]),
+                     "last_round":[f"{r['reviewer']['expertise']}: {r['recommendation']}" for r in last],
+                     "decision":(pub["decision"] or {}).get("decision")})
+    for p in problems:
+        print("FAIL "+p,file=sys.stderr)
+    print(json.dumps(rows if args.action=="status" else {"publications":len(rows),"problems":len(problems)},indent=2))
+    return 1 if problems else 0
+
 def main() -> None:
     p=argparse.ArgumentParser(description="Riza Open Research Lab")
     sub=p.add_subparsers(dest="command",required=True)
@@ -59,6 +81,9 @@ def main() -> None:
     ex.add_argument("paths",nargs="*",help="validate only these record files (default: all)")
     ex.add_argument("--kind",choices=sorted(artifacts.KINDS))
     ex.add_argument("--root",type=Path,default=ROOT)
+    rv=sub.add_parser("review",help="Validate publication review records or show their status")
+    rv.add_argument("action",choices=["status","validate"])
+    rv.add_argument("--root",type=Path,default=ROOT)
     args=p.parse_args()
     if args.command=="run":
         bundle=run(day=args.day,live=args.live,llm=args.llm,output=args.output)
@@ -67,5 +92,7 @@ def main() -> None:
         sys.exit(verify(args.root.resolve()))
     elif args.command=="exchange":
         sys.exit(exchange(args))
+    elif args.command=="review":
+        sys.exit(review(args))
 if __name__=="__main__":
     main()
