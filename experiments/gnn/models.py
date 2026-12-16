@@ -248,6 +248,11 @@ class GATLayer(nn.Module):
     Matches the original ``attn_head``: dropout on the layer input, on the attention
     coefficients and on the projected features (rates ``in_drop``/``coef_drop``), LeakyReLU(0.2)
     logits, softmax over the neighbourhood (self loop included), additive bias.
+
+    The two attention projections f_1 = h a_dst + b_dst and f_2 = h a_src + b_src carry
+    trainable scalar biases (TF ``conv1d`` defaults: zero-initialized). They do NOT cancel:
+    the score f_1[i] + f_2[j] passes through LeakyReLU before the softmax, so a shift changes
+    the attention distribution whenever a neighbourhood's scores straddle zero.
     """
 
     def __init__(self, fin: int, fout: int, heads: int, concat: bool, in_drop: float,
@@ -258,6 +263,8 @@ class GATLayer(nn.Module):
         self.weight = nn.Parameter(glorot(torch.empty(heads, fin, fout)))
         self.att_src = nn.Parameter(glorot(torch.empty(heads, fout, 1)))
         self.att_dst = nn.Parameter(glorot(torch.empty(heads, fout, 1)))
+        self.att_src_bias = nn.Parameter(torch.zeros(heads))
+        self.att_dst_bias = nn.Parameter(torch.zeros(heads))
         self.bias = nn.Parameter(torch.zeros(heads, fout))
 
     def forward(self, x, edge_index: Tensor, pattern: EdgePattern | None = None) -> Tensor:
@@ -268,8 +275,8 @@ class GATLayer(nn.Module):
         fin = self.weight.shape[1]
         w = self.weight.permute(1, 0, 2).reshape(fin, self.heads * self.fout)
         h = matmul(x, w).view(n, self.heads, self.fout)  # (n, H, o): node-major for fast scatter
-        f_dst = (h * self.att_dst.squeeze(-1)).sum(-1)  # (n, H)
-        f_src = (h * self.att_src.squeeze(-1)).sum(-1)
+        f_dst = (h * self.att_dst.squeeze(-1)).sum(-1) + self.att_dst_bias  # (n, H)
+        f_src = (h * self.att_src.squeeze(-1)).sum(-1) + self.att_src_bias
         logits = F.leaky_relu(f_dst[dst] + f_src[src], 0.2)  # (E, H)
         mx = torch.full((n, self.heads), -torch.inf, dtype=logits.dtype)
         mx = mx.scatter_reduce(0, dst[:, None].expand(-1, self.heads), logits, "amax")
