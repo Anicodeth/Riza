@@ -1,0 +1,96 @@
+{
+  "id": "EXP-003",
+  "title": "Reproduction of GCN (Kipf & Welling 2017) and GAT (Velickovic et al. 2018) on the Planetoid public split",
+  "status": "Preliminary",
+  "domain": "Graph learning",
+  "question": "Does a from-scratch PyTorch implementation using the papers' stated hyperparameters reproduce the published GCN and GAT test accuracies on Cora, Citeseer and Pubmed?",
+  "headline": "Our GCN matched the published Cora, Citeseer and Pubmed numbers within 95% bootstrap CIs over 100 seeds (Pubmed at the CI boundary). Our GAT matched on Citeseer and came out 0.4 points above the published value on Cora; GAT on Pubmed was not run within the CPU budget.",
+  "findings": [
+    "GCN: Cora 81.47 [81.33, 81.61] vs 81.5 published; Citeseer 69.97 [68.57, 70.94] vs 70.3; Pubmed 79.07 [79.00, 79.14] vs 79.0. All three published means fall inside our CIs or on their boundary (n = 100 seeds each).",
+    "GAT: Citeseer 72.46 [72.15, 72.77] vs 72.5 (12 of 20 planned seeds). Cora 83.40 [83.17, 83.62] vs 83.0 ± 0.7, so the published mean lies outside our CI, 0.4 points below it, though still inside the published sd (20 seeds).",
+    "In 2 of 100 Citeseer GCN seeds the original stopping rule fired at epochs 14 and 16, giving 22.5% and 28.5% accuracy. This failure mode inflates the sd to 6.4. Without those 2 seeds the mean is 70.88 [70.75, 71.01] (post-hoc sensitivity check).",
+    "GAT Pubmed was not reproduced. The 35-minute shared-CPU budget ran out before any seed started, and every unstarted job is listed in the artifact."
+  ],
+  "limitations": "One implementation by one lab, on CPU with PyTorch and scipy sparse products rather than the original TensorFlow code. Different random streams. 20 GAT seeds instead of 100. The fixed public split only, so split variance is not covered. Agreement is a preliminary replication by the lab, not independent replication or peer review.",
+  "date": "2026-12-16",
+  "report": "papers/reproductions/gcn-gat-planetoid/README.md",
+  "problems": [
+    "Q-006"
+  ],
+  "source_ids": [
+    "kipf2017",
+    "velickovic2018"
+  ],
+  "table": {
+    "caption": "Test accuracy (%) on the Planetoid public split: this lab (mean, 95% percentile bootstrap CI over seeds) vs the published means.",
+    "columns": [
+      "Model",
+      "Dataset",
+      "Published",
+      "This lab (mean)",
+      "95% CI",
+      "Seeds",
+      "Published inside CI"
+    ],
+    "rows": [
+      [
+        "GCN",
+        "Cora",
+        81.5,
+        81.47,
+        "[81.33, 81.61]",
+        100,
+        "yes"
+      ],
+      [
+        "GCN",
+        "Citeseer",
+        70.3,
+        69.97,
+        "[68.57, 70.94]",
+        100,
+        "yes"
+      ],
+      [
+        "GCN",
+        "Pubmed",
+        79.0,
+        79.07,
+        "[79.00, 79.14]",
+        100,
+        "boundary"
+      ],
+      [
+        "GAT",
+        "Cora",
+        83.0,
+        83.4,
+        "[83.17, 83.62]",
+        20,
+        "no (+0.4)"
+      ],
+      [
+        "GAT",
+        "Citeseer",
+        72.5,
+        72.46,
+        "[72.15, 72.77]",
+        12,
+        "yes"
+      ],
+      [
+        "GAT",
+        "Pubmed",
+        79.0,
+        "not run",
+        "",
+        0,
+        "not run"
+      ]
+    ]
+  },
+  "artifact": {
+    "path": "experiments/runs/2026-12-16/EXP-003-c40d27b6b3f7f216.json",
+    "sha256": "c40d27b6b3f7f216efa184c7d05e683c5230286b71426a9e52dfcdc038f13f3a"
+  }
+}
