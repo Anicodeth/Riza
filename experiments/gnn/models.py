@@ -267,14 +267,26 @@ class GATLayer(nn.Module):
         self.att_dst_bias = nn.Parameter(torch.zeros(heads))
         self.bias = nn.Parameter(torch.zeros(heads, fout))
 
+    def project(self, x) -> Tensor:
+        """Per-head input dropout and projection, (n, H, o).
+
+        The reference builds each head with its own ``attn_head`` call, so every head draws an
+        independent input-dropout mask; one shared mask would make all heads lose the same input
+        features. In eval mode (no dropout) the heads share one fused matmul.
+        """
+        n = x.shape[0]
+        if self.training and self.in_drop > 0.0:
+            return torch.stack([matmul(dropout(x, self.in_drop, True), self.weight[k])
+                                for k in range(self.heads)], dim=1)
+        fin = self.weight.shape[1]
+        w = self.weight.permute(1, 0, 2).reshape(fin, self.heads * self.fout)
+        return matmul(x, w).view(n, self.heads, self.fout)
+
     def forward(self, x, edge_index: Tensor, pattern: EdgePattern | None = None) -> Tensor:
         n = x.shape[0]
         src, dst = edge_index  # message j=src -> i=dst
         pattern = pattern if pattern is not None else EdgePattern(edge_index, n)
-        x = dropout(x, self.in_drop, self.training)
-        fin = self.weight.shape[1]
-        w = self.weight.permute(1, 0, 2).reshape(fin, self.heads * self.fout)
-        h = matmul(x, w).view(n, self.heads, self.fout)  # (n, H, o): node-major for fast scatter
+        h = self.project(x)  # (n, H, o): node-major for fast scatter
         f_dst = (h * self.att_dst.squeeze(-1)).sum(-1) + self.att_dst_bias  # (n, H)
         f_src = (h * self.att_src.squeeze(-1)).sum(-1) + self.att_src_bias
         logits = F.leaky_relu(f_dst[dst] + f_src[src], 0.2)  # (E, H)

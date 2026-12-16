@@ -132,6 +132,29 @@ class GNNTests(unittest.TestCase):
         names = {n for n, _ in layer.named_parameters()}
         self.assertTrue({"att_src_bias", "att_dst_bias"} <= names)
 
+    def test_gat_heads_draw_independent_input_dropout_masks(self):
+        import torch
+        from experiments.gnn.models import GATLayer, seed_dropout
+        layer = GATLayer(40, 3, 4, True, 0.5, 0.0)
+        with torch.no_grad():
+            layer.weight.copy_(layer.weight[0].expand_as(layer.weight))  # identical heads
+        x = torch.ones(10, 40)
+        seed_dropout(0)
+        h = layer.train().project(x)
+        self.assertFalse(torch.allclose(h[:, 0], h[:, 1]))  # different masks per head
+        h_eval = layer.eval().project(x)
+        self.assertTrue(torch.allclose(h_eval[:, 0], h_eval[:, 1]))
+
+    def test_unclean_training_status_becomes_a_registry_failure(self):
+        from experiments.gnn.run import training_failures
+        done = [{"job": {"seed": 0}, "result": {"status": "ok"}},
+                {"job": {"seed": 1}, "result": {"status": "non-finite training loss"}},
+                {"job": {"seed": 2, "reused": True}, "result": {"status": "non-finite training loss"}},
+                {"job": {"seed": 3}, "result": {}}]
+        out = training_failures(done)
+        self.assertEqual([s for _, s in out], [1, 2])
+        self.assertTrue(out[1][0].startswith("reused run"))
+
     def test_h4_requires_full_coverage_unless_refuted(self):
         from experiments.gnn.run import DEPTHS, evaluate_hypotheses
 

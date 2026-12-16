@@ -115,6 +115,18 @@ def _safe_job(job: dict, overrides: dict) -> dict:
                 "trace": traceback.format_exc(limit=5), "seconds": time.perf_counter() - t0}
 
 
+def training_failures(done: list[dict]) -> list[tuple[str, int]]:
+    """Jobs that returned but did not train cleanly (e.g. non-finite loss), reused ones included.
+    They keep their metrics in ``runs`` but must also make the registry record partial."""
+    out = []
+    for r in done:
+        status = r["result"].get("status", "ok")
+        if status != "ok":
+            prefix = "reused run " if r["job"].get("reused") else ""
+            out.append((f"{prefix}{r['job']}: {status}", r["job"]["seed"]))
+    return out
+
+
 def execute(jobs: list[dict], overrides: dict, workers: int, budget_s: float, log=print):
     done, failed, not_run = [], [], []
     t0 = time.perf_counter()
@@ -427,6 +439,8 @@ def main(argv: list[str] | None = None) -> Path:
         run.seeds = record["seeds"]
         for r in failed:
             run.note_failure(f"{r['job']}: {r['error']}", seed=r["job"]["seed"], kind="job")
+        for message, seed in training_failures(done):
+            run.note_failure(message, seed=seed, kind="training")
         if not_run:
             run.mark_partial(f"{len(not_run)} planned jobs not started (this run's budget, or inherited "
                              f"from --reuse; listed in result.not_run)")
