@@ -10,9 +10,6 @@
     "pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-pdfs.mts"
   },
   "dependencies": {
-    "@gsap/react": "^2.1.2",
-    "@react-three/drei": "^10.7.9",
-    "@react-three/fiber": "^9.8.2",
     "clsx": "^2.1.1",
     "gsap": "^3.15.1",
     "katex": "^0.19.1",
@@ -20,15 +17,13 @@
     "marked": "^18.4.2",
     "next": "16.5.2",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "three": "^0.187.0"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/three": "^0.187.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.2",
     "pdf-lib": "^1.17.1",
