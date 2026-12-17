@@ -1,10 +1,10 @@
 {
   "calibration-under-shift": {
     "file": "pdf/calibration-under-shift.pdf",
-    "sha256": "5444f83e92c838831cc5b35b4e03e39f68ee4cc206365d56976e16af48476393",
-    "bytes": 333379,
+    "sha256": "b60cbab0b9440d7d21711f75b0de667b3907a1e092e2b65118724f2c2b39bc25",
+    "bytes": 333399,
     "pages": 14,
-    "source_sha256": "5235bf1ad94edce2f00c4bcbefe43e2f9b3ef2c381edd41ea64bcb01fecb0fce",
+    "source_sha256": "6ae06b8ef7b84f7ff8d3df489e28dee0265f823dd036124098ffcf6219a9bae9",
     "format": "ISO 216 A4"
   }
 }

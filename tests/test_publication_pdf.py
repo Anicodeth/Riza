@@ -1,8 +1,8 @@
 """Every published paper ships an up-to-date A4 PDF.
 
 website/scripts/build-pdfs.mts typesets the PDFs and records, per slug, the SHA-256 of the
-source text (title, abstract and manuscript joined by newlines; see website/lib/pdf-source.ts)
-and of the PDF itself. These tests fail when a manuscript changes without a rebuild.
+source record (the whole publication entry as canonical JSON; see website/lib/pdf-source.ts)
+and of the PDF itself. These tests fail when any rendered field changes without a rebuild.
 """
 import hashlib
 import json
@@ -14,7 +14,8 @@ PUBLIC = ROOT / "website" / "public"
 
 
 def source_sha256(p: dict) -> str:
-    text = "\n".join([p["title"], p["abstract"], p["manuscript"]])
+    # Must match pdfSourceText in website/lib/pdf-source.ts: the whole record, canonical JSON.
+    text = json.dumps(p, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
@@ -36,7 +37,7 @@ class PublicationPdfTests(unittest.TestCase):
                 continue
             with self.subTest(slug=p["slug"]):
                 self.assertEqual(entry["source_sha256"], source_sha256(p),
-                                 "manuscript changed since the PDF was built; rebuild it")
+                                 "publication record changed since the PDF was built; rebuild it")
 
     def test_pdf_file_matches_manifest(self):
         for slug, entry in self.manifest.items():
@@ -46,6 +47,11 @@ class PublicationPdfTests(unittest.TestCase):
                 self.assertEqual(hashlib.sha256(data).hexdigest(), entry["sha256"])
                 self.assertEqual(len(data), entry["bytes"])
                 self.assertEqual(entry["format"], "ISO 216 A4")
+
+    def test_source_hash_covers_metadata(self):
+        p = dict(self.published[0]) if self.published else {"title": "t", "disclosure": "a"}
+        changed = dict(p, disclosure=str(p.get("disclosure", "")) + " corrected")
+        self.assertNotEqual(source_sha256(p), source_sha256(changed))
 
     def test_no_pdf_for_unpublished_paper(self):
         published = {p["slug"] for p in self.published}
