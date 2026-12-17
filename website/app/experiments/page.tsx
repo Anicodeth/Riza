@@ -17,10 +17,8 @@ export default function Experiments() {
   ].sort((a, b) => b.id.localeCompare(a.id));
   return (
     <>
-      <PageIntro eyebrow="Experiments" title="Discovery through experimentation.">
-        Explore the tests that turn scientific hypotheses into evidence. Every registered run, including failures,
-        records its methods, artifacts and limitations so the work can be checked and reproduced. Status indicates
-        the evidence level, not a publication claim.
+      <PageIntro eyebrow="Experiments" title="Testing hypotheses.">
+        Registered research experiments, with their methods, results and limitations. Evidence labels indicate the strength of the findings.
       </PageIntro>
       <ul className="shell border-t border-rule">
         {rows.map((r) => (

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { NAV } from "@/components/site-header";
-import { lab } from "@/lib/data";
 import { REPO_URL } from "@/lib/site";
 
 export function SiteFooter() {
@@ -10,8 +9,7 @@ export function SiteFooter() {
         <div className="md:col-span-6">
           <p className="display text-[clamp(72px,16vw,240px)]">riza<span className="text-signal">.</span></p>
           <p className="mt-6 max-w-md text-[17px] leading-snug opacity-75">
-            An open research lab advancing automated discovery in AI. Explore the questions, experiments and evidence
-            that shape the next research cycle.
+            An open research lab building autonomous systems for scientific discovery in artificial intelligence.
           </p>
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-8 md:col-span-6 md:grid-cols-3">
@@ -45,8 +43,7 @@ export function SiteFooter() {
         </nav>
       </div>
       <div className="shell flex flex-wrap justify-between gap-4 border-t border-white/15 py-6 eyebrow opacity-60">
-        <span>Riza Open Research Lab · v{lab.version}</span>
-        <span>Data as of {lab.as_of}</span>
+        <span>Riza Open Research Lab</span>
         <span>Code MIT · Text and data CC BY 4.0</span>
       </div>
     </footer>

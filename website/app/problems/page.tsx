@@ -13,10 +13,9 @@ export const metadata: Metadata = {
 export default function Problems() {
   return (
     <>
-      <PageIntro eyebrow="Open problems" title="The next discoveries start here.">
-        Explore unresolved scientific questions that could become new research investigations. Each one is a public{" "}
-        <a className="link-under text-ink" href={`${REPO_URL}/issues`}>GitHub issue</a>. Claim a problem, propose a hypothesis
-        and contribute evidence that moves the investigation forward.
+      <PageIntro eyebrow="Open problems" title="Open questions in AI.">
+        Unresolved questions in learning, reasoning and computation. Explore a problem or propose a new direction on{" "}
+        <a className="link-under text-ink" href={`${REPO_URL}/issues`}>GitHub</a>.
       </PageIntro>
       <div className="shell space-y-16">
         {PROGRAMS.map((p) => (
