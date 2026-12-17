@@ -1,0 +1,31 @@
+{
+  "schema": "riza.program/1",
+  "id": "reliability",
+  "title": "Reliability",
+  "domain": "AI reliability",
+  "status": "active",
+  "question": "When are intelligent systems trustworthy, how do they behave outside their training distributions, and how can their predictions be made reliable?",
+  "owns": {
+    "problems": [
+      "Q-001",
+      "Q-002",
+      "Q-003",
+      "Q-004"
+    ],
+    "projects": [
+      "R-001"
+    ],
+    "experiments": [
+      "EXP-001",
+      "EXP-004"
+    ],
+    "publications": [
+      "calibration-under-shift"
+    ],
+    "paths": [
+      "research/active/calibration-shift",
+      "experiments/calibration"
+    ]
+  },
+  "routes": []
+}
