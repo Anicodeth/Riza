@@ -792,7 +792,11 @@
       "label": "Selective prediction and abstention",
       "papers": [
         "angelopoulos2021",
-        "geifman2017"
+        "geifman2017",
+        "geifman2019",
+        "jaeger2023",
+        "galil2023",
+        "zhu2022"
       ]
     },
     {
@@ -1310,6 +1314,38 @@
       "id": "roelofs2022",
       "type": "paper",
       "label": "Mitigating Bias in Calibration Error Estimation",
+      "domain": "AI reliability",
+      "year": 2022,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "geifman2019",
+      "type": "paper",
+      "label": "Bias-Reduced Uncertainty Estimation for Deep Neural Classifiers",
+      "domain": "AI reliability",
+      "year": 2019,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "jaeger2023",
+      "type": "paper",
+      "label": "A Call to Reflect on Evaluation Practices for Failure Detection in Image Classification",
+      "domain": "AI reliability",
+      "year": 2023,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "galil2023",
+      "type": "paper",
+      "label": "What Can We Learn From The Selective Prediction And Uncertainty Estimation Performance Of 523 Imagenet Classifiers?",
+      "domain": "AI reliability",
+      "year": 2023,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "zhu2022",
+      "type": "paper",
+      "label": "Rethinking Confidence Calibration for Failure Prediction",
       "domain": "AI reliability",
       "year": 2022,
       "status": "Peer-reviewed"
@@ -3343,6 +3379,36 @@
       "target": "kumar2019",
       "type": "extends",
       "evidence": "Further characterises and reduces the bias of binned calibration-error estimates."
+    },
+    {
+      "source": "geifman2019",
+      "target": "Q-003",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-003 (Selective prediction): Defines AURC, its oracle optimum and E-AURC, the metrics used to compare confidence rankings for selective prediction."
+    },
+    {
+      "source": "jaeger2023",
+      "target": "Q-003",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-003 (Selective prediction): Argues for AURC on in-distribution and shifted data as the holistic failure-detection metric and finds softmax response a strong baseline."
+    },
+    {
+      "source": "galil2023",
+      "target": "Q-003",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-003 (Selective prediction): Reports that temperature scaling improves ranking (AUROC) and selective prediction for many ImageNet classifiers."
+    },
+    {
+      "source": "zhu2022",
+      "target": "Q-003",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-003 (Selective prediction): Reports that many calibration methods are useless or harmful for failure prediction."
+    },
+    {
+      "source": "zhu2022",
+      "target": "galil2023",
+      "type": "contradicts",
+      "evidence": "TENSION: zhu2022 reports calibration methods are often useless or harmful for failure prediction; galil2023 reports temperature scaling improves selective prediction for many ImageNet models. Claims about published findings, not lab results."
     }
   ]
 }

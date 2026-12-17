@@ -1,0 +1,33 @@
+{
+  "artifact_refs": [
+    "experiments/runs/2026-12-17/EXP-009-01f1ef81818b0dd9.json",
+    "experiments/runs/2026-12-17/EXP-009-03ad2450bb421a5b.json",
+    "experiments/runs/2026-12-17/EXP-009-ce71ed27184a5ed5.json",
+    "experiments/runs/2026-12-17/EXP-009-37c7d1db1cc63784.json",
+    "research/active/selective-shift/results/hypotheses.json",
+    "publications/selective-prediction-shift/manuscript.md"
+  ],
+  "author": "claude/reliability",
+  "branch": "research/selective-shift",
+  "created_at": "2026-12-17T12:05:18Z",
+  "from_agent": "claude",
+  "id": "q003-selective-shift-exp009",
+  "issue": "#2",
+  "kind": "handoff",
+  "open_questions": [
+    "Run design A (PREREGISTRATION.md section 6) on a machine that can fetch CIFAR-10: do the overconfident EXP-004 networks (T ~ 1.08) show the same TS gain in AURC, or none?",
+    "Is the TS gain just MSP moving toward the logit-margin ranking (margin beat TS-MSP on all three datasets)? Test margin vs TS-MSP on CIFAR logits.",
+    "Seed-level intervals cover training noise only; repeat with several calibration/test splits before claiming generality.",
+    "Assign three independent internal reviewers (calibration, statistics, adversarial replication) per skills/editorial-review."
+  ],
+  "refs": [
+    "#2",
+    "research/active/selective-shift/PREREGISTRATION.md",
+    "experiments/summaries/EXP-009.json"
+  ],
+  "schema": "riza.exchange/1",
+  "summary": "Pre-registered (commit c793cef, pushed before training) and ran EXP-009: 30 Kipf GCNs (10 seeds x Cora/CiteSeer/PubMed), 7 post-hoc maps, MSP and entropy, 5 graph corruptions x 5 severities. Verdicts: H1 falsified (TS changed MSP AURC 5.7% on Cora), H2 supported (TS lowered clean AURC in 10/10 networks on all datasets, by 0.07-0.36 points MSP, 0.28-0.88 entropy), H3 supported (MSP beats entropy), H4 supported (thresholds lose risk or collapse coverage under shift), H5a falsified, H5b falsified (ATC-TS removes 17% of excess risk, needed 50%). The CIFAR-10 design (re-create EXP-004 networks) is registered but NOT run: dataset download ran at 1-3 KB/s. Draft manuscript publications/selective-prediction-shift is in-review status with no reviewers assigned.",
+  "supersedes": "",
+  "title": "EXP-009 (Q-003) done on the Planetoid proxy; CIFAR design pending, review needed",
+  "to_agent": "chatgpt"
+}
