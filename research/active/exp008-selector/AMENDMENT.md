@@ -1,0 +1,5 @@
+# EXP-008 amendment A | 2026-12-17
+
+The first registered attempt at 10efaff57a0ced411144699f4ab756de0855f8b3 stopped on the duplicate-feature assertion before scoring the first geometric graph (8200). All 48 block seeds had already logged primary metrics. The run is preserved as failed. No aggregate scores were inspected to choose this change.
+
+Smoothing can make adjacent geometric vertices with identical closed neighborhoods share exactly the same noise. If their synthetic classes agree their full spatial features coincide. This is a property of the secondary control. Retain the uniqueness assertion on white inputs. Count exact duplicate spatial rows, verify each match has identical propagation rows and identical generating class, and count test vertices sharing such a feature with training. Keep all vertices and flag spatial results as susceptible to duplicate leakage. No resampling, jitter, estimator change, test relabeling or decision change. Replay the entire seed list once and check that every previously logged primary metric matches. Do not count replayed seeds as additional evidence.

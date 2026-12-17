@@ -152,7 +152,18 @@ def main():
                 x[:, 0] += .5*y
                 spatial = (p @ z) / np.linalg.norm(p, axis=1)[:, None]
                 spatial[:, 0] += .5*y
-                assert all(len(np.unique(a, axis=0)) == N for a in (x, spatial))
+                assert len(np.unique(x, axis=0)) == N
+                # Distinct vertices can have identical closed neighborhoods.
+                _, inverse, counts = np.unique(spatial, axis=0, return_inverse=True,
+                                               return_counts=True)
+                graph["spatial_duplicates"] = int(N-len(counts))
+                graph["spatial_cross_test"] = 0
+                for group in np.flatnonzero(counts > 1):
+                    twins = np.flatnonzero(inverse.ravel() == group)
+                    assert np.all(p[twins] == p[twins[0]]) and np.all(y[twins] == y[twins[0]])
+                    train_count = int(np.isin(twins, ids[:32]).sum())
+                    if train_count:
+                        graph["spatial_cross_test"] += len(twins)-train_count
                 run.datasets.append(registry.Dataset(f"seed-{seed}", "selector-v1",
                                                      digest(p, y, x, spatial, null, ids, folds)))
                 conditions = [("white", x, y), ("spatial", spatial, y), ("null", x, null)]
