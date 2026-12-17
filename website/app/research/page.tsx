@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/page-intro";
 import { StatusTag } from "@/components/status-tag";
-import { PROGRAMS, papers, problems, projects } from "@/lib/data";
+import { PROGRAMS, problems, projects } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Research programs",
@@ -16,10 +16,10 @@ export default function Research() {
     <>
       <PageIntro eyebrow="Research" title="Exploring the AI frontier.">
         Five research programs investigate fundamental questions about intelligence, learning and computation.
-        Each program connects existing knowledge to original hypotheses, reproducible experiments and open problems.
+        Our focus is on the principles that make intelligent systems more reliable, capable and efficient.
       </PageIntro>
       <div className="shell space-y-24">
-        {PROGRAMS.map((p, i) => {
+        {PROGRAMS.map((p) => {
           const active = projects.filter((x) => x.domain === p.domain);
           const open = problems.filter((x) => x.domain === p.domain);
           return (
@@ -30,16 +30,14 @@ export default function Research() {
                 </div>
               </div>
               <div className="md:col-span-8">
-                <p className="eyebrow text-mute">Program 0{i + 1}</p>
                 <h2 id={`${p.slug}-h`} className="headline mt-3 text-[clamp(36px,4.5vw,72px)]">{p.domain}</h2>
                 <p className="mt-4 max-w-[56ch] text-[19px] leading-snug text-ink-2">{p.line}</p>
-                <p className="eyebrow mt-4 text-mute">{papers.filter((x) => x.domain === p.domain).length} papers in the catalog</p>
                 {p.slug === "graphs" && (
                   <Link href="/research/useful-depth" className="mt-6 inline-flex items-center gap-3 rounded-full bg-ink px-5 py-2.5 text-[14px] font-medium text-paper hover:bg-signal hover:text-white">
-                    Theory, Q-005, discovery loop and film →
+                    Useful depth in graph learning →
                   </Link>
                 )}
-                <h3 className="eyebrow mt-10 text-mute">Active investigations</h3>
+                <h3 className="eyebrow mt-10 text-mute">Investigations</h3>
                 <ul className="mt-3 border-t border-rule">
                   {active.map((x) => (
                     <li key={x.id} className="border-b border-rule">
