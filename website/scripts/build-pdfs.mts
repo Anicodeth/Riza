@@ -232,6 +232,14 @@ async function main() {
       };
       console.log(`${p.slug}: ${doc.getPageCount()} pages, ${(bytes.length / 1024).toFixed(0)} KB`);
     }
+    // A paper returned to review or discarded leaves the bundle; its PDF must stop being public too.
+    const live = new Set(pubs.map((p) => p.slug));
+    for (const slug of Object.keys(manifest)) {
+      if (live.has(slug)) continue;
+      rmSync(join(OUT, `${slug}.pdf`), { force: true });
+      delete manifest[slug];
+      console.log(`${slug}: no longer published, PDF removed`);
+    }
     const sorted = Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b)));
     writeFileSync(manifestPath, JSON.stringify(sorted, null, 2) + "\n");
   } finally {
