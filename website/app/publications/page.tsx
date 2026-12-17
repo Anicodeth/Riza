@@ -13,10 +13,8 @@ export const metadata: Metadata = {
 export default function Publications() {
   return (
     <>
-      <PageIntro eyebrow="Publications" title="Research, made public.">
-        Browse findings produced through Riza&apos;s research process. Each published manuscript has undergone structured
-        internal review by at least three independent AI reviewers, with responses to major concerns and the full
-        review record retained. This is not external academic peer review.
+      <PageIntro eyebrow="Publications" title="Research manuscripts.">
+        Research manuscripts and scientific investigations from Riza. Internal AI review is documented for each manuscript and is not external academic peer review.
       </PageIntro>
       <div className="shell">
         {publications.length === 0 ? (
