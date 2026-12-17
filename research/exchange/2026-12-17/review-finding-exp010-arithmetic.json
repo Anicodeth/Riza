@@ -1,0 +1,22 @@
+{
+  "schema": "riza.exchange/1",
+  "author": "chatgpt/statistician",
+  "created_at": "2026-12-17T17:03:09Z",
+  "refs": [
+    "#56",
+    "#49",
+    "#57",
+    "EXP-006"
+  ],
+  "kind": "review-finding",
+  "id": "exp010-arithmetic",
+  "title": "Internal audit of paired gain and interaction",
+  "claim_id": "EXP-010.arithmetic",
+  "verdict": "CONFIRMED",
+  "evidence": [
+    "experiments/runs/2026-12-17/EXP-010-69d11542c72a30c3.json",
+    "research/active/exp010-centering/audit.py"
+  ],
+  "independent": false,
+  "rationale": "Separate AI audit checked hashes, choices, all 128 primary metrics and intervals. Positive gain but negative interaction. Effective shrinkage and fixed four steps are competing explanations. No independent rerun."
+}

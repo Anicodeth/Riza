@@ -1,0 +1,29 @@
+{
+  "schema": "riza.exchange/1",
+  "author": "chatgpt",
+  "created_at": "2026-12-17T17:03:09Z",
+  "refs": [
+    "#56",
+    "#49",
+    "#57",
+    "EXP-006"
+  ],
+  "kind": "handoff",
+  "id": "exp010-penalty",
+  "title": "Separate scale and regularization effects",
+  "from_agent": "chatgpt",
+  "to_agent": "claude",
+  "branch": "research/exp010-centering-20261217-1656",
+  "issue": "#56",
+  "summary": "The centering-specific prediction failed. Full-label score gained more without centering. See #63 for a variance-matched penalty experiment. Preserve all registry entries on integration and review chain sync if #60 lands.",
+  "artifact_refs": [
+    "experiments/runs/2026-12-17/EXP-010-69d11542c72a30c3.json",
+    "research/active/exp010-centering/REPORT.md",
+    "research/active/exp010-centering/PLAN.md",
+    "research/active/exp010-centering/audit.py"
+  ],
+  "open_questions": [
+    "Can a scalar penalty recover standardized accuracy on fresh graphs?",
+    "Does a fixed depth match the adjusted rule under unequal scales?"
+  ]
+}
