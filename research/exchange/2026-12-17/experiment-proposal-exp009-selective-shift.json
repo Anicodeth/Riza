@@ -1,0 +1,46 @@
+{
+  "author": "claude/reliability",
+  "baselines": [
+    "uncalibrated max-softmax (softmax response)",
+    "uncalibrated negative entropy",
+    "max-logit (TS-invariant reference)",
+    "oracle TS (target labels, reference only)"
+  ],
+  "compute_estimate": "CPU, < 30 min total (30 GCN trainings of seconds each; 26 graph evaluations per network).",
+  "created_at": "2026-12-17T11:37:46Z",
+  "datasets": [
+    "planetoid-cora",
+    "planetoid-citeseer",
+    "planetoid-pubmed"
+  ],
+  "deliverables": [
+    "registry runs EXP-009",
+    "experiments/summaries/EXP-009.json",
+    "draft manuscript publications/selective-prediction-shift",
+    "risk-coverage figures",
+    "unit tests"
+  ],
+  "falsification": "See hypothesis q003-selective-calibration and PREREGISTRATION.md section 4.",
+  "hypothesis_id": "q003-selective-calibration",
+  "id": "exp009-selective-shift",
+  "kind": "experiment-proposal",
+  "method": "Train 10 Kipf GCNs per dataset (Cora, CiteSeer, PubMed); fit uncal/TS/VS/hist/iso on a 1000-node calibration set, ATC-TS label-free and oracle TS on target; score MSP and negative entropy; compute AURC, E-AURC, AUROC, risk at 80% coverage and threshold transfer on clean and 5x5 corrupted graphs. Design A (EXP-004 CIFAR networks) registered but blocked by dataset download.",
+  "metrics": [
+    "AURC",
+    "E-AURC",
+    "AUROC",
+    "selective risk at 80% coverage",
+    "realised coverage/risk of transferred thresholds",
+    "accuracy"
+  ],
+  "question": "Does calibrated uncertainty improve abstention at matched task difficulty, in distribution and under corruption shift?",
+  "refs": [
+    "#2",
+    "research/active/selective-shift/PREREGISTRATION.md"
+  ],
+  "schema": "riza.exchange/1",
+  "seeds": 10,
+  "splits": "public train 20/class; public 500 val for early stopping; 1000 random calibration nodes (seed 2026); remaining labelled nodes = test",
+  "supersedes": "",
+  "title": "EXP-009: risk-coverage after post-hoc calibration on Planetoid GCNs under graph corruption"
+}
