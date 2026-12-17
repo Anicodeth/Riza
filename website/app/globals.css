@@ -99,8 +99,95 @@ body {
 
 :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
 
+/* ---------- Motion. Transform and opacity only; nothing here moves layout. ---------- */
+:root {
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Split words: each word rises out of its own mask. The mask is a clip-path that only cuts the bottom edge
+   (so text shadows and descenders survive) and is released when the word lands. */
+.sw { display: inline-block; vertical-align: top; }
+.sw-i { display: inline-block; }
+[data-split="load"] .sw { animation: sw-mask 0.95s both; animation-delay: calc(var(--sw-delay, 0ms) + var(--i, 0) * 55ms); }
+[data-split="load"] .sw-i {
+  animation: sw-rise 0.95s var(--ease-expo) both;
+  animation-delay: calc(var(--sw-delay, 0ms) + var(--i, 0) * 55ms);
+}
+@keyframes sw-rise { from { transform: translate3d(0, 108%, 0); } }
+@keyframes sw-mask { 0%, 99% { clip-path: inset(-1em -1em 0 -1em); } 100% { clip-path: none; } }
+
+/* Scroll reveals. The motion observer only ever hides content that starts below the fold. */
+[data-reveal="up"][data-rv="hidden"] { opacity: 0; transform: translate3d(0, 28px, 0); }
+[data-reveal="stagger"][data-rv="hidden"] > * { opacity: 0; transform: translate3d(0, 28px, 0); }
+[data-reveal="words"][data-rv="hidden"] .sw-i { transform: translate3d(0, 108%, 0); }
+[data-reveal="words"]:is([data-rv="hidden"], [data-rv="shown"]) .sw { clip-path: inset(-1em -1em 0 -1em); }
+[data-reveal="up"][data-rv="shown"] { transition: opacity 0.9s var(--ease-out), transform 1.1s var(--ease-expo); }
+[data-reveal="stagger"][data-rv="shown"] > * {
+  transition: opacity 0.8s var(--ease-out), transform 1s var(--ease-expo);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+[data-reveal="stagger"] > :nth-child(2) { --i: 1; }
+[data-reveal="stagger"] > :nth-child(3) { --i: 2; }
+[data-reveal="stagger"] > :nth-child(4) { --i: 3; }
+[data-reveal="stagger"] > :nth-child(5) { --i: 4; }
+[data-reveal="stagger"] > :nth-child(6) { --i: 5; }
+[data-reveal="stagger"] > :nth-child(n + 7) { --i: 6; }
+[data-reveal="words"][data-rv="shown"] .sw-i {
+  transition: transform 1s var(--ease-expo);
+  transition-delay: calc(var(--sw-delay, 0ms) + var(--i, 0) * 45ms);
+}
+
+/* The hero field fades in over the night panel once WebGL is ready. */
+.hero-canvas { animation: fade-in 1.6s var(--ease-out) both; }
+@keyframes fade-in { from { opacity: 0; } }
+
+/* Hover micro-interactions. */
+.nudge { display: inline-block; transition: transform 0.35s var(--ease-out); }
+.group:hover .nudge, .group:focus-visible .nudge, a:hover > .nudge { transform: translate3d(4px, 0, 0); }
+.lift { transition: transform 0.35s var(--ease-out), background-color 0.2s, color 0.2s; }
+.lift:hover { transform: translate3d(0, -2px, 0); }
+.lift:active { transform: translate3d(0, 0, 0) scale(0.98); }
+.slide-x { transition: transform 0.45s var(--ease-out); }
+.group:hover .slide-x { transform: translate3d(6px, 0, 0); }
+
+/* Discovery loop: a signal circles the ring and each stage lights as it passes. */
+.loop { --loop-period: 12s; }
+.loop-night { --loop-ink: var(--on-night); --loop-mute: var(--on-night-mute); --loop-rule: var(--night-rule); }
+.loop-paper { --loop-ink: var(--ink); --loop-mute: var(--mute); --loop-rule: var(--rule); }
+.loop-ring { fill: none; stroke: var(--loop-rule); stroke-width: 1.5; }
+.loop-arc { fill: none; stroke: var(--loop-mute); stroke-width: 1.5; opacity: 0.55; }
+.loop-arrow { fill: var(--loop-mute); }
+.loop-node { fill: var(--loop-bg, transparent); stroke: var(--loop-mute); stroke-width: 1.5; }
+.loop-node-lit { fill: var(--signal); opacity: 0; }
+.loop-label { fill: var(--loop-ink); font-size: 22px; font-weight: 500; letter-spacing: -0.01em; opacity: 0.6; }
+.loop-core { fill: var(--loop-mute); font-family: var(--font-mono-face), ui-monospace, monospace; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; }
+.loop-tracer { transform-box: view-box; transform-origin: 300px 300px; }
+.loop-tracer-dot { fill: var(--signal); }
+.loop-tracer-halo { fill: var(--signal); opacity: 0.18; }
+.loop-tracer { animation: loop-spin var(--loop-period) linear infinite; }
+.loop-node-lit { animation: loop-lit var(--loop-period) linear infinite; animation-delay: calc(var(--i) * var(--loop-period) / 6); }
+.loop-label { animation: loop-label var(--loop-period) linear infinite; animation-delay: calc(var(--i) * var(--loop-period) / 6); }
+.loop[data-inview="false"] * { animation-play-state: paused; }
+@keyframes loop-spin { to { transform: rotate(360deg); } }
+@keyframes loop-lit { 0% { opacity: 1; } 16% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes loop-label { 0% { opacity: 1; } 20% { opacity: 0.6; } 100% { opacity: 0.6; } }
+@media (max-width: 640px) { .loop-label { font-size: 30px; } .loop-core { font-size: 19px; } }
+
+/* Page transitions (React ViewTransition in app/template.tsx): the outgoing page fades quickly, the new
+   one rises gently. The header and footer sit outside the transition, so they stay put. */
+::view-transition { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-old(.page-exit) { animation: 160ms ease-in both vt-fade reverse; }
+::view-transition-new(.page-enter) { animation: 260ms var(--ease-out) 120ms both vt-fade, 520ms var(--ease-expo) 120ms both vt-rise; }
+@keyframes vt-fade { from { opacity: 0; } }
+@keyframes vt-rise { from { transform: translate3d(0, 18px, 0); } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  .loop *, [data-split] .sw, [data-split] .sw-i { animation: none !important; }
+  .loop-label { opacity: 1; }
+  ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
 }
 
 /* Lenis */
