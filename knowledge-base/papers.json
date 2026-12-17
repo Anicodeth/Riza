@@ -986,5 +986,57 @@
     "limitation": "Bias analysis depends on assumed parametric calibration curves; the estimator still targets top-label binned calibration error.",
     "status": "Peer-reviewed",
     "verified_on": "2026-12-16"
+  },
+  {
+    "id": "geifman2019",
+    "title": "Bias-Reduced Uncertainty Estimation for Deep Neural Classifiers",
+    "authors": "Yonatan Geifman, Guy Uziel, Ran El-Yaniv",
+    "year": 2019,
+    "venue": "ICLR",
+    "url": "https://arxiv.org/abs/1805.08206",
+    "domain": "AI reliability",
+    "contribution": "Defines AURC as the mean selective risk over all thresholds, its oracle optimum AURC* = (1/n) sum_i i/((1-r)n+i) ~ r + (1-r)ln(1-r), and the excess E-AURC; proposes snapshot-based estimation for highly confident points.",
+    "limitation": "E-AURC still depends on the classifier's error rate through the shape of the curve; evaluation is in distribution.",
+    "status": "Peer-reviewed",
+    "verified_on": "2026-12-17"
+  },
+  {
+    "id": "jaeger2023",
+    "title": "A Call to Reflect on Evaluation Practices for Failure Detection in Image Classification",
+    "authors": "Paul F. Jaeger, Carsten T. Lüth, Lukas Klein, Till J. Bungert",
+    "year": 2023,
+    "venue": "ICLR (oral)",
+    "url": "https://arxiv.org/abs/2211.15259",
+    "domain": "AI reliability",
+    "contribution": "Argues failure detection should be evaluated holistically with AURC across in-distribution and shifted test sets, and finds plain softmax response a strong baseline that many confidence-scoring methods do not beat.",
+    "limitation": "Benchmark of image classifiers; conclusions about which confidence scores win depend on the architectures and shifts included.",
+    "status": "Peer-reviewed",
+    "verified_on": "2026-12-17"
+  },
+  {
+    "id": "galil2023",
+    "title": "What Can We Learn From The Selective Prediction And Uncertainty Estimation Performance Of 523 Imagenet Classifiers?",
+    "authors": "Ido Galil, Mohammed Dabbah, Ran El-Yaniv",
+    "year": 2023,
+    "venue": "ICLR",
+    "url": "https://arxiv.org/abs/2302.11874",
+    "domain": "AI reliability",
+    "contribution": "Benchmarks selective prediction (AURC, AUROC, coverage at target accuracy) of 523 pretrained ImageNet classifiers and reports that temperature scaling improves ranking and selective performance for many of them.",
+    "limitation": "Pretrained ImageNet models in distribution; the size of the temperature-scaling effect varies by model.",
+    "status": "Peer-reviewed",
+    "verified_on": "2026-12-17"
+  },
+  {
+    "id": "zhu2022",
+    "title": "Rethinking Confidence Calibration for Failure Prediction",
+    "authors": "Fei Zhu, Zhen Cheng, Xu-Yao Zhang, Cheng-Lin Liu",
+    "year": 2022,
+    "venue": "ECCV",
+    "url": "https://doi.org/10.1007/978-3-031-19806-9_30",
+    "domain": "AI reliability",
+    "contribution": "Reports that many calibration methods are useless or harmful for failure prediction because they worsen the separation of correct and incorrect predictions; proposes flat-minima training instead.",
+    "limitation": "Focuses on training-time calibration methods on image benchmarks; post-hoc maps are a small part of the comparison.",
+    "status": "Peer-reviewed",
+    "verified_on": "2026-12-17"
   }
 ]
