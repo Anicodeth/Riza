@@ -56,6 +56,9 @@ TRANSITIONS: dict[str, frozenset[str]] = {
     "published": frozenset({"retracted"}),
     "retracted": frozenset(),
 }
+# Record kinds that may move a subject backwards along TRANSITIONS (in-review -> result).
+# Ordinary result evidence, such as another run finishing during review, never does.
+DECISION_KINDS = frozenset({"decision"})
 WAIVERS = Path("research") / "lifecycle-waivers.json"
 RULES = {
     "LC-SKIP": "a subject advanced past a state without a record evidencing it",
@@ -260,12 +263,18 @@ def collect(root: Path = ROOT) -> tuple[list[dict[str, Any]], list[Evidence], li
 
 
 def _ordered(entries: list[tuple[str | None, str, Evidence]]) -> list[tuple[str | None, str, Evidence]]:
-    """Dated entries by (day, stage); each undated entry goes just before the first dated entry
-    of a later stage, i.e. the earliest position its stage allows."""
-    dated = sorted((e for e in entries if e[0]), key=lambda e: (e[0], RANK[e[1]], e[2].source))
-    for entry in sorted((e for e in entries if not e[0]), key=lambda e: (RANK[e[1]], e[2].source)):
+    """Dated entries by (day, stage), with review decisions after every other record of their
+    day: a decision responds to the reviews, so a same-day discard must follow the in-review
+    evidence. Each undated non-decision entry goes just before the first dated entry of a later
+    stage (the earliest position its stage allows); undated decisions go last."""
+    def is_decision(e: tuple[str | None, str, Evidence]) -> bool:
+        return e[2].kind in DECISION_KINDS
+    dated = sorted((e for e in entries if e[0]), key=lambda e: (e[0], is_decision(e), RANK[e[1]], e[2].source))
+    undated = [e for e in entries if not e[0]]
+    for entry in sorted((e for e in undated if not is_decision(e)), key=lambda e: (RANK[e[1]], e[2].source)):
         i = next((k for k, d in enumerate(dated) if RANK[d[1]] > RANK[entry[1]]), len(dated))
         dated.insert(i, entry)
+    dated += sorted((e for e in undated if is_decision(e)), key=lambda e: e[2].source)
     return dated
 
 
@@ -283,7 +292,8 @@ def derive(problems: Sequence[dict[str, Any]], evidence: Iterable[Evidence]) -> 
         for day, target, ev in _ordered(entries):
             if target == state:
                 continue
-            if target in TRANSITIONS[state]:
+            backward = RANK[target] < RANK[state]
+            if target in TRANSITIONS[state] and (not backward or ev.kind in DECISION_KINDS):
                 history.append(Transition(state, target, day, ev.source))
                 state = target
             elif RANK[target] > RANK[state]:
@@ -293,8 +303,9 @@ def derive(problems: Sequence[dict[str, Any]], evidence: Iterable[Evidence]) -> 
                                             f"(first {target} evidence: {ev.source})"))
                 history.append(Transition(state, target, day, ev.source))
                 state = target
-            # else: an earlier-stage record after the subject moved on (e.g. another run after
-            # publication) supports the history but does not move the state backwards.
+            # else: an earlier-stage record after the subject moved on (e.g. another run during
+            # review or after publication) supports the history but does not move the state
+            # backwards; only a review decision can.
         subjects.append(Subject(p["id"], p.get("title", ""), state, history, own))
     return subjects, violations
 

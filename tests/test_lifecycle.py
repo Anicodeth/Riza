@@ -85,7 +85,7 @@ class DeriveTests(unittest.TestCase):
             ev(["hypothesis", "preregistered"], "2026-01-01"),
             ev(["running", "result"], "2026-01-02"),
             ev(["in-review"], "2026-01-03", "pub-a"),
-            ev(["result"], "2026-01-04", "pub-a/decision.json"),
+            ev(["result"], "2026-01-04", "pub-a/decision.json", kind="decision"),
         ]
         subjects, violations = derive(PROBLEMS, evidence)
         self.assertEqual((subjects[0].state, violations), ("result", []))
@@ -93,6 +93,36 @@ class DeriveTests(unittest.TestCase):
                      ev(["running", "result"], "2026-01-07", "more-runs")]
         subjects, violations = derive(PROBLEMS, evidence)
         self.assertEqual((subjects[0].state, violations), ("published", []))
+
+    def test_ordinary_result_during_review_does_not_leave_in_review(self):
+        # Regression (PR #60 review): only a review decision takes the in-review -> result edge.
+        evidence = [
+            ev(["hypothesis", "preregistered"], "2026-01-01"),
+            ev(["running", "result"], "2026-01-02", "run-1"),
+            ev(["in-review"], "2026-01-03", "pub"),
+            ev(["running", "result"], "2026-01-04", "run-2-during-review", kind="run"),
+            ev(["result"], "2026-01-04", "summary-during-review", kind="summary"),
+        ]
+        subjects, violations = derive(PROBLEMS, evidence)
+        self.assertEqual((subjects[0].state, violations), ("in-review", []))
+        self.assertEqual([t.to for t in subjects[0].history][-1], "in-review")
+
+    def test_same_day_discard_follows_same_day_review(self):
+        # Regression (PR #60 review): a decision on the day of the first review must not be
+        # sorted before the in-review evidence, or the discard is lost.
+        evidence = [
+            ev(["hypothesis", "preregistered"], "2026-01-01"),
+            ev(["running", "result"], "2026-01-02"),
+            ev(["result"], "2026-01-03", "pub/decision.json", kind="decision"),
+            ev(["in-review"], "2026-01-03", "pub/meta.json", kind="publication"),
+        ]
+        subjects, violations = derive(PROBLEMS, evidence)
+        self.assertEqual((subjects[0].state, violations), ("result", []))
+        self.assertEqual([(t.frm, t.to) for t in subjects[0].history][-2:],
+                         [("result", "in-review"), ("in-review", "result")])
+        # An undated decision also comes after the review it answers.
+        evidence[2] = ev(["result"], None, "pub/decision.json", kind="decision")
+        self.assertEqual(derive(PROBLEMS, evidence)[0][0].state, "result")
 
     def test_retraction_only_from_published(self):
         base = [ev(["hypothesis", "preregistered"], "2026-01-01"), ev(["running", "result"], "2026-01-02"),
