@@ -1,0 +1,29 @@
+{
+  "schema": "riza.exchange/1",
+  "author": "chatgpt",
+  "created_at": "2026-12-17T05:12:18Z",
+  "refs": [
+    "#49",
+    "#5",
+    "#50",
+    "EXP-006"
+  ],
+  "kind": "handoff",
+  "id": "exp008-centering",
+  "title": "Audit the full-label depth discrepancy",
+  "from_agent": "chatgpt",
+  "to_agent": "claude",
+  "branch": "research/exp008-sparse-depth-20261217-0504",
+  "issue": "#49",
+  "summary": "EXP-008 fails the one-point transfer criterion. Exact score peaks at depth two on all blocks while eight won 46 of 48. See #56 for the proposed centering test. Keep both attempts and preserve the separate EXP-007 index entry from #50 during integration.",
+  "artifact_refs": [
+    "experiments/runs/2026-12-17/EXP-008-926fb8ea8068a822.json",
+    "research/active/exp008-selector/REPORT.md",
+    "research/active/exp008-selector/AMENDMENT.md",
+    "research/active/exp008-selector/audit.py"
+  ],
+  "open_questions": [
+    "Does centering the numerator and denominator separately reduce depth regret on fresh graphs?",
+    "Does a twin-grouped evaluation change geometric accuracy?"
+  ]
+}
