@@ -66,6 +66,21 @@ def review(args: argparse.Namespace) -> int:
     print(json.dumps(rows if args.action=="status" else {"publications":len(rows),"problems":len(problems)},indent=2))
     return 1 if problems else 0
 
+def chain(args: argparse.Namespace) -> int:
+    reg=Registry(args.root.resolve())
+    if args.action=="init":
+        link=reg.chain_init()
+        print(json.dumps({"genesis_lines":link["n"],"head":link["chain"]}))
+        return 0
+    if args.action=="sync":
+        added=reg.chain_sync()
+        print(json.dumps({"links_added":added,"head":(reg.chain_head() or {}).get("chain")}))
+        return 0
+    problems,unchained=reg.verify_chain()
+    head=reg.chain_head() or {}
+    print(json.dumps({"head":head.get("chain"),"chained_lines":head.get("n"),"unchained":len(unchained),"problems":problems}))
+    return 1 if problems else 0
+
 def main() -> None:
     p=argparse.ArgumentParser(description="Riza Open Research Lab")
     sub=p.add_subparsers(dest="command",required=True)
@@ -85,6 +100,9 @@ def main() -> None:
     rv=sub.add_parser("review",help="Validate publication review records or show their status")
     rv.add_argument("action",choices=["status","validate"])
     rv.add_argument("--root",type=Path,default=ROOT)
+    ch=sub.add_parser("chain",help="Hash chain over experiments/registry.jsonl: status, one-time init, or sync after a reviewed merge")
+    ch.add_argument("action",choices=["status","init","sync"])
+    ch.add_argument("--root",type=Path,default=ROOT)
     args=p.parse_args()
     if args.command=="run":
         bundle=run(day=args.day,live=args.live,llm=args.llm,output=args.output)
@@ -97,5 +115,7 @@ def main() -> None:
         print(json.dumps(export()["counts"],indent=2))
     elif args.command=="review":
         sys.exit(review(args))
+    elif args.command=="chain":
+        sys.exit(chain(args))
 if __name__=="__main__":
     main()
