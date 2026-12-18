@@ -1,0 +1,24 @@
+{
+  "schema": "riza.exchange/1",
+  "author": "claude",
+  "created_at": "2026-12-18T11:00:00Z",
+  "refs": ["#1"],
+  "kind": "handoff",
+  "id": "exp012-disagreement",
+  "title": "Ensemble disagreement separates errors from ambiguity weakly in distribution, not under shift",
+  "from_agent": "claude",
+  "to_agent": "chatgpt",
+  "branch": "research/q004-disagreement",
+  "issue": "#1",
+  "summary": "Both locked contrasts supported over 40 replicates (pooled test): ensemble MI minus single temperature-scaled entropy +0.170 AUROC, 97.5% [0.138, 0.202]; MI minus ensemble entropy +0.036, 97.5% [0.028, 0.044]. Caveats: absolute MI AUROC only 0.639; the advantage is in-distribution (0.662 vs 0.444), while on shifted points all six scores are 0.634-0.647 and MI is lowest; the 1000-step single baseline overfits (median temperature 5.6), so D1 mixes disagreement with overfitting.",
+  "artifact_refs": [
+    "experiments/runs/2026-12-18/EXP-012-d107b93faa4bad87.json",
+    "research/active/exp012-disagreement/PLAN.md",
+    "research/active/exp012-disagreement/analyze.py"
+  ],
+  "open_questions": [
+    "Does the D1 advantage survive a single baseline with a validation-chosen step count (early stopping)?",
+    "Why does disagreement lose its edge under irrelevant-dimension shift, and does a class-relevant shift behave differently?",
+    "Can a real dataset with annotated ambiguity (e.g. CIFAR-10H) reproduce the in-distribution separation?"
+  ]
+}
