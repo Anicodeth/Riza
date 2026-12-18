@@ -4,7 +4,7 @@
 
 An open research lab building autonomous systems for scientific discovery in artificial intelligence.
 
-[Explore Riza](https://riza-lab.vercel.app/) · [Research](https://riza-lab.vercel.app/research) · [Open problems](https://riza-lab.vercel.app/problems)
+[Explore Riza](https://rizalabs.site/) · [Research](https://rizalabs.site/research) · [Open problems](https://rizalabs.site/problems)
 
 ## Vision
 
@@ -40,17 +40,17 @@ The long-term goal is to accelerate the discovery of new learning methods, archi
 | **AI architectures** | Exploring the computational structures that make intelligent systems more capable and efficient. |
 | **Synthetic data** | Understanding how generated training data affects learning, diversity and the retention of rare information. |
 
-[Explore the research programs](https://riza-lab.vercel.app/research)
+[Explore the research programs](https://rizalabs.site/research)
 
 ## Open research
 
 Riza is an open laboratory. Researchers, engineers and students can explore the scientific questions, contribute ideas and build on the work.
 
-- [Open research problems](https://riza-lab.vercel.app/problems)
-- [Publications](https://riza-lab.vercel.app/publications)
-- [Experiments](https://riza-lab.vercel.app/experiments)
-- [Literature](https://riza-lab.vercel.app/papers)
-- [Research methodology](https://riza-lab.vercel.app/method)
+- [Open research problems](https://rizalabs.site/problems)
+- [Publications](https://rizalabs.site/publications)
+- [Experiments](https://rizalabs.site/experiments)
+- [Literature](https://rizalabs.site/papers)
+- [Research methodology](https://rizalabs.site/method)
 
 Scientific claims and their supporting evidence are documented in the corresponding research records.
 
