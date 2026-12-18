@@ -1,0 +1,37 @@
+{
+  "schema": "riza.program/1",
+  "id": "graphs",
+  "title": "Graph learning",
+  "domain": "Graph learning",
+  "status": "active",
+  "question": "How does relational structure shape learning, and which models preserve useful information across deep graph propagation?",
+  "owns": {
+    "problems": [
+      "Q-005",
+      "Q-006",
+      "Q-007",
+      "Q-008"
+    ],
+    "projects": [
+      "R-002"
+    ],
+    "experiments": [
+      "EXP-002",
+      "EXP-003",
+      "EXP-005",
+      "EXP-006"
+    ],
+    "publications": [
+      "gcn-gat-planetoid-reproduction",
+      "useful-depth-spectral"
+    ],
+    "paths": [
+      "research/active/gnn-depth",
+      "experiments/gnn",
+      "mathematical-proofs/useful-depth"
+    ]
+  },
+  "routes": [
+    "/research/useful-depth"
+  ]
+}

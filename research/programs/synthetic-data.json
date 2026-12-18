@@ -1,0 +1,23 @@
+{
+  "schema": "riza.program/1",
+  "id": "synthetic-data",
+  "title": "Synthetic data",
+  "domain": "Synthetic data",
+  "status": "planned",
+  "question": "How does generated training data affect learning, diversity and the retention of rare information?",
+  "owns": {
+    "problems": [
+      "Q-017",
+      "Q-018",
+      "Q-019",
+      "Q-020"
+    ],
+    "projects": [
+      "R-005"
+    ],
+    "experiments": [],
+    "publications": [],
+    "paths": []
+  },
+  "routes": []
+}

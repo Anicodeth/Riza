@@ -9,7 +9,8 @@ only, append-only and content-addressed. Every run, including runs that crash, p
    `{"id", "path", "sha256", "status", "commit", "created_at"}`.
 
 `python -m lab verify` re-hashes every listed file and exits non-zero on a mismatch, a
-missing file, a duplicate entry or a malformed line. CI runs it on every push and PR.
+missing file, a duplicate entry, a malformed line or a break in the index's hash chain
+(below). CI runs it on every push and PR.
 
 ## Recording a run
 
@@ -94,6 +95,51 @@ Run one experiment per process if you need a per-run RSS peak.
   not apply custom merge drivers; rebase locally if the PR shows a conflict there.
 - Records are serialised with sorted keys, two-space indent, UTF-8 and LF, and
   `.gitattributes` forces LF, so hashes match on every OS.
+
+## Hash chain
+
+Run files are content-addressed, but the index itself was only protected by review: a hand
+edit to an old line (a status changed from `failed` to `completed`, a line deleted or moved)
+would still parse and still point at a valid file. The sidecar
+`experiments/registry.chain.jsonl` makes such edits detectable without rewriting a single
+index line.
+
+- **Genesis.** The first chain line is a `riza.registry-chain/1` genesis written once by
+  `python -m lab chain init`. It anchors the first `n` index lines (29 on 2026-12-17) by
+  `anchor_sha256`, the SHA-256 of their exact bytes including each LF. At genesis that is
+  simply `sha256sum experiments/registry.jsonl`, so anyone can check it with standard tools.
+  Its `chain` value is `sha256("riza.registry-chain/1|genesis|<n>|<anchor_sha256>")`.
+- **Links.** Every later index line `n` (1-based) gets one link:
+  `line_sha256 = sha256(line bytes without LF)`,
+  `chain = sha256("<prev chain>|<n>|<line_sha256>")`. `lab/registry.py` writes the link right
+  after the line, in `Registry._append`, the only code path that appends to the index.
+- **Bypass stays visible.** `_append` extends the chain only if the chain already covered every
+  earlier line. A line added any other way (an editor, `cat >>`, a union merge) is left
+  unchained, and so is every line after it, until someone reviews it and runs
+  `python -m lab chain sync`. `sync` first verifies every existing link and refuses if any
+  fails, so it can extend the chain but never rewrite it.
+- **Verification.** `python -m lab verify` (and the `registry` check of `python -m lab integrity`)
+  recomputes the genesis anchor and every link from the index bytes and reports the first
+  divergence: an edited, removed, reordered or unchained line, or a tampered chain file.
+  `python -m lab chain status` prints the current head.
+- **Fresh registries.** A registry that starts empty (a staging directory, a test) gets an
+  empty genesis (`n: 0`) on its first append, so staged runs are chained from line 1.
+
+Concurrent branches. The index merges with `merge=union`; the chain file does not, so two
+branches that both appended runs produce a conflict in `registry.chain.jsonl`. Resolve it by
+rebasing onto `main`, keeping `main`'s chain file unchanged, then running
+`python -m lab chain sync` to chain your branch's lines after `main`'s, and commit. If a merge
+put your lines before lines `main` had already chained, `verify` reports the reordering;
+rebase rather than merge. The daily research workflow appends staged lines with `cat >>`
+and then runs `chain sync` in the PR it opens, so a human reviews those links too.
+
+What it does and does not prove. The chain is tamper-evident, not tamper-proof: someone
+who rewrites the index and regenerates the whole chain file produces a consistent pair. That
+rewrite shows up as a non-append diff to `registry.chain.jsonl` in review, and it changes the
+head. To pin a state, quote the head (`python -m lab chain status`) in a PR, handoff or
+release note; any later rewrite of the history before that point changes it. Like the run
+hashes, the chain proves integrity of the recorded bytes, not who wrote them or whether the
+science is right.
 
 ## Legacy runs
 

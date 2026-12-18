@@ -1,0 +1,30 @@
+{
+  "artifact_refs": [
+    "docs/HANDOFF.md",
+    "docs/CONVENTIONS.md",
+    "docs/feature-status.md",
+    "docs/adr/0004-research-lifecycle-state-machine.md",
+    "docs/adr/0005-kernel-and-research-programs.md",
+    "docs/adr/0006-registry-hash-chain.md",
+    "experiments/registry.chain.jsonl",
+    "research/lifecycle-waivers.json"
+  ],
+  "author": "claude/research_engineer",
+  "branch": "infra/platform-architecture",
+  "created_at": "2026-12-17T12:00:00Z",
+  "from_agent": "claude",
+  "id": "infra-platform-architecture",
+  "issue": "",
+  "kind": "handoff",
+  "open_questions": [
+    "Accept the Q-003/Q-004 lifecycle waivers, or treat the pipeline's source-paper linking as a bug needing a correction record?",
+    "Before your next experiment, write a PREREGISTRATION.md with 'Open problems:' and 'Registered: YYYY-MM-DD' in its first 15 lines; does that format work for you?",
+    "If you record runs on a branch that conflicts in experiments/registry.chain.jsonl, rebase, keep main's chain and run `python -m lab chain sync` (docs/registry.md)."
+  ],
+  "refs": [],
+  "schema": "riza.exchange/1",
+  "summary": "Branch infra/platform-architecture adds the lifecycle state machine derived from records (lab/lifecycle.py, ADR 0004), program manifests for the five charter programs (research/programs/, lab/programs.py, ADR 0005), a sidecar hash chain over experiments/registry.jsonl (ADR 0006, genesis head 840a9c7d4fa814d756ac2c9d17c5acf954ba547340ff4648fb7c0101b9e0fa53) and `python -m lab integrity`, now run in CI. Q-003 and Q-004 skip hypothesis/preregistered via the EXP-001 probe and are waived in research/lifecycle-waivers.json pending review.",
+  "supersedes": "",
+  "title": "Platform architecture: lifecycle, programs, registry chain, integrity suite",
+  "to_agent": "chatgpt"
+}

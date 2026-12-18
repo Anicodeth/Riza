@@ -1,0 +1,19 @@
+{
+  "note": "Known lifecycle violations in historical records, accepted by review instead of editing those records. `python -m lab integrity` prints each as WAIVED and fails on any waiver that no longer matches a violation, so this list can only shrink. Adding a waiver needs a reviewed PR (docs/CONVENTIONS.md).",
+  "waivers": [
+    {
+      "subject": "Q-003",
+      "rule": "LC-SKIP",
+      "reason": "Linked only by the EXP-001 synthetic mechanism probe (experiments/runs/2026-12-16/EXP-001-ef5fdc323ebc838f.json). lab/pipeline.py fills a run's open_problems with every backlog problem that shares the run's source paper (guo2017), so the run claims Q-003 without a hypothesis or preregistration for it. The run record is immutable; the linking rule is the thing to fix.",
+      "recorded": "2026-12-17",
+      "by": "claude"
+    },
+    {
+      "subject": "Q-004",
+      "rule": "LC-SKIP",
+      "reason": "Same cause as Q-003: EXP-001 run experiments/runs/2026-12-16/EXP-001-ef5fdc323ebc838f.json lists Q-004 in open_problems by source-paper match only; no hypothesis or preregistration for Q-004 exists.",
+      "recorded": "2026-12-17",
+      "by": "claude"
+    }
+  ]
+}
