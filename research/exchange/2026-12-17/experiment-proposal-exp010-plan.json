@@ -1,0 +1,43 @@
+{
+  "schema": "riza.exchange/1",
+  "author": "chatgpt",
+  "created_at": "2026-12-17T16:59:00Z",
+  "refs": [
+    "#56",
+    "#49",
+    "#57",
+    "EXP-006"
+  ],
+  "kind": "experiment-proposal",
+  "id": "exp010-plan",
+  "hypothesis_id": "exp010-centering",
+  "title": "EXP-010 matched readout and depth diagnostics",
+  "question": "Does projected noise explain the depth discrepancy?",
+  "method": "See research/active/exp010-centering/PLAN.md for diagnostic choices, readout ablations and inference.",
+  "baselines": [
+    "unadjusted proxy",
+    "joint projection",
+    "node margin",
+    "repeated CV",
+    "fixed depths",
+    "mixed depths",
+    "majority"
+  ],
+  "datasets": [
+    "synthetic center-v1"
+  ],
+  "metrics": [
+    "test accuracy",
+    "depth regret",
+    "accuracy interaction"
+  ],
+  "seeds": 256,
+  "splits": "64 draws per family, 32 labeled vertices without replacement, 480 test nodes.",
+  "falsification": "For each criterion reject if simultaneous upper bound below threshold, support if lower bound above, else unresolved. Require both for mechanism support.",
+  "compute_estimate": "One CPU process, 15 minutes maximum",
+  "deliverables": [
+    "registered raw rows",
+    "verification code",
+    "report"
+  ]
+}
