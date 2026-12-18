@@ -33,10 +33,10 @@ export default function Home() {
     <>
       {/* Hero: noise resolves into a face as evidence accumulates */}
       <section id="hero" aria-labelledby="hero-title" className="px-2 pb-2 md:px-3 md:pb-3">
-        <div className="grain relative h-[calc(100svh-4rem)] min-h-[640px] overflow-hidden rounded-[18px] bg-night text-on-night">
+        <div className="grain relative flex min-h-[max(640px,calc(100svh-4rem))] flex-col overflow-hidden rounded-[18px] bg-night text-on-night">
           <HeroMount triggerId="hero" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-2/5 bg-gradient-to-t from-night via-night/60 to-transparent" />
-          <div className="pointer-events-none relative z-10 flex h-full flex-col justify-between p-5 [text-shadow:0_1px_24px_rgb(10_11_13/0.85)] md:p-10">
+          <div className="pointer-events-none relative z-10 flex flex-1 flex-col justify-between gap-8 p-5 md:gap-12 [text-shadow:0_1px_24px_rgb(10_11_13/0.85)] md:p-10">
             <div className="flex items-start justify-between gap-8">
               <p className="eyebrow text-on-night-mute">Open research lab</p>
               <ul className="pointer-events-auto hidden space-y-[6px] text-right text-[clamp(15px,1.15vw,19px)] font-medium md:block">
@@ -48,17 +48,17 @@ export default function Home() {
 
             <div className="relative">
               <h1 id="hero-title">
-                <SplitWords text="riza" className="display block text-[clamp(112px,25vw,440px)] text-on-night" />
+                <SplitWords text="riza" className="display block text-[clamp(104px,min(25vw,30svh),440px)] text-on-night" />
                 <SplitWords text={TAGLINE} delay={180} className="mt-3 block text-[clamp(22px,2.5vw,40px)] font-medium tracking-[-0.03em] md:mt-5" />
               </h1>
-              <Cross className="-bottom-16 left-0 hidden md:block" />
-              <Cross className="-bottom-16 left-1/4 hidden md:block" />
-              <Cross className="-bottom-16 left-1/2 hidden md:block" />
-              <Cross className="-bottom-16 left-3/4 hidden md:block" />
+              <Cross className="-bottom-8 left-0 hidden md:block" />
+              <Cross className="-bottom-8 left-1/4 hidden md:block" />
+              <Cross className="-bottom-8 left-1/2 hidden md:block" />
+              <Cross className="-bottom-8 left-3/4 hidden md:block" />
             </div>
 
             <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-              <p className="max-w-[34ch] text-[clamp(17px,1.35vw,22px)] leading-[1.3] text-on-night/90">
+              <p className="max-w-[34ch] text-[clamp(17px,1.35vw,22px)] md:max-w-[46ch] leading-[1.3] text-on-night/90">
                 An open research lab building autonomous systems for scientific discovery in artificial intelligence.
               </p>
               <Link href="/research"
