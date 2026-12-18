@@ -1,0 +1,676 @@
+{
+  "config": {
+    "criteria": "Reviewer g3 (round 1): independent re-execution of the EXP-003 GCN Cora result on fresh seeds.\n\nRun from the repository root:\n\n    python -m experiments.replications.g3_exp003_replication\n\nThis is a re-execution of the authors' code (experiments/gnn) by a reviewer who did not write it,\non seeds the authors never used (1000-1019 for GCN, 1000-1004 for the GAT slice). It is not an\nindependent re-implementation, so it can detect seed luck, cherry-picking and record tampering, but\nnot a shared implementation bug.\n\nPre-declared criteria (fixed before the first run, in this file's committed version):\n  C1 (GCN Cora, 20 fresh seeds): the 95% percentile bootstrap CI of\n     mean(fresh) - mean(reported 100 seeds in EXP-003-34e478592cff9c4c) contains 0.\n  C2 (GCN Cora): |mean(fresh) - 81.5 (Kipf & Welling Table 2)| <= 0.5 percentage points.\n  C3 (exact re-execution): seeds 0, 1, 2 of GCN Cora reproduce the recorded per-seed test\n     accuracies of the reported artifact to within 1e-6 (same code, same seeds).\n  D1 (GAT Cora, 5 fresh seeds, descriptive only, underpowered): mean within 2 published sd of\n     83.0 (i.e. in [81.6, 84.4]).\n",
+    "gat": {
+      "dropout": 0.6,
+      "heads": 8,
+      "hidden": 8,
+      "lr": 0.005,
+      "max_epochs": 100000,
+      "out_heads": 1,
+      "patience": 100,
+      "weight_decay": 0.0005
+    },
+    "gat_seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004
+    ],
+    "gcn": {
+      "dropout": 0.5,
+      "early_stopping": 10,
+      "epochs": 200,
+      "hidden": 16,
+      "lr": 0.01,
+      "weight_decay": 0.0005
+    },
+    "gcn_seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011,
+      1012,
+      1013,
+      1014,
+      1015,
+      1016,
+      1017,
+      1018,
+      1019
+    ],
+    "reported_artifact": {
+      "path": "experiments/runs/2026-12-16/EXP-003-34e478592cff9c4c.json",
+      "sha256": "34e478592cff9c4c12bd3eb6f0a3e3c67d45088ae3b38a52bab2799aa6a94d52"
+    },
+    "rerun_seeds": [
+      0,
+      1,
+      2
+    ],
+    "torch_threads": 2
+  },
+  "datasets": [
+    {
+      "name": "cora/ind.cora.allx",
+      "sha256": "9419ba2f26f5c35243db64aba110e0f35a04851609e0dc5433450676ca6b8543",
+      "version": "planetoid@kimiyoung-master"
+    },
+    {
+      "name": "cora/ind.cora.ally",
+      "sha256": "2b998f5cc7fedc86e7f97ca2498f47a1ffc1462c29e2d578b23bf3f62b6e7d71",
+      "version": "planetoid@kimiyoung-master"
+    },
+    {
+      "name": "cora/ind.cora.graph",
+      "sha256": "58f13302f39dde8852dad6fe6d15b89b077b6d7f837626bce671ef80344b383d",
+      "version": "planetoid@kimiyoung-master"
+    },
+    {
+      "name": "cora/ind.cora.test.index",
+      "sha256": "297ce89af2b51a6a194181c7dbe1796c6a1cf9cd9349a88383b1b1e227867875",
+      "version": "planetoid@kimiyoung-master"
+    },
+    {
+      "name": "cora/ind.cora.tx",
+      "sha256": "b9afbaa4a400df991f6f02ef677e1e44da55ffc04801fd02f9e673987829226a",
+      "version": "planetoid@kimiyoung-master"
+    },
+    {
+      "name": "cora/ind.cora.ty",
+      "sha256": "41f5ac76596a1699cc33f53084a2419e92961c42bb75f36fc38e616d348532ad",
+      "version": "planetoid@kimiyoung-master"
+    },
+    {
+      "name": "cora/ind.cora.x",
+      "sha256": "23cfa55d91c6f624233f5eb7b6e3f141f1bd2b2ae39608a63cf5d084bb27baab",
+      "version": "planetoid@kimiyoung-master"
+    },
+    {
+      "name": "cora/ind.cora.y",
+      "sha256": "94465c14eb53e04ca262198dcbb2521ee8af60fb3f3d546cd6ca24a511b0e7d1",
+      "version": "planetoid@kimiyoung-master"
+    }
+  ],
+  "environment": {
+    "implementation": "CPython",
+    "lab_version": "0.1.0",
+    "machine": "AMD64",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "torch": "2.15.0+cpu"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "system": "Windows"
+  },
+  "experiment_id": "EXP-003-replication-g3",
+  "failures": [],
+  "finished_at": "2026-12-16T14:21:19Z",
+  "git": {
+    "commit": "945096a1779d55b3a77412b8a78d1995e7df7b7f",
+    "dirty": false
+  },
+  "hypothesis": "R-002",
+  "limitations": [
+    "Re-execution of the authors' code on fresh seeds, not an independent re-implementation; GAT slice is 5 seeds and only descriptive."
+  ],
+  "metrics": [
+    {
+      "dataset": "cora",
+      "model": "gcn",
+      "name": "test_acc",
+      "seed": 1000,
+      "split": "test",
+      "value": 0.8180000185966492
+    },
+    {
+      "dataset": "cora",
+      "model": "gcn",
+      "name": "test_acc",
+      "seed": 1001,
+      "split": "test",
+      "value": 0.8140000104904175
+    },
+    {
+      "dataset": "cora",
+      "model": "gcn",
+      "name": "test_acc",
+      "seed": 1002,
+      "split": "test",
+      "value": 0.8149999976158142
+    },
+    {
+      "dataset": "cora",
+      "model": "gcn",
+      "name": "test_acc",
+      "seed": 1003,
+      "split": "test",
+      "value": 0.8240000009536743
+    },
+    {
+      "dataset": "cora",
+      "model": "gcn",
+      "name": "test_acc",
+      "seed": 1004,
+      "split": "test",
+      "value": 0.8230000138282776
+    },
+    {
+      "dataset": "cora",
+      "model": "gcn",
+      "name": "test_acc",
+      "seed": 1005,
+      "split": "test",
+      "value": 0.8190000057220459
+    },
+    {
+      "dataset": "cora",
+      "model": "gcn",
+      "name": "test_acc",
+      "seed": 1006,
+      "split": "test",
+      "value": 0.8029999732971191
+    },
+    {
+      "dataset": "cora",
+      "model": "gcn",
+      "name": "test_acc",
+      "seed": 1007,
+      "split": "test",
+      "value": 0.8119999766349792
+    },
+    {
+      "dataset": "cora",
+      "model": "gcn",
+      "name": "test_acc",
+      "seed": 1008,
+      "split": "test",
+      "value": 0.8220000267028809
+    },
+    {
+      "dataset": "cora",
+      "model": "gcn",
+      "name": "test_acc",
+      "seed": 1009,
+      "split": "test",
+      "value": 0.8040000200271606
+    },
+    {
+      "dataset": "cora",
+      "model": "gcn",
+      "name": "test_acc",
+      "seed": 1010,
+      "split": "test",
+      "value": 0.8209999799728394
+    },
+    {
+      "dataset": "cora",
+      "model": "gcn",
+      "name": "test_acc",
+      "seed": 1011,
+      "split": "test",
+      "value": 0.8230000138282776
+    },
+    {
+      "dataset": "cora",
+      "model": "gcn",
+      "name": "test_acc",
+      "seed": 1012,
+      "split": "test",
+      "value": 0.8270000219345093
+    },
+    {
+      "dataset": "cora",
+      "model": "gcn",
+      "name": "test_acc",
+      "seed": 1013,
+      "split": "test",
+      "value": 0.8130000233650208
+    },
+    {
+      "dataset": "cora",
+      "model": "gcn",
+      "name": "test_acc",
+      "seed": 1014,
+      "split": "test",
+      "value": 0.8130000233650208
+    },
+    {
+      "dataset": "cora",
+      "model": "gcn",
+      "name": "test_acc",
+      "seed": 1015,
+      "split": "test",
+      "value": 0.8220000267028809
+    },
+    {
+      "dataset": "cora",
+      "model": "gcn",
+      "name": "test_acc",
+      "seed": 1016,
+      "split": "test",
+      "value": 0.8140000104904175
+    },
+    {
+      "dataset": "cora",
+      "model": "gcn",
+      "name": "test_acc",
+      "seed": 1017,
+      "split": "test",
+      "value": 0.8159999847412109
+    },
+    {
+      "dataset": "cora",
+      "model": "gcn",
+      "name": "test_acc",
+      "seed": 1018,
+      "split": "test",
+      "value": 0.8019999861717224
+    },
+    {
+      "dataset": "cora",
+      "model": "gcn",
+      "name": "test_acc",
+      "seed": 1019,
+      "split": "test",
+      "value": 0.8149999976158142
+    },
+    {
+      "dataset": "cora",
+      "model": "gat",
+      "name": "test_acc",
+      "seed": 1000,
+      "split": "test",
+      "value": 0.8309999704360962
+    },
+    {
+      "dataset": "cora",
+      "model": "gat",
+      "name": "test_acc",
+      "seed": 1001,
+      "split": "test",
+      "value": 0.824999988079071
+    },
+    {
+      "dataset": "cora",
+      "model": "gat",
+      "name": "test_acc",
+      "seed": 1002,
+      "split": "test",
+      "value": 0.8259999752044678
+    },
+    {
+      "dataset": "cora",
+      "model": "gat",
+      "name": "test_acc",
+      "seed": 1003,
+      "split": "test",
+      "value": 0.8320000171661377
+    },
+    {
+      "dataset": "cora",
+      "model": "gat",
+      "name": "test_acc",
+      "seed": 1004,
+      "split": "test",
+      "value": 0.8299999833106995
+    }
+  ],
+  "open_problems": [],
+  "resources": {
+    "peak_memory_bytes": 366661632,
+    "peak_memory_source": "GetProcessMemoryInfo PeakWorkingSetSize; process lifetime peak",
+    "wall_time_s": 275.933363
+  },
+  "result": {
+    "diff_fresh_minus_reported": {
+      "ci95": [
+        -0.2089992195367813,
+        0.4500010758638382
+      ],
+      "mean": 0.12700074911117554
+    },
+    "exact_rerun": [
+      {
+        "epochs_ours": 200,
+        "epochs_recorded": 200,
+        "match": true,
+        "ours": 0.8009999990463257,
+        "recorded": 0.8009999990463257,
+        "seed": 0
+      },
+      {
+        "epochs_ours": 200,
+        "epochs_recorded": 200,
+        "match": true,
+        "ours": 0.8240000009536743,
+        "recorded": 0.8240000009536743,
+        "seed": 1
+      },
+      {
+        "epochs_ours": 166,
+        "epochs_recorded": 166,
+        "match": true,
+        "ours": 0.8190000057220459,
+        "recorded": 0.8190000057220459,
+        "seed": 2
+      }
+    ],
+    "gat_cora_fresh": {
+      "ci95_high": 83.11999917030334,
+      "ci95_low": 82.63999819755554,
+      "mean": 82.87999868392944,
+      "n": 5,
+      "sd": 0.31144890906520234
+    },
+    "gat_runs": [
+      {
+        "best_epoch": 365,
+        "epochs": 590,
+        "seconds": 40.43796570000268,
+        "seed": 1000,
+        "test_acc": 0.8309999704360962,
+        "train_acc": 0.9857142567634583,
+        "val_acc": 0.8220000267028809
+      },
+      {
+        "best_epoch": 580,
+        "epochs": 681,
+        "seconds": 48.33589650000067,
+        "seed": 1001,
+        "test_acc": 0.824999988079071,
+        "train_acc": 0.9928571581840515,
+        "val_acc": 0.8259999752044678
+      },
+      {
+        "best_epoch": 531,
+        "epochs": 975,
+        "seconds": 66.60477119999996,
+        "seed": 1002,
+        "test_acc": 0.8259999752044678,
+        "train_acc": 0.9928571581840515,
+        "val_acc": 0.8259999752044678
+      },
+      {
+        "best_epoch": 292,
+        "epochs": 688,
+        "seconds": 42.06444709999778,
+        "seed": 1003,
+        "test_acc": 0.8320000171661377,
+        "train_acc": 0.9928571581840515,
+        "val_acc": 0.828000009059906
+      },
+      {
+        "best_epoch": 337,
+        "epochs": 728,
+        "seconds": 42.88141970000288,
+        "seed": 1004,
+        "test_acc": 0.8299999833106995,
+        "train_acc": 1.0,
+        "val_acc": 0.828000009059906
+      }
+    ],
+    "gcn_cora_fresh": {
+      "ci95_high": 81.89000099897385,
+      "ci95_low": 81.2899997830391,
+      "mean": 81.60000056028366,
+      "n": 20,
+      "sd": 0.7056172614326154
+    },
+    "gcn_cora_reported_recomputed": {
+      "ci95_high": 81.60599994808436,
+      "ci95_low": 81.33499990999698,
+      "mean": 81.47299981117249,
+      "n": 100,
+      "sd": 0.7020683867417642
+    },
+    "gcn_runs": [
+      {
+        "epochs": 200,
+        "seconds": 1.2028381000018271,
+        "seed": 1000,
+        "test_acc": 0.8180000185966492,
+        "train_acc": 0.9928571581840515,
+        "val_acc": 0.7839999794960022
+      },
+      {
+        "epochs": 200,
+        "seconds": 1.1850173000020732,
+        "seed": 1001,
+        "test_acc": 0.8140000104904175,
+        "train_acc": 0.9928571581840515,
+        "val_acc": 0.7839999794960022
+      },
+      {
+        "epochs": 200,
+        "seconds": 1.2811674999975367,
+        "seed": 1002,
+        "test_acc": 0.8149999976158142,
+        "train_acc": 1.0,
+        "val_acc": 0.7860000133514404
+      },
+      {
+        "epochs": 200,
+        "seconds": 1.1608742000025813,
+        "seed": 1003,
+        "test_acc": 0.8240000009536743,
+        "train_acc": 1.0,
+        "val_acc": 0.7900000214576721
+      },
+      {
+        "epochs": 200,
+        "seconds": 1.3011042999969504,
+        "seed": 1004,
+        "test_acc": 0.8230000138282776,
+        "train_acc": 1.0,
+        "val_acc": 0.7979999780654907
+      },
+      {
+        "epochs": 200,
+        "seconds": 1.6852374999980384,
+        "seed": 1005,
+        "test_acc": 0.8190000057220459,
+        "train_acc": 0.9857142567634583,
+        "val_acc": 0.777999997138977
+      },
+      {
+        "epochs": 200,
+        "seconds": 2.0609126999988803,
+        "seed": 1006,
+        "test_acc": 0.8029999732971191,
+        "train_acc": 1.0,
+        "val_acc": 0.7860000133514404
+      },
+      {
+        "epochs": 200,
+        "seconds": 1.3821078000000853,
+        "seed": 1007,
+        "test_acc": 0.8119999766349792,
+        "train_acc": 1.0,
+        "val_acc": 0.7960000038146973
+      },
+      {
+        "epochs": 200,
+        "seconds": 1.6983056999997643,
+        "seed": 1008,
+        "test_acc": 0.8220000267028809,
+        "train_acc": 1.0,
+        "val_acc": 0.7860000133514404
+      },
+      {
+        "epochs": 163,
+        "seconds": 1.0004487999976845,
+        "seed": 1009,
+        "test_acc": 0.8040000200271606,
+        "train_acc": 0.9857142567634583,
+        "val_acc": 0.7919999957084656
+      },
+      {
+        "epochs": 199,
+        "seconds": 1.2422269000016968,
+        "seed": 1010,
+        "test_acc": 0.8209999799728394,
+        "train_acc": 1.0,
+        "val_acc": 0.7900000214576721
+      },
+      {
+        "epochs": 200,
+        "seconds": 1.2064313999981096,
+        "seed": 1011,
+        "test_acc": 0.8230000138282776,
+        "train_acc": 0.9928571581840515,
+        "val_acc": 0.7839999794960022
+      },
+      {
+        "epochs": 200,
+        "seconds": 1.4111803000014334,
+        "seed": 1012,
+        "test_acc": 0.8270000219345093,
+        "train_acc": 1.0,
+        "val_acc": 0.7839999794960022
+      },
+      {
+        "epochs": 200,
+        "seconds": 1.2363352000029408,
+        "seed": 1013,
+        "test_acc": 0.8130000233650208,
+        "train_acc": 1.0,
+        "val_acc": 0.7860000133514404
+      },
+      {
+        "epochs": 200,
+        "seconds": 1.2235392999973556,
+        "seed": 1014,
+        "test_acc": 0.8130000233650208,
+        "train_acc": 1.0,
+        "val_acc": 0.7839999794960022
+      },
+      {
+        "epochs": 200,
+        "seconds": 1.1815540999996301,
+        "seed": 1015,
+        "test_acc": 0.8220000267028809,
+        "train_acc": 1.0,
+        "val_acc": 0.7940000295639038
+      },
+      {
+        "epochs": 200,
+        "seconds": 1.2445584000015515,
+        "seed": 1016,
+        "test_acc": 0.8140000104904175,
+        "train_acc": 0.9928571581840515,
+        "val_acc": 0.7839999794960022
+      },
+      {
+        "epochs": 171,
+        "seconds": 1.1071595000030356,
+        "seed": 1017,
+        "test_acc": 0.8159999847412109,
+        "train_acc": 1.0,
+        "val_acc": 0.7879999876022339
+      },
+      {
+        "epochs": 200,
+        "seconds": 1.8099637999985134,
+        "seed": 1018,
+        "test_acc": 0.8019999861717224,
+        "train_acc": 0.9928571581840515,
+        "val_acc": 0.7960000038146973
+      },
+      {
+        "epochs": 200,
+        "seconds": 1.563131800001429,
+        "seed": 1019,
+        "test_acc": 0.8149999976158142,
+        "train_acc": 1.0,
+        "val_acc": 0.7960000038146973
+      }
+    ],
+    "gcn_seconds": 35.291748100000405,
+    "rerun_runs": [
+      {
+        "epochs": 200,
+        "seconds": 1.5793820999970194,
+        "seed": 0,
+        "test_acc": 0.8009999990463257,
+        "train_acc": 0.9857142567634583,
+        "val_acc": 0.777999997138977
+      },
+      {
+        "epochs": 200,
+        "seconds": 1.398871199999121,
+        "seed": 1,
+        "test_acc": 0.8240000009536743,
+        "train_acc": 1.0,
+        "val_acc": 0.800000011920929
+      },
+      {
+        "epochs": 166,
+        "seconds": 1.1489731999972719,
+        "seed": 2,
+        "test_acc": 0.8190000057220459,
+        "train_acc": 1.0,
+        "val_acc": 0.7940000295639038
+      }
+    ],
+    "total_seconds": 275.9333528999996,
+    "verdicts": {
+      "C1_diff_ci_contains_0": true,
+      "C2_within_0.5pp_of_81.5": true,
+      "C3_exact_rerun": true,
+      "D1_gat_within_2sd_of_83.0": true
+    }
+  },
+  "run_uuid": "c1b1a9de75364baab031d72e91c7ce4c",
+  "schema": "riza.run/1",
+  "seeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019
+  ],
+  "sources": [
+    "kipf2017",
+    "velickovic2018"
+  ],
+  "started_at": "2026-12-16T14:16:43Z",
+  "status": "completed",
+  "title": "Reviewer g3: fresh-seed re-execution of EXP-003 GCN Cora (+ GAT Cora slice)",
+  "uncertainty": {
+    "gcn/cora/test_acc_pct": {
+      "ci95_high": 81.89000099897385,
+      "ci95_low": 81.2899997830391,
+      "mean": 81.60000056028366,
+      "method": "percentile bootstrap of the mean over seeds, 10000 resamples",
+      "n": 20,
+      "sd": 0.7056172614326154
+    }
+  }
+}
