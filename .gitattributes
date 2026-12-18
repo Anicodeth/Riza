@@ -6,3 +6,6 @@
 
 # Append-only index: concurrent appends from different branches merge cleanly.
 experiments/registry.jsonl merge=union
+# The hash chain over the index is deliberately NOT union-merged: two branches that each
+# appended links conflict, and the resolution is main's chain plus `python -m lab chain sync`
+# (docs/registry.md, "Hash chain").

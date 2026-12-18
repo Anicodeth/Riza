@@ -22,6 +22,8 @@ jobs:
         run: python -m lab exchange validate
       - name: Validate publication review records
         run: python -m lab review validate
+      - name: Integrity suite (registry chain, lifecycle, programs, publications, website bundle)
+        run: python -m lab integrity
       - name: Check JSON files parse (knowledge-base, research, experiments)
         run: |
           python - <<'PY'

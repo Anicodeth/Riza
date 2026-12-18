@@ -6,7 +6,9 @@ Every experiment run, successful or not, produces one immutable JSON record:
 
 and one line in ``experiments/registry.jsonl``. The file name embeds the hash of the
 file's own bytes, records are never overwritten, and ``python -m lab verify`` re-hashes
-every listed artifact. Standard library only.
+every listed artifact. Each index line is also linked into a SHA-256 hash chain in
+``experiments/registry.chain.jsonl``, so an edited, removed or reordered line, or a line
+appended around this module, is detected. Standard library only.
 
 Usage::
 
@@ -45,6 +47,8 @@ from .io import ROOT
 
 SCHEMA = "riza.run/1"
 INDEX = Path("experiments") / "registry.jsonl"
+CHAIN = Path("experiments") / "registry.chain.jsonl"
+CHAIN_SCHEMA = "riza.registry-chain/1"
 RUNS = Path("experiments") / "runs"
 Status = Literal["completed", "failed", "partial"]
 STATUSES: frozenset[str] = frozenset({"completed", "failed", "partial"})
@@ -410,12 +414,23 @@ class Registry:
                              f"({serialization_error})") from serialization_error
 
     def _append(self, entry: Mapping[str, Any]) -> None:
+        """Append one index line, then extend the hash chain over it (docs/registry.md)."""
         self.index_path.parent.mkdir(parents=True, exist_ok=True)
+        before = len(_lines(self.index_path))
+        if before == 0 and not self.chain_path.exists():
+            # A fresh registry (staging, tests) starts its chain at an empty genesis.
+            self._write_chain([genesis_link([], _now())], create=True)
+        head = self._chain_head()
         line = json.dumps(entry, ensure_ascii=False, sort_keys=True, allow_nan=False) + "\n"
         with self.index_path.open("a", encoding="utf-8", newline="\n") as f:
             f.write(line)
             f.flush()
             os.fsync(f.fileno())
+        # Extend the chain only if it already covered every earlier line. A line appended
+        # without this method (a hand edit, `cat >>`) stays unchained, and so does every
+        # later line, until a reviewed `python -m lab chain sync`; verify reports the gap.
+        if head is not None and head[0] == before:
+            self._write_chain([next_link(head[1], before + 1, line.rstrip("\n").encode("utf-8"))])
 
     def entries(self) -> list[dict[str, Any]]:
         if not self.index_path.exists():
@@ -445,13 +460,134 @@ class Registry:
         self._append(entry)
         return entry
 
+    # --- hash chain over the index (tamper evidence for experiments/registry.jsonl) ---
+
+    @property
+    def chain_path(self) -> Path:
+        return self.root / CHAIN
+
+    def chain(self) -> list[dict[str, Any]]:
+        if not self.chain_path.exists():
+            return []
+        out = []
+        for n, line in enumerate(self.chain_path.read_text(encoding="utf-8").splitlines(), 1):
+            if line.strip():
+                try:
+                    out.append(json.loads(line))
+                except json.JSONDecodeError as e:
+                    raise ValueError(f"{CHAIN.as_posix()}:{n}: invalid JSON ({e.msg})") from e
+        return out
+
+    def _chain_head(self) -> tuple[int, str] | None:
+        """(last chained index line number, its chain hash), or None without a usable chain."""
+        try:
+            links = self.chain()
+        except ValueError:
+            return None
+        if not links or not isinstance(links[-1].get("n"), int) or not isinstance(links[-1].get("chain"), str):
+            return None
+        return links[-1]["n"], links[-1]["chain"]
+
+    def _write_chain(self, links: Sequence[Mapping[str, Any]], *, create: bool = False) -> None:
+        self.chain_path.parent.mkdir(parents=True, exist_ok=True)
+        text = "".join(json.dumps(link, sort_keys=True) + "\n" for link in links)
+        with self.chain_path.open("x" if create else "a", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+            f.flush()
+            os.fsync(f.fileno())
+
+    def chain_init(self) -> dict[str, Any]:
+        """One-time genesis anchored at the current tail of an existing index (no line is rewritten)."""
+        if self.chain_path.exists():
+            raise FileExistsError(f"{CHAIN.as_posix()} already exists")
+        link = genesis_link(_lines(self.index_path), _now())
+        self._write_chain([link], create=True)
+        return link
+
+    def verify_chain(self) -> tuple[list[str], list[int]]:
+        """(problems, unchained index line numbers). The index is checked byte for byte."""
+        chain_name, index_name = CHAIN.as_posix(), INDEX.as_posix()
+        lines = _lines(self.index_path)
+        if not self.chain_path.exists():
+            if not lines:
+                return [], []
+            return [f"{chain_name}: missing; run `python -m lab chain init` once to anchor the existing index"], []
+        try:
+            links = self.chain()
+        except ValueError as e:
+            return [str(e)], []
+        if not links or links[0].get("kind") != "genesis" or links[0].get("schema") != CHAIN_SCHEMA:
+            return [f"{chain_name}: first line must be a {CHAIN_SCHEMA} genesis"], []
+        g = links[0]
+        n0 = g.get("n")
+        if not isinstance(n0, int) or isinstance(n0, bool) or n0 < 0 or n0 > len(lines):
+            return [f"{chain_name}: genesis anchors {n0!r} lines but the index has {len(lines)} (index truncated?)"], []
+        expected = genesis_link(lines[:n0], str(g.get("created_at", "")))
+        if g.get("anchor_sha256") != expected["anchor_sha256"]:
+            return [f"{index_name}: lines 1-{n0} differ from the genesis anchor (pre-chain lines were edited)"], []
+        if g.get("chain") != expected["chain"]:
+            return [f"{chain_name}: genesis chain hash is wrong"], []
+        prev = g["chain"]
+        for i, link in enumerate(links[1:], 1):
+            n = n0 + i
+            if link.get("kind") != "link" or link.get("n") != n:
+                return [f"{chain_name}:{i + 1}: expected a link for index line {n}, "
+                        f"found {link.get('kind')!r} n={link.get('n')!r}"], []
+            if n > len(lines):
+                return [f"{index_name}: line {n} is chained but missing (index truncated)"], []
+            want = next_link(prev, n, lines[n - 1])
+            if link.get("prev") != prev:
+                return [f"{chain_name}:{i + 1}: prev does not match the previous link (chain spliced)"], []
+            if link.get("line_sha256") != want["line_sha256"]:
+                return [f"{index_name}: line {n} differs from its chained hash "
+                        "(edited, reordered, or merged out of order)"], []
+            if link.get("chain") != want["chain"]:
+                return [f"{chain_name}:{i + 1}: chain hash is wrong"], []
+            prev = link["chain"]
+        last = n0 + len(links) - 1
+        unchained = list(range(last + 1, len(lines) + 1))
+        if unchained:
+            return [f"{index_name}: lines {unchained[0]}-{unchained[-1]} are not in the hash chain "
+                    "(appended without lab.registry); after review run `python -m lab chain sync`"], unchained
+        return [], []
+
+    def chain_head(self) -> dict[str, Any] | None:
+        """The last link (genesis included); quote its ``chain`` value to anchor the state externally."""
+        links = self.chain()
+        return links[-1] if links else None
+
+    def chain_sync(self) -> int:
+        """Chain index lines that were appended outside ``_append`` (e.g. a union merge).
+
+        Refuses unless every existing link verifies, so it can only extend the chain, never
+        rewrite it. Returns the number of links added.
+        """
+        if not self.chain_path.exists():
+            raise FileNotFoundError(f"{CHAIN.as_posix()} missing; run `python -m lab chain init` first")
+        problems, unchained = self.verify_chain()
+        if problems and not unchained:
+            raise ValueError("; ".join(problems))
+        head = self._chain_head()
+        if head is None:
+            raise ValueError(f"{CHAIN.as_posix()}: unreadable head")
+        lines = _lines(self.index_path)
+        prev, links = head[1], []
+        for n in unchained:
+            links.append(next_link(prev, n, lines[n - 1]))
+            prev = links[-1]["chain"]
+        if links:
+            self._write_chain(links)
+        return len(links)
+
     def verify(self) -> list[str]:
-        """Return a list of problems; empty means every listed artifact matches its hash."""
+        """Return a list of problems; empty means every listed artifact matches its hash and
+        the index matches its hash chain."""
         problems: list[str] = []
         try:
             entries = self.entries()
         except ValueError as e:
             return [str(e)]
+        problems.extend(self.verify_chain()[0])
         seen: set[str] = set()
         for e in entries:
             missing = {"id", "path", "sha256", "status", "commit", "created_at"} - set(e)
@@ -486,6 +622,35 @@ class Registry:
             return []
         return sorted(p.relative_to(self.root).as_posix() for p in runs.rglob("*.json")
                       if p.relative_to(self.root).as_posix() not in listed)
+
+
+def _lines(path: Path) -> list[bytes]:
+    """Index lines as raw bytes without their LF: the exact bytes the chain hashes."""
+    if not path.exists():
+        return []
+    lines = path.read_bytes().split(b"\n")
+    if lines and lines[-1] == b"":
+        lines.pop()
+    return lines
+
+
+def _h(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def genesis_link(prefix: Sequence[bytes], created_at: str) -> dict[str, Any]:
+    """First chain line: anchors the bytes of the index lines that predate the chain."""
+    anchor = hashlib.sha256(b"".join(line + b"\n" for line in prefix)).hexdigest()
+    n = len(prefix)
+    return {"kind": "genesis", "schema": CHAIN_SCHEMA, "n": n, "anchor_sha256": anchor,
+            "created_at": created_at, "chain": _h(f"{CHAIN_SCHEMA}|genesis|{n}|{anchor}")}
+
+
+def next_link(prev: str, n: int, line: bytes) -> dict[str, Any]:
+    """Link for index line ``n`` (1-based): chain = sha256(prev|n|sha256(line bytes))."""
+    line_sha = hashlib.sha256(line).hexdigest()
+    return {"kind": "link", "n": n, "line_sha256": line_sha, "prev": prev,
+            "chain": _h(f"{prev}|{n}|{line_sha}")}
 
 
 _default = Registry()

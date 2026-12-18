@@ -47,6 +47,8 @@ jobs:
           # Append-only: add new run files and index lines; never replace experiments/registry.jsonl.
           cp -rn review-output/experiments/runs/. experiments/runs/
           cat review-output/experiments/registry.jsonl >> experiments/registry.jsonl
+          # The appended lines bypass lab.registry, so chain them explicitly; the PR is reviewed.
+          python3 -m lab chain sync
           python3 -m lab verify
           cp -r review-output/research-journal/. research-journal/
           cp -r review-output/website/. website/

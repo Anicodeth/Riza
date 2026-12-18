@@ -1,0 +1,23 @@
+{
+  "schema": "riza.program/1",
+  "id": "architectures",
+  "title": "AI architectures",
+  "domain": "AI architectures",
+  "status": "planned",
+  "question": "Which computational structures make intelligent systems more capable and efficient at a fixed budget?",
+  "owns": {
+    "problems": [
+      "Q-013",
+      "Q-014",
+      "Q-015",
+      "Q-016"
+    ],
+    "projects": [
+      "R-004"
+    ],
+    "experiments": [],
+    "publications": [],
+    "paths": []
+  },
+  "routes": []
+}
