@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { PageIntro } from "@/components/page-intro";
 import { StatusTag } from "@/components/status-tag";
 import { publications } from "@/lib/data";
+import { publicationPdf } from "@/lib/pdf";
 
 export const metadata: Metadata = {
   title: "Publications",
@@ -37,6 +38,7 @@ export default function Publications() {
                   <span className="space-y-2 md:col-span-3 md:text-right">
                     <StatusTag status={p.evidence_status} className="text-mute" />
                     <span className="eyebrow block text-mute">{p.rounds.length} review round{p.rounds.length === 1 ? "" : "s"} · {p.rounds.at(-1)?.reviews.length ?? 0} reviewers</span>
+                    {publicationPdf(p.slug) && <span className="eyebrow block text-mute">PDF · A4 · {publicationPdf(p.slug)?.pages} pp</span>}
                   </span>
                 </Link>
               </li>
