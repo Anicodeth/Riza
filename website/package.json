@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-pdfs.mts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -30,6 +31,7 @@
     "@types/three": "^0.187.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.2",
+    "pdf-lib": "^1.17.1",
     "sharp": "^0.35.6",
     "tailwindcss": "4.3.3",
     "typescript": "^5"

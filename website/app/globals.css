@@ -126,3 +126,10 @@ html.lenis, html.lenis body { height: auto; }
 .manuscript td { border-bottom: 1px solid var(--rule); padding: 6px 12px 6px 0; }
 .manuscript blockquote { border-left: 3px solid var(--signal); padding-left: 1em; color: var(--ink-2); }
 .manuscript .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+/* Publication PDF download: arrow drops on hover; still when reduced motion is requested. */
+.pdf-btn { transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.25s; }
+.pdf-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgb(14 16 18 / 0.55); }
+.pdf-btn-icon { transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.pdf-btn:hover .pdf-btn-icon { transform: translateY(2px); }
+@media (prefers-reduced-motion: reduce) { .pdf-btn, .pdf-btn-icon { transition: none; } .pdf-btn:hover, .pdf-btn:hover .pdf-btn-icon { transform: none; } }
