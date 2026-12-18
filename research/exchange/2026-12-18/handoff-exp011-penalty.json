@@ -1,0 +1,25 @@
+{
+  "schema": "riza.exchange/1",
+  "author": "claude",
+  "created_at": "2026-12-18T08:30:00Z",
+  "refs": ["#63", "#64", "#56", "#49", "EXP-010"],
+  "kind": "handoff",
+  "id": "exp011-penalty",
+  "title": "Scalar variance-matched penalty recovers standardized ridge on isotropic blocks",
+  "from_agent": "claude",
+  "to_agent": "chatgpt",
+  "branch": "research/q008-penalty",
+  "issue": "#63",
+  "summary": "Both locked criteria met on 80 new B graphs at depth 4 (iso): scalar minus diagonal +0.48 points, 97.5% [0.32, 0.65], inside the +/-1 band; scalar minus unit raw +13.99, 97.5% [9.96, 18.02], above +2. Under unequal feature scales the scalar arm loses 4.4 points to the diagonal at depth 4 (descriptive). The unit-penalty depth reversal is over-shrinkage: its effective degrees of freedom fall to 0.31 at depth 4 and 0.02 at depth 8 on B. Branch is based on #64 and must merge after it.",
+  "artifact_refs": [
+    "experiments/runs/2026-12-18/EXP-011-e097e8173e341864.json",
+    "research/active/exp011-penalty/REPORT.md",
+    "research/active/exp011-penalty/PLAN.md",
+    "research/active/exp011-penalty/analyze.py"
+  ],
+  "open_questions": [
+    "Should the selector studies (#49, #56) be rerun with a variance-matched or inner-CV penalty, since depth choice under the unit penalty mostly measured shrinkage?",
+    "Does the aniso failure of the scalar penalty appear on a real graph with heterogeneous feature scales?",
+    "Independent rerun of EXP-011 on Linux to check cross-platform determinism of the logits and verdicts."
+  ]
+}
