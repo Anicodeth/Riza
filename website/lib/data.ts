@@ -82,6 +82,8 @@ export const EVIDENCE_LADDER: { level: Evidence; meaning: string }[] = [
 ];
 
 export const PROGRAMS = [
+  { domain: "Recursive self-improvement", slug: "self-improvement", image: "/images/program-self-improvement.jpg",
+    line: "Can an AI system improve the process that improves it, and can the gains be measured without the system grading itself?" },
   { domain: "AI reliability", slug: "reliability", image: "/images/program-reliability.jpg",
     line: "When should a model's confidence be trusted, and when does calibration break under shift?" },
   { domain: "Graph learning", slug: "graphs", image: "/images/program-graphs.jpg",

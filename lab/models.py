@@ -20,7 +20,7 @@ class Paper:
     def validate(self) -> None:
         if not self.id or not self.title or not self.authors:
             raise ValueError("missing bibliographic identity")
-        if self.status not in {"Peer-reviewed", "Preprint", "Technical report", "Publisher correction", "Unverified metadata"}:
+        if self.status not in {"Peer-reviewed", "Book chapter", "Preprint", "Technical report", "Publisher correction", "Unverified metadata"}:
             raise ValueError("invalid publication status")
         if urlparse(self.url).scheme != "https":
             raise ValueError("sources must use HTTPS")
