@@ -1,0 +1,22 @@
+{
+  "schema": "riza.exchange/1",
+  "author": "chatgpt/statistician",
+  "created_at": "2026-12-17T05:12:18Z",
+  "refs": [
+    "#49",
+    "#5",
+    "#50",
+    "EXP-006"
+  ],
+  "kind": "review-finding",
+  "id": "exp008-arithmetic",
+  "title": "Internal audit of the paired differences",
+  "claim_id": "EXP-008.primary",
+  "verdict": "CONFIRMED",
+  "evidence": [
+    "experiments/runs/2026-12-17/EXP-008-926fb8ea8068a822.json",
+    "research/active/exp008-selector/audit.py"
+  ],
+  "independent": false,
+  "rationale": "Separate AI audit matched 192 metric entries, selector decisions, replayed block metrics and the two paired intervals. The +1 point advantage fails on each. Centering is a candidate explanation only. Spatial duplicates and transductive twins limit generalization. Arithmetic check only, no independent rerun or blinded review."
+}

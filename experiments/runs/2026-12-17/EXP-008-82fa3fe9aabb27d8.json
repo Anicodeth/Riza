@@ -1,0 +1,1203 @@
+{
+  "config": {
+    "code_sha256": "0becf75fb8b7b74ea3debcc136363194b32f7dbaa457b448c129732e24b5ca5f",
+    "command": "OPENBLAS_NUM_THREADS=1 python -m experiments.exp008",
+    "correct": [
+      0,
+      1,
+      2,
+      4,
+      8,
+      "mix",
+      "majority"
+    ],
+    "depths": [
+      0,
+      1,
+      2,
+      4,
+      8
+    ],
+    "labels": 32,
+    "n": 512,
+    "selected": [
+      "walk",
+      "cv",
+      "hold",
+      "hom"
+    ],
+    "source_ref": "10efaff57a0ced411144699f4ab756de0855f8b3",
+    "test": 480
+  },
+  "datasets": [
+    {
+      "name": "seed-8100",
+      "sha256": "c17820b2f74bc498a4dd1ba17c6672b8921931faf1bd845401c30ffbc7ec5d0e",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8101",
+      "sha256": "b2ef928b43145f33f87a565ad7e6cef2cb7842ac09e14f6406a9d4239a6e12fe",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8102",
+      "sha256": "eaba94653d8ee5385f5d6850d200d34935f14175715715a1947ac29939d29020",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8103",
+      "sha256": "65baa0ce67c5e9d65fa76af854ff2d627c8a5c0fa168c0f089030f07e86e0ad8",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8104",
+      "sha256": "3c5a85ca8b11901922a849c925c537f4df212c93c5194660e007777d9283abc7",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8105",
+      "sha256": "5865f799bf0d96484faff9cfa235f1a2743e5c9198d1168ada6de3682940a8ac",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8106",
+      "sha256": "765d67a915a67d1483aa1b8ee73e9dc465035c2dcd43ac5675e47577fe2e6c84",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8107",
+      "sha256": "1d7bdb251a8021509f60b6ff9bbae6466d45b3bf5ee32906df30744c7466e25d",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8108",
+      "sha256": "3d377fcfa7d593fb2505e288c6d16c335969acb3818f77b5ee7fa3436f395c05",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8109",
+      "sha256": "4b28ec905cc1d5c4130073ce2a7c6cd6cba11639c26936ac154b499ff5f52f2c",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8110",
+      "sha256": "8ea948f1023670dcdedba69c0ea4e2b4d3a1c45fb7aefafd68f2d4ab58779f44",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8111",
+      "sha256": "112dcf668151a0b37717eec6c0f138b5db282f79aad38c6cd38cf80846810573",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8112",
+      "sha256": "6b79b5bbd0b970703da5536fe54822ad5063514fa3a9f2ad515bb2689da7a0c2",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8113",
+      "sha256": "c753423e21473e36c320f5d350f187f4eddc03ba823a8e8a62f7cac2ea971195",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8114",
+      "sha256": "9a3ff8a2ed019f7a8aba093eb834442218cd82f75f7d08e663dc5077013b50d1",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8115",
+      "sha256": "e842a03edf0735bbd5d760ab1028257c3d52f2b20ced40d105f416d1fab96494",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8116",
+      "sha256": "184e29d8a3b4d049b57f1d92e4f31c3ad768099a33032215133c2ed086c532b7",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8117",
+      "sha256": "14fbcb7757f424e57d2ac6a64766fb7e115bb4c156574d476fee6ad9d827354d",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8118",
+      "sha256": "3af5deefb6fb941f519c3177d74471b62c7ed2a8ef77cadb2b0a7e2ea5eb8809",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8119",
+      "sha256": "f2c169b1ec78b985dc2aaca01641a916610c5a01e6a6ba1c4df9ffe9dff35aef",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8120",
+      "sha256": "bcdf5f34cfa4d6baec27f6e8cd2376ffc52de355a598227c4e1cc428abb20996",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8121",
+      "sha256": "8c75e70f8ee01e75db64e28fdbc9305de62ee85726858ddb6292565dbd5a276d",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8122",
+      "sha256": "67c1692bf0f1a8c66fc8eb2829d48d5378aa22246523965d87a393a4a96fa484",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8123",
+      "sha256": "ba9a3b6a8bb04f40c573704994658e4ef28beb903875d87346827729c0618af8",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8124",
+      "sha256": "f041a56250e3674713d2939db782e965c09cf6eeb62dcac19c56036cbfb44241",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8125",
+      "sha256": "7ee1684f48de602048add95cc37da12d35ee99a34f5d323f984a6079454124f9",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8126",
+      "sha256": "5b5b9ddc50a0897d7909130123b688c94e6aa1bcc0c17aff94efc1d8d92d53e8",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8127",
+      "sha256": "7ac4cae2705ff9106be6a135edc8eec989afb691d2177ef300ca8bdeeaedafe3",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8128",
+      "sha256": "26df9f66f757117584d6d061e67d1e8bf096e673daa62de8f27e6abc37255f0b",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8129",
+      "sha256": "2131732f4aa73bcbacc068b11c6574c04e4157fbec10769be13b8c0a5cb44258",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8130",
+      "sha256": "bc22069a37bce324bb5fd1147c299120ff9e0ebe1c5c8cb5e3409a2e3f28c3b7",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8131",
+      "sha256": "735269a2ef9471aaf112ff8d09ad9af45ae7f7cd481850e68bdd4c441783725a",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8132",
+      "sha256": "00e92cbe0d0aff8e315500a9dc53688055e7f41754cc7ba2904095083d8a240d",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8133",
+      "sha256": "9655af376e2fa1a44bc607b35a7b697d0d49edd793618dbb1b92ee843c804957",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8134",
+      "sha256": "9d6558d16803fc6109326f949005c7aa8054864db4a4a80bf7d840f1fd0de7d9",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8135",
+      "sha256": "416205bbc1184b27de37c411ef9e5fcc9be58f172312a85aedf6f6cac01e01f7",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8136",
+      "sha256": "16f895f9f464aeef7b122f22a83552ebeffab1a6f902f8ae095570577ea38ce6",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8137",
+      "sha256": "f1d8a9eccbf2f5e0ba9384f6c3efcb67413f5328e749f02bb5b3789d18c076db",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8138",
+      "sha256": "d1ad01f3b4a774ebd79d6dafecc15a3c78fc26a0d81927a6a989ee3458a54297",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8139",
+      "sha256": "1915da3b69dc379438b77739abeed9824d12a14e791f2718200bdee2e8115287",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8140",
+      "sha256": "92e092e163771100ac3286b4c5ca6d695a2e912f1343f4c3c8b41f82d9dec9bc",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8141",
+      "sha256": "d3b431fffeeb9763edc72667703c493949ad6e252066462a7760b30990719a44",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8142",
+      "sha256": "59689605d3206e4fff86d4e65c26f147cecceff65cef3f048b3726dd07aef25d",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8143",
+      "sha256": "2641c17b37323155e7c99373675ab0410ac89f577fb118cf5a06abe97f83b3a4",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8144",
+      "sha256": "9a0143d1a48904d1b4d3feeff8fa8cf72224aaa4289a440a4144b10a76eb1f6e",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8145",
+      "sha256": "06b15cc27c646082427478a02974af978cca9683cb4fbc6e46cd519ff978b557",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8146",
+      "sha256": "b1cc6a7e9a5147f932c5d5a10a60b26ef052daa8d43cc25ecf566abbf61a38ce",
+      "version": "selector-v1"
+    },
+    {
+      "name": "seed-8147",
+      "sha256": "36da287bb63302de402cd2c10046e851fb4ed559e8add00c163c0c598bc55e9d",
+      "version": "selector-v1"
+    }
+  ],
+  "environment": {
+    "implementation": "CPython",
+    "lab_version": "0.1.0",
+    "machine": "x86_64",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "system": "Linux"
+  },
+  "experiment_id": "EXP-008",
+  "failures": [
+    {
+      "kind": "exception",
+      "message": "",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/5364300154a4/exp008/lab/registry.py\", line 353, in run\n    yield run\n  File \"/workspace/scratch/5364300154a4/exp008/experiments/exp008.py\", line 155, in main\n    assert all(len(np.unique(a, axis=0)) == N for a in (x, spatial))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+      "type": "AssertionError"
+    }
+  ],
+  "finished_at": "2026-12-17T05:08:34Z",
+  "git": {
+    "commit": "unknown",
+    "dirty": null
+  },
+  "hypothesis": "exp008-selector",
+  "limitations": [
+    "Synthetic transductive binary tasks. Only two generators and one label budget."
+  ],
+  "metrics": [
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8100,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.93125
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8100,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9520833333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8101,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.8479166666666667
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8101,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.96875
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8102,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.9083333333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8102,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9708333333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8103,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.7291666666666666
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8103,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.8604166666666667
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8104,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.9583333333333334
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8104,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9791666666666666
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8105,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.925
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8105,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9708333333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8106,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.8770833333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8106,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9770833333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8107,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.85
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8107,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.975
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8108,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.8145833333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8108,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9708333333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8109,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.8833333333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8109,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9833333333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8110,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.85
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8110,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.96875
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8111,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.7083333333333334
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8111,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9416666666666667
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8112,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.7208333333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8112,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9666666666666667
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8113,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.9375
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8113,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9375
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8114,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.775
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8114,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9854166666666667
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8115,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.9104166666666667
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8115,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9770833333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8116,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.89375
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8116,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9583333333333334
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8117,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.8895833333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8117,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.8895833333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8118,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.7979166666666667
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8118,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9520833333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8119,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.89375
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8119,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9645833333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8120,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.7145833333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8120,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.96875
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8121,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.7166666666666667
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8121,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9083333333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8122,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.9270833333333334
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8122,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9270833333333334
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8123,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.8958333333333334
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8123,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.975
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8124,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.8958333333333334
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8124,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.975
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8125,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.9020833333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8125,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9625
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8126,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.85625
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8126,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9395833333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8127,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.9520833333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8127,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9770833333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8128,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.9
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8128,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9604166666666667
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8129,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.83125
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8129,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.98125
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8130,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.8791666666666667
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8130,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.95
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8131,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.9354166666666667
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8131,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9354166666666667
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8132,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.86875
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8132,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9770833333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8133,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.8229166666666666
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8133,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.98125
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8134,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.7583333333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8134,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9520833333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8135,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.9604166666666667
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8135,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9729166666666667
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8136,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.8875
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8136,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9479166666666666
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8137,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.8270833333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8137,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.8541666666666666
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8138,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.9458333333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8138,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8139,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.9375
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8139,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9770833333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8140,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.7708333333333334
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8140,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.96875
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8141,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.8854166666666666
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8141,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9333333333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8142,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.9333333333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8142,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.975
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8143,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.8958333333333334
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8143,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.89375
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8144,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.64375
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8144,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9791666666666666
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8145,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.9291666666666667
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8145,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9833333333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8146,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.8479166666666667
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8146,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9770833333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8147,
+      "selector": "walk",
+      "split": "test",
+      "value": 0.7958333333333333
+    },
+    {
+      "family": "block",
+      "name": "accuracy",
+      "seed": 8147,
+      "selector": "cv",
+      "split": "test",
+      "value": 0.9479166666666666
+    }
+  ],
+  "open_problems": [
+    "Q-008"
+  ],
+  "resources": {
+    "peak_memory_bytes": 110186496,
+    "peak_memory_source": "resource.getrusage(RUSAGE_SELF).ru_maxrss; process lifetime peak",
+    "wall_time_s": 2.714194
+  },
+  "result": null,
+  "run_uuid": "8ba5e8adbaef4645af681eb8a3215b82",
+  "schema": "riza.run/1",
+  "seeds": [
+    8100,
+    8101,
+    8102,
+    8103,
+    8104,
+    8105,
+    8106,
+    8107,
+    8108,
+    8109,
+    8110,
+    8111,
+    8112,
+    8113,
+    8114,
+    8115,
+    8116,
+    8117,
+    8118,
+    8119,
+    8120,
+    8121,
+    8122,
+    8123,
+    8124,
+    8125,
+    8126,
+    8127,
+    8128,
+    8129,
+    8130,
+    8131,
+    8132,
+    8133,
+    8134,
+    8135,
+    8136,
+    8137,
+    8138,
+    8139,
+    8140,
+    8141,
+    8142,
+    8143,
+    8144,
+    8145,
+    8146,
+    8147,
+    8200,
+    8201,
+    8202,
+    8203,
+    8204,
+    8205,
+    8206,
+    8207,
+    8208,
+    8209,
+    8210,
+    8211,
+    8212,
+    8213,
+    8214,
+    8215,
+    8216,
+    8217,
+    8218,
+    8219,
+    8220,
+    8221,
+    8222,
+    8223,
+    8224,
+    8225,
+    8226,
+    8227,
+    8228,
+    8229,
+    8230,
+    8231,
+    8232,
+    8233,
+    8234,
+    8235,
+    8236,
+    8237,
+    8238,
+    8239,
+    8240,
+    8241,
+    8242,
+    8243,
+    8244,
+    8245,
+    8246,
+    8247
+  ],
+  "sources": [
+    "wu2019"
+  ],
+  "started_at": "2026-12-17T05:08:31Z",
+  "status": "failed",
+  "title": "Depth selection with scarce labels",
+  "uncertainty": {
+    "block": {
+      "bootstrap": [
+        -12.256944444444443,
+        -7.118001302083329
+      ],
+      "high": -6.92399560376189,
+      "low": -12.294754396238105,
+      "mean": -9.609374999999998,
+      "method": "percentage points, paired t 97.5%, percentile bootstrap sensitivity",
+      "n": 48,
+      "sd": 8.034953491791239
+    }
+  }
+}
