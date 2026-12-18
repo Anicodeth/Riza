@@ -5,17 +5,18 @@
  * Every point has a scattered position (an unverified hypothesis) and a target in the portrait
  * (evidence). uProgress blends between them: an intro settles the field partway, scrolling the hero
  * resolves it, and the cursor pushes points out of place (falsification). One draw call, all GPU.
+ *
+ * Raw WebGL rather than three.js: the scene is one point cloud and one shader, so the engine was
+ * ~900 KB of JavaScript for a handful of matrices. The frame loop stops while the hero is off screen or
+ * the tab is hidden, and the pixel ratio is capped (lower on phones).
  */
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { AdaptiveDpr } from "@react-three/drei";
-import * as THREE from "three";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { useEffect, useRef, useState } from "react";
+import { HeroPoster } from "./hero-poster";
 
 const SAMPLE = "/images/particle-face-192.png";
+const FOV = 35; // degrees, vertical
+const CAMERA_Z = 6;
+const VIEW_H = 2 * CAMERA_Z * Math.tan(((FOV / 2) * Math.PI) / 180); // visible world height at z = 0 (3.78)
 
 type Field = { target: Float32Array; scatter: Float32Array; lum: Float32Array; seed: Float32Array; red: Float32Array; count: number; sparse: boolean };
 
@@ -70,6 +71,8 @@ async function sampleField(dense: boolean): Promise<Field> {
 }
 
 const vertex = /* glsl */ `
+  precision highp float;
+  uniform mat4 modelViewMatrix, projectionMatrix;
   uniform float uTime, uProgress, uPush, uSize, uPixelRatio;
   uniform vec2 uMouse;
   attribute vec3 aTarget, aScatter;
@@ -92,6 +95,7 @@ const vertex = /* glsl */ `
 `;
 
 const fragment = /* glsl */ `
+  precision mediump float;
   uniform vec3 uColor, uSignal;
   uniform float uDim;
   varying float vLum, vRed, vP;
@@ -104,112 +108,217 @@ const fragment = /* glsl */ `
   }
 `;
 
-function Points({ field, progress }: { field: Field; progress: React.RefObject<number> }) {
-  const mat = useRef<THREE.ShaderMaterial>(null);
-  const group = useRef<THREE.Group>(null);
-  const { viewport, gl, size } = useThree();
-  const last = useRef(new THREE.Vector2(9, 9));
-  const geometry = useMemo(() => {
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.BufferAttribute(field.target, 3));
-    g.setAttribute("aTarget", new THREE.BufferAttribute(field.target, 3));
-    g.setAttribute("aScatter", new THREE.BufferAttribute(field.scatter, 3));
-    g.setAttribute("aLum", new THREE.BufferAttribute(field.lum, 1));
-    g.setAttribute("aSeed", new THREE.BufferAttribute(field.seed, 1));
-    g.setAttribute("aRed", new THREE.BufferAttribute(field.red, 1));
-    g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 8);
-    return g;
-  }, [field]);
-  useEffect(() => () => geometry.dispose(), [geometry]);
-  const uniforms = useMemo(() => ({
-    uTime: { value: 0 }, uProgress: { value: 0 }, uPush: { value: 0 }, uMouse: { value: new THREE.Vector2(9, 9) },
-    uSize: { value: 20 }, uPixelRatio: { value: 1 }, uDim: { value: 1 },
-    uColor: { value: new THREE.Color("#f2f2f4") }, uSignal: { value: new THREE.Color("#ff4a2b") },
-  }), []);
+/** sRGB hex to linear RGB, matching how the original three.js Color uniforms reached the shader. */
+function linear(hex: string): [number, number, number] {
+  const n = parseInt(hex.slice(1), 16);
+  const f = (c: number) => { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+  return [f((n >> 16) & 255), f((n >> 8) & 255), f(n & 255)];
+}
 
-  useFrame((state, delta) => {
-    const m = mat.current;
-    if (!m) return;
-    const u = m.uniforms;
-    u.uTime.value += delta;
-    u.uPixelRatio.value = gl.getPixelRatio();
-    // Dot diameter = one grid step on screen at the camera distance (6), so resolved dots just touch.
-    // The visible world height at z=6 with fov 35 is 2*6*tan(17.5deg) = 3.78.
-    const spacing = (3.3 / 192) * (field.sparse ? Math.SQRT2 : 1);
-    u.uSize.value = (6 * spacing * size.height) / 3.78;
-    u.uProgress.value = THREE.MathUtils.damp(u.uProgress.value, progress.current ?? 0, 2.4, delta);
-    const offsetX = group.current?.position.x ?? 0;
-    const mx = (state.pointer.x * viewport.width) / 2 - offsetX;
-    const my = (state.pointer.y * viewport.height) / 2;
-    const moved = Math.hypot(mx - last.current.x, my - last.current.y);
-    last.current.set(mx, my);
-    u.uMouse.value.set(THREE.MathUtils.damp(u.uMouse.value.x, mx, 10, delta), THREE.MathUtils.damp(u.uMouse.value.y, my, 10, delta));
-    u.uPush.value = THREE.MathUtils.damp(u.uPush.value, Math.min(1, moved * 12) > 0.02 ? 1 : 0.25, 3, delta);
-    if (group.current) {
-      const wide = viewport.aspect > 1.05;
-      group.current.position.x = THREE.MathUtils.damp(group.current.position.x, wide ? viewport.width * 0.2 : 0, 4, delta);
-      // On portrait screens the face moves up, shrinks and dims so the headline stays readable over it.
-      group.current.position.y = wide ? -0.05 : viewport.height * 0.12;
-      group.current.scale.setScalar(wide ? 1 : 0.78);
-      u.uDim.value = wide ? 1 : 0.55;
-      group.current.rotation.y = THREE.MathUtils.damp(group.current.rotation.y, state.pointer.x * 0.12, 3, delta);
-      group.current.rotation.x = THREE.MathUtils.damp(group.current.rotation.x, -state.pointer.y * 0.06, 3, delta);
-    }
+const damp = (a: number, b: number, lambda: number, dt: number) => a + (b - a) * (1 - Math.exp(-lambda * dt));
+const easeInOutQuad = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+
+function perspective(fovDeg: number, aspect: number, near: number, far: number) {
+  const f = 1 / Math.tan(((fovDeg / 2) * Math.PI) / 180);
+  const nf = 1 / (near - far);
+  return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0]);
+}
+
+/** View (camera at z = CAMERA_Z) x translate(px, py) x rotateX(rx) x rotateY(ry) x scale(s), column-major. */
+function modelView(px: number, py: number, rx: number, ry: number, s: number) {
+  const cx = Math.cos(rx), sx = Math.sin(rx), cy = Math.cos(ry), sy = Math.sin(ry);
+  // Rx * Ry, as three.js Euler order XYZ with z = 0
+  return new Float32Array([
+    cy * s, sx * sy * s, -cx * sy * s, 0,
+    0, cx * s, sx * s, 0,
+    sy * s, -sx * cy * s, cx * cy * s, 0,
+    px, py, -CAMERA_Z, 1,
+  ]);
+}
+
+function compile(gl: WebGLRenderingContext, type: number, src: string) {
+  const sh = gl.createShader(type)!;
+  gl.shaderSource(sh, src);
+  gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh) ?? "shader");
+  return sh;
+}
+
+/** Sets up the program and buffers, then runs the frame loop. Returns a disposer. */
+function run(canvas: HTMLCanvasElement, field: Field, opts: { maxDpr: number; triggerId: string }) {
+  const gl = canvas.getContext("webgl", {
+    alpha: true, antialias: false, depth: false, powerPreference: opts.maxDpr > 1.25 ? "high-performance" : "default",
   });
+  if (!gl) throw new Error("webgl");
+  const prog = gl.createProgram()!;
+  gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, vertex));
+  gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, fragment));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) ?? "link");
+  gl.useProgram(prog);
 
-  return (
-    <group ref={group}>
-      <points geometry={geometry}>
-        <shaderMaterial ref={mat} vertexShader={vertex} fragmentShader={fragment} uniforms={uniforms}
-          transparent depthWrite={false} />
-      </points>
-    </group>
-  );
+  const buffers: WebGLBuffer[] = [];
+  const attr = (name: string, data: Float32Array, size: number) => {
+    const loc = gl.getAttribLocation(prog, name);
+    if (loc < 0) return;
+    const b = gl.createBuffer()!;
+    buffers.push(b);
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+  };
+  attr("aTarget", field.target, 3);
+  attr("aScatter", field.scatter, 3);
+  attr("aLum", field.lum, 1);
+  attr("aSeed", field.seed, 1);
+  attr("aRed", field.red, 1);
+
+  const u = (n: string) => gl.getUniformLocation(prog, n);
+  const U = {
+    time: u("uTime"), progress: u("uProgress"), push: u("uPush"), size: u("uSize"), pixelRatio: u("uPixelRatio"),
+    mouse: u("uMouse"), dim: u("uDim"), color: u("uColor"), signal: u("uSignal"),
+    mv: u("modelViewMatrix"), proj: u("projectionMatrix"),
+  };
+  gl.uniform3fv(U.color, linear("#f2f2f4"));
+  gl.uniform3fv(U.signal, linear("#ff4a2b"));
+  gl.disable(gl.DEPTH_TEST);
+  gl.enable(gl.BLEND);
+  gl.blendEquation(gl.FUNC_ADD);
+  gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.clearColor(0, 0, 0, 0);
+
+  // CSS size from layout; backing store at a capped device pixel ratio.
+  let w = 1, h = 1, dpr = 1;
+  const resize = () => {
+    const r = canvas.getBoundingClientRect();
+    w = Math.max(1, r.width); h = Math.max(1, r.height);
+    dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), opts.maxDpr);
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniformMatrix4fv(U.proj, false, perspective(FOV, w / h, 0.1, 2000));
+  };
+  resize();
+  const ro = new ResizeObserver(resize);
+  ro.observe(canvas);
+
+  // Pointer in normalised device coordinates over the canvas (centre until it first moves, as in R3F).
+  const pointer = { x: 0, y: 0 };
+  const onPointer = (e: PointerEvent) => {
+    const r = canvas.getBoundingClientRect();
+    pointer.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+    pointer.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+  };
+  window.addEventListener("pointermove", onPointer, { passive: true });
+
+  // Scroll progress over the hero: 0 when its top meets the viewport top, 1 when its centre does.
+  const hero = document.getElementById(opts.triggerId);
+  const scrollProgress = () => {
+    if (!hero) return 0;
+    const r = hero.getBoundingClientRect();
+    return Math.min(1, Math.max(0, -r.top / (r.height / 2)));
+  };
+
+  const s = { progress: 0, push: 0, mx: 9, my: 9, lastX: 9, lastY: 9, gx: 0, rx: 0, ry: 0, time: 0 };
+  const born = performance.now();
+  const spacing = (3.3 / 192) * (field.sparse ? Math.SQRT2 : 1);
+  let raf = 0, last = 0, visible = true;
+
+  const frame = (now: number) => {
+    raf = 0;
+    const dt = Math.min(0.1, last ? (now - last) / 1000 : 1 / 60);
+    last = now;
+    s.time += dt;
+
+    // The intro settles the field to 0.85 over 3.2 s (after 0.15 s); scrolling the hero adds the last 0.15.
+    const t = Math.min(1, Math.max(0, ((now - born) / 1000 - 0.15) / 3.2));
+    s.progress = damp(s.progress, 0.85 * easeInOutQuad(t) + scrollProgress() * 0.15, 2.4, dt);
+
+    const aspect = w / h;
+    const vw = VIEW_H * aspect;
+    const wide = aspect > 1.05;
+    s.gx = damp(s.gx, wide ? vw * 0.2 : 0, 4, dt);
+    // On portrait screens the face moves up, shrinks and dims so the headline stays readable over it.
+    const gy = wide ? -0.05 : VIEW_H * 0.12;
+
+    const mx = (pointer.x * vw) / 2 - s.gx;
+    const my = (pointer.y * VIEW_H) / 2;
+    const moved = Math.hypot(mx - s.lastX, my - s.lastY);
+    s.lastX = mx; s.lastY = my;
+    s.mx = damp(s.mx, mx, 10, dt);
+    s.my = damp(s.my, my, 10, dt);
+    s.push = damp(s.push, Math.min(1, moved * 12) > 0.02 ? 1 : 0.25, 3, dt);
+    s.ry = damp(s.ry, pointer.x * 0.12, 3, dt);
+    s.rx = damp(s.rx, -pointer.y * 0.06, 3, dt);
+
+    gl.uniform1f(U.time, s.time);
+    gl.uniform1f(U.progress, s.progress);
+    gl.uniform1f(U.push, s.push);
+    // Dot diameter = one grid step on screen at the camera distance, so resolved dots just touch.
+    gl.uniform1f(U.size, (CAMERA_Z * spacing * h) / VIEW_H);
+    gl.uniform1f(U.pixelRatio, dpr);
+    gl.uniform1f(U.dim, wide ? 1 : 0.55);
+    gl.uniform2f(U.mouse, s.mx, s.my);
+    gl.uniformMatrix4fv(U.mv, false, modelView(s.gx, gy, s.rx, s.ry, wide ? 1 : 0.78));
+
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.POINTS, 0, field.count);
+    if (visible && !document.hidden) raf = requestAnimationFrame(frame);
+  };
+  const start = () => { if (!raf && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } };
+  const stop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; };
+
+  // Draw only while the hero is on screen and the tab is visible; otherwise the GPU stays idle.
+  const io = new IntersectionObserver(([e]) => { visible = !!e?.isIntersecting; if (visible) start(); else stop(); });
+  io.observe(canvas);
+  const onVisibility = () => (document.hidden ? stop() : start());
+  document.addEventListener("visibilitychange", onVisibility);
+  start();
+
+  return () => {
+    stop();
+    io.disconnect();
+    ro.disconnect();
+    window.removeEventListener("pointermove", onPointer);
+    document.removeEventListener("visibilitychange", onVisibility);
+    buffers.forEach((b) => gl.deleteBuffer(b));
+    gl.deleteProgram(prog);
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+  };
 }
 
 function canRender() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
   try {
-    const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+    return !!document.createElement("canvas").getContext("webgl");
   } catch {
     return false;
   }
 }
 
 export default function HeroField({ triggerId }: { triggerId: string }) {
-  const [field, setField] = useState<Field | null>(null);
-  const [fallback, setFallback] = useState(false);
-  const progress = useRef(0);
+  // Client-only component (ssr: false), so the WebGL probe can run during the first render.
+  const [fallback, setFallback] = useState(() => !canRender());
+  const [ready, setReady] = useState(false);
+  const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    if (!canRender()) { setFallback(true); return; }
+    const el = canvas.current;
+    if (fallback || !el) return;
     let alive = true;
-    sampleField(window.innerWidth >= 700).then((f) => alive && setField(f)).catch(() => setFallback(true));
-    const intro = { v: 0 };
-    let scroll = 0;
-    const tween = gsap.to(intro, { v: 0.85, duration: 3.2, ease: "power2.inOut", delay: 0.15,
-      onUpdate: () => { progress.current = intro.v + scroll; } });
-    const st = ScrollTrigger.create({
-      trigger: `#${triggerId}`, start: "top top", end: "center top", scrub: true,
-      onUpdate: (self) => { scroll = self.progress * 0.15; progress.current = intro.v + scroll; },
-    });
-    return () => { alive = false; tween.kill(); st.kill(); };
-  }, [triggerId]);
+    let dispose: (() => void) | undefined;
+    const small = window.innerWidth < 700;
+    const lowDpr = small || window.matchMedia("(pointer: coarse)").matches;
+    sampleField(!small)
+      .then((f) => {
+        if (!alive) return;
+        // Halftone dots are soft discs, so a capped pixel ratio costs little sharpness and a lot of fill rate.
+        dispose = run(el, f, { maxDpr: lowDpr ? 1.25 : 1.5, triggerId });
+        setReady(true);
+      })
+      .catch(() => { if (alive) setFallback(true); });
+    return () => { alive = false; dispose?.(); };
+  }, [triggerId, fallback]);
 
-  if (fallback) {
-    return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img src="/images/particle-face.jpg" alt="" aria-hidden
-        className="absolute inset-y-0 right-0 h-full w-full object-cover object-center opacity-45 mix-blend-screen md:w-3/5" />
-    );
-  }
-  if (!field) return null;
-  return (
-    <Canvas className="!absolute inset-0" dpr={[1, 1.75]} camera={{ position: [0, 0, 6], fov: 35 }}
-      gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }} aria-hidden>
-      <Points field={field} progress={progress} />
-      <AdaptiveDpr pixelated />
-    </Canvas>
-  );
+  if (fallback) return <HeroPoster />;
+  return <canvas ref={canvas} aria-hidden className={`absolute inset-0 h-full w-full ${ready ? "hero-canvas" : "opacity-0"}`} />;
 }

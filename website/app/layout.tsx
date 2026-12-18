@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/json-ld";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { MotionObserver } from "@/components/motion-observer";
 
 const display = Inter_Tight({ variable: "--font-display", subsets: ["latin"], display: "swap" });
 const mono = JetBrains_Mono({ variable: "--font-mono-face", subsets: ["latin"], display: "swap" });
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <JsonLd data={organization} />
         <SmoothScroll />
+        <MotionObserver />
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
