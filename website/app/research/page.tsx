@@ -7,7 +7,7 @@ import { PROGRAMS, problems, projects } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Research programs",
-  description: "Riza's five research programs: AI reliability, graph learning, reasoning, AI architectures and synthetic data, with their active investigations and open problems.",
+  description: "Riza's six research programs: recursive self-improvement, AI reliability, graph learning, reasoning, AI architectures and synthetic data, with their active investigations and open problems.",
   alternates: { canonical: "/research" },
 };
 
@@ -15,7 +15,7 @@ export default function Research() {
   return (
     <>
       <PageIntro eyebrow="Research" title="Exploring the AI frontier.">
-        Five research programs investigate fundamental questions about intelligence, learning and computation.
+        Six research programs investigate fundamental questions about intelligence, learning and computation.
         Our focus is on the principles that make intelligent systems more reliable, capable and efficient.
       </PageIntro>
       <div className="shell space-y-24">
@@ -38,7 +38,10 @@ export default function Research() {
                   </Link>
                 )}
                 <h3 className="eyebrow mt-10 text-mute">Investigations</h3>
-                <ul data-reveal="stagger" className="mt-3 border-t border-rule">
+                {active.length === 0 && (
+                  <p className="mt-3 border-t border-rule pt-5 text-[15px] text-ink-2">No registered experiments yet. The open problems below are the starting protocols.</p>
+                )}
+                <ul data-reveal="stagger" className={active.length ? "mt-3 border-t border-rule" : "hidden"}>
                   {active.map((x) => (
                     <li key={x.id} className="border-b border-rule">
                       <Link href={`/r/${x.id}`} className="group block py-5">

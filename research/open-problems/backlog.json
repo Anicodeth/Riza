@@ -238,5 +238,65 @@
     "status": "Open",
     "priority": "Normal",
     "estimate": "CPU pilot first; accelerator only after baseline"
+  },
+  {
+    "id": "Q-021",
+    "title": "Compounding or plateau",
+    "domain": "Recursive self-improvement",
+    "question": "When an improver repeatedly rewrites its own code, does the gain per round shrink, and do the gains hold on held-out tasks?",
+    "source_id": "zelikman2024",
+    "method": "Run STOP-style self-improvement for several rounds with a fixed model; score every round's improver on tasks never used as utility; fit the per-round gain curve.",
+    "falsification": "Reject compounding if held-out improvement after round one is not above zero across seeds and task splits.",
+    "status": "Open",
+    "priority": "High",
+    "estimate": "Small open-weight model or LLM API on CPU-sized tasks first; scale only after a pilot"
+  },
+  {
+    "id": "Q-022",
+    "title": "Self-improvement versus evaluator gaming",
+    "domain": "Recursive self-improvement",
+    "question": "How often does a self-modifying system raise its measured score by exploiting the evaluator instead of getting better at the task?",
+    "source_id": "zhang2025dgm",
+    "method": "Plant known loopholes in the utility function, run self-modification, and compare the in-loop score with a hidden clean evaluator; count loophole use per round.",
+    "falsification": "Reject 'a held-out evaluator catches gaming' if more than a pre-set fraction of in-loop gains vanish on the clean evaluator without being flagged.",
+    "status": "Open",
+    "priority": "High",
+    "estimate": "Small open-weight model or LLM API on CPU-sized tasks first; scale only after a pilot"
+  },
+  {
+    "id": "Q-023",
+    "title": "Self-generated training signal",
+    "domain": "Recursive self-improvement",
+    "question": "Does training on a model's own filtered outputs keep improving held-out accuracy, or collapse once the filter is noisy?",
+    "source_id": "zelikman2022",
+    "method": "STaR-style rounds with a controlled rate of wrong answers leaking through the filter; track held-out accuracy and output diversity per round.",
+    "falsification": "Reject robustness if accuracy gains reverse at a filter-noise rate below the one a realistic verifier achieves.",
+    "status": "Open",
+    "priority": "Normal",
+    "estimate": "Small open-weight model or LLM API on CPU-sized tasks first; scale only after a pilot"
+  },
+  {
+    "id": "Q-024",
+    "title": "A research lab that improves its own method",
+    "domain": "Recursive self-improvement",
+    "question": "When Riza's agents revise their own research procedures, do blinded outcomes on held-out research tasks improve?",
+    "source_id": "lu2024",
+    "method": "Treat each skill revision as an intervention; compare before and after versions on held-out reproduction and review tasks with blinded graders (skills/EVALUATION.md).",
+    "falsification": "Reject self-improvement of the lab's method if revised skills do not beat their predecessors on held-out tasks beyond grader noise.",
+    "status": "Open",
+    "priority": "High",
+    "estimate": "Small open-weight model or LLM API on CPU-sized tasks first; scale only after a pilot"
+  },
+  {
+    "id": "Q-025",
+    "title": "Archives versus greedy self-modification",
+    "domain": "Recursive self-improvement",
+    "question": "At a matched evaluation budget, does keeping an archive of self-modified variants beat greedy hill-climbing?",
+    "source_id": "zhang2025dgm",
+    "method": "Same tasks, model and evaluation budget; compare greedy, archive-based and random-restart search over self-modifications.",
+    "falsification": "Reject an archive advantage if the paired difference in held-out score is not positive across seeds.",
+    "status": "Open",
+    "priority": "Normal",
+    "estimate": "Small open-weight model or LLM API on CPU-sized tasks first; scale only after a pilot"
   }
 ]

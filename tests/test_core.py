@@ -91,7 +91,7 @@ class IntegrationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp)
             bundle=run(day="2026-12-16",output=root)
-            self.assertEqual(bundle["counts"]["open_problems"],20)
+            self.assertEqual(bundle["counts"]["open_problems"],25)
             self.assertEqual(bundle["counts"]["independent_replications"],0)
             self.assertTrue((root/"website/public/data.json").exists())
             for artifact in bundle["artifact_manifest"]:

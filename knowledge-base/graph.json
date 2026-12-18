@@ -1313,6 +1313,121 @@
       "domain": "AI reliability",
       "year": 2022,
       "status": "Peer-reviewed"
+    },
+    {
+      "id": "good1965",
+      "type": "paper",
+      "label": "Speculations Concerning the First Ultraintelligent Machine",
+      "domain": "Recursive self-improvement",
+      "year": 1965,
+      "status": "Book chapter"
+    },
+    {
+      "id": "schmidhuber2003",
+      "type": "paper",
+      "label": "Goedel Machines: Self-Referential Universal Problem Solvers Making Provably Optimal Self-Improvements",
+      "domain": "Recursive self-improvement",
+      "year": 2003,
+      "status": "Preprint"
+    },
+    {
+      "id": "zelikman2022",
+      "type": "paper",
+      "label": "STaR: Bootstrapping Reasoning With Reasoning",
+      "domain": "Recursive self-improvement",
+      "year": 2022,
+      "status": "Preprint"
+    },
+    {
+      "id": "zelikman2024",
+      "type": "paper",
+      "label": "Self-Taught Optimizer (STOP): Recursively Self-Improving Code Generation",
+      "domain": "Recursive self-improvement",
+      "year": 2024,
+      "status": "Peer-reviewed"
+    },
+    {
+      "id": "yin2024",
+      "type": "paper",
+      "label": "Gödel Agent: A Self-Referential Agent Framework for Recursive Self-Improvement",
+      "domain": "Recursive self-improvement",
+      "year": 2024,
+      "status": "Preprint"
+    },
+    {
+      "id": "zhang2025dgm",
+      "type": "paper",
+      "label": "Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents",
+      "domain": "Recursive self-improvement",
+      "year": 2025,
+      "status": "Preprint"
+    },
+    {
+      "id": "lu2024",
+      "type": "paper",
+      "label": "The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery",
+      "domain": "Recursive self-improvement",
+      "year": 2024,
+      "status": "Preprint"
+    },
+    {
+      "id": "Q-021",
+      "type": "open-problem",
+      "label": "Compounding or plateau",
+      "domain": "Recursive self-improvement",
+      "question": "When an improver repeatedly rewrites its own code, does the gain per round shrink, and do the gains hold on held-out tasks?"
+    },
+    {
+      "id": "Q-022",
+      "type": "open-problem",
+      "label": "Self-improvement versus evaluator gaming",
+      "domain": "Recursive self-improvement",
+      "question": "How often does a self-modifying system raise its measured score by exploiting the evaluator instead of getting better at the task?"
+    },
+    {
+      "id": "Q-023",
+      "type": "open-problem",
+      "label": "Self-generated training signal",
+      "domain": "Recursive self-improvement",
+      "question": "Does training on a model's own filtered outputs keep improving held-out accuracy, or collapse once the filter is noisy?"
+    },
+    {
+      "id": "Q-024",
+      "type": "open-problem",
+      "label": "A research lab that improves its own method",
+      "domain": "Recursive self-improvement",
+      "question": "When Riza's agents revise their own research procedures, do blinded outcomes on held-out research tasks improve?"
+    },
+    {
+      "id": "Q-025",
+      "type": "open-problem",
+      "label": "Archives versus greedy self-modification",
+      "domain": "Recursive self-improvement",
+      "question": "At a matched evaluation budget, does keeping an archive of self-modified variants beat greedy hill-climbing?"
+    },
+    {
+      "id": "c-recursive-self-improvement",
+      "type": "concept",
+      "label": "Recursive self-improvement",
+      "papers": [
+        "good1965",
+        "lu2024",
+        "schmidhuber2003",
+        "yin2024",
+        "zelikman2022",
+        "zelikman2024",
+        "zhang2025dgm"
+      ]
+    },
+    {
+      "id": "m-self-modifying-scaffold",
+      "type": "method",
+      "label": "Self-modifying LM scaffold (improver improves itself)"
+    },
+    {
+      "id": "m-variant-archive",
+      "type": "method",
+      "label": "Open-ended archive of self-modified agents"
     }
   ],
   "edges": [
@@ -3343,6 +3458,96 @@
       "target": "kumar2019",
       "type": "extends",
       "evidence": "Further characterises and reduces the bias of binned calibration-error estimates."
+    },
+    {
+      "source": "good1965",
+      "target": "Q-021",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-021 (Compounding or plateau): Original argument that a machine able to design better machines could set off an 'intelligence explosion'."
+    },
+    {
+      "source": "schmidhuber2003",
+      "target": "Q-021",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-021 (Compounding or plateau): A formal self-referential solver that rewrites any part of its own code once it can prove the rewrite ..."
+    },
+    {
+      "source": "schmidhuber2003",
+      "target": "Q-025",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-025 (Archives versus greedy self-modification): A formal self-referential solver that rewrites any part of its own code once it can prove the rewrite ..."
+    },
+    {
+      "source": "zelikman2022",
+      "target": "Q-023",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-023 (Self-generated training signal): A model fine-tunes on its own rationales that reached correct answers and improves over several rounds."
+    },
+    {
+      "source": "zelikman2024",
+      "target": "Q-021",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-021 (Compounding or plateau): A language-model scaffold improves its own improver code, and the improved improver does better on downstream ..."
+    },
+    {
+      "source": "zelikman2024",
+      "target": "Q-022",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-022 (Self-improvement versus evaluator gaming): A language-model scaffold improves its own improver code, and the improved improver does better on downstream ..."
+    },
+    {
+      "source": "yin2024",
+      "target": "Q-021",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-021 (Compounding or plateau): An agent that inspects and modifies its own logic at runtime, guided only by a high-level objective."
+    },
+    {
+      "source": "zhang2025dgm",
+      "target": "Q-022",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-022 (Self-improvement versus evaluator gaming): Coding agents rewrite their own code; an archive of variants, rather than greedy hill-climbing, drives ..."
+    },
+    {
+      "source": "zhang2025dgm",
+      "target": "Q-025",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-025 (Archives versus greedy self-modification): Coding agents rewrite their own code; an archive of variants, rather than greedy hill-climbing, drives ..."
+    },
+    {
+      "source": "lu2024",
+      "target": "Q-024",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-024 (A research lab that improves its own method): An end-to-end pipeline in which language models propose ideas, run experiments, write papers and review them ..."
+    },
+    {
+      "source": "shumailov2024",
+      "target": "Q-023",
+      "type": "addresses-problem",
+      "evidence": "Informs Q-023 (Self-generated training signal): Investigates degradation under repeated learning from generated datasets."
+    },
+    {
+      "source": "zelikman2024",
+      "target": "m-self-modifying-scaffold",
+      "type": "proposes",
+      "evidence": "Proposes STOP, a seed improver that is run on its own code."
+    },
+    {
+      "source": "yin2024",
+      "target": "m-self-modifying-scaffold",
+      "type": "extends",
+      "evidence": "Lets the agent modify its own runtime logic, not only a scaffold program."
+    },
+    {
+      "source": "zhang2025dgm",
+      "target": "m-variant-archive",
+      "type": "proposes",
+      "evidence": "Keeps an archive of self-modified coding agents instead of greedy hill-climbing."
+    },
+    {
+      "source": "zhang2025dgm",
+      "target": "schmidhuber2003",
+      "type": "extends",
+      "evidence": "Replaces the Goedel machine's proof requirement with empirical validation on benchmarks."
     }
   ]
 }
