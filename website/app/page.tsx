@@ -129,17 +129,17 @@ export default function Home() {
           </div>
           <Link href="/research" className="eyebrow link-under hidden shrink-0 md:inline">All programs →</Link>
         </div>
-        <div data-reveal="stagger" className="mt-10 grid gap-x-4 gap-y-12 sm:grid-cols-2 lg:grid-cols-5">
+        <div data-reveal="stagger" className="mt-10 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {PROGRAMS.map((p) => (
             <Link key={p.slug} href={`/research#${p.slug}`} className="group block">
-              <div className="grain relative aspect-[4/5] overflow-hidden rounded-[10px] bg-paper-2">
-                <Image src={p.image} alt="" fill sizes="(min-width:1024px) 20vw, (min-width:640px) 50vw, 100vw"
+              <div className="grain relative aspect-[4/5] overflow-hidden rounded-[10px] bg-paper-2 lg:aspect-[16/10]">
+                <Image src={p.image} alt="" fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
                   className="object-cover transition duration-[1.2s] ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.045]" />
               </div>
               <h3 className="mt-4 flex items-baseline justify-between gap-3 text-[22px] font-semibold tracking-[-0.025em]">
                 {p.domain}<span aria-hidden className="nudge text-[18px] font-normal text-mute opacity-0 transition-opacity duration-300 group-hover:opacity-100">→</span>
               </h3>
-              <p className="mt-2 text-[15px] leading-snug text-ink-2">{p.line}</p>
+              <p className="mt-2 max-w-[46ch] text-[15px] leading-snug text-ink-2">{p.line}</p>
             </Link>
           ))}
         </div>
