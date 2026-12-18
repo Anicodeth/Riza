@@ -94,12 +94,12 @@ class ProgramRulesTests(unittest.TestCase):
 
 
 class RepositoryProgramTests(unittest.TestCase):
-    def test_five_charter_programs_validate(self):
+    def test_charter_programs_validate(self):
         count, problems = programs.check(ROOT)
         self.assertEqual(problems, [])
         self.assertEqual(sorted(programs.load(ROOT)),
-                         ["architectures", "graphs", "reasoning", "reliability", "synthetic-data"])
-        self.assertEqual(count, 5)
+                         ["architectures", "graphs", "reasoning", "reliability", "self-improvement", "synthetic-data"])
+        self.assertEqual(count, 6)
 
     def test_every_backlog_problem_has_a_program(self):
         backlog = json.loads((ROOT / "research/open-problems/backlog.json").read_text(encoding="utf-8"))

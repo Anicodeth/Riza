@@ -1,0 +1,22 @@
+{
+  "schema": "riza.program/1",
+  "id": "self-improvement",
+  "title": "Recursive self-improvement",
+  "domain": "Recursive self-improvement",
+  "status": "planned",
+  "question": "Can an AI system improve the process that improves it, and can the gains be measured without the system grading itself?",
+  "owns": {
+    "problems": [
+      "Q-021",
+      "Q-022",
+      "Q-023",
+      "Q-024",
+      "Q-025"
+    ],
+    "projects": [],
+    "experiments": [],
+    "publications": [],
+    "paths": []
+  },
+  "routes": []
+}

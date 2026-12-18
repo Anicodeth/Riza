@@ -49,7 +49,7 @@ docs/adr/. What is built and how well: docs/feature-status.md.
 
 - JSON: UTF-8, LF, 2-space indent, sorted keys for anything hashed (`lab.registry.canonical_bytes`).
 - Timestamps: ISO 8601 UTC with `Z` (`2026-12-17T05:00:00Z`). Dates: `YYYY-MM-DD`.
-- Domain strings are exactly those of the program manifests: `AI reliability`, `Graph learning`,
+- Domain strings are exactly those of the program manifests: `Recursive self-improvement`, `AI reliability`, `Graph learning`,
   `Reasoning`, `AI architectures`, `Synthetic data`.
 
 ## 4. The research lifecycle
