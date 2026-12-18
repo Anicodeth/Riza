@@ -25,6 +25,13 @@ class WebsiteTests(unittest.TestCase):
         self.assertNotRegex(src, r"disallow:\s*[\"']/[\"']", "robots.ts must not disallow the whole site")
         self.assertIn("sitemap", src)
 
+    def test_canonical_host_is_the_custom_domain(self):
+        # rizalabs.site is the canonical host; www and *.vercel.app 308-redirect to it at the Vercel project.
+        src = (ROOT / "website" / "lib" / "site.ts").read_text(encoding="utf-8")
+        self.assertIn('SITE_URL = "https://rizalabs.site"', src)
+        for f in [ROOT / "README.md", *APP.rglob("*.ts*"), *(ROOT / "website" / "components").rglob("*.tsx")]:
+            self.assertNotIn("vercel.app", f.read_text(encoding="utf-8"), f"{f} links the old Vercel host")
+
     def test_json_ld_escapes_script_end(self):
         src = (ROOT / "website" / "components" / "json-ld.tsx").read_text(encoding="utf-8")
         self.assertIn('replace(/</g, "\\\\u003c")', src)

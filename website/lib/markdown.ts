@@ -6,6 +6,8 @@ import katex from "katex";
 const marked = new Marked({ gfm: true });
 marked.use({
   renderer: { html: ({ text }) => text.replace(/</g, "&lt;") },
+  // The page already has the title as its only <h1>, so manuscript headings start at <h2>.
+  walkTokens: (t) => { if (t.type === "heading") t.depth = Math.min(t.depth + 1, 6); },
   extensions: [
     {
       name: "mathBlock", level: "block",
