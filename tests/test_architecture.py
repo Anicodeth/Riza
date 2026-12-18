@@ -22,6 +22,13 @@ WEBSITE_BUNDLE_EXCEPTIONS = {
         "reads mathematical-proofs/useful-depth/loop/outcomes and experiments/registry.jsonl at build time",
 }
 
+# Files under website/public that the site itself derives from data.json, so reading them
+# does not bypass the bundle.
+WEBSITE_DERIVED_ARTIFACTS = {
+    "data.json": "the exported research bundle",
+    "pdf/manifest.json": "written by website/scripts/build-pdfs.mts from public/data.json",
+}
+
 
 def _imports(path: Path) -> set[str]:
     """Top-level module names of absolute imports in a Python file."""
@@ -89,7 +96,7 @@ class WebsiteBoundaryTests(unittest.TestCase):
             rel = path.relative_to(WEB).as_posix()
             src = path.read_text(encoding="utf-8")
             hits = [m.group(0) for m in self.FS.finditer(src)]
-            hits += [m.group(0) for m in self.PUBLIC.finditer(src) if m.group(1) != "data.json"]
+            hits += [m.group(0) for m in self.PUBLIC.finditer(src) if m.group(1) not in WEBSITE_DERIVED_ARTIFACTS]
             if hits:
                 found[rel] = hits
         return found
