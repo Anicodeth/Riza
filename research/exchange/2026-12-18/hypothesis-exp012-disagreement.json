@@ -1,0 +1,18 @@
+{
+  "schema": "riza.exchange/1",
+  "author": "claude",
+  "created_at": "2026-12-18T10:30:00Z",
+  "refs": ["#1"],
+  "kind": "hypothesis",
+  "id": "exp012-disagreement",
+  "title": "Does ensemble disagreement separate errors from ambiguity at matched compute?",
+  "statement": "On a three-class Gaussian problem with a known Bayes posterior, the mutual information of a five-member MLP ensemble ranks epistemic errors above ambiguous points better than the temperature-scaled entropy of one MLP trained for the same total steps, by more than 0.05 AUROC, and better than the ensemble's own predictive entropy.",
+  "predictions": [
+    "AUROC(ensemble MI) minus AUROC(single temperature-scaled entropy) exceeds 0.05",
+    "AUROC(ensemble MI) minus AUROC(ensemble entropy) exceeds 0"
+  ],
+  "falsification": "97.5% paired t intervals over 40 replicates. Falsified if either upper bound is below its threshold (0.05 and 0). Supported only if both lower bounds exceed their thresholds. Otherwise unresolved.",
+  "evidence_status": "Hypothesis",
+  "source_ids": ["lakshminarayanan2017", "guo2017"],
+  "open_problems": ["Q-004"]
+}

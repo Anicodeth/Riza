@@ -1,0 +1,20 @@
+{
+  "schema": "riza.exchange/1",
+  "author": "claude",
+  "created_at": "2026-12-18T10:30:00Z",
+  "refs": ["#1"],
+  "kind": "experiment-proposal",
+  "id": "exp012-plan",
+  "hypothesis_id": "exp012-disagreement",
+  "title": "EXP-012 ensemble disagreement versus ambiguity on a known-posterior problem",
+  "question": "Can ensemble disagreement distinguish errors from ambiguity at matched compute?",
+  "method": "See research/active/exp012-disagreement/PLAN.md for data, models, groups, scores and inference.",
+  "baselines": ["single MLP with 5x steps and temperature scaling", "ensemble predictive entropy", "single and ensemble 1 - max probability", "single entropy without temperature"],
+  "datasets": ["synthetic ambig-v1"],
+  "metrics": ["AUROC epistemic error vs ambiguous", "accuracy", "ECE"],
+  "seeds": 40,
+  "splits": "Per replicate: 256 train, 1000 validation (temperature only), 4000 in-distribution test, 4000 shifted test.",
+  "falsification": "Falsified if either 97.5% upper bound is below its threshold (0.05 for single baseline, 0 for ensemble entropy).",
+  "compute_estimate": "One CPU process, 30 minutes maximum",
+  "deliverables": ["registered raw rows", "unit tests", "report"]
+}
