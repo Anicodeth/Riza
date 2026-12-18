@@ -1,0 +1,96 @@
+{
+  "id": "EXP-009",
+  "title": "Selective prediction after post-hoc calibration: Planetoid GCNs in and out of distribution (Q-003)",
+  "status": "Preliminary",
+  "domain": "AI reliability",
+  "question": "Does post-hoc calibration improve abstention (area under the risk-coverage curve) at matched task difficulty, and does a confidence threshold chosen on clean data keep its target risk or coverage under corruption shift?",
+  "headline": "On 30 two-layer GCNs (Cora, CiteSeer, PubMed), temperature scaling lowered AURC at identical predictions in every network, but by only 0.07-0.36 points for max-softmax; under severe graph corruption, thresholds chosen on clean data either let risk rise or stopped accepting almost anything, and a label-free temperature recovered 17% of the excess risk, not 50%.",
+  "findings": [
+    "Design change before any result: the pre-registered CIFAR-10 design (re-creating the EXP-004 networks) was not run because the dataset download ran at 1-3 KB/s; the executed proxy is a different modality (graphs) and does not answer the CIFAR question.",
+    "H2 (issue #2 criterion) supported, small: temperature scaling never changes predictions, and it lowered clean AURC in 10/10 networks on all three datasets for both max-softmax (by 0.36, 0.23, 0.07 points on Cora, CiteSeer, PubMed; paired p <= 1e-7) and entropy (0.88, 0.68, 0.28 points). The GCNs are underconfident (fitted T = 0.49, 0.59, 0.80), and sharpening reorders inputs.",
+    "H1 falsified: the relative change in max-softmax AURC from TS was 5.7% on Cora (limit 2%), 1.4% on CiteSeer and 0.7% on PubMed. 'TS is monotone, so AURC cannot change' holds for max-logit and logit-margin scores (exactly invariant) and for two classes, not for multiclass max-softmax or entropy.",
+    "H3 supported: uncalibrated max-softmax beat uncalibrated entropy on all three datasets (AURC lower by 0.78, 1.02, 0.65 points; 10/10 networks); temperature-scaled entropy still lost to uncalibrated max-softmax on CiteSeer and PubMed.",
+    "Exploratory: maps that change predictions improved AURC more (vector scaling -0.69/-1.96/-0.64 points, isotonic and histogram binning similar on Cora and CiteSeer) and also lowered E-AURC, so part of the gain is ranking, not accuracy. The TS-invariant logit margin had lower AURC than temperature-scaled max-softmax on all three datasets.",
+    "H4 supported (Cora, PubMed; CiteSeer met only the coverage-threshold part): under feature dropping, column masking and edge dropping the clean 80%-coverage threshold kept 60-88% coverage while its risk rose by 7-31 points; under spurious-word and random-edge addition the GCNs became underconfident and the same threshold accepted 0-6% of nodes.",
+    "H5a falsified (TS still lowered severity-5 max-softmax AURC by up to 3.5%, Cora feature dropping); H5b falsified: label-free ATC-TS cut temperature scaling's excess risk by 17% on average over 11 cells with excess (ratio of sums 14%), well short of 50%; it made things worse in 3 cells. A target-fitted temperature cut it further only by giving up most of the coverage."
+  ],
+  "limitations": "Proxy design: two-layer GCNs on three small citation graphs with our own synthetic graph corruptions, not the CIFAR-10 networks of EXP-004. One calibration/test split per dataset; the 10 seeds vary initialisation and dropout only, so seed-level intervals do not cover split or graph sampling. Cora's test set has 1068 nodes. Effects are statistically clear but small in absolute terms. Two of three dataset runs were recorded with a dirty working tree (an uncommitted knowledge-base edit, no code change). Not independently replicated and not peer reviewed.",
+  "date": "2026-12-17",
+  "report": "research/active/selective-shift/PREREGISTRATION.md",
+  "problems": [
+    "Q-003"
+  ],
+  "source_ids": [
+    "geifman2017",
+    "geifman2019",
+    "jaeger2023",
+    "galil2023",
+    "zhu2022",
+    "guo2017",
+    "garg2022",
+    "kipf2017"
+  ],
+  "table": {
+    "caption": "Clean test AURC (%, seed mean over 10 GCNs; lower is better). TS keeps every prediction, so its rows are at matched difficulty; VS changes predictions.",
+    "columns": [
+      "Score",
+      "Cora",
+      "CiteSeer",
+      "PubMed"
+    ],
+    "rows": [
+      [
+        "Uncalibrated max-softmax",
+        6.29,
+        16.53,
+        10.73
+      ],
+      [
+        "TS max-softmax",
+        5.93,
+        16.3,
+        10.66
+      ],
+      [
+        "Uncalibrated entropy",
+        7.07,
+        17.55,
+        11.38
+      ],
+      [
+        "TS entropy",
+        6.19,
+        16.87,
+        11.1
+      ],
+      [
+        "Logit margin (TS-invariant)",
+        5.77,
+        16.1,
+        10.5
+      ],
+      [
+        "Vector scaling max-softmax",
+        5.6,
+        14.57,
+        10.09
+      ],
+      [
+        "Oracle AURC*",
+        1.74,
+        5.0,
+        2.62
+      ],
+      [
+        "Accuracy (%)",
+        81.98,
+        70.12,
+        78.0
+      ]
+    ]
+  },
+  "artifact": {
+    "path": "experiments/runs/2026-12-17/EXP-009-01f1ef81818b0dd9.json",
+    "sha256": "01f1ef81818b0dd915990d8d920c010f166ab4f23a1f0434b2ad2e9e861d61d2"
+  }
+}

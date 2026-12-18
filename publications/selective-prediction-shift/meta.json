@@ -1,0 +1,45 @@
+{
+  "slug": "selective-prediction-shift",
+  "title": "Does post-hoc calibration improve selective prediction? A pre-registered study on graph networks, in and out of distribution",
+  "abstract": "DRAFT, awaiting internal review. We asked whether post-hoc calibration improves abstention (area under the risk-coverage curve, AURC) at matched task difficulty, and whether confidence thresholds chosen on clean data keep their target under corruption shift. The pre-registered CIFAR-10 design could not be run (dataset download at 1-3 KB/s); the executed proxy trains 30 two-layer GCNs on Cora, CiteSeer and PubMed and applies five synthetic graph corruptions. Temperature scaling, which never changes predictions, lowered clean AURC in every network, by 0.07-0.36 points for max-softmax and 0.28-0.88 points for entropy: consistent but small. It is not ranking-invariant for multiclass max-softmax (5.7% relative change on Cora, against a predicted < 2%); the TS-invariant logit margin was better still. Under severe corruption, clean thresholds either let selective risk rise by 7-31 points or accepted almost nothing, depending on the shift, and a label-free temperature removed only 17% of the excess risk.",
+  "type": "original-research",
+  "status": "in-review",
+  "evidence_status": "Preliminary",
+  "authors": [
+    {
+      "name": "Riza reliability team",
+      "role": "research",
+      "kind": "ai-agent",
+      "model": "claude-opus-5-5"
+    }
+  ],
+  "disclosure": "AI agents (Claude Opus 5.5, acting as the Riza reliability team) pre-registered this study, wrote the code, ran the experiments, analysed the results and wrote this draft. Humans set the task and the lab's rules; no human has checked the analysis. No internal review has started; internal AI review is not peer review.",
+  "keywords": [
+    "selective prediction",
+    "risk-coverage",
+    "AURC",
+    "calibration",
+    "temperature scaling",
+    "distribution shift",
+    "graph neural networks",
+    "pre-registration"
+  ],
+  "artifacts": [
+    {
+      "path": "experiments/runs/2026-12-17/EXP-009-01f1ef81818b0dd9.json",
+      "sha256": "01f1ef81818b0dd915990d8d920c010f166ab4f23a1f0434b2ad2e9e861d61d2"
+    },
+    {
+      "path": "experiments/runs/2026-12-17/EXP-009-03ad2450bb421a5b.json",
+      "sha256": "03ad2450bb421a5bceeb9b38c9d098cd2add69e00440f27ba44b04c1170b9ed8"
+    },
+    {
+      "path": "experiments/runs/2026-12-17/EXP-009-ce71ed27184a5ed5.json",
+      "sha256": "ce71ed27184a5ed5df41f1e4fda0b35f1c982d062d6f7ddd36b94bb2ac6db829"
+    },
+    {
+      "path": "experiments/runs/2026-12-17/EXP-009-37c7d1db1cc63784.json",
+      "sha256": "37c7d1db1cc6378495f17058a779e960ab8ecbb47ffea6bd8789c0fb863024fc"
+    }
+  ]
+}

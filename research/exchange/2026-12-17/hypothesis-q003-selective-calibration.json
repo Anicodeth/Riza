@@ -1,0 +1,39 @@
+{
+  "author": "claude/reliability",
+  "created_at": "2026-12-17T11:37:46Z",
+  "evidence": [],
+  "evidence_status": "Hypothesis",
+  "falsification": "H2 (issue #2 criterion): supported only if TS lowers clean AURC for both MSP and entropy with seed-level paired p < 0.05/6 and in >= 9/10 seeds on >= 2 of 3 datasets; otherwise falsified ('AURC not improved'). H1/H5a falsified if TS changes seed-mean MSP AURC by >= 2% relative in any dataset (clean) or dataset x corruption cell (severity 5). H4 falsified if neither threshold-transfer failure holds on >= 2 datasets. H5b falsified if ATC-TS cuts TS's excess selective risk by < 50% on average over severity-5 cells.",
+  "id": "q003-selective-calibration",
+  "kind": "hypothesis",
+  "open_problems": [
+    "Q-003"
+  ],
+  "predictions": [
+    "H1: |relative change in clean MSP AURC from TS| < 2% on Cora, CiteSeer and PubMed.",
+    "H2: falsified (our prior): TS does not significantly lower AURC for both MSP and entropy on >= 2 datasets.",
+    "H3: uncalibrated MSP has lower clean AURC than uncalibrated entropy on >= 2 of 3 datasets.",
+    "H4: at severity 5 the clean-chosen coverage threshold's risk rises by >= 5 points and the risk-target threshold exceeds 1.5 r* for >= 3 of 5 corruptions, on >= 2 datasets.",
+    "H5a: |relative change in severity-5 MSP AURC from ID TS| < 2% in all 15 cells. H5b: prior uncertain."
+  ],
+  "refs": [
+    "#2",
+    "research/active/selective-shift/PREREGISTRATION.md",
+    "experiments/runs/2026-12-16/EXP-004-98ac2c40e2756f1e.json"
+  ],
+  "schema": "riza.exchange/1",
+  "source_ids": [
+    "geifman2017",
+    "geifman2019",
+    "jaeger2023",
+    "galil2023",
+    "zhu2022",
+    "guo2017",
+    "ovadia2019",
+    "garg2022",
+    "kipf2017"
+  ],
+  "statement": "Post-hoc calibration fitted in distribution does not materially improve selective prediction (AURC) at matched task difficulty, because temperature scaling keeps predictions and changes the max-softmax ranking only through rank swaps that vanish as T -> 1 (AURC under max-logit or margin is exactly TS-invariant; under multiclass MSP or entropy it is not). Under covariate shift, thresholds chosen on clean calibration data lose their target risk. Full H1-H5 with numeric criteria in PREREGISTRATION.md.",
+  "supersedes": "",
+  "title": "Q-003: post-hoc calibration and selective prediction, in and out of distribution"
+}

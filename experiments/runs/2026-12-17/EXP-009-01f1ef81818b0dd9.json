@@ -1,0 +1,1212 @@
+{
+  "config": {
+    "inputs": [
+      {
+        "path": "experiments/runs/2026-12-17/EXP-009-03ad2450bb421a5b.json",
+        "sha256": "03ad2450bb421a5bceeb9b38c9d098cd2add69e00440f27ba44b04c1170b9ed8"
+      },
+      {
+        "path": "experiments/runs/2026-12-17/EXP-009-ce71ed27184a5ed5.json",
+        "sha256": "ce71ed27184a5ed5df41f1e4fda0b35f1c982d062d6f7ddd36b94bb2ac6db829"
+      },
+      {
+        "path": "experiments/runs/2026-12-17/EXP-009-37c7d1db1cc63784.json",
+        "sha256": "37c7d1db1cc6378495f17058a779e960ab8ecbb47ffea6bd8789c0fb863024fc"
+      }
+    ],
+    "stage": "hypotheses"
+  },
+  "datasets": [],
+  "environment": {
+    "implementation": "CPython",
+    "lab_version": "0.1.0",
+    "machine": "AMD64",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "system": "Windows"
+  },
+  "experiment_id": "EXP-009",
+  "failures": [],
+  "finished_at": "2026-12-17T12:01:54Z",
+  "git": {
+    "commit": "2633034dcc01bcd4b523b6ee3f6ebe851d3031be",
+    "dirty": false
+  },
+  "hypothesis": "q003-selective-calibration (research/active/selective-shift/PREREGISTRATION.md, H1-H5)",
+  "limitations": [],
+  "metrics": [
+    {
+      "dataset": "cora",
+      "name": "h1_relative_change_msp_aurc",
+      "split": "test-clean",
+      "value": -0.057055303788906324
+    },
+    {
+      "ci95": [
+        -0.004096253672782814,
+        -0.0030810298455356366
+      ],
+      "dataset": "cora",
+      "name": "h2_ts_minus_uncal_aurc_msp",
+      "p": 6.458373162579876e-08,
+      "split": "test-clean",
+      "value": -0.003588641759159225
+    },
+    {
+      "ci95": [
+        -0.00976877886830354,
+        -0.007810657580271755
+      ],
+      "dataset": "cora",
+      "name": "h2_ts_minus_uncal_aurc_negent",
+      "p": 7.930873166613468e-09,
+      "split": "test-clean",
+      "value": -0.008789718224287648
+    },
+    {
+      "dataset": "citeseer",
+      "name": "h1_relative_change_msp_aurc",
+      "split": "test-clean",
+      "value": -0.013708640049769738
+    },
+    {
+      "ci95": [
+        -0.002458195207523361,
+        -0.0020738498317382616
+      ],
+      "dataset": "citeseer",
+      "name": "h2_ts_minus_uncal_aurc_msp",
+      "p": 7.074228567249146e-10,
+      "split": "test-clean",
+      "value": -0.0022660225196308114
+    },
+    {
+      "ci95": [
+        -0.007330574852105521,
+        -0.006284661183961586
+      ],
+      "dataset": "citeseer",
+      "name": "h2_ts_minus_uncal_aurc_negent",
+      "p": 2.9312733916363674e-10,
+      "split": "test-clean",
+      "value": -0.0068076180180335535
+    },
+    {
+      "dataset": "pubmed",
+      "name": "h1_relative_change_msp_aurc",
+      "split": "test-clean",
+      "value": -0.006873088151665518
+    },
+    {
+      "ci95": [
+        -0.0008472652993344764,
+        -0.0006277935641125666
+      ],
+      "dataset": "pubmed",
+      "name": "h2_ts_minus_uncal_aurc_msp",
+      "p": 1.0032520230137332e-07,
+      "split": "test-clean",
+      "value": -0.0007375294317235215
+    },
+    {
+      "ci95": [
+        -0.00325583901768871,
+        -0.0023578590062103373
+      ],
+      "dataset": "pubmed",
+      "name": "h2_ts_minus_uncal_aurc_negent",
+      "p": 1.8797226883829967e-07,
+      "split": "test-clean",
+      "value": -0.0028068490119495236
+    }
+  ],
+  "open_problems": [
+    "Q-003"
+  ],
+  "resources": {
+    "peak_memory_bytes": 162750464,
+    "peak_memory_source": "GetProcessMemoryInfo PeakWorkingSetSize; process lifetime peak",
+    "wall_time_s": 40.104294
+  },
+  "result": {
+    "hypotheses": {
+      "H5": {
+        "a_cells": [
+          {
+            "corruption": "feature_drop",
+            "dataset": "cora",
+            "diff": {
+              "ci95": [
+                -0.010930466218670873,
+                -0.008061647298443511
+              ],
+              "mean": -0.009496056758557192,
+              "n": 10,
+              "n_negative": 10,
+              "n_positive": 0,
+              "p": 1.1439660915791643e-07,
+              "sd": 0.002005166159914731
+            },
+            "relative_change": -0.0348921194321008
+          },
+          {
+            "corruption": "feature_add",
+            "dataset": "cora",
+            "diff": {
+              "ci95": [
+                -0.004546759519210117,
+                -0.0033841784362294604
+              ],
+              "mean": -0.003965468977719789,
+              "n": 10,
+              "n_negative": 10,
+              "n_positive": 0,
+              "p": 8.813166145786196e-08,
+              "sd": 0.0008125881453560267
+            },
+            "relative_change": -0.01876980656978531
+          },
+          {
+            "corruption": "column_mask",
+            "dataset": "cora",
+            "diff": {
+              "ci95": [
+                -0.0038960939341984137,
+                -0.001036172793399897
+              ],
+              "mean": -0.0024661333637991554,
+              "n": 10,
+              "n_negative": 9,
+              "n_positive": 1,
+              "p": 0.00361196343838769,
+              "sd": 0.001998947040930501
+            },
+            "relative_change": -0.007758992241564252
+          },
+          {
+            "corruption": "edge_drop",
+            "dataset": "cora",
+            "diff": {
+              "ci95": [
+                -0.0043290630471932235,
+                -0.0023884147632358774
+              ],
+              "mean": -0.0033587389052145505,
+              "n": 10,
+              "n_negative": 10,
+              "n_positive": 0,
+              "p": 2.6257930022795998e-05,
+              "sd": 0.0013564196191858168
+            },
+            "relative_change": -0.02394527484946232
+          },
+          {
+            "corruption": "edge_add",
+            "dataset": "cora",
+            "diff": {
+              "ci95": [
+                -0.0036128190846475843,
+                0.00019245989332844536
+              ],
+              "mean": -0.0017101795956595695,
+              "n": 10,
+              "n_negative": 6,
+              "n_positive": 4,
+              "p": 0.07254296793552474,
+              "sd": 0.0026597066067410528
+            },
+            "relative_change": -0.0061388165895812355
+          },
+          {
+            "corruption": "feature_drop",
+            "dataset": "citeseer",
+            "diff": {
+              "ci95": [
+                -0.006125016327329542,
+                -0.004567360210421749
+              ],
+              "mean": -0.005346188268875646,
+              "n": 10,
+              "n_negative": 10,
+              "n_positive": 0,
+              "p": 8.34872563299288e-08,
+              "sd": 0.001088726553072285
+            },
+            "relative_change": -0.013292706146534375
+          },
+          {
+            "corruption": "feature_add",
+            "dataset": "citeseer",
+            "diff": {
+              "ci95": [
+                -0.00140037240580926,
+                -0.0011653835127325744
+              ],
+              "mean": -0.0012828779592709172,
+              "n": 10,
+              "n_negative": 10,
+              "n_positive": 0,
+              "p": 1.4016278686656967e-09,
+              "sd": 0.0001642459107582321
+            },
+            "relative_change": -0.005494235826420713
+          },
+          {
+            "corruption": "column_mask",
+            "dataset": "citeseer",
+            "diff": {
+              "ci95": [
+                -0.003063573283973731,
+                -0.00210521583092389
+              ],
+              "mean": -0.0025843945574488105,
+              "n": 10,
+              "n_negative": 10,
+              "n_positive": 0,
+              "p": 6.684591086940079e-07,
+              "sd": 0.0006698456707770572
+            },
+            "relative_change": -0.006523086675935735
+          },
+          {
+            "corruption": "edge_drop",
+            "dataset": "citeseer",
+            "diff": {
+              "ci95": [
+                -0.003512297948838324,
+                -0.002660848421592958
+              ],
+              "mean": -0.003086573185215641,
+              "n": 10,
+              "n_negative": 10,
+              "n_positive": 0,
+              "p": 5.182656973536231e-08,
+              "sd": 0.0005951221831639677
+            },
+            "relative_change": -0.0153808220170722
+          },
+          {
+            "corruption": "edge_add",
+            "dataset": "citeseer",
+            "diff": {
+              "ci95": [
+                -0.0005381641793335632,
+                0.0008869613567742038
+              ],
+              "mean": 0.00017439858872032033,
+              "n": 10,
+              "n_negative": 5,
+              "n_positive": 5,
+              "p": 0.5932982393116951,
+              "sd": 0.0009960940645243512
+            },
+            "relative_change": 0.0004910569376254605
+          },
+          {
+            "corruption": "feature_drop",
+            "dataset": "pubmed",
+            "diff": {
+              "ci95": [
+                -0.0006277941291742333,
+                -0.00048268276371157
+              ],
+              "mean": -0.0005552384464429016,
+              "n": 10,
+              "n_negative": 10,
+              "n_positive": 0,
+              "p": 3.2308096385549126e-08,
+              "sd": 0.00010142585068481469
+            },
+            "relative_change": -0.0027372500627978295
+          },
+          {
+            "corruption": "feature_add",
+            "dataset": "pubmed",
+            "diff": {
+              "ci95": [
+                -0.0012154887808980247,
+                -0.0005732397201772073
+              ],
+              "mean": -0.000894364250537616,
+              "n": 10,
+              "n_negative": 10,
+              "n_positive": 0,
+              "p": 0.00014092775508098363,
+              "sd": 0.00044890113966912254
+            },
+            "relative_change": -0.002064753545324535
+          },
+          {
+            "corruption": "column_mask",
+            "dataset": "pubmed",
+            "diff": {
+              "ci95": [
+                -0.0008507229514762071,
+                -0.0006043169866405018
+              ],
+              "mean": -0.0007275199690583544,
+              "n": 10,
+              "n_negative": 10,
+              "n_positive": 0,
+              "p": 3.073969006373114e-07,
+              "sd": 0.00017222589366168081
+            },
+            "relative_change": -0.003952115886747436
+          },
+          {
+            "corruption": "edge_drop",
+            "dataset": "pubmed",
+            "diff": {
+              "ci95": [
+                -0.000395913083861661,
+                -0.00021314913651535473
+              ],
+              "mean": -0.00030453111018850787,
+              "n": 10,
+              "n_negative": 10,
+              "n_positive": 0,
+              "p": 3.5462461652259234e-05,
+              "sd": 0.00012774319072122095
+            },
+            "relative_change": -0.002134842476183297
+          },
+          {
+            "corruption": "edge_add",
+            "dataset": "pubmed",
+            "diff": {
+              "ci95": [
+                -9.900211980536886e-05,
+                0.0007689203405053132
+              ],
+              "mean": 0.0003349591103499722,
+              "n": 10,
+              "n_negative": 3,
+              "n_positive": 7,
+              "p": 0.1147494981878721,
+              "sd": 0.0006066359694487061
+            },
+            "relative_change": 0.00137931165854643
+          }
+        ],
+        "b_cells": [
+          {
+            "atc_ts": {
+              "coverage": 0.4117977528089887,
+              "excess_risk": 0.14613382349962953,
+              "risk": 0.23508382349962953
+            },
+            "corruption": "feature_drop",
+            "dataset": "cora",
+            "oracle_ts": {
+              "coverage": 0.25627340823970035,
+              "excess_risk": 0.11746661554662419,
+              "risk": 0.2064166155466242
+            },
+            "reduction": 0.14985158709500424,
+            "ts": {
+              "coverage": 0.5229400749063671,
+              "excess_risk": 0.17189213233990946,
+              "risk": 0.2608421323399095
+            },
+            "uncal": {
+              "coverage": 0.49765917602996257,
+              "excess_risk": 0.17787700017307792,
+              "risk": 0.266827000173078
+            }
+          },
+          {
+            "atc_ts": {
+              "coverage": 0.0,
+              "excess_risk": 0.0,
+              "risk": 0.0
+            },
+            "corruption": "feature_add",
+            "dataset": "cora",
+            "oracle_ts": {
+              "coverage": 0.37050561797752807,
+              "excess_risk": 0.058721990612768483,
+              "risk": 0.1476719906127685
+            },
+            "reduction": null,
+            "ts": {
+              "coverage": 0.0025280898876404497,
+              "excess_risk": 0.0,
+              "risk": 0.0
+            },
+            "uncal": {
+              "coverage": 0.0018726591760299626,
+              "excess_risk": 0.0,
+              "risk": 0.0
+            }
+          },
+          {
+            "atc_ts": {
+              "coverage": 0.4903558052434457,
+              "excess_risk": 0.2502736639721458,
+              "risk": 0.33922366397214576
+            },
+            "corruption": "column_mask",
+            "dataset": "cora",
+            "oracle_ts": {
+              "coverage": 0.14456928838951313,
+              "excess_risk": 0.02959718472028692,
+              "risk": 0.11764718472028693
+            },
+            "reduction": 0.16530627631690054,
+            "ts": {
+              "coverage": 0.5784644194756554,
+              "excess_risk": 0.2998389191999782,
+              "risk": 0.3887889191999782
+            },
+            "uncal": {
+              "coverage": 0.5844569288389513,
+              "excess_risk": 0.304909823426461,
+              "risk": 0.3938598234264611
+            }
+          },
+          {
+            "atc_ts": {
+              "coverage": 0.724812734082397,
+              "excess_risk": 0.09649407971294784,
+              "risk": 0.18544407971294782
+            },
+            "corruption": "edge_drop",
+            "dataset": "cora",
+            "oracle_ts": {
+              "coverage": 0.5120786516853932,
+              "excess_risk": 0.03693646910492656,
+              "risk": 0.12588646910492657
+            },
+            "reduction": 0.04168379465030103,
+            "ts": {
+              "coverage": 0.7330524344569287,
+              "excess_risk": 0.1006912741058534,
+              "risk": 0.1896412741058534
+            },
+            "uncal": {
+              "coverage": 0.7397940074906366,
+              "excess_risk": 0.10814106500415013,
+              "risk": 0.19709106500415013
+            }
+          },
+          {
+            "atc_ts": {
+              "coverage": 0.0,
+              "excess_risk": 0.0,
+              "risk": 0.0
+            },
+            "corruption": "edge_add",
+            "dataset": "cora",
+            "oracle_ts": {
+              "coverage": 0.13052434456928838,
+              "excess_risk": 0.03027399587051648,
+              "risk": 0.11864542444194506
+            },
+            "reduction": 1.0,
+            "ts": {
+              "coverage": 0.0033707865168539327,
+              "excess_risk": 0.007466666666666666,
+              "risk": 0.016666666666666666
+            },
+            "uncal": {
+              "coverage": 0.001404494382022472,
+              "excess_risk": 0.0,
+              "risk": 0.0
+            }
+          },
+          {
+            "atc_ts": {
+              "coverage": 0.3908983451536643,
+              "excess_risk": 0.21474157636037788,
+              "risk": 0.37729157636037786
+            },
+            "corruption": "feature_drop",
+            "dataset": "citeseer",
+            "oracle_ts": {
+              "coverage": 0.0867612293144208,
+              "excess_risk": 0.16228004659798256,
+              "risk": 0.3248300465979826
+            },
+            "reduction": 0.026215438644429212,
+            "ts": {
+              "coverage": 0.4342789598108747,
+              "excess_risk": 0.22052267501699122,
+              "risk": 0.38307267501699116
+            },
+            "uncal": {
+              "coverage": 0.433096926713948,
+              "excess_risk": 0.22811204248203495,
+              "risk": 0.39066204248203495
+            }
+          },
+          {
+            "atc_ts": {
+              "coverage": 0.0,
+              "excess_risk": 0.0,
+              "risk": 0.0
+            },
+            "corruption": "feature_add",
+            "dataset": "citeseer",
+            "oracle_ts": {
+              "coverage": 0.30295508274231675,
+              "excess_risk": 0.007951606941970382,
+              "risk": 0.16443521312741308
+            },
+            "reduction": null,
+            "ts": {
+              "coverage": 0.0,
+              "excess_risk": 0.0,
+              "risk": 0.0
+            },
+            "uncal": {
+              "coverage": 0.0,
+              "excess_risk": 0.0,
+              "risk": 0.0
+            }
+          },
+          {
+            "atc_ts": {
+              "coverage": 0.5062056737588654,
+              "excess_risk": 0.24836683967699943,
+              "risk": 0.41091683967699943
+            },
+            "corruption": "column_mask",
+            "dataset": "citeseer",
+            "oracle_ts": {
+              "coverage": 0.09751773049645392,
+              "excess_risk": 0.12715301182220984,
+              "risk": 0.28970301182220987
+            },
+            "reduction": -0.0004063222333561267,
+            "ts": {
+              "coverage": 0.5044326241134752,
+              "excess_risk": 0.24826596369616408,
+              "risk": 0.410815963696164
+            },
+            "uncal": {
+              "coverage": 0.5129432624113475,
+              "excess_risk": 0.25225015215131485,
+              "risk": 0.4148001521513148
+            }
+          },
+          {
+            "atc_ts": {
+              "coverage": 0.48617021276595745,
+              "excess_risk": 0.026255193228075957,
+              "risk": 0.18880519322807596
+            },
+            "corruption": "edge_drop",
+            "dataset": "citeseer",
+            "oracle_ts": {
+              "coverage": 0.3638888888888888,
+              "excess_risk": 0.0011210709546706221,
+              "risk": 0.15795145973383753
+            },
+            "reduction": -0.21372594273132295,
+            "ts": {
+              "coverage": 0.47287234042553195,
+              "excess_risk": 0.021631895886638348,
+              "risk": 0.18418189588663833
+            },
+            "uncal": {
+              "coverage": 0.46211583924349886,
+              "excess_risk": 0.021499343647840174,
+              "risk": 0.18391937267541636
+            }
+          },
+          {
+            "atc_ts": {
+              "coverage": 0.0,
+              "excess_risk": 0.0,
+              "risk": 0.0
+            },
+            "corruption": "edge_add",
+            "dataset": "citeseer",
+            "oracle_ts": {
+              "coverage": 0.08971631205673761,
+              "excess_risk": 0.0019283783783783787,
+              "risk": 0.10837411482868528
+            },
+            "reduction": null,
+            "ts": {
+              "coverage": 0.001182033096926714,
+              "excess_risk": 0.0,
+              "risk": 0.0
+            },
+            "uncal": {
+              "coverage": 0.0007683215130023641,
+              "excess_risk": 0.0,
+              "risk": 0.0
+            }
+          },
+          {
+            "atc_ts": {
+              "coverage": 0.4561271135099411,
+              "excess_risk": 0.07437374172027753,
+              "risk": 0.19472374172027754
+            },
+            "corruption": "feature_drop",
+            "dataset": "pubmed",
+            "oracle_ts": {
+              "coverage": 0.3686346863468635,
+              "excess_risk": 0.059122306463704276,
+              "risk": 0.17947230646370427
+            },
+            "reduction": 0.06824669157836982,
+            "ts": {
+              "coverage": 0.4898881973894366,
+              "excess_risk": 0.07982127999766915,
+              "risk": 0.20017127999766915
+            },
+            "uncal": {
+              "coverage": 0.48900699454755736,
+              "excess_risk": 0.08054263121730601,
+              "risk": 0.20089263121730605
+            }
+          },
+          {
+            "atc_ts": {
+              "coverage": 0.0,
+              "excess_risk": 0.0,
+              "risk": 0.0
+            },
+            "corruption": "feature_add",
+            "dataset": "pubmed",
+            "oracle_ts": {
+              "coverage": 0.01922674450625103,
+              "excess_risk": 0.1159294913674199,
+              "risk": 0.2362794913674199
+            },
+            "reduction": 1.0,
+            "ts": {
+              "coverage": 0.0031062400176240573,
+              "excess_risk": 0.12595826328062779,
+              "risk": 0.2342082632806278
+            },
+            "uncal": {
+              "coverage": 0.0028143415762515835,
+              "excess_risk": 0.10681455536506687,
+              "risk": 0.21506455536506688
+            }
+          },
+          {
+            "atc_ts": {
+              "coverage": 0.7382056507132235,
+              "excess_risk": 0.08978255063734952,
+              "risk": 0.21013255063734954
+            },
+            "corruption": "column_mask",
+            "dataset": "pubmed",
+            "oracle_ts": {
+              "coverage": 0.43478548218317997,
+              "excess_risk": 0.04982714982165522,
+              "risk": 0.17017714982165524
+            },
+            "reduction": -0.1270223879522021,
+            "ts": {
+              "coverage": 0.6827504543702153,
+              "excess_risk": 0.07966350233777013,
+              "risk": 0.2000135023377701
+            },
+            "uncal": {
+              "coverage": 0.6818417139395275,
+              "excess_risk": 0.08029330904181715,
+              "risk": 0.20064330904181715
+            }
+          },
+          {
+            "atc_ts": {
+              "coverage": 0.7581538800462633,
+              "excess_risk": 0.0810759830999701,
+              "risk": 0.20142598309997012
+            },
+            "corruption": "edge_drop",
+            "dataset": "pubmed",
+            "oracle_ts": {
+              "coverage": 0.5270694497989755,
+              "excess_risk": 0.02850295724234377,
+              "risk": 0.14885295724234376
+            },
+            "reduction": -0.19819955938555966,
+            "ts": {
+              "coverage": 0.7036955444181308,
+              "excess_risk": 0.06766484135709924,
+              "risk": 0.18801484135709925
+            },
+            "uncal": {
+              "coverage": 0.7101393401993721,
+              "excess_risk": 0.06940139811208179,
+              "risk": 0.18975139811208178
+            }
+          },
+          {
+            "atc_ts": {
+              "coverage": 0.0,
+              "excess_risk": 0.0,
+              "risk": 0.0
+            },
+            "corruption": "edge_add",
+            "dataset": "pubmed",
+            "oracle_ts": {
+              "coverage": 0.15840171834554168,
+              "excess_risk": 0.0032277529538343604,
+              "risk": 0.11232716905170573
+            },
+            "reduction": null,
+            "ts": {
+              "coverage": 0.005342292228892439,
+              "excess_risk": 0.0,
+              "risk": 0.03447662046899859
+            },
+            "uncal": {
+              "coverage": 0.005028363716472985,
+              "excess_risk": 0.0,
+              "risk": 0.03495851942616954
+            }
+          }
+        ],
+        "b_cells_with_ts_excess": 11,
+        "b_mean_cell_reduction": 0.17381359781659672,
+        "b_ratio_of_sums_reduction": 0.13764055439142764
+      },
+      "per_dataset": {
+        "citeseer": {
+          "H1": {
+            "aurc_ts_msp": 0.16303283363268692,
+            "aurc_uncal_msp": 0.1652988561523177,
+            "diff": {
+              "ci95": [
+                -0.002458195207523361,
+                -0.0020738498317382616
+              ],
+              "mean": -0.0022660225196308114,
+              "n": 10,
+              "n_negative": 10,
+              "n_positive": 0,
+              "p": 7.074228567249146e-10,
+              "sd": 0.0002686388938005588
+            },
+            "relative_change": -0.013708640049769738
+          },
+          "H2": {
+            "dataset_pass": true,
+            "msp": {
+              "ci95": [
+                -0.002458195207523361,
+                -0.0020738498317382616
+              ],
+              "mean": -0.0022660225196308114,
+              "n": 10,
+              "n_negative": 10,
+              "n_positive": 0,
+              "p": 7.074228567249146e-10,
+              "pass": true,
+              "sd": 0.0002686388938005588
+            },
+            "negent": {
+              "ci95": [
+                -0.007330574852105521,
+                -0.006284661183961586
+              ],
+              "mean": -0.0068076180180335535,
+              "n": 10,
+              "n_negative": 10,
+              "n_positive": 0,
+              "p": 2.9312733916363674e-10,
+              "pass": true,
+              "sd": 0.0007310432452768027
+            }
+          },
+          "H3": {
+            "entropy_significantly_lower": false,
+            "msp_lower": true,
+            "msp_minus_entropy": {
+              "ci95": [
+                -0.010928115934929579,
+                -0.009432250052643918
+              ],
+              "mean": -0.010180182993786748,
+              "n": 10,
+              "n_negative": 10,
+              "n_positive": 0,
+              "p": 1.9694360029470422e-10,
+              "sd": 0.0010455381571076922
+            }
+          },
+          "H4": {
+            "a": true,
+            "b": false,
+            "cells": {
+              "column_mask": {
+                "a": true,
+                "b": true,
+                "cov_thr_coverage_sev5": 0.8216903073286052,
+                "cov_thr_risk_clean": 0.22456655399705433,
+                "cov_thr_risk_sev5": 0.4843553818161534,
+                "risk_thr_coverage_sev5": 0.5044326241134752,
+                "risk_thr_none_accepted": 0,
+                "risk_thr_risk_sev5": 0.410815963696164
+              },
+              "edge_add": {
+                "a": false,
+                "b": false,
+                "cov_thr_coverage_sev5": 0.02133569739952719,
+                "cov_thr_risk_clean": 0.22456655399705433,
+                "cov_thr_risk_sev5": 0.02616032608695652,
+                "risk_thr_coverage_sev5": 0.001182033096926714,
+                "risk_thr_none_accepted": 1,
+                "risk_thr_risk_sev5": 0.0
+              },
+              "edge_drop": {
+                "a": true,
+                "b": false,
+                "cov_thr_coverage_sev5": 0.804905437352246,
+                "cov_thr_risk_clean": 0.22456655399705433,
+                "cov_thr_risk_sev5": 0.29340901606844033,
+                "risk_thr_coverage_sev5": 0.47287234042553195,
+                "risk_thr_none_accepted": 0,
+                "risk_thr_risk_sev5": 0.18418189588663833
+              },
+              "feature_add": {
+                "a": false,
+                "b": false,
+                "cov_thr_coverage_sev5": 0.0002955082742316785,
+                "cov_thr_risk_clean": 0.22456655399705433,
+                "cov_thr_risk_sev5": 0.0,
+                "risk_thr_coverage_sev5": 0.0,
+                "risk_thr_none_accepted": 10,
+                "risk_thr_risk_sev5": 0.0
+              },
+              "feature_drop": {
+                "a": true,
+                "b": true,
+                "cov_thr_coverage_sev5": 0.7678486997635934,
+                "cov_thr_risk_clean": 0.22456655399705433,
+                "cov_thr_risk_sev5": 0.45501000076889575,
+                "risk_thr_coverage_sev5": 0.4342789598108747,
+                "risk_thr_none_accepted": 0,
+                "risk_thr_risk_sev5": 0.38307267501699116
+              }
+            },
+            "n_a": 3,
+            "n_b": 2
+          },
+          "r_star_mean": 0.16255
+        },
+        "cora": {
+          "H1": {
+            "aurc_ts_msp": 0.059308959705491826,
+            "aurc_uncal_msp": 0.06289760146465105,
+            "diff": {
+              "ci95": [
+                -0.004096253672782814,
+                -0.0030810298455356366
+              ],
+              "mean": -0.003588641759159225,
+              "n": 10,
+              "n_negative": 10,
+              "n_positive": 0,
+              "p": 6.458373162579876e-08,
+              "sd": 0.0007095925256146263
+            },
+            "relative_change": -0.057055303788906324
+          },
+          "H2": {
+            "dataset_pass": true,
+            "msp": {
+              "ci95": [
+                -0.004096253672782814,
+                -0.0030810298455356366
+              ],
+              "mean": -0.003588641759159225,
+              "n": 10,
+              "n_negative": 10,
+              "n_positive": 0,
+              "p": 6.458373162579876e-08,
+              "pass": true,
+              "sd": 0.0007095925256146263
+            },
+            "negent": {
+              "ci95": [
+                -0.00976877886830354,
+                -0.007810657580271755
+              ],
+              "mean": -0.008789718224287648,
+              "n": 10,
+              "n_negative": 10,
+              "n_positive": 0,
+              "p": 7.930873166613468e-09,
+              "pass": true,
+              "sd": 0.0013686324069066057
+            }
+          },
+          "H3": {
+            "entropy_significantly_lower": false,
+            "msp_lower": true,
+            "msp_minus_entropy": {
+              "ci95": [
+                -0.008719718506469276,
+                -0.006889073821476313
+              ],
+              "mean": -0.0078043961639727944,
+              "n": 10,
+              "n_negative": 10,
+              "n_positive": 0,
+              "p": 1.2496914145848112e-08,
+              "sd": 0.0012795324052327205
+            }
+          },
+          "H4": {
+            "a": true,
+            "b": true,
+            "cells": {
+              "column_mask": {
+                "a": true,
+                "b": true,
+                "cov_thr_coverage_sev5": 0.6521535580524345,
+                "cov_thr_risk_clean": 0.11026918519872006,
+                "cov_thr_risk_sev5": 0.4205258234079988,
+                "risk_thr_coverage_sev5": 0.5784644194756554,
+                "risk_thr_none_accepted": 0,
+                "risk_thr_risk_sev5": 0.3887889191999782
+              },
+              "edge_add": {
+                "a": false,
+                "b": false,
+                "cov_thr_coverage_sev5": 0.009831460674157303,
+                "cov_thr_risk_clean": 0.11026918519872006,
+                "cov_thr_risk_sev5": 0.08170550038197097,
+                "risk_thr_coverage_sev5": 0.0033707865168539327,
+                "risk_thr_none_accepted": 1,
+                "risk_thr_risk_sev5": 0.016666666666666666
+              },
+              "edge_drop": {
+                "a": true,
+                "b": true,
+                "cov_thr_coverage_sev5": 0.7940074906367041,
+                "cov_thr_risk_clean": 0.11026918519872006,
+                "cov_thr_risk_sev5": 0.21177265161932843,
+                "risk_thr_coverage_sev5": 0.7330524344569287,
+                "risk_thr_none_accepted": 0,
+                "risk_thr_risk_sev5": 0.1896412741058534
+              },
+              "feature_add": {
+                "a": false,
+                "b": false,
+                "cov_thr_coverage_sev5": 0.0044943820224719105,
+                "cov_thr_risk_clean": 0.11026918519872006,
+                "cov_thr_risk_sev5": 0.0,
+                "risk_thr_coverage_sev5": 0.0025280898876404497,
+                "risk_thr_none_accepted": 0,
+                "risk_thr_risk_sev5": 0.0
+              },
+              "feature_drop": {
+                "a": true,
+                "b": true,
+                "cov_thr_coverage_sev5": 0.6003745318352061,
+                "cov_thr_risk_clean": 0.11026918519872006,
+                "cov_thr_risk_sev5": 0.28130399985940724,
+                "risk_thr_coverage_sev5": 0.5229400749063671,
+                "risk_thr_none_accepted": 0,
+                "risk_thr_risk_sev5": 0.2608421323399095
+              }
+            },
+            "n_a": 3,
+            "n_b": 3
+          },
+          "r_star_mean": 0.08894999999999999
+        },
+        "pubmed": {
+          "H1": {
+            "aurc_ts_msp": 0.10656931946192805,
+            "aurc_uncal_msp": 0.10730684889365157,
+            "diff": {
+              "ci95": [
+                -0.0008472652993344764,
+                -0.0006277935641125666
+              ],
+              "mean": -0.0007375294317235215,
+              "n": 10,
+              "n_negative": 10,
+              "n_positive": 0,
+              "p": 1.0032520230137332e-07,
+              "sd": 0.0001534001652812099
+            },
+            "relative_change": -0.006873088151665518
+          },
+          "H2": {
+            "dataset_pass": true,
+            "msp": {
+              "ci95": [
+                -0.0008472652993344764,
+                -0.0006277935641125666
+              ],
+              "mean": -0.0007375294317235215,
+              "n": 10,
+              "n_negative": 10,
+              "n_positive": 0,
+              "p": 1.0032520230137332e-07,
+              "pass": true,
+              "sd": 0.0001534001652812099
+            },
+            "negent": {
+              "ci95": [
+                -0.00325583901768871,
+                -0.0023578590062103373
+              ],
+              "mean": -0.0028068490119495236,
+              "n": 10,
+              "n_negative": 10,
+              "n_positive": 0,
+              "p": 1.8797226883829967e-07,
+              "pass": true,
+              "sd": 0.0006276447490640404
+            }
+          },
+          "H3": {
+            "entropy_significantly_lower": false,
+            "msp_lower": true,
+            "msp_minus_entropy": {
+              "ci95": [
+                -0.006949867826793526,
+                -0.006023688755141879
+              ],
+              "mean": -0.0064867782909677025,
+              "n": 10,
+              "n_negative": 10,
+              "n_positive": 0,
+              "p": 1.5241730390088008e-10,
+              "sd": 0.0006473545330459346
+            }
+          },
+          "H4": {
+            "a": true,
+            "b": true,
+            "cells": {
+              "column_mask": {
+                "a": true,
+                "b": true,
+                "cov_thr_coverage_sev5": 0.8606873382166658,
+                "cov_thr_risk_clean": 0.16502226895616104,
+                "cov_thr_risk_sev5": 0.23790732782392848,
+                "risk_thr_coverage_sev5": 0.6827504543702153,
+                "risk_thr_none_accepted": 0,
+                "risk_thr_risk_sev5": 0.2000135023377701
+              },
+              "edge_add": {
+                "a": false,
+                "b": false,
+                "cov_thr_coverage_sev5": 0.057256154651098755,
+                "cov_thr_risk_clean": 0.16502226895616104,
+                "cov_thr_risk_sev5": 0.050599713523695834,
+                "risk_thr_coverage_sev5": 0.005342292228892439,
+                "risk_thr_none_accepted": 0,
+                "risk_thr_risk_sev5": 0.03447662046899859
+              },
+              "edge_drop": {
+                "a": true,
+                "b": true,
+                "cov_thr_coverage_sev5": 0.8755245910668062,
+                "cov_thr_risk_clean": 0.16502226895616104,
+                "cov_thr_risk_sev5": 0.2308919213878328,
+                "risk_thr_coverage_sev5": 0.7036955444181308,
+                "risk_thr_none_accepted": 0,
+                "risk_thr_risk_sev5": 0.18801484135709925
+              },
+              "feature_add": {
+                "a": true,
+                "b": true,
+                "cov_thr_coverage_sev5": 0.054750234069504876,
+                "cov_thr_risk_clean": 0.16502226895616104,
+                "cov_thr_risk_sev5": 0.31071022360526007,
+                "risk_thr_coverage_sev5": 0.0031062400176240573,
+                "risk_thr_none_accepted": 0,
+                "risk_thr_risk_sev5": 0.2342082632806278
+              },
+              "feature_drop": {
+                "a": true,
+                "b": true,
+                "cov_thr_coverage_sev5": 0.7512529602907969,
+                "cov_thr_risk_clean": 0.16502226895616104,
+                "cov_thr_risk_sev5": 0.2504353459224882,
+                "risk_thr_coverage_sev5": 0.4898881973894366,
+                "risk_thr_none_accepted": 0,
+                "risk_thr_risk_sev5": 0.20017127999766915
+              }
+            },
+            "n_a": 4,
+            "n_b": 4
+          },
+          "r_star_mean": 0.12035
+        }
+      },
+      "verdicts": {
+        "H1": "falsified",
+        "H2": "supported",
+        "H3": "supported",
+        "H4": "supported",
+        "H5a": "falsified",
+        "H5b": "falsified"
+      }
+    },
+    "inputs": [
+      {
+        "path": "experiments/runs/2026-12-17/EXP-009-03ad2450bb421a5b.json",
+        "sha256": "03ad2450bb421a5bceeb9b38c9d098cd2add69e00440f27ba44b04c1170b9ed8"
+      },
+      {
+        "path": "experiments/runs/2026-12-17/EXP-009-ce71ed27184a5ed5.json",
+        "sha256": "ce71ed27184a5ed5df41f1e4fda0b35f1c982d062d6f7ddd36b94bb2ac6db829"
+      },
+      {
+        "path": "experiments/runs/2026-12-17/EXP-009-37c7d1db1cc63784.json",
+        "sha256": "37c7d1db1cc6378495f17058a779e960ab8ecbb47ffea6bd8789c0fb863024fc"
+      }
+    ],
+    "report_files": {
+      "research/active/selective-shift/results/hypotheses.json": "e54211af42603f3b8b96c5bcc5318fe637a6ab99534a6be53604528c3d4c1662",
+      "research/active/selective-shift/results/rc_citeseer.png": "d796fa3ec3394d77017d532f4a8fe96fe22cae8cd4b5eec9a3c33006a6399a91",
+      "research/active/selective-shift/results/rc_cora.png": "0db965c645e073d1e03d896292db3bc232569cefc3f1d65e4c92ba9ec87ebf1d",
+      "research/active/selective-shift/results/rc_pubmed.png": "afa7cc6535acf2ece53b5dda6cd0350edf6d94f9def44fa53d454e96e30c5292",
+      "research/active/selective-shift/results/seed_means.csv": "ee1c4dc5aa524fc97f7388ed074feea3890b8f1313804bebfa44702d197d36a4"
+    }
+  },
+  "run_uuid": "6aaed94a5b1441799584d50332bf6e4c",
+  "schema": "riza.run/1",
+  "seeds": [
+    11,
+    23,
+    37,
+    53,
+    71,
+    89,
+    97,
+    101,
+    113,
+    127
+  ],
+  "sources": [
+    "geifman2017",
+    "geifman2019",
+    "jaeger2023",
+    "galil2023",
+    "zhu2022",
+    "guo2017",
+    "garg2022",
+    "kipf2017"
+  ],
+  "started_at": "2026-12-17T12:01:14Z",
+  "status": "completed",
+  "title": "Selective prediction after post-hoc calibration: H1-H5 evaluation",
+  "uncertainty": {
+    "seed_level": {
+      "method": "paired t interval over 10 trained GCNs per dataset (df = 9)",
+      "n": 10
+    }
+  }
+}
