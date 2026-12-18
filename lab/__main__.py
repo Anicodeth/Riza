@@ -8,6 +8,8 @@ from .io import ROOT
 from . import artifacts
 from .registry import Registry
 from . import review as reviewing
+from . import integrity as integrity_checks
+from . import lifecycle
 
 def verify(root: Path) -> int:
     reg=Registry(root)
@@ -66,6 +68,48 @@ def review(args: argparse.Namespace) -> int:
     print(json.dumps(rows if args.action=="status" else {"publications":len(rows),"problems":len(problems)},indent=2))
     return 1 if problems else 0
 
+def integrity(args: argparse.Namespace) -> int:
+    """Run every integrity check; exit 1 if any fails (warnings and waived items do not fail)."""
+    results=integrity_checks.run_all(args.root.resolve(),set(args.only) if args.only else None)
+    if args.json:
+        print(json.dumps([{"check":c.name,"ok":c.ok,"items":c.items,"problems":c.problems,
+                           "waived":c.waived,"warnings":c.warnings} for c in results],indent=2))
+    else:
+        for c in results:
+            print(f"{'PASS' if c.ok else 'FAIL'} {c.name:<13} {c.items:>4} checked  {c.description}")
+            for p in c.problems: print("  FAIL   "+p)
+            for w in c.waived: print("  WAIVED "+w)
+            for w in c.warnings: print("  WARN   "+w)
+        failed=[c.name for c in results if not c.ok]
+        print(json.dumps({"checks":len(results),"failed":failed,
+                          "waived":sum(len(c.waived) for c in results),
+                          "warnings":sum(len(c.warnings) for c in results)}))
+    return 0 if all(c.ok for c in results) else 1
+
+def show_lifecycle(args: argparse.Namespace) -> int:
+    report=lifecycle.check(args.root.resolve())
+    rows=[s.to_dict() for s in report.subjects if not args.subject or s.id in args.subject]
+    if args.history:
+        print(json.dumps(rows,indent=2))
+    else:
+        print(json.dumps({s["id"]:s["state"] for s in rows},indent=2))
+    return 0
+
+def chain(args: argparse.Namespace) -> int:
+    reg=Registry(args.root.resolve())
+    if args.action=="init":
+        link=reg.chain_init()
+        print(json.dumps({"genesis_lines":link["n"],"head":link["chain"]}))
+        return 0
+    if args.action=="sync":
+        added=reg.chain_sync()
+        print(json.dumps({"links_added":added,"head":(reg.chain_head() or {}).get("chain")}))
+        return 0
+    problems,unchained=reg.verify_chain()
+    head=reg.chain_head() or {}
+    print(json.dumps({"head":head.get("chain"),"chained_lines":head.get("n"),"unchained":len(unchained),"problems":problems}))
+    return 1 if problems else 0
+
 def main() -> None:
     p=argparse.ArgumentParser(description="Riza Open Research Lab")
     sub=p.add_subparsers(dest="command",required=True)
@@ -85,6 +129,17 @@ def main() -> None:
     rv=sub.add_parser("review",help="Validate publication review records or show their status")
     rv.add_argument("action",choices=["status","validate"])
     rv.add_argument("--root",type=Path,default=ROOT)
+    ig=sub.add_parser("integrity",help="Run every integrity check (registry, exchange, publications, summaries, lifecycle, programs, bundle)")
+    ig.add_argument("--root",type=Path,default=ROOT)
+    ig.add_argument("--only",nargs="*",choices=[name for name,_,_ in integrity_checks.CHECKS])
+    ig.add_argument("--json",action="store_true")
+    lc=sub.add_parser("lifecycle",help="Show each open problem's derived lifecycle state")
+    lc.add_argument("subject",nargs="*",help="problem ids (default: all)")
+    lc.add_argument("--history",action="store_true",help="include transitions and evidence")
+    lc.add_argument("--root",type=Path,default=ROOT)
+    ch=sub.add_parser("chain",help="Hash chain over experiments/registry.jsonl: status, one-time init, or sync after a reviewed merge")
+    ch.add_argument("action",choices=["status","init","sync"])
+    ch.add_argument("--root",type=Path,default=ROOT)
     args=p.parse_args()
     if args.command=="run":
         bundle=run(day=args.day,live=args.live,llm=args.llm,output=args.output)
@@ -97,5 +152,11 @@ def main() -> None:
         print(json.dumps(export()["counts"],indent=2))
     elif args.command=="review":
         sys.exit(review(args))
+    elif args.command=="integrity":
+        sys.exit(integrity(args))
+    elif args.command=="lifecycle":
+        sys.exit(show_lifecycle(args))
+    elif args.command=="chain":
+        sys.exit(chain(args))
 if __name__=="__main__":
     main()

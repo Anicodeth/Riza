@@ -1,0 +1,23 @@
+{
+  "schema": "riza.program/1",
+  "id": "reasoning",
+  "title": "Reasoning",
+  "domain": "Reasoning",
+  "status": "planned",
+  "question": "How do intelligent systems combine knowledge, generalize systematically and solve unfamiliar problems?",
+  "owns": {
+    "problems": [
+      "Q-009",
+      "Q-010",
+      "Q-011",
+      "Q-012"
+    ],
+    "projects": [
+      "R-003"
+    ],
+    "experiments": [],
+    "publications": [],
+    "paths": []
+  },
+  "routes": []
+}
