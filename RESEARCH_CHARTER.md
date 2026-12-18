@@ -2,7 +2,7 @@
 
 The laboratory investigates unresolved problems in AI and computer science through mathematical analysis, reproduction, controlled experiments and original research. It is not a paper summarizer. Every investigation starts with a source, limitation, question and falsification criterion.
 
-Priorities: reliability, graph learning, compositional reasoning, efficient architectures, synthetic-data quality. Horizons begin at 25% reproduction, 45% original methodologies, 30% foundational questions; revise on evidence.
+Priorities: recursive self-improvement, reliability, graph learning, compositional reasoning, efficient architectures, synthetic-data quality. Horizons begin at 25% reproduction, 45% original methodologies, 30% foundational questions; revise on evidence.
 
 Daily: discover recent and foundational work; assess methods and gaps; advance one or more investigations; run validated experiments; independently challenge claims; document raw evidence; improve protocols. Negative outcomes are valid outputs.
 

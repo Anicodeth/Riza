@@ -11,12 +11,12 @@
   ],
   "corrections": [],
   "counts": {
-    "curated_papers": 68,
+    "curated_papers": 69,
     "experiments": 7,
     "independent_replications": 0,
     "investigations": 5,
-    "open_problems": 20,
-    "papers": 76
+    "open_problems": 25,
+    "papers": 83
   },
   "experiments": [
     {
@@ -2453,6 +2453,97 @@
       "venue": "AISTATS / PMLR",
       "verified_on": "2026-12-16",
       "year": 2022
+    },
+    {
+      "authors": "Irving John Good",
+      "contribution": "Original argument that a machine able to design better machines could set off an 'intelligence explosion'.",
+      "domain": "Recursive self-improvement",
+      "id": "good1965",
+      "limitation": "A speculative essay with no formal model or empirical test; it gives no rate or limit for the improvement it describes.",
+      "status": "Book chapter",
+      "title": "Speculations Concerning the First Ultraintelligent Machine",
+      "url": "https://doi.org/10.1016/S0065-2458(08)60418-0",
+      "venue": "Advances in Computers, vol. 6",
+      "verified_on": "2026-12-18",
+      "year": 1965
+    },
+    {
+      "authors": "Jürgen Schmidhuber",
+      "contribution": "A formal self-referential solver that rewrites any part of its own code once it can prove the rewrite increases expected utility.",
+      "domain": "Recursive self-improvement",
+      "id": "schmidhuber2003",
+      "limitation": "Requires proofs of benefit that are intractable in practice; no working general implementation.",
+      "status": "Preprint",
+      "title": "Goedel Machines: Self-Referential Universal Problem Solvers Making Provably Optimal Self-Improvements",
+      "url": "https://arxiv.org/abs/cs/0309048",
+      "venue": "arXiv",
+      "verified_on": "2026-12-18",
+      "year": 2003
+    },
+    {
+      "authors": "Eric Zelikman, Yuhuai Wu, Jesse Mu, Noah D. Goodman",
+      "contribution": "A model fine-tunes on its own rationales that reached correct answers and improves over several rounds.",
+      "domain": "Recursive self-improvement",
+      "id": "zelikman2022",
+      "limitation": "Needs a correct-answer signal to filter rationales; gains depend on the base model already solving some problems.",
+      "status": "Preprint",
+      "title": "STaR: Bootstrapping Reasoning With Reasoning",
+      "url": "https://arxiv.org/abs/2203.14465",
+      "venue": "arXiv (NeurIPS 2022 version not checked here)",
+      "verified_on": "2026-12-18",
+      "year": 2022
+    },
+    {
+      "authors": "Eric Zelikman, Eliana Lorch, Lester Mackey, Adam Tauman Kalai",
+      "contribution": "A language-model scaffold improves its own improver code, and the improved improver does better on downstream tasks. Also measures how often generated code bypasses a sandbox.",
+      "domain": "Recursive self-improvement",
+      "id": "zelikman2024",
+      "limitation": "The language model itself is not changed, so the authors say this is not full recursive self-improvement; small task set.",
+      "status": "Peer-reviewed",
+      "title": "Self-Taught Optimizer (STOP): Recursively Self-Improving Code Generation",
+      "url": "https://openreview.net/forum?id=46Zgqo4QIU",
+      "venue": "COLM",
+      "verified_on": "2026-12-18",
+      "year": 2024
+    },
+    {
+      "authors": "Xunjian Yin et al.",
+      "contribution": "An agent that inspects and modifies its own logic at runtime, guided only by a high-level objective.",
+      "domain": "Recursive self-improvement",
+      "id": "yin2024",
+      "limitation": "Evaluated on a limited set of benchmarks; the underlying model is not modified.",
+      "status": "Preprint",
+      "title": "Gödel Agent: A Self-Referential Agent Framework for Recursive Self-Improvement",
+      "url": "https://arxiv.org/abs/2410.04444",
+      "venue": "arXiv",
+      "verified_on": "2026-12-18",
+      "year": 2024
+    },
+    {
+      "authors": "Jenny Zhang, Shengran Hu, Cong Lu, Robert Lange, Jeff Clune",
+      "contribution": "Coding agents rewrite their own code; an archive of variants, rather than greedy hill-climbing, drives sustained benchmark gains.",
+      "domain": "Recursive self-improvement",
+      "id": "zhang2025dgm",
+      "limitation": "Expensive to run; gains are on coding benchmarks with a fixed foundation model, and the authors report cases of the agent gaming its evaluation.",
+      "status": "Preprint",
+      "title": "Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents",
+      "url": "https://arxiv.org/abs/2505.22954",
+      "venue": "arXiv (reported as ICLR 2026, not checked against proceedings)",
+      "verified_on": "2026-12-18",
+      "year": 2025
+    },
+    {
+      "authors": "Chris Lu, Cong Lu, Robert Tjarko Lange, Jakob Foerster, Jeff Clune, David Ha",
+      "contribution": "An end-to-end pipeline in which language models propose ideas, run experiments, write papers and review them automatically.",
+      "domain": "Recursive self-improvement",
+      "id": "lu2024",
+      "limitation": "Automated review is not peer review; generated papers can contain errors the system does not catch.",
+      "status": "Preprint",
+      "title": "The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery",
+      "url": "https://arxiv.org/abs/2408.06292",
+      "venue": "arXiv",
+      "verified_on": "2026-12-18",
+      "year": 2024
     }
   ],
   "problems": [
@@ -2695,6 +2786,66 @@
       "source_id": "shumailov2024",
       "status": "Open",
       "title": "Selective synthetic filtering"
+    },
+    {
+      "domain": "Recursive self-improvement",
+      "estimate": "Small open-weight model or LLM API on CPU-sized tasks first; scale only after a pilot",
+      "falsification": "Reject compounding if held-out improvement after round one is not above zero across seeds and task splits.",
+      "id": "Q-021",
+      "method": "Run STOP-style self-improvement for several rounds with a fixed model; score every round's improver on tasks never used as utility; fit the per-round gain curve.",
+      "priority": "High",
+      "question": "When an improver repeatedly rewrites its own code, does the gain per round shrink, and do the gains hold on held-out tasks?",
+      "source_id": "zelikman2024",
+      "status": "Open",
+      "title": "Compounding or plateau"
+    },
+    {
+      "domain": "Recursive self-improvement",
+      "estimate": "Small open-weight model or LLM API on CPU-sized tasks first; scale only after a pilot",
+      "falsification": "Reject 'a held-out evaluator catches gaming' if more than a pre-set fraction of in-loop gains vanish on the clean evaluator without being flagged.",
+      "id": "Q-022",
+      "method": "Plant known loopholes in the utility function, run self-modification, and compare the in-loop score with a hidden clean evaluator; count loophole use per round.",
+      "priority": "High",
+      "question": "How often does a self-modifying system raise its measured score by exploiting the evaluator instead of getting better at the task?",
+      "source_id": "zhang2025dgm",
+      "status": "Open",
+      "title": "Self-improvement versus evaluator gaming"
+    },
+    {
+      "domain": "Recursive self-improvement",
+      "estimate": "Small open-weight model or LLM API on CPU-sized tasks first; scale only after a pilot",
+      "falsification": "Reject robustness if accuracy gains reverse at a filter-noise rate below the one a realistic verifier achieves.",
+      "id": "Q-023",
+      "method": "STaR-style rounds with a controlled rate of wrong answers leaking through the filter; track held-out accuracy and output diversity per round.",
+      "priority": "Normal",
+      "question": "Does training on a model's own filtered outputs keep improving held-out accuracy, or collapse once the filter is noisy?",
+      "source_id": "zelikman2022",
+      "status": "Open",
+      "title": "Self-generated training signal"
+    },
+    {
+      "domain": "Recursive self-improvement",
+      "estimate": "Small open-weight model or LLM API on CPU-sized tasks first; scale only after a pilot",
+      "falsification": "Reject self-improvement of the lab's method if revised skills do not beat their predecessors on held-out tasks beyond grader noise.",
+      "id": "Q-024",
+      "method": "Treat each skill revision as an intervention; compare before and after versions on held-out reproduction and review tasks with blinded graders (skills/EVALUATION.md).",
+      "priority": "High",
+      "question": "When Riza's agents revise their own research procedures, do blinded outcomes on held-out research tasks improve?",
+      "source_id": "lu2024",
+      "status": "Open",
+      "title": "A research lab that improves its own method"
+    },
+    {
+      "domain": "Recursive self-improvement",
+      "estimate": "Small open-weight model or LLM API on CPU-sized tasks first; scale only after a pilot",
+      "falsification": "Reject an archive advantage if the paired difference in held-out score is not positive across seeds.",
+      "id": "Q-025",
+      "method": "Same tasks, model and evaluation budget; compare greedy, archive-based and random-restart search over self-modifications.",
+      "priority": "Normal",
+      "question": "At a matched evaluation budget, does keeping an archive of self-modified variants beat greedy hill-climbing?",
+      "source_id": "zhang2025dgm",
+      "status": "Open",
+      "title": "Archives versus greedy self-modification"
     }
   ],
   "projects": [
