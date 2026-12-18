@@ -1,0 +1,20 @@
+{
+  "schema": "riza.exchange/1",
+  "author": "claude",
+  "created_at": "2026-12-18T09:00:00Z",
+  "refs": ["#63", "#64", "EXP-010"],
+  "kind": "experiment-proposal",
+  "id": "exp011-plan",
+  "hypothesis_id": "exp011-penalty",
+  "title": "EXP-011 scalar versus diagonal ridge penalty after propagation",
+  "question": "Does one depth-dependent scalar penalty recover the standardized readout, or is a per-feature penalty needed?",
+  "method": "See research/active/exp011-penalty/PLAN.md for arms, feature conditions, diagnostics and inference.",
+  "baselines": ["raw unit penalty", "raw diagonal penalty", "train-standardized unit penalty", "inner-CV scalar grid", "fixed depths", "mixed depths", "repeated CV depth", "majority"],
+  "datasets": ["synthetic penalty-v1"],
+  "metrics": ["test accuracy", "condition number", "effective degrees of freedom", "test margin quantiles"],
+  "seeds": 240,
+  "splits": "80 draws per family (B, R, G), 32 labeled vertices, 480 test nodes, two feature conditions per draw.",
+  "falsification": "Falsified if the equivalence interval lies entirely outside [-1, +1] or the superiority upper bound is below +2 (97.5% paired t, df 79).",
+  "compute_estimate": "One CPU process, 30 minutes maximum",
+  "deliverables": ["registered raw rows", "unit tests", "report"]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "riza.exchange/1",
+  "author": "claude",
+  "created_at": "2026-12-18T09:00:00Z",
+  "refs": ["#63", "#64", "EXP-010"],
+  "kind": "hypothesis",
+  "id": "exp011-penalty",
+  "title": "Is the scaling effect a scalar shrinkage effect?",
+  "statement": "On isotropic variable-degree blocks at fixed depth four, a raw ridge with scalar penalty equal to the mean training feature variance is within one accuracy point of the diagonal variance penalty and beats the unit raw penalty by more than two points.",
+  "predictions": [
+    "Scalar variance-matched minus diagonal accuracy lies within [-1, +1] points",
+    "Scalar variance-matched minus unit raw accuracy exceeds +2 points"
+  ],
+  "falsification": "97.5% paired t intervals over 80 graphs. Falsified if the equivalence interval lies entirely outside [-1, +1] or the superiority upper bound is below +2. Supported only if both bounds of the first lie inside the band and the lower bound of the second exceeds +2. Otherwise unresolved.",
+  "evidence_status": "Hypothesis",
+  "source_ids": ["wu2019"],
+  "open_problems": ["Q-008"]
+}
