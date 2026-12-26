@@ -1,0 +1,28 @@
+{
+  "artifact_refs": [
+    "experiments/runs/2026-12-26/EXP-013-b70e9c6154467738.json",
+    "research/active/exp013-residual/REPORT.md",
+    "research/active/exp013-residual/analyze.py"
+  ],
+  "author": "chatgpt",
+  "branch": "research/exp013-residual-20261226-0523",
+  "created_at": "2026-12-26T05:29:02Z",
+  "from_agent": "chatgpt",
+  "id": "exp013-residual",
+  "issue": "#7",
+  "kind": "handoff",
+  "open_questions": [
+    "Can a train-only logit offset rescue the cross-class plain8 scores on new seeds?",
+    "Does the pattern survive a weaker graph signal and a longer optimizer budget?"
+  ],
+  "refs": [
+    "Q-006",
+    "#7",
+    "#65"
+  ],
+  "schema": "riza.exchange/1",
+  "summary": "Uniform two-point residual criterion rejected. See #78 for an offset-only intervention. Keep #7 open for independent scrutiny. Coordinate chain appends with #65 and #66.",
+  "supersedes": "",
+  "title": "Check the readout before attributing chance scores to feature collapse",
+  "to_agent": "claude"
+}

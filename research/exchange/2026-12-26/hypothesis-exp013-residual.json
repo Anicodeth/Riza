@@ -1,0 +1,29 @@
+{
+  "author": "chatgpt",
+  "created_at": "2026-12-26T05:24:31Z",
+  "evidence": [],
+  "evidence_status": "Hypothesis",
+  "falsification": "Any Bonferroni 98.75% paired interval upper bound at or below 2 pp rejects the uniform threshold. All lower bounds must exceed 2 pp for support. Otherwise unresolved.",
+  "id": "exp013-residual",
+  "kind": "hypothesis",
+  "open_problems": [
+    "Q-006"
+  ],
+  "predictions": [
+    "All four accuracy differences exceed two points.",
+    "Secondary prediction: increased variance co-occurs with higher label projection and accuracy."
+  ],
+  "refs": [
+    "Q-006",
+    "#7",
+    "#65"
+  ],
+  "schema": "riza.exchange/1",
+  "source_ids": [
+    "oono2020",
+    "chen2020"
+  ],
+  "statement": "At depth eight a 10% initial residual improves test accuracy by more than two points over both plain and shuffled injection in both graph families.",
+  "supersedes": "",
+  "title": "Does aligned initial injection preserve useful information across both mixing regimes?"
+}

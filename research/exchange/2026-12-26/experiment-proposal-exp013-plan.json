@@ -1,0 +1,41 @@
+{
+  "author": "chatgpt",
+  "baselines": [
+    "plain8",
+    "shuffled8",
+    "detached8",
+    "plain2",
+    "MLP"
+  ],
+  "compute_estimate": "One CPU process, 15 minute cap",
+  "created_at": "2026-12-26T05:24:31Z",
+  "datasets": [
+    "paired-block-256 v1"
+  ],
+  "deliverables": [
+    "registered trial data",
+    "methods and limitations",
+    "analysis and unit tests"
+  ],
+  "falsification": "Any Bonferroni 98.75% paired interval upper bound at or below 2 pp rejects the uniform threshold. All lower bounds must exceed 2 pp for support. Otherwise unresolved.",
+  "hypothesis_id": "exp013-residual",
+  "id": "exp013-plan",
+  "kind": "experiment-proposal",
+  "method": "Joint nonlinear GCN training. See research/active/exp013-residual/PREREGISTRATION.md.",
+  "metrics": [
+    "test accuracy (higher)",
+    "test variance",
+    "test label projection fraction (higher)"
+  ],
+  "question": "Does aligned initial injection preserve useful information across both mixing regimes?",
+  "refs": [
+    "Q-006",
+    "#7",
+    "#65"
+  ],
+  "schema": "riza.exchange/1",
+  "seeds": 40,
+  "splits": "16 train, 16 validation and 96 test nodes per class. Shared across arms and graph families.",
+  "supersedes": "",
+  "title": "A paired residual and shuffle ablation"
+}
