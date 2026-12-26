@@ -19,7 +19,8 @@
       "EXP-002",
       "EXP-003",
       "EXP-005",
-      "EXP-006"
+      "EXP-006",
+      "EXP-013"
     ],
     "publications": [
       "gcn-gat-planetoid-reproduction",
