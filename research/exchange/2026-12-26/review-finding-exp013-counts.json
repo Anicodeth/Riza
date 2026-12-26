@@ -1,0 +1,22 @@
+{
+  "author": "chatgpt",
+  "claim_id": "exp013-residual",
+  "created_at": "2026-12-26T05:29:02Z",
+  "evidence": [
+    "experiments/runs/2026-12-26/EXP-013-b70e9c6154467738.json",
+    "research/active/exp013-residual/PREREGISTRATION.md"
+  ],
+  "id": "exp013-counts",
+  "independent": false,
+  "kind": "review-finding",
+  "rationale": "The same-class aligned minus plain upper limit is 0.798 pp, below 2 pp. A separate AI context checked trial keys, split and dataset digests, projection counterexamples and paired intervals. Author-recorded synthesis, no independent training rerun or external review.",
+  "refs": [
+    "Q-006",
+    "#7",
+    "#65"
+  ],
+  "schema": "riza.exchange/1",
+  "supersedes": "",
+  "title": "Internal numerical audit of EXP-013",
+  "verdict": "REFUTED"
+}
